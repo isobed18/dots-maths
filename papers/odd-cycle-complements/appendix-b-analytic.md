@@ -864,3 +864,571 @@ $$
 
 The lower strip, the closed real chart, and the upper guard together prove the result at $m=38$; $c_m$ is increasing, so they also prove the tail. The earlier $m=39$ certificate is retained as a pinned comparison and does not serve as a substitute for these stricter checks. No unrestricted smaller size, except the separately proved $m=2$, is claimed here.
 
+
+
+## B.13. Discrete arclength and eleven certified fixed sizes
+
+The separately verified cases at the eleven fixed label counts combine with B.12 to prove the actual balanced split for every $m\ge27$. The count interpolation is recomputed at each size.
+
+## B.13.1. 75 labels
+
+
+**Theorem.** Every convex cyclically labeled 75-label polygon in \(H_{37}\) has a nonnegative actual balanced split. Together with the existing exact theorem for every \(m\ge38\), this proves the tail \(m\ge37\). The fixed-grid argument in this note is for \(n=75\) labels; it is not extrapolated to a different \(n\). The separately proved pentagon case is unchanged. No unrestricted claim is made for \(3\le m\le36\).
+
+### Sources and relation to the existing proof
+
+The target is [Tomar, *Euclidean prices for tensors and graphs*, v5, Conjecture 10.6 and Remark 10.5](https://hexagonmath.org/pdf/2612.00226v5#page=57). Tomar's numerical searches and earlier ordinary MAX proofs do not supply this balanced result. We searched the named conjecture and formulations involving diameter, perimeter, Ptolemy, and weighted chord sums, and compared [Dumitrescu's unmarked polygon inequalities](https://jocg.org/index.php/jocg/article/view/2940). No matching proof of this specific extension was located in the checked sources; this is not a priority claim. The transfer uses the previous exact mass guard and centered Gram machinery, a stronger independently verified strip, and a finite-label improvement to the upper arclength bound. The geometric CAT(0) and ordinary MAX statements are unchanged; the tensor-rank consequences retain their earlier hypotheses.
+
+### 1. A discrete rather than smooth Jensen upper guard
+
+Normalize the planar diameter to one and write \(S\ge2\) for the perimeter. Slide an arc of length one uniformly around the arclength circle. If \(P\) is the fraction of the \(n\) labels on the arc, then \(\mathbb{E}P=1/S\). For two independent uniform labels, write \(\rho\) for the shorter arc separation. The measure of shifts separating the pair is \(2\min(1,\rho)\), because both the arc and its complement have length at least one. For a fixed arc, the probability that precisely one of the two labels lies inside is \(2P(1-P)\). Since Euclidean distance is at most \(\min(1,\rho)\), the scaled mean chord satisfies
+\[
+ \frac{\mu}{S}\le\frac{\mathbb E\min(1,\rho)}{S}
+             =\mathbb E[P(1-P)].
+\]
+Repeated labels are counted with multiplicity. The argument does not require any independence between the occupancies of different arcs.
+
+The random variable \(P\) always belongs to the grid \(\{0,1/n,\ldots,1\}\). Let \(F_n\) be the piecewise affine interpolation of \(f(x)=x(1-x)\) on that grid. Its slopes are nonincreasing, so it is concave and agrees with \(f\) at every possible value of \(P\). Jensen's inequality gives
+\[
+ \frac{\mu}{S}\le F_n(1/S) = \frac{S-1}{S^2}
+                    -\frac{\{n/S\}(1-\{n/S\})}{n^2}.
+\]
+Here braces denote fractional part. \(F_n\) is nondecreasing on \([0,1/2]\) (for odd \(n\) the central interval is flat), so the full upper bound is nonincreasing in \(S\ge2\). At \(S=87/40\) and \(n=75\), the exact conclusion is \(c_{37}-F_{75}(1/S)=4/532875>0\), where \(c_{37}=2738/11025\). Thus the high-chord hypothesis is impossible above the same upper chart endpoint. Smooth Jensen alone would not exclude this endpoint for \(m=37\).
+
+### 2. Exact closure of the remaining strip-to-arc band
+
+The independent descending-gradient proof gives a nonnegative actual balanced split at diameter one whenever \(S-2\le49/1000\), with exact positive certified margin \(1279058540/10^{12}\). It preserves the opposite-cap gradient's decreasing numerator, applying reversed Chebyshev on the terminal interval and matching the actual weighted near and far terms. Its proof and verifier are supplied in the companion archive. Below \(S=2.049\) no perimeter certificate is required.
+
+Use the existing chart only for \(2.049\le S\le87/40\). The verification retains 336 exact old matrix certificates at the stricter \(c_{37}\) (335 unmodified, one mass-reguarded), separately reconstructs 20 parent centered matrices at the new threshold, and checks 78 new centered rows over the remaining 10 original gaps. All new matrices are evaluated with exact arithmetic, 20 directly by signed integer dot products and the others by guarded exact limbs. The independent real-parameter audit pins all four chart data sets and verifies 34 slabs and 434 atoms, with zero gaps after append. Deleting all upper transverse boundary rows produces gaps, as required by the control. The smallest combined strict matrix margin is
+\[
+ \frac{13687641281255456580308343467089}
+ {226838458113367936310079639270509772800}>0 .
+\]
+Thus the high-chord class cannot occupy the remaining band, and the lower strip establishes the \(m=37\) case. The previously proved \(m\ge38\) theorem supplies the rest of the tail. The matrix certificate does not rely on a continuous Jensen extrapolation, a guessed finite sample, or any non-Euclidean relaxation counterexample.
+
+
+
+## B.13.2. 73 labels
+
+
+**Theorem.** Every convex cyclic-order labeled polygon in \(H_{36}\) has a split with nonnegative actual balanced score. Combine with the separately proved \(m=37\) and \(m\ge38\) cases to obtain every \(m\ge36\), alongside the independent pentagon case. The unrestricted cases \(3\le m\le35\) are not settled here. The finite-label upper guard below is specific to \(n=73\), not a claimed monotonicity across label counts.
+
+### Prior work and question
+
+The target is the actual balanced score in [Tomar, *Euclidean prices for tensors and graphs*, version 5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57). Prior-art checks used the named conjecture, labeled convex high-chord polygons, arclength-grid occupancy and midpoint constraints, with [Dumitrescu's distance inequalities](https://jocg.org/index.php/jocg/article/view/2940) as the unmarked comparison. No matching earlier proof of this size was located; this is not a priority claim. The ordinary marked theorem and sharp CAT(0) statement are unchanged, and tensor-rank conclusions still use their earlier hypotheses.
+
+### Actual geometric strip and discrete upper cutoff
+
+The terminal-drop strip certifies an actual balanced split at diameter one whenever \(S-2\le521/10000\). It uses the same-edge horizontal gain on below-cap descending edges, with exact outward upper bounds and a separate lower bound for the far integral. At the near cutoff \(q=4/3\), the horizontal suffix primitive has zero full integral and nonnegative suffix integrals. The associated far angular lower estimate retains the count and is checked with the refined algebraic guard. The main exact quadrature uses 850 closed share intervals and 144 trapezoids, with certified margin \(37404657/250000000000\); a separate 950-bin, 600-step left sum gives \(95711053/10^{12}\). The endpoint degenerations pass through the continuous charged lower bound, not through the nearer-cap class.
+
+For the upper guard use the earlier finite-label arclength interpolation with \(n=73\). Let \(F_{73}\) be the concave linear interpolation of \(w(1-w)\) at \(j/73\). It agrees with the integrand on all possible arc occupancies, and \(\mu/S\le F_{73}(1/S)\). It is nondecreasing on \([0,1/2]\). At \(S=108853/50000=2.17706\), the count interval is \([33/73,34/73]\), and
+\[
+ c_{36}-F_{73}(1/S)=\frac{810}{82951102091}>0,\qquad
+ c_{36}=\frac{2592}{10439}.
+\]
+Thus \(H_{36}\) excludes this and every larger perimeter. Two new certified closed tiles cover the upper-band extension beyond the former chart endpoint \(2.175\), rather than extrapolating the earlier cover.
+
+### Exact chart transfer
+
+Use the usual conditional high-chord mass guard and centered quadratic certificate. The lower strip covers \(S\le2.0521\); the finite-label upper guard excludes \(S\ge2.17706\). In between, 326 older matrix rows are requalified at the stricter threshold, five former \(m=37\) rows are re-proved, and 43 new centered rows fill the remaining gaps. All 43 new matrices were replayed with exact guarded residuals, the first 20 by direct signed integer products. The exact real-domain coverage checker accepts the full closed chart and rejects deletion of the equal-share boundary. In particular the interval \([2.17000,2.17706]\) is not borrowed from the previous endpoint.
+
+The smallest positive margin among the 374 active matrix rows is
+\[
+ \frac{2532780794960967438643040820955555637}
+ {1151504659745438742726948018142126305968128}>0 .
+\]
+The strict normalized chord inequality defining \(H_{36}\) is incompatible with these chart bounds. Thus a high-chord polygon must lie in the geometric strip, proving the theorem. No stage treats relaxed chart moments as a true Euclidean shape, or an obstructive pseudometric as a planar counterexample.
+
+
+
+## B.13.3. 71 labels
+
+
+**Theorem.** Every convex cyclic-order labeled polygon in \(H_{35}\) has a split with nonnegative actual balanced score. It follows that the balanced split holds for all \(m\ge35\), by the existing cases \(m=36,37\) and the tail starting at 38. This does not settle unrestricted \(3\le m\le34\); the pentagon is independent.
+
+### Sources and scope
+
+The target is the actual balanced score of [Tomar, *Euclidean prices for tensors and graphs*, v5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57). The scoped search for high-chord balanced splits, perimeter cutoffs and labeled chord estimates included [Dumitrescu's unmarked distance inequalities](https://jocg.org/index.php/jocg/article/view/2940). The unmarked results do not directly give this split; no matching result was located in the checked sources, without a priority claim. Ordinary MAX and its geometric CAT(0) corollary are unchanged; graph-tensor consequences retain their spectral hypotheses.
+
+### Two exact endpoint bounds
+
+At diameter one, the actual remaining-drop strip covers \(S\le 205410/100000\). The exact rational check uses 800 closed share boxes and 144 subdivisions, with positive strict gap \(186524243/500000000000\). Unlike a total-variation relaxation, the same-edge sign of the remaining vertical displacement bounds the charged contributions after a local peak. The directed tangent integrals and the cutoff keep the near/far balance in the actual score.
+
+At the upper endpoint \(S_*=217971/100000\), use the discrete arclength bound from B.13 with \(n=71\) labels:
+\[
+  F_{71}(1/S_*)=\frac{S_*-1}{S_*^2}
+       -\frac{\{71/S_*\}(1-\{71/S_*\})}{71^2},
+ \qquad c_{35}-F_{71}(1/S_*)=\frac{62}{50910687243}>0 .
+\]
+Here \(c_{35}=2450/9869\). Since \(F_{71}\) is nondecreasing on \([0,1/2]\), the high-chord condition excludes every \(S\ge S_*\). Smooth Jensen does not exclude \(S_*\), and the fixed-grid bound is not extrapolated to any other value of \(m\).
+
+### Exact closure of the middle chart
+
+The centered Gram test requalifies 322 previously verified base rows using the high-chord mass guard. It reconstructs ten further rows at the stricter threshold and proves twenty new rows using direct signed integer products. The new closed rectangle with scaled coordinates \([217706,217971]\times[45877,50000]\) is essential to extend the upper endpoint, rather than an extrapolation. The entire real chart is covered by 352 exact rows; a boundary-deletion control fails as expected. The smallest exact matrix margin is
+\[
+ \frac{1492788860385088196603970330540245459}
+ {3269798629820976996559956978102488201691136}>0.
+\]
+Thus high-chord polygons cannot lie in the remaining perimeter interval. The geometric strip supplies the actual split below it. The companion exact replay covers both the endpoint arithmetic and the exact matrix chart.
+
+
+## B.13.4. 69 labels
+
+
+**Theorem.** Every convex cyclic-order labeled polygon in \(H_{34}\) has a split with nonnegative actual balanced score. In combination with the previous cases the tail begins at \(m=34\), with \(m=2\) separately established. This does not settle any unrestricted case in \(3\le m\le33\).
+
+### Sources and relevance
+
+The audited statement is [Tomar v5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57), not the already established ordinary marked inequality. We checked the named conjecture and formulations using chord balance, perimeter and discrete arclength, and compared [Dumitrescu's unmarked inequality](https://jocg.org/index.php/jocg/article/view/2940). No matching proof of this step was identified in the checked scope. The article's geometric CAT(0) conclusion is unchanged, and so are its conditions on graph-tensor exponents.
+
+### Lower and upper endpoints
+
+At diameter one, the actual cap-lead argument verifies a balanced split for \(S-2\le109/2000\). An upper peak reached by a short lead forces all above-cap ascents to have insufficient vertical slope contribution; otherwise the lead pays a shifted below-cap integral. Each alternative gives a valid whole-interval bound before their minimum is taken. The certificate uses 600 closed share boxes and 128 integral subdivisions; the smallest exact margin is \(23820193/62500000000>0\).
+
+At \(S_0=218253/100000\), the fixed-label argument of B.13 uses \(n=69\) and the adjacent grid occupancies 31 and 32. It gives
+\[
+ c_{34}-F_{69}(1/S_0)=\frac{2536}{15586537995}>0,
+ \qquad c_{34}=\frac{2312}{9315}.
+\]
+The composed bound is nonincreasing in the perimeter. Smooth Jensen is insufficient at this endpoint; the discrete bound excludes \(S\ge S_0\) from \(H_{34}\).
+
+### Exact real middle chart
+
+The chart covers \(S\in[2.0545,2.18253]\). At the stricter threshold, 314 prior base rows are exactly requalified and 12 rows from the preceding repair are re-proved. We verify 40 new matrices, 20 by direct signed products and 20 by guarded exact integer-limb products. One new closed rectangle covers the upper extension \([217971,218253]\times[45818,50000]\) in scaled chart coordinates. The exact closed cover accepts the real domain and fails after deleting its upper transverse boundary rows. The whole chart has strict matrix margin at least
+\[
+\frac{5600722108248252805470790168948465009}
+ {1828531192068483885621488833370696083046400}>0.
+\]
+The high-chord condition is impossible in that remaining band. The actual geometric strip therefore supplies the desired split for every member of \(H_{34}\).
+
+
+## B.13.5. 67 labels
+
+
+**Theorem.** Every convex cyclic-order labeled polygon in \(H_{33}\) has a split with nonnegative actual balanced score. Together with the previous results this gives the actual balanced split for all \(m\ge33\) and, independently, \(m=2\). Unrestricted \(3\le m\le32\) are not covered.
+
+The target is [Tomar, *Euclidean prices for tensors and graphs*, v5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57), not ordinary MAX. The scoped check included the named conjecture, the equivalent high-chord balanced-score clause, count-sensitive arclength and [Dumitrescu's unmarked inequalities](https://jocg.org/index.php/jocg/article/view/2940). No matching previous proof was located, without a priority assertion. Neither the ordinary geometric claim nor the hypotheses of the graph-tensor consequence change.
+
+Normalize diameter to one. The independently audited own-cap recovery gives the actual balanced strip \(S\le205590/100000\). The cap-lead and same-edge decomposition lower-bounds the below-cap branch without discarding horizontal gain; a bounded Taylor remainder improves the opposite-cap integration. Its exact check yields margin \(78289917/10^{12}>0\).
+
+At \(S_*=218553/100000\), the \(67\)-label interpolation of B.13 uses the adjacent counts 30 and 31 and gives
+\[
+ c_{33}-F_{67}(1/S_*)=\frac{17696}{42840686209}>0,
+ \qquad c_{33}=\frac{2178}{8777}.
+\]
+Since this upper chord bound is nonincreasing in \(S\), the high-chord condition excludes every \(S\ge S_*\). The exact crossing is \(8777/4016\); the chosen grid endpoint is strictly above it. No single fixed-label grid is used for different sizes.
+
+Across the remaining closed chart, 311 exact old rows are requalified (308 unmodified and three reconstructed with the mass guard), 13 linked rows are reconstructed at the new threshold, and 44 new matrix rows are verified. Twenty new products use direct signed integers; 24 use guarded exact limbs. The independent real sweep checks 32 closed slabs and 373 atoms with zero gaps. Deleting the equal-share boundary rows fails, and independent deletion of the unique upper shim leaves the feasible extension uncovered. The minimum exact matrix margin is
+\[
+\frac{486224368481948783266540864873192317}
+ {968483661210151715560278014652406430695424}>0.
+\]
+Consequently no member of \(H_{33}\) occupies the middle interval. The lower geometric strip supplies the actual balanced split.
+
+
+## B.13.6. 65 labels
+
+
+**Theorem.** Every convex cyclic-order labeled polygon in \(H_{32}\) admits an actual nonnegative balanced split. Together with the previous cases this proves the split for every \(m\ge32\) and the independent case \(m=2\). The unrestricted cases \(3\le m\le31\) remain open here.
+
+The scope is [Tomar v5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57), not ordinary MAX. The closest checked unmarked distance inequalities do not imply this actual split, and the tensor-rank consequences retain their previous hypotheses.
+
+At diameter one the independently audited cap-lead argument with the second horizontal Taylor credit gives the actual balanced split for \(S-2\le7/125\). Its exact trapezoid enclosure has strict margin \(94596767/250000000000\), and the independent directed left-rule check has margin \(312252559/10^{12}\). With 65 cyclic labels, the adjacent count interpolation of this appendix uses counts 29 and 30 at \(S_*=218869/100000\) and gives
+\[
+ c_{32}-F_{65}(1/S_*)=\frac{1094}{23487926735}>0,\qquad c_{32}=\frac{2048}{8255}.
+\]
+This bound is nonincreasing in \(S\); thus a high-chord polygon cannot have \(S\ge S_*\).
+
+At the stricter threshold, 305 previously verified bounds pass (303 raw and two independently rebuilt after mass restriction); 12 rows from the previous size are re-proved, and 105 new matrices are checked. The first 20 new products use direct signed integer arithmetic, with guarded exact limbs for the remainder. The real-domain audit discards two leaves strictly below \(p=1/S\) and still proves full coverage with 34 slabs and 431 atoms. Deleting the equal-share boundary reopens gaps, and the new upper band is certified independently of the previous perimeter endpoint. The strict minimum matrix margin is
+\[
+\frac{43210641797509442941831589958591369329}{43720325908529199881906670959792924403957760}>0.
+\]
+The middle band is therefore excluded from \(H_{32}\), so the lower geometric strip supplies the required actual split.
+
+
+## B.13.7. 63 labels
+
+
+**Theorem.** Every convex cyclic-order labeled polygon in \(H_{31}\) admits an actual nonnegative balanced split. Together with the previous cases this proves the actual split for every \(m\ge31\) and the independent case \(m=2\). The unrestricted cases \(3\le m\le30\) are not covered here.
+
+The target is [Tomar, *Euclidean prices for tensors and graphs*, v5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57), rather than ordinary MAX. The nearest unmarked chord results, such as [Dumitrescu](https://jocg.org/index.php/jocg/article/view/2940), do not retain the split or its endpoint correction. The scoped literature check did not find this exact 63-label result. No priority or change of the spectral hypotheses is asserted.
+
+### Lower and upper perimeter bounds
+
+At diameter one, the directional far lemma retains the horizontal displacement instead of treating the two cap gradients as independent scalar losses. It bounds the actual negative-branch density by a directional function of their mutual cosine and the horizontal component. The same-sign cap reduction and an opposite-sign directed ratio enclosure give a positive integrated density over the far leg. Combine this with the previously audited near-leg charge bound. The exact rational proof covers \(S-2\le23/400\) with a strict certified lower margin \(684140863/10^{12}\) on the weakest checked box. This is the native balanced score, including cap correction, not an unpenalized decomposition.
+
+The finite count interpolation of B.13 uses 63 labels and adjacent counts 28 and 29 at \(S_*=219208/100000\):
+\[
+ c_{31}-F_{63}(1/S_*)=\frac{10}{636991047}>0,
+ \qquad c_{31}=\frac{1922}{7749}.
+\]
+The exact critical crossing is \(1107/505\), and the preceding grid endpoint fails the strict upper guard. Therefore the monotone arclength bound excludes \(S\ge S_*\) from the high-chord class. This uses the actual fixed-label grid, not smooth Jensen or a change in label count.
+
+### Exact middle chart
+
+In the remaining closed perimeter band, 301 prior route matrices requalify at the new bound (299 raw and two independently mass-reguarded); 13 matching centered routes from the preceding size are re-proved. Two additional inherited rectangles lie strictly below \(p=1/S\) and are omitted from the covered physical region. The 145 new centered rows cover all remaining gaps, including the new upper band. Twenty use direct signed integer products and the rest use guarded, exact integer limbs.
+
+The independent real-domain sweep passes all 34 closed slabs and 471 rational atoms after the two infeasible leaves are omitted. Removing the equal-share boundary exposes 33 gaps; removing the new upper shim leaves a genuine uncovered interval. The complete exact replay gives minimum positive new-matrix margin 201426016777427690107339346889816359/1367017223105856735912710564276588953731072.
+
+The strict high-chord inequality excludes the remaining chart. The lower geometric strip supplies the actual nonnegative split.
+
+### Uniform implication for larger label counts
+
+The same cutoff is sufficient for all larger odd polygons by the smooth
+arclength inequality: already at m=32 its strict margin at this perimeter is
+71774948/6197976182255, and the high-chord threshold increases with m.
+Reusing the exact normalized matrix chart under a stronger chord threshold
+does not require reusing the 63-label discrete occupancy bound.
+
+
+## B.13.8. 61 labels
+
+
+**Theorem.** Every convex cyclic-order labeled polygon in \(H_{30}\) has an actual nonnegative balanced split. The same conclusion holds for all \(m\ge30\), and the independent pentagon proof remains in force. The unrestricted cases \(3\le m\le29\) are not settled here.
+
+The object is [Tomar v5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57), not ordinary MAX. The literature check used the named high-chord assertion, cyclic order and finite arclength, and compared unmarked polygon distance-sum results such as [Dumitrescu](https://jocg.org/index.php/jocg/article/view/2940). No matching 61-label proof was located in the checked sources; neither a priority assertion nor any strengthened spectral hypothesis is made.
+
+### Delay credit in the actual score
+
+At diameter one, the exact directional/delay geometry proves the actual balanced split in the strip \(S-2\le3/50\). A positive above-cap height makes the crossing occur later. The resulting lower bound on below-cap angular payment is charged only against a verified nonnegative residual; this couples losses and gains that were previously bounded separately. The full rational enclosure has minimum strict margin \(558127/125000000000\). Its near-critical interval also passes an independent exact directed quadrature on a different mesh. Both arguments bound the actual balanced score, including the radial correction.
+
+### Fixed-size upper guard and exact chart
+
+At \(S_*=219571/100000\), the discrete interpolation in B.13 for \(n=61\) yields
+\[
+ c_{30}-F_{61}(1/S_*)=\frac{10356}{97225819229}>0,\qquad
+ c_{30}=\frac{1800}{7259}.
+\]
+The exact crossing is \(7259/3306\). The bound decreases with perimeter; thus the strict high-chord class excludes \(S\ge S_*\). At the same endpoint the smooth bound is already below \(c_{31}\) by \(6789106802/373590324893709\), so the middle chart and the ordinary arclength guard also work for every larger \(m\) without pretending that the 61-label count grid transfers.
+
+At the stricter middle-chart threshold, 289 already verified raw bounds qualify, three more old bounds are reproduced with the mass guard, and six centered rows from the 65-label certificate are re-proved. There are 75 new exact matrices, checked with direct signed products for the first 20 and guarded exact limbs for the remainder. Two nominal leaves are discarded by strict exact feasibility inequalities; neither is used to cover the physical chart. The independent sweep gives 29 closed real slabs, 375 rational interior atoms, and zero uncovered atoms; all 30 vertical boundary faces are checked separately. Removing coverage at equal share creates 29 gaps. Two exact cells cover the new upper strip.
+
+The complete exact chart replay gives minimum strict new-matrix margin 876953804804269452949052915846649/7137395126929951506546439709175958208512. Independently replaying the four smallest reported rows with direct signed products gives exactly the same values.
+
+The strict high-chord premise excludes the remaining perimeter band. The lower strip therefore supplies the required actual split.
+
+
+## B.13.9. 59 labels
+
+
+**Theorem.** Every convex cyclic-order labeled polygon in \(H_{29}\) admits an actual nonnegative balanced split. The conclusion holds for every \(m\ge29\) and the independent pentagon case remains established. These results do not settle unrestricted \(3\le m\le28\).
+
+The target is [Tomar v5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57), rather than the ordinary marked chord inequality. The literature check used the named conjecture, normalized labeled high-chord polygons, directional far-chain geometry and count-sensitive arclength. Unmarked estimates such as [Dumitrescu](https://jocg.org/index.php/jocg/article/view/2940) do not impose the signed split and endpoint correction. No novelty priority or additional spectral consequence is asserted.
+
+### Same-peak cancellation and the 59-label upper guard
+
+At diameter one the signed-suffix argument bounds the actual balanced score when \(S-2\le627/10000\). The same summit constrains ascent and descent, so the proof does not maximize those two positive charges at incompatible summits. This gives a single directional bound on the sufficient strip, with no subdivision in the below-cap height. The exact 900-cell-per-median left-rule replay has minimum lower margin \(468914117/10^{12}\); a separate mesh and integral discretization certify \(222224473/500000000000>0\).
+
+At \(S_*=219959/100000\) the exact 59-label arclength guard gives
+\[
+ c_{29}-F_{59}(1/S_*)=\frac{1172}{88052887085}>0,\qquad c_{29}=\frac{1682}{6785}.
+\]
+The exact crossing is \(20355/9254\). For larger \(m\) the smooth bound at this same perimeter is already below \(c_{30}\) by \(9292925800/351204659842379\). Thus no fixed-label count interpolation is extrapolated to another size.
+
+### Exact closed middle chart
+
+The chart requalifies 282 older bounds (279 prior raw, three exact mass-reguarded), replays 16 linked rows from the 61-label proof, and verifies 60 new matrices. Twenty new rows use direct signed integer products and the remainder use exact guarded integer limbs. There are no feasibility-only leaves in this patch. The independent sweep covers 29 real slabs and 363 rational interior atoms with zero gaps; all 30 boundary faces, with 522 rational atoms, pass separately. Removing the equal-share cover opens gaps, and both cells covering the new upper strip are certified.
+
+The exact full replay yields strict least new-matrix margin 57039579173889686634287675145798299/319804951991909562536448536682268312207360. A separate direct signed-integer replay checks the four lowest new rows and the closest parent row, reproducing their exact values.
+
+No high-chord polygon occupies the remaining perimeter band. The lower geometric strip therefore gives an actual nonnegative split.
+
+
+## B.13.10. 57 labels
+
+
+**Theorem.** Every convex cyclic-order labeled polygon in \(H_{28}\) has an actual nonnegative balanced split. Together with the earlier arguments the conclusion holds for every \(m\ge28\) and for the independent case \(m=2\). The unrestricted cases \(3\le m\le27\) are not settled here.
+
+### Scope and primary sources
+
+The claim is the actual balanced score in [Tomar, *Euclidean prices for tensors and graphs*, v5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57), not ordinary MAX. Searches of the named conjecture and alternative phrasing involving Euclidean far chains, marked chords and discrete occupancy did not locate this fixed-label proof in the checked primary sources. Related [unmarked distance inequalities](https://jocg.org/index.php/jocg/article/view/2940) do not select an actual balanced split. This comparison is not a priority claim.
+
+### The two perimeter cutoffs
+
+The same-peak signed-suffix estimate in B.13.9 supplies the actual split for \(S-2\le627/10000\) at diameter one. Both exact quadratures of that proof are included; no size-conditioned improvement is needed here. For \(n=57\), the short-arc count interpolation and its exact guard at \(S_*=220377/100000\) give
+\[
+c_{28}-F_{57}(1/S_*)=\frac{526}{2943575589}>0,\qquad
+c_{28}=\frac{1568}{6327}.
+\]
+The exact crossing is \(703/319\). The guard excludes \(S\ge S_*\); the preceding arclength bound at a different label count is not reused. The new endpoint is above \(2.2\), so the integer arithmetic is justified by the separately verified envelope through \(14/5\), not by changing a constant in an old domain assertion. Kernel bytes match that audit.
+
+### Closure of the true middle chart
+
+The stricter threshold accepts 271 previously verified raw bounds and three mass-reguarded old rows. Nineteen linked rows from the 59-label proof are rechecked, and 177 additional centered matrices validate exactly. Twenty new matrices are checked with direct signed products and the remainder with guarded exact integer limbs. No row is accepted by an infeasible-leaf mask.
+
+The independent real-domain audit covers 35 closed slabs, 572 rational atoms, and all 36 vertical faces with 775 boundary atoms. Removing the equal-share edge leaves 35 gaps as a control. The new upper band uses the closed share intervals ending and starting at 47688, respectively; each was independently reproduced with direct integer products. Original and portable matrix replays agree on the minimum strict margin
+\[
+\frac{5294183784584461572863609376839201}
+{251130550362991031568783758797807747596288}>0.
+\]
+Thus no high-chord polygon can occupy the remaining perimeter band. The lower strip supplies the nonnegative actual split. No spectral assumption or Boolean-complexity consequence changes.
+
+
+## B.13.11. 55 labels
+
+
+**Theorem.** Every convex cyclic-order labeled polygon in \(H_{27}\) admits an actual nonnegative balanced split. Combining with the already verified \(m\ge28\) theorem gives the balanced tail for every \(m\ge27\). The independent pentagon and heptagon cases remain in force. The unrestricted cases \(4\le m\le26\) are not claimed.
+
+The assertion is [Tomar v5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57), not ordinary MAX. The checked related [unmarked perimeter bounds](https://jocg.org/index.php/jocg/article/view/2940) do not retain the marked split and the complete endpoint correction.
+
+### Size-conditioned endpoints
+
+At diameter one, the exact geometric proof supplies the actual split for \(S-2\le33/500\) when \(m\le28\). It retains the opposite cap's starting radical and the curved horizontal baseline, together with the per-occupied-count angular contribution on the far leg. The exact 850-cell trapezoid enclosure has minimum lower margin \(47883/10^{12}\), with independent directed left-rule margin \(21/(2\cdot10^{11})>0\). A separate left-rule computation restricted to \(m\le27\) gives \(8549/10^{12}\). This is not a uniform all-size lower strip.
+
+For \(n=55\), the exact upper guard at \(S_*=220826/100000\) is
+\[
+ c_{27}-F_{55}(1/S_*)=\frac{774}{7147585555}>0,\qquad
+ c_{27}=\frac{1458}{5885}.
+\]
+The crossing is \(1177/533\). Because the bound decreases with perimeter,
+\(S\ge S_*\) is excluded from the high-chord class. The independently audited
+integer lens envelope through \(14/5\) covers the implemented band.
+
+### Exact real middle chart
+
+There are 263 inherited raw bounds and two old rows whose mass guard is explicitly re-proved. Nineteen centered rows from the 57-label proof are rechecked, along with 124 new exact matrices. The first 20 new checks use direct signed integer products and the rest use guarded exact integer limbs. No row is accepted by a feasibility-only mask.
+
+Separate arithmetic verifies 34 real slabs and 475 interior atoms, together with all 35 closed boundary faces and 677 boundary atoms. Removing coverage at equal share exposes 34 gaps. The two actual new upper extension tiles share the closed boundary at scaled share 47642, and their exact arithmetic is separately reproduced. The original exact replay and the portable flat replay agree on the positive minimum new-cell margin
+\[
+ \frac{535280945760886078641261894225065961}
+ {3877176636257691324835668997148374445588480}>0.
+\]
+The chart excludes the remaining perimeter band. The size-conditioned lower strip completes this size; the conclusion for larger sizes uses the earlier proof.
+
+
+
+## B.14. Every high-chord Euclidean heptagon has a balanced split
+
+**Theorem.** Let $P$ be a cyclically labeled convex Euclidean heptagon, allowing the limiting degeneracies of convex boundary order. Put $D=\sum_{a<b}|p_ap_b|$, let $2W$ be its perimeter, and suppose $11D-126W\ge0$. Then some far triple of consecutive labels has a nonnegative *actual* balanced score $E_{\rm bal}$ for every assignment of its closer-cap ties. In fact, on that far chain the cap chord subtends $\sin(\theta/2)\le5/9$ everywhere the cap rays are defined. Writing $r_0+r_1$ for the length of its far chain, the same split has
+
+$$ E_{\rm bal}\ \ge\ 2s_1+(r_0+r_1)/20,$$
+
+where $s_1$ is the Crofton singleton weight of its middle far label.
+
+This proves the heptagon case ($m=3$) of [Tomar v5, Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57), including the non-strict high-chord boundary. The source already proves the seven-cycle-complement graph-tensor exponent by a different approach (§10.2, Theorems 8.6/8.12), so this is a result about the balanced-collapse conjecture, not a new tensor exponent. It does not settle the conjecture for general $m$.
+
+The proof consists of a short geometric reduction and one explicit, exact quadratic certificate with 57 positive integer multipliers. The coefficient check has no floating-point arithmetic, sampled polygon, solver dependency, Gram approximation, or rounding assumption.
+
+## 1. Cut notation and a pointwise viewing-angle bound
+
+Use the half-Crofton normalization so the coefficient of a cyclic cut in each distance is its nonnegative cut weight. Index $i$ modulo seven. The cuts have smaller side a consecutive block of length one, two or three, and their weights are denoted $s_i,p_i,c_i$ according to that length and starting index. Write $C,P_2,S_1$ for the respective total weights of lengths three, two and one. Each nonconstant cut crosses two perimeter edges, so $W=C+P_2+S_1$. It contributes $j(7-j)$ times its weight to $D$ if its smaller side has size $j$. Consequently
+
+$$H:=11D-126W=6C-16P_2-60S_1.$$
+
+For the far triple starting at $i$ the cap endpoints are $L=p_{i-1}$ and $R=p_{i+3}$; to distinguish vertex notation from cut weights write $d_i=|LR|$. For any $X$ in the convex hull of the far triple, any line realizing its cut isolates $X$ from both caps. The half-Crofton mass of all lines isolating $X$ from both caps is $(|XL|+|XR|-d_i)/2$, by adding the first two distances and subtracting the third. Thus $|XL|+|XR|\ge d_i+2c_i$. The law of cosines gives
+
+$$d_i^2=(|XL|-|XR|)^2+
+             4|XL||XR|\sin^2(\theta/2)
+       \ \ge\ (|XL|+|XR|)^2\sin^2(\theta/2).$$
+
+So $\sin(\theta/2)\le d_i/(d_i+2c_i)$ whenever the denominator is positive. Also $d_i+c_i\le W$, since the cap chord does not cross this triple cut.
+
+If $c_i>2W/7$, then $d_i/(d_i+2c_i)<5/9$, by $d_i\le W-c_i$. If $22c_i>9d_i$, then $d_i/(d_i+2c_i)<11/20<5/9$. It therefore suffices to exclude simultaneously
+
+$$ 2W-7c_i\ge0,\qquad 9d_i-22c_i\ge0\quad(0\le i<7). \tag{*} $$
+
+An all-collapsed polygon has $E_{\rm bal}=0$ and can be dealt with separately. Assume $W>0$ below.
+
+## 2. Certificate excluding the entire residual in real Euclidean geometry
+
+Suppose that (*) holds. Rotate the labels so $c_0=\max_i c_i$; this merely picks a canonical equivalent cyclic indexing. Put the 21 cut weights in the vector $w$, indexed first by length, then by start. For every pair of indices $a,b$, the linear form $\ell_{ab}(w)=|p_ap_b|$ is the sum of the weights of cuts separating $a,b$. All polynomial rows below are homogeneous in $w$.
+
+Start with the following **42 nonnegative linear forms**, in the listed order:
+
+1. The 21 entries of $w$.
+2. $H$.
+3. The seven forms $2W-7c_i$ in starting-index order.
+4. The six forms $c_0-c_i$ for $1\le i\le6$.
+5. The seven forms $9d_i-22c_i$ in starting-index order.
+
+For a real Euclidean polygon, each of the following **1,148 quadratic rows** is nonnegative under these assumptions:
+
+1. The 903 products of two of the 42 linear forms, including squares.
+2. The three Ptolemy inequalities and one squared-quadrilateral inequality for each of the 35 quadruples $a<b<c<d$. The Ptolemy inequalities compare each product of opposite pair distances against the sum of the other two products. The squared row is
+   \[
+   \ell_{ab}^2+\ell_{bc}^2+\ell_{cd}^2+\ell_{da}^2
+      -\ell_{ac}^2-\ell_{bd}^2=|p_a-p_b+p_c-p_d|^2\ge0.
+   \]
+3. The three triangle inequalities for each of the 35 triples, multiplied by $W$.
+
+The exact coefficient list in reproducibility entry B16 specifies a sum of 57 of these rows with positive integer coefficients; all other rows receive coefficient zero. In the resulting homogeneous quadratic, **every** coefficient of a monomial $w_jw_k$ is a negative integer. The largest is $-1002$ and the smallest is $-407313$. As at least one $w_j$ is positive, this quadratic is strictly negative, whereas it is a nonnegative combination of valid rows. This contradiction rules out (*).
+
+This step uses real Euclidean squared geometry, not just circular cut weights and Ptolemy.
+
+### Exact replay
+
+From this directory run:
+
+~~~sh
+python3 -O -B check_crofton_ellipse_farkas.py
+~~~
+
+The checker constructs the 21 binary cut generators, every linear distance and every allowed row from their mathematical definitions; it independently checks the $H$ and perimeter expansions and all 231 monomial signs. It takes only the row indices and positive integer multipliers from the certificate. Any numerical search used to discover the multipliers is not an input to the proof. Because $H\ge0$ is an allowed linear row, strict positivity of $H$ is not needed.
+
+## 3. From the observer angle to the actual tied balanced score
+
+Here are the details of the heptagon score estimate used in the last step. Let the selected far labels be $f_0,f_1,f_2$, with cap endpoints $L,R$. Denote its two far-side lengths by $r_0,r_1$ and the three singleton weights by $s_0,s_1,s_2$ in far order. Set $u_j$ equal to half the increase of $\delta=|fL|-|fR|$ along far side $j$. Ordered convexity gives $u_j\ge0$. The Crofton expansion of $J=I/2$ is
+
+$$ J=4(r_0+r_1)+6(s_0+s_2)+2s_1-6(u_0+u_1). $$
+
+For completeness, a singleton cut isolating a far label contributes 10 to $J$ per unit weight, an isolated consecutive pair inside the far triple contributes 4, and a cut splitting both far triple and cap contributes $-2$. The last class partitions according to the far side it crosses and has weights $u_0,u_1$. The two side lengths satisfy $r_0=s_0+s_1+p_1+u_0$ and $r_1=s_1+s_2+p_0+u_1$, with $p_0,p_1$ the contained pairs. These facts give the displayed form.
+
+Use the conservative nearer-cap penalty obtained by summing the absolute cross-class differences of $\delta$, with coefficient $2/3$. This is the correction written using absolute cap imbalances. The printed formula uses magnitudes of the cap-distance imbalances, so this is its actual correction; the same bound would also be valid if a text extraction lost the outer absolute bars. If one or two far labels choose $L$, the conservative penalty is respectively $(8u_0+4u_1)/3$ or $(4u_0+8u_1)/3$; if all choose one cap it is zero. Equal values at ties can be put in any order within their block without changing the cross-class sum, so all choices are covered.
+
+On the first side with unit tangent $v$ and unit rays $U_L,U_R$ toward the caps, the same identities have integral forms
+
+$$ s_0=\tfrac12\int (1+v\cdot U_L)\,ds,\qquad
+   u_0=\tfrac12\int v\cdot(U_R-U_L)\,ds. $$
+
+On the second side replace the singleton by $s_2=\tfrac12\int(1-v\cdot U_R)\,ds$, with the analogous $u_1$. The elementary distance differentiation behind these formulas is valid almost everywhere. Substituting gives, after multiplication by three, a directional term bounded below by
+
+$$21-\|aU_L-bU_R\|\quad\text{or}\quad21-\|aU_R-bU_L\|,$$
+
+where $(a,b)\in\{(22,13),(20,11),(18,9)\}$ depending on that side's correction. In each case $a-b=9$ and $4ab\le1144$. Thus the bound from the angle is at least $21-\sqrt{81+1144\sin^2(\theta/2)}$. This is the branch-angle estimate applied to the actual $E_{\rm bal}$.
+
+Section 2 gives a split with $\sin(\theta/2)\le5/9$ along both sides. Since $81+1144(5/9)^2=35161/81<(417/20)^2$, every unit of its far-chain length contributes at least $(21-417/20)/3=1/20$, and the middle singleton contributes the displayed $2s_1$. Vanishing sides have zero integral, and isolated coincidences with a cap do not change the estimate. The theorem follows.
+
+
+
+## B.15. Every high-chord Euclidean nonagon has a balanced split
+
+**Theorem.** Let $v_0,\ldots,v_8$ be cyclically labeled vertices of a convex Euclidean nonagon, including the limiting degeneracies of convex boundary order. Write $2W$ for its perimeter and $D=\sum_{a<b}|v_av_b|$. If
+
+$$ H_4:=15D-288W\ \ge\ 0,$$
+
+there is a consecutive four-label far block whose **actual balanced score** is nonnegative for every closer-cap tie assignment. With distinct vertices, some far block has strictly positive score for every such tie assignment.
+
+This proves the nonagon case $m=4$ of [Tomar v5, Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57), including the non-strict high-chord boundary. The proof uses the combined polarized viewing-angle bound in B.15.A and five exact finite quadratic certificates covering a short case split. No assumptions about numerical experiments, Fourier approximations, or approximate optimization enter the conclusion. The nonagon graph-tensor exponent is already known in the same source (§10.2); this is a result on the specific balanced-collapse conjecture, not a new exponent or a result for all $m$.
+
+## 1. Crofton notation and necessary inequalities under failure
+
+Let $s_i,p_i,t_i,c_i$ be the nonnegative Crofton weights of the cuts isolating a consecutive block of one, two, three, or four labels, respectively, starting at index $i$ modulo nine. The use of the half-measure normalization means the length of every chord is the sum of the weights of cuts separating its endpoints. A cut crosses two perimeter edges, so $W$ is the sum of all 36 weights. A cut with smaller side of size $j$ contributes $j(9-j)$ times its weight to $D$. Therefore the coefficient of its weight in $H_4$ is respectively $-168,-78,-18,12$ for $j=1,2,3,4$.
+
+For each $i$, take far block $v_i,\ldots,v_{i+3}$ and cap chord length $d_i=|v_{i-1}v_{i+4}|$. The Crofton ellipse argument of B.14 gives, on each far side,
+
+$$ \sin(\theta/2)\ \le\ \frac{d_i}{d_i+2h}, $$
+
+where $h$ is the total weight of all cuts that separate **both** vertices of that side from **both** cap endpoints. The argument is that every such line separates the entire side segment from the two cap endpoints. Thus the Crofton triangle slack $ (|XL|+|XR|-d_i)/2 $ is at least $h$ throughout that segment, and the cosine law gives the bound. If the cap chord vanishes the viewing angle is zero almost everywhere; vanishing far sides do not matter.
+
+The nonagon polarized estimate in B.15.A guarantees $E_{\rm bal}\ge(\text{far-chain length})/2000$ for every tie assignment whenever $\sin(\theta/2)\le19/35$ along the entire far chain. Therefore $8d_i\le19c_i$ suffices, using $h\ge c_i$ on all its sides. As $d_i\le W-c_i$, so does $27c_i\ge8W$.
+
+Suppose, toward contradiction, that **each** split has some negative tie assignment. This forces for every $i$
+
+$$ 8W-27c_i\ge0,\qquad 8d_i-19c_i\ge0. \tag{A} $$
+
+We allow non-strict inequalities in the proof certificates. In the distinct-vertex case the same argument starting from a nonpositive assignment on each split also gives exactly (A), because the viewing-angle estimate is strictly positive whenever the far chain has positive length. The all-collapsed input has $E_{\rm bal}=0$, so in our contradiction argument we can assume $W>0$.
+
+## 2. Five cases cover the whole possible remainder
+
+Rotate the cyclic labeling to make $c_0$ a maximum. For this split, the three side masses $h_j$ have the form $c_0+b_j$ with
+
+$$ b_0=p_0+t_0,\qquad b_1=p_1+t_0+t_1,\qquad b_2=p_2+t_1.$$
+
+Indeed a cut whose side includes both endpoints of a chosen far segment and excludes both cap endpoints must isolate a consecutive sub-block of the four far labels. The formula lists every size-two or size-three such cut, in addition to the size-four cut. Choose a side $j$ where $b_j$ is smallest, with any minimizer at equality. If $8d_0\le19(c_0+b_j)$ then the uniform viewing-angle estimate would apply on each side. Thus any remaining case satisfies
+
+$$ 8d_0-19(c_0+b_j)\ge0,\qquad b_\ell-b_j\ge0\quad(\ell\ne j). \tag{B}_j $$
+
+Let $k$ be the number of far labels choosing the preceding cap $L=v_8$ in one bad assignment for split zero. The difference $\delta_r=|v_rL|-|v_rR|$ is nondecreasing in $r=0,\ldots,3$ in convex order. Because a tie has $\delta_r=0$, calculating as though the first $k$ labels choose $L$ leaves the penalty unchanged. In that calculation, for far side $r=1,2,3$, $N_r=\min(r(4-k),k(4-r))$ mixed pairs cross the side. Let $J=I/2$ be the charge-free signed score from the source. Then
+
+$$4E_{\rm bal}=4J-3\sum_{r=1}^3N_r(\delta_r-\delta_{r-1}).$$
+
+This is the exact absolute-imbalance definition in the rendered v5 source. Thus negative score for this branch implies
+
+$$ 3\sum_{r=1}^3N_r(\delta_r-\delta_{r-1})-4J\ge0, \quad
+  -\delta_{k-1}\ge0\ \ (k>0),\quad
+  \delta_k\ge0\ \ (k<4). \tag{C}_k $$
+
+We obtain the following finite covering:
+
+- If the minimizing side is the middle side, take $(B)_1$.
+- If the bad assignment has $k=0$ or $4$, use $(C)_0$ after reflection if needed, without a side premise.
+- Otherwise the minimizing side is outer and $1\le k\le3$. Reflect the cyclic labels by $r\mapsto3-r\pmod9$ if needed so it is side zero, and take $(B)_0$ and $(C)_k$ for the resulting value of $k$.
+
+Reflection preserves the maximality of $c_0$, swaps the two outer sides, and exchanges the names of the two caps. Thus these are exactly the five sufficient certificates one needs; no ordering assumption on any of the other eight far splits is made.
+
+## 3. Each case ends in an exact coefficientwise contradiction
+
+For each leaf take the 36 nonnegative weights, the single $H_4\ge0$ row, the nine first rows in (A), the eight maximality inequalities $c_0-c_i\ge0$ for $i>0$, the nine second rows in (A), and then the applicable (B) and (C) rows. Each is a nonnegative homogeneous linear form, and each product of two of them is a nonnegative homogeneous quadratic.
+
+Other quadratic rows are the three Ptolemy inequalities for each quadruple, all three ways of designating disjoint opposite pairs in the squared Euclidean quadrilateral inequality, and the triangle inequalities multiplied by $W$. The squared row with square distances grouped as sides minus diagonals is the identity
+
+$$|v_a-v_b+v_c-v_d|^2=
+ |v_av_b|^2+|v_bv_c|^2+|v_cv_d|^2+|v_dv_a|^2
+ -|v_av_c|^2-|v_bv_d|^2.$$
+
+For one leaf the row pool also includes conditional negative-type quadratic rows with integer zero-sum vectors $z$. These are exact Euclidean facts in any dimension:
+$-\sum_{i<j}z_i z_j |v_iv_j|^2=|\sum_i z_i v_i|^2\ge0$.
+The checker verifies the zero-sum property of each vector before using it.
+
+Each JSON certificate gives nonnegative integer multipliers for enough of these rows that **all 666 coefficients** of a monomial $w_u w_v$ in their combined polynomial are strictly negative. Since $W>0$, one square $w_u^2$ is positive and the combined polynomial is strictly negative. This contradicts its construction from nonnegative rows.
+
+| Case | Artifact | Positive multipliers | Largest coefficient |
+|---|---|---:|---:|
+| Middle side | Certificate: side 1 | 96 | −849 |
+| Same nearer cap | Certificate: branch 0 | 187 | −3410 |
+| Outer side, $k=1$ | Certificate: side 0 branch 1 | 169 | −691012 |
+| Outer side, $k=2$ | Certificate: side 0 branch 2 | 112 | −900 |
+| Outer side, $k=3$ | Certificate: side 0 branch 3 | 110 | −766 |
+
+In particular, this is not a proof using only circular cut metrics: it uses genuine Euclidean quadratic inequalities. The certificates are homogeneous, so the boundary case $H_4=0$ requires no approximation argument.
+
+## Exact reproduction
+
+Run both standard-library arithmetic checks from this directory:
+
+~~~sh
+python3 -O -B check_combined_polarized_balanced_angle.py
+python3 -O -B check_nonagon_ellipse_residuals.py
+~~~
+
+The latter reconstructs every distance form, all permitted polynomial rows, the area-free cyclic cut count identities, and every coefficient from the selected multipliers. The numerical routine used to search for multipliers is not needed to read or verify the proof. The five leaves negate the supposition that each split has a bad tie assignment, which gives a **single split good for all assignments**, rather than a choice of split depending on each resolution of ties.
+
+
+## B.15.A. Combining the charge with the radial norm
+
+**Theorem.** Use the actual balanced score of [Tomar v5, Remark 10.5](https://hexagonmath.org/pdf/2612.00226v5#page=57) on any consecutive far chain of $m\ge2$ labels of a convex Euclidean $(2m+1)$-gon. If the cap chord subtends at most $60^\circ$ along that chain, then all admissible closer-cap tie assignments give
+
+$$ E_{\rm bal}\ge \sum_{j=1}^{m-1} \frac{j(m-j)}{2m}|f_jf_{j+1}|\ge0. $$
+
+This strengthens the polarized angle bound obtained by separating the two charges by adding the mixed-cap charge **before** taking the norm, not as a separate adverse norm bound. It is only a test for a selected split. It does not assert that all high-chord polygons possess such a split.
+
+## 1. The signed derivative carries the mixed-cap charge exactly
+
+Write $L,R$ for the preceding and following cap endpoints. Let $\delta(x)=|xL|-|xR|$, $E(x)=\nabla|xL|$, and $B(x)=\nabla|xR|$. The difference $\delta$ is nondecreasing on the far chain: for earlier $X$ and later $Y$, crossing diagonals of the convex ordered quadrilateral $L,X,Y,R$ give $|LY|+|XR|\ge|LX|+|YR|$. Degenerate boundary-order cases inherit the distance inequality by limits. At an exact radial tie, we may reorder the assignments within a tied vertex group without changing the charge, since all the tied differences are zero. Thus for any particular choice of tie assignments we may calculate the charge as if the first $k$ labels chose $L$ and the remaining labels chose $R$, where $k$ is their actual count. No change to the geometric chain is made.
+
+The mixed nearer-cap penalty is $(m-1)/m$ times the sum of the nonnegative differences $\delta(f_v)-\delta(f_u)$ over index pairs $u\le k<v$. Across side $j$ the number of these pairs is
+$$N_j=\begin{cases}j(m-k),&j\le k,\\ k(m-j),&j\ge k.\end{cases}$$
+Put $q_j=(m-1)N_j/m$. If $\tau_j$ is the forward side tangent, the mixed penalty is exactly $\sum_j q_j\int (E-B)\cdot\tau_j\,ds$. The case $k=0$ or $k=m$ has no charge. Gradients are used only almost everywhere along positive-length sides, where all relevant distance functions are Lipschitz.
+
+## 2. Polarize the complete combined functional
+
+For the consecutive far chain the Crofton expansion of $J=I/2$ is:
+
+$$J=m^2\bigl(|Lf_1|+\sum_j|f_j f_{j+1}|+|f_mR|\bigr)
+       -\sum_{u<v}|f_u f_v| -m\sum_u(|Lf_u|+|f_uR|).$$
+
+For each side write $x_j=j(m-j)$; the triangle inequality bounds the within-far sum above by $\sum_j x_j|f_j f_{j+1}|$. Forward and backward telescoping in the cap connector terms subtract the integral of $[m(m-j)E-mjB]\cdot\tau_j$ along side $j$. Combining this **linearly** with the exact mixed penalty before any estimate gives
+
+$$E_{\rm bal}\ \ge\ 
+\sum_j\int \left[m^2-x_j-
+   \left\|(m(m-j)+q_j)E-(mj+q_j)B\right\|\right]ds.$$
+
+Let $\eta=\|E-B\|=2\sin(\theta/2)$. The squared norm in this expression is exactly
+
+$$ m^2(m-2j)^2+\bigl(m(m-j)+q_j\bigr)\bigl(mj+q_j\bigr)\eta^2.$$
+
+This is valid for the underlying geometric chain, including any radial ties. Zero-length sides contribute zero; isolated cap coincidences on a nonconstant side do not affect its integral. If the caps coincide their coincident radial gradients give $\eta=0$ almost everywhere on any positive-length side.
+
+## 3. Uniform 60° and a sharper exact nonagon test
+
+Put $a=(m-1)/m$. Because $0\le q_j\le ax_j$, a pointwise sufficient condition for a nonnegative coefficient on side $j$ is
+
+$$ \eta^2\le
+ \frac{2m^2+x_j}{m^2(1+a)+a^2x_j}. $$
+
+Indeed, squaring the desired comparison with $m^2-x_j$ gives the numerator after a common factor $x_j$ is canceled. The displayed cutoff increases with $x_j$, since differentiating yields a positive numerator proportional to $1+a-2a^2=(1-a)(1+2a)$. It is greater than $1$ for every side and every finite $m$. When $\eta\le1$, the squared gap between $m^2-x_j$ and the norm is at least $x_j[m^2(1-a)+(1-a^2)x_j]\ge m x_j$. The sum of the two nonnegative square roots in this gap is at most $2m^2$, proving the theorem's $x_j/(2m)$ lower bound.
+
+For $m=4$, the two outer sides allow $\eta^2\le112/95$ and the middle side allows $\eta\le12/11$. In particular the exact rational test $\sin(\theta/2)\le19/35$ works on every side: $361\cdot95=34295<34300=28\cdot35^2$. It gives the quantitative bound $E_{\rm bal}\ge (\sum_j|f_j f_{j+1}|)/2000$: for the outer sides the squared gap at $\eta=38/35$ is $3/196$, so their unsquared gap exceeds $(3/196)/26>1/2000$. The middle-side gap is $12-11(38/35)=2/35>1/2000$.
+
+Via the Crofton ellipse inclusion in B.14, selecting a nonagon far cut with weight $c$ and cap chord length $d$ is therefore sufficient whenever $8d\le19c$, including whenever $c\ge8W/27$. In every $m$, $d\le2c$ or $c\ge W/3$ is likewise sufficient. None of these consequences alone supplies a global selection rule in the high-chord class.
+

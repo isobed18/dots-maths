@@ -3,3 +3,5 @@
 c5ef2ba6b556b190e0a3a1ec145ac5ef267cc72242cd725806f7bc2666f1697d  b7-ptolemy-certificate.tar.gz
 aae4cf27dc15e7774db9ad2e5ba147715d22411e1dc73fff533d4b06179f5f06  b8-balanced-certificate.tar.gz
 9602c44434ea0b827377b2690e8e40b33c19b4ea189e34694d07ce9d5c0d09bf  b9-b12-balanced-v3.tar.gz
+1d63a75cb46385da83bae0c0121e176ed40a016bc03972bf3d9a0aa9a8a52165  b13-tail-v4.tar.xz
+bc1fed9c433a49af050d1875ef62b0aaf42df6c136b8490148c2afaec2a734c9  b14-b15-crofton-v4.tar.gz

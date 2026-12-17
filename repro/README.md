@@ -27,6 +27,22 @@ The preprint proves the geometric statement without spectral assumptions. The gr
 [Download the balanced-split proof bundle](b8-balanced-certificate.tar.gz). The README gives exact replay commands. The bundle checks the nonuniform perimeter cover, independent parameter coverage, the angular integral, and two height-conditioned quadratures. It requires Python 3 and NumPy, and no network access. This proves the balanced split from m = 75, not the conjecture at every size.
 
 
-## Appendices B.9–B.12: balanced tail from 39 and pentagons
+## Appendices B.9–B.12: balanced tail from 38 and pentagons
 
 [Download the Version 3 exact proof bundle](b9-b12-balanced-v3.tar.gz). The bundle pins the m = 40 parent chart and the m = 39 and m = 38 patches by SHA-256, proves the strip in two exact quadratures, reconstructs exact parent energies, replays the patch, independently checks real-parameter coverage, and verifies the pentagon identities. See README.txt in the archive. The m = 39 guard applies conditionally under the high-chord assumption. No numerical optimizer is required for replay.
+
+## Appendix B.13: exact finite tail from 37 down to 27
+
+[Download the exact tail bundle](b13-tail-v4.tar.xz). It supplies eleven
+size-specific replays, their pinned rational chart data and the
+finite-count geometric strip checkers. The README gives the replay order.
+The larger-size base cases remain in the Version 3 bundle above. The
+newest certificate starts the unrestricted tail at 55 labels (`m = 27`).
+
+## Appendices B.14 and B.15: heptagons and nonagons
+
+[Download the Crofton and Euclidean certificates](b14-b15-crofton-v4.tar.gz).
+Run the standard-library Python checkers in the two certificate
+directories as described in the README. The checks verify integer
+polynomial identities, not a numerical sample. Both cases allow
+coincident labels, all closer-cap ties, and the closed high-chord boundary.

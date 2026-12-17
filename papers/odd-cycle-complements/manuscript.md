@@ -2,11 +2,11 @@
 
 **İshak Bedir Yorgancı and Codex**
 
-Preprint, Version 3 · 17 December 2026
+Preprint, Version 4 · 17 December 2026
 
 ## Abstract
 
-For a convex labeled Euclidean polygon with $2m+1$ vertices, let $S$ be its perimeter, $D$ the sum of all unordered vertex-pair distances, and $R_k$ the radial sum at mark $k$. We prove $\max_k(m^2S-D-(m-1)R_k)\ge0$ for every $m\ge8$. Exact cut-moment certificates treat $8\le m\le13$. For every $m\ge14$, a signed angular–radial argument first forces any strict counterexample into a diameter-normalized perimeter interval. A Ptolemy upper kernel on the two intrinsic diameter chains then excludes the whole interval by a finite exact certificate, uniformly in the number of labels. In combination with Tomar's previously established cases this proves the sharp CAT(0) inequality for every odd cycle complement, the geometric part of his Conjecture 10.3. The graph-tensor exponent consequence uses Tomar's spectral hypotheses. A crossing-sensitive median-strip theorem and an exact, mass-guarded lens certificate give a nonnegative balanced split in his high-chord class for every $m\ge38$. A separate Crofton--Ptolemy argument proves the balanced pentagon case.
+For a convex labeled Euclidean polygon with $2m+1$ vertices, let $S$ be its perimeter, $D$ the sum of all unordered vertex-pair distances, and $R_k$ the radial sum at mark $k$. We prove $\max_k(m^2S-D-(m-1)R_k)\ge0$ for every $m\ge8$. Exact cut-moment certificates treat $8\le m\le13$. For every $m\ge14$, a signed angular–radial argument first forces any strict counterexample into a diameter-normalized perimeter interval. A Ptolemy upper kernel on the two intrinsic diameter chains then excludes the whole interval by a finite exact certificate, uniformly in the number of labels. In combination with Tomar's previously established cases this proves the sharp CAT(0) inequality for every odd cycle complement, the geometric part of his Conjecture 10.3. The graph-tensor exponent consequence uses Tomar's spectral hypotheses. A crossing-sensitive median-strip theorem and an exact, mass-guarded lens certificate give a nonnegative balanced split in his high-chord class for every $m\ge27$. Separate Crofton-based proofs cover the balanced pentagon, heptagon, and nonagon cases.
 
 ## 1. Statements and scope
 
@@ -18,9 +18,11 @@ The planar problem MAX($m$) asks for a mark $k$ with $F_k\ge0$ for each such pol
 
 **Theorem 1 (six finite cases).** MAX($m$) holds for every $m\in\{8,9,10,11,12,13\}$. The certificate proof covers all convex boundary-order configurations, not just configurations with bounded support.
 
-**Theorem 2 (balanced-split tail).** For every $m\ge38$, each polygon in $H_m$ has a split with nonnegative balanced score $E_{\rm bal}$, in the notation of [1, Remark 10.5 and Conjecture 10.6]. The completely coincident configuration is immediate.
+**Theorem 2 (balanced-split tail).** For every $m\ge27$, each polygon in $H_m$ has a split with nonnegative balanced score $E_{\rm bal}$, in the notation of [1, Remark 10.5 and Conjecture 10.6]. The completely coincident configuration is immediate.
 
 **Theorem 2a (balanced pentagons).** Every convex-order labeled pentagon in $H_2$ has a nonnegative actual balanced split, including degeneracies. Any far pair of maximal adjacent-pair Crofton cut weight works; Appendix B.11 gives the proof.
+
+**Theorem 2b (balanced heptagons and nonagons).** For a convex-order labeled Euclidean polygon with $m=3$ or $m=4$ in the closed high-chord class, one far block gives a nonnegative actual balanced score for every closer-cap tie assignment. Appendices B.14 and B.15 prove these stronger geometric assertions. They do not change the previously known exponents of the corresponding two graph tensors.
 
 **Theorem 2′ (ordinary marked tail).** Ordinary MAX($m$) holds for every $m\ge14$. The proof combines the necessary perimeter bound $5000S>10857D_{\rm diam}$ for any strict counterexample with a label-count-independent upper bound on the mean chord over its two diameter chains. This is an ordinary signed conclusion, distinct from the stronger balanced-score assertion of Theorem 2.
 
@@ -40,7 +42,7 @@ The constant is attained by the tripod in [1, Lemma 8.5 and Proposition 8.10]. T
 | 12 | 25 | $8019/52$ |
 | 13 | 27 | $2523/14$ |
 
-The finite certificates and the diameter-chain argument establish MAX directly. For $m\ge38$, the balanced-split theorem, the first comparison of (27) in [1] proved in Appendix B, and the averaging identity give a separate route. The passage from MAX to the CAT(0) statement is [1, Proposition 10.4]; [1, Theorems 8.6 and 8.12] give the geometric cases $2\le m\le7$. Thus Corollary 3 supplies the geometric part of [1, Conjecture 10.3] in its entire range.
+The finite certificates and the diameter-chain argument establish MAX directly. For $m\ge27$, the balanced-split theorem, the first comparison of (27) in [1] proved in Appendix B, and the averaging identity give a separate route. The passage from MAX to the CAT(0) statement is [1, Proposition 10.4]; [1, Theorems 8.6 and 8.12] give the geometric cases $2\le m\le7$. Thus Corollary 3 supplies the geometric part of [1, Conjecture 10.3] in its entire range.
 
 ## 2. Prior work
 
@@ -134,11 +136,17 @@ Above its own cap, a near leg cannot have positive ascending and descending char
 
 Appendix B.10 then uses the high-chord assumption itself to constrain the squared norm of the rounded probability distribution. This lowers the Gram residual correction in the exact energy estimate. On the chart for $m=39$, 381 inherited rectangles already meet the stricter target, 12 requalify under the mass guard, and 84 new rectangles finish that closed real-parameter cover. Appendix B.12 centers the exact Gram check on the full zero-mass subspace; 513 verified rectangles give the tail from $m=38$. The pentagon proof is independent of these large-size estimates: Crofton cut weights and Ptolemy show that every far pair of maximal weight has nonnegative actual balanced score (Appendix B.11).
 
+### 4.5. Discrete count interpolation and low-size Euclidean certificates
+
+At fixed label count, the arclength comparison improves on the smooth Jensen bound: the occupancy is integer-valued before averaging. The new upper perimeter cutoffs meet exact box charts once combined with a finite-count geometric strip. Appendix B.13 proves the eleven fixed sizes from 37 down to 27. The argument retains the mass of repeated grid sites and tracks how the median chains exchange vertical variation. It uses exact arithmetic throughout the widened chart.
+
+In the low-size cases, Crofton cut masses encode both high chord and the score. A combined viewing-angle condition gives sufficient rows. Assuming universal failure leaves finitely many ordered cases. Their contradictions use Euclidean quadrilateral inequalities and integer combinations of quadratic constraints, with strictly negative coefficients on every nonnegative monomial. This does not give the same balanced-split result in arbitrary Ptolemaic pseudometrics.
+
 ## 5. Remaining questions and reproducibility
 
-The ordinary planar and geometric statements no longer have an unresolved size in the stated ranges. The stronger balanced-split assertion [1, Conjecture 10.6] is established here for $m=2$ and all $m\ge38$; the unrestricted sizes $3\le m\le37$ are not settled here. Removing the spectral hypotheses from the tensor-rank consequence is a different task. We do not infer a Boolean-complexity separation.
+The ordinary planar and geometric statements no longer have an unresolved size in the stated ranges. The stronger balanced-split assertion [1, Conjecture 10.6] is established here for $m=2,3,4$ and all $m\ge27$; the unrestricted sizes $5\le m\le26$ are not settled here. Removing the spectral hypotheses from the tensor-rank consequence is a different task. We do not infer a Boolean-complexity separation.
 
-Appendix A gives the six finite proofs and numbered certificate entries. Appendix B gives the analytic bounds and the full parameter-box argument. Reproducibility entry B7 includes the rational data and replay, with a separate reconstruction of the integer Gram products. Entry B8 adds the nonuniform perimeter cover, the independent rational sweep, and the exact angular and height-conditioned quadratures for the balanced extension. Entries B9–B12 give the exact geometric and mass-guarded certificates through the new cutoff, and Appendix B.11 proves the pentagon case. Compared with Version 2, the general balanced cutoff decreases from 75 to 38; the ordinary MAX theorem and CAT(0) corollary are unchanged. Floating-point search or factorization supplies proposals, not premises. A companion reproducibility package supplies the exact inputs and checkers.
+Appendix A gives the six finite proofs and numbered certificate entries. Appendix B gives the analytic bounds and the full parameter-box argument. Reproducibility entry B7 includes the rational data and replay, with a separate reconstruction of the integer Gram products. Entry B8 adds the nonuniform perimeter cover, the independent rational sweep, and the exact angular and height-conditioned quadratures for the balanced extension. Entries B9–B12 give the exact geometric and mass-guarded certificates through the new cutoff, and Appendix B.11 proves the pentagon case. Version 4 lowers the general balanced cutoff from 38 to 27 and proves the unrestricted heptagon and nonagon cases. Appendices B.13–B.15 and their exact reproduction bundles give the new proofs. The ordinary MAX theorem and CAT(0) corollary are unchanged. Floating-point search or factorization supplies proposals, not premises. A companion reproducibility package supplies the exact inputs and checkers.
 
 **Contribution disclosure.** Codex is the OpenAI AI research assistant used for proof development, certificate search and checking, and manuscript preparation. This is a public preprint and has not been peer reviewed.
 
