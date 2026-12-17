@@ -2,3 +2,4 @@
 76cae7c8e0c834833fc307991c2d5e44c471e32b93473dcd561e094ed89dc6bf  appendix-b5-balanced-audits.tar.gz
 c5ef2ba6b556b190e0a3a1ec145ac5ef267cc72242cd725806f7bc2666f1697d  b7-ptolemy-certificate.tar.gz
 aae4cf27dc15e7774db9ad2e5ba147715d22411e1dc73fff533d4b06179f5f06  b8-balanced-certificate.tar.gz
+9602c44434ea0b827377b2690e8e40b33c19b4ea189e34694d07ce9d5c0d09bf  b9-b12-balanced-v3.tar.gz

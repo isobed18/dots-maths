@@ -645,3 +645,222 @@ $$
 The last term uses $\|w-q\|_2^2\le2$. The certified residual, not the numerical factorization proposing it, supplies $\delta$.
 
 The exact cover has 549 closed rectangles. Denominators of the parameter endpoints and reference weights are $10^5$ and $2^{22}$ respectively. The rational upper bound is strictly below $c_{75}$ on every rectangle. To cover the real parameter domain, sort all $S$ endpoints and, on each resulting slab, cover $p\in[1/S_{\rm right},1/2]$ by the union of the closed $p$ intervals whose rectangles span the slab. That interval contains the actual parameter range at every point of the slab. The companion package includes a separate rational geometry sweep and exact integer products. Thus $H_m$ for $m\ge75$ implies $S<20257/10000$ at diameter one. Section B.8.2 gives a nonnegative balanced split, as asserted. The perimeter argument uses high chord alone; it never assumes that each ordinary score is negative.
+
+## B.9. Disjoint crossings and the exact balanced tail from 40
+
+**Theorem.** Tomar's actual balanced-split assertion holds for every convex cyclically labeled polygon in $H_m$ when $m\ge40$. Together with the independent pentagon argument, it holds for $m=2$ and all $m\ge40$. This extends the published Version 2 tail by 35 sizes, $40,\ldots,74$. It does not settle the intervening sizes $3,\ldots,39$.
+
+## Scope and literature
+
+[Tomar, *Euclidean prices for tensors and graphs*, v5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57) is the primary target. The conjecture concerns the actual charge-corrected score; the angle-only lower bound is not equivalent. [Dumitrescu's metric inequalities](https://jocg.org/index.php/jocg/article/view/2940) concern unmarked distances. [Bronder's Petersen theorem](https://arxiv.org/abs/2612.10117) is an adjacent but different CAT(0) problem. A search for the named conjecture and alternate balanced-collapse, high-chord, perimeter and two-disk lens formulations did not locate a competing proof for this range; no priority assertion. Ordinary MAX and the sharp CAT(0) corollary already held at every relevant size and are unchanged; the graph-tensor interpretation remains conditional.
+
+## 1. A perimeter strip with disjoint positive crossing charges
+
+The analytic step establishes a stronger separate fact: if diameter is one and $S-2\le19/400$, a nonnegative actual balanced split exists without assuming membership in $H_m$. In the near portion of the diameter-median proof, a level above its own cap cannot contribute positive losses on both ascending and descending crossings. On levels below the cap, an averaged opposite-cap gradient bounds the charged loss more tightly than its pointwise maximum. These are statements about the charged density in the existing telescope, not unweighted numerical proxies.
+
+Use the diameter-median count telescope and the far angular lemma. Along each leg the graph is concave and nonnegative after reflecting the lower leg; the leg is oriented toward the right diameter endpoint (1,0). The opposite cap endpoint is b and the own earlier cap is c = (x_c,y_c). The median projection is t ≤ 1/2, R = 1 − t, and x_c ≤ t. Let U bound the current leg's height and V ≥ U bound either chain. Let H be a fixed common upper envelope for the sum of the two chain heights on a closed excess-share interval. Put q = 27/20, a = qH, X = t + a, k = a/R < 1. The near part is [t,X]; extend counts by zero before the first far label. Put M = max y over that restricted near part.
+
+With count j > 0, set p = j/m and A = (1 − p)/p, and use the weighted density m j times
+
+$$
+F=p\,ds+A(ds-dC)+dB-(1-p)|dB-dC|.
+$$
+
+This lower bounds the actual original density by increasing its variation coefficient from (m − 1)(1 − p)/m. Let u = (x − t)/sqrt((x − t)^2 + H^2). The horizontal components of both distance gradients lie in [u,1]. The estimates below retain (2u − 1) dx as baseline. Its integral against the monotone count is nonnegative by the unchanged suffix primitive 2 sqrt(1 + q²) − 2 − q > 0.
+
+### 1.1. Positive above-cap charges are disjoint
+
+For any level y ≥ y_c, both vertical components v_b and v_c are in [0,1]. On ascent, dropping the nonnegative terms gives a positive loss relative to the horizontal baseline of at most max(v_c − 2v_b,0) per vertical unit. On descent dC ≤ dx; both count terms together absorb at least
+
+$$
+(p+A)\,ds-A\,dx\ge\sqrt{(p+A)^2-A^2}\,|dy|=\sqrt{1+(1-p)^2}\,|dy|.
+$$
+
+If dB − dC ≥ 0, the radial gradient is p dB + (1 − p) dC and its vertical loss is at most |dy|. Therefore no positive loss remains, and its horizontal part is at least u dx. If dB − dC < 0, the radial gradient is (2 − p) dB − (1 − p) dC, with horizontal part at least [(2 − p)u − (1 − p)] dx ≥ (2u − 1) dx. The positive loss per vertical unit is bounded by max((2 − p)v_b − sqrt(1 + (1 − p)^2),0) ≤ 2 − sqrt(2) < 1. The omitted own-cap vertical term is favorable.
+
+A positive charged descent therefore requires v_b > 1/2, regardless of p. If the prior ascending crossing at that level had positive charge, it required 2v_b < v_c ≤ 1 and thus v_b < 1/2. At a fixed level v_b is nonincreasing in x, because b lies to the left and on the opposite graph. The positive charges are therefore disjoint. Their sum per above-cap level is at most 1, even with different counts, after upper bounding each positive weighted charge separately by its vertical loss times m j_0, where j_0 is the dividing count. After removing m j_0, the total above-cap cost is at most max(M − y_c,0).
+
+### 1.2. Below-cap loss uses a decreasing vertical gradient
+
+By concavity there is no ascent below y_c, and the below-cap part of the near graph is a terminal descending interval, possibly empty. The original unabsorbed positive vertical loss bound there is 2v_b + |v_c|. The chord from c to the right diameter endpoint gives |v_c| ≤ U/R. The opposite-cap horizontal displacement is at least x − t and the vertical displacement at most H, so v_b ≤ [1 + ((x − t)/H)^2]^(-1/2).
+
+On the below-cap interval I = [s,X], h(x) = [1 + ((x − t)/H)^2]^(-1/2) is decreasing and r(x) = −y'(x) ≥ 0 is nondecreasing by concavity. Thus
+
+$$
+\int_I h(x)r(x)\,dx\le\operatorname{mean}_I(h)\int_I r(x)\,dx.
+$$
+
+When the interval length is zero, the bound is direct. Otherwise it follows by integrating (h(x) − h(z))(r(x) − r(z)) ≤ 0 on I × I. The uniform mean of h on I is no larger than its mean on [t,X], which is q^(-1) times the integral of (1+w²)^(-1/2) over [0,q]. By a decreasing left rule with 200 subintervals and upward radicals with denominator 10^10, the exact upper enclosure on that mean is β = 164435180433/200000000000 < 33/40.
+
+The full below-cap loss, after removing m j_0, is thus ≤ (2β + U/R)B, where B is the below-cap decline. The maximal count is charged **before** the averaging step, to each nonnegative loss; no assertion about identical crossing counts is needed.
+
+### 1.3. Eliminate the cap height and cover the strip
+
+If x_* is any near point attaining M, the chord from x_* to (1,0) gives y(X) ≥ (1 − k)M. The total below-cap descent is thus ≤ min(kM,max(y_c − (1 − k)M,0)). The loss after removing m j_0 is bounded by
+
+$$
+(M-y_c)_+ + (2\beta+U/R)\min\{kM,(y_c-(1-k)M)_+\}.
+$$
+
+This piecewise affine function takes its maximum at y_c = 0, (1 − k)M or M, or is constant beyond M. These three values are M, kM ≤ M, and (2β + U/R)kM. Because M ≤ U ≤ V and R ≥ 1/2, use the ceiling
+
+$$
+V\max\{1,(2\beta+2V)2a\}.
+$$
+
+Any j_0 between the one-sided counts at X upper bounds the near count and lower bounds the far count. A flat level is irrelevant to vertical variation. The dB = dC branch is included in the nonnegative branch. When j_0 = 0, the near count is zero and the far density is nonnegative. Repetitions and degenerations follow by the fixed-split bounded-convergence argument for the telescope, with strict finite margin allowing a small uniform buffer for geometric approximation. The entirely flat case is direct.
+
+### 1.4. Two exact quadratures
+
+On each closed excess-share interval use outward angular envelopes from the two focal inequalities. The old far angular density is increasing and concave on the integration interval; exact left sums or trapezoids at outward radical enclosures bound its integral from below. At e = 19/400, two independent exact replays verify strict margins: 750 closed eta bins × 180 trapezoids give at least 390104850 / 10^12; 700 bins × 420 left sums give at least 291475573 / 10^12. The gradient-average upper bound is computed by a separate reverse-monotone sum. The telescope and charged total-variation limit avoid any assumption that nearer-endpoint partitions are continuous.
+
+## 2. Outward two-disk kernel at arclength nodes
+
+With diameter endpoints $O=(0,0)$, $T=(1,0)$, a site at fractional arclength $u$ on a chain of length $\lambda$ belongs to both disks of radii $A=u\lambda$ and $B=(1-u)\lambda$ about $O,T$. On a closed chart tile, use the upper endpoint for $S$ and the chain's share to enlarge both radii. Then $x$ lies in $[\max(0,1-B),\min(1,A)]$. The maximum possible $y^2$ is bounded by the maximum there of $\min(A^2-x^2,B^2-(1-x)^2)$. One function decreases and the other increases on $[0,1]$, so evaluate their minimum at the crossing $x=(1+A^2-B^2)/2$ clamped to the interval. The implementation uses a dyadic enclosure of that crossing and outward square roots. At the shared endpoints use their exact coordinates. For each pair use the largest admissible coordinate gap horizontally, and vertically the larger site height for equal chain signs or their sum for opposite signs. Take the Euclidean bound from these two gaps and divide by the least $S$ on the tile. The pointwise minimum with the older Ptolemy arclength kernel remains an upper kernel.
+
+The rounded empirical distribution $w$ still satisfies $\mu/S\le w^\mathsf{T}Kw+2r^\mathsf{T}w$ with the original per-site rounding radii $r$. For a rational reference $q$ and an exact anchored Gram lower bound by $-\delta I$, expansion about $q$ and $\|w-q\|^2\le2$ give
+
+$$
+\mu/S\le 2\max_i((Kq)_i+r_i)-q^\mathsf{T}Kq+2\delta.
+$$
+
+All weights, bounds, and matrix residuals are checked by exact integer or rational arithmetic. Cholesky is only a proposal for an exact residual witness. Limb product, signed subtraction, and row-sum bounds are guarded against overflow. The certificate may use either the original or the improved lens kernel on each tile.
+
+## 3. Contradiction on the complete high-chord chart
+
+For $H_m$, $\mu/S>c_m=2m^2/((2m+1)(4m-1))$ and $(1-2/S)^2<a_m=1-4c_m$. The $c_m$ increase and $a_m$ decrease; exactly $c_{40}=3200/12879$. The arclength comparison at $S=87/40$ has exact positive slack $3680/10831239$ against $a_{40}$, excluding all higher perimeters. The geometric strip covers all $S\le819/400=2.0475$. On the intervening band, the certified tile union covers every actual pair $1/S\le p\le1/2$. The independent coverage algorithm sorts the $S$ endpoints and checks the union of all active closed $p$-intervals on each slab against $1/S_{\rm right}$, which is no greater than $1/S$ anywhere on the slab. This is a sufficient exact cover of the curved domain, including all shared boundaries.
+
+The complete replay verifies 41 slabs and all 462 closed matrix leaves, each strictly below $c_{40}$, with exact minimum energy margin
+
+$$
+\frac{7780252032969984473}{60819357932878160707190784}>0.
+$$
+
+The exact deletion control rejects a cover with all $p=1/2$-touching tiles removed. These checks rule out the remaining perimeter band, giving a nonnegative split in the strip and proving the theorem. The compact certificate is pinned by SHA-256 in the companion package. The two independent rational quadratures, exact tile cover and all matrix reconstructions are included in the reproducibility package. The unrestricted $m=39$ chart is not settled by this certificate.
+
+## B.10. High-chord mass guard and the exact balanced tail from 39
+
+**Theorem.** Every convex cyclic-order labeled polygon in Tomar's high-chord class $H_m$ has a split of nonnegative actual $E_{\rm bal}$ for every $m\ge39$. This improves the general cutoff 40 by one size. Combined with the independent pentagon theorem, the verified sizes are $m=2$ and every $m\ge39$; the unrestricted sizes $3,\ldots,38$ are not settled here.
+
+## Literature and scope
+
+The target is [Tomar, *Euclidean prices for tensors and graphs*, v5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57). Searches for the named problem, perimeter and diameter-chain concentration, Ptolemy kernels, and probability mass constraints did not identify this high-chord restriction on the rounded distribution in the checked sources. [Dumitrescu's unmarked polygon bounds](https://jocg.org/index.php/jocg/article/view/2940) address a different objective. The guard is a conditional strengthening of a perimeter certificate, not a uniform improvement of the mean chord bound for all polygons. We make no priority claim and do not change the previous ordinary MAX, CAT(0), or conditional tensor-rank conclusions.
+
+## 1. Mass restriction within the same chart
+
+Keep the diameter-one normalization and the nonuniform arclength sites. Let $w$ denote the rounded probability vector of the actual labels, $K$ the rational distance upper kernel on a rectangle, and $r_i\ge0$ the scaled site-error radii. Put $C=\max_{ij}K_{ij}>0$, $r_*=\max_i r_i$ and $c=c_{39}=3042/12245$. The diameter endpoints give a positive kernel entry. Since the rounded kernel is zero on its diagonal, the triangle-inequality rounding estimate yields
+
+$$
+\frac{\mu}{S}\le w^\mathsf{T}Kw+2r^\mathsf{T}w
+              \le C(1-\|w\|_2^2)+2r_* .
+$$
+
+Under the contradiction assumption $H_{39}$, the mean chord satisfies $\mu/S>c$, so necessarily $\|w\|_2^2<L=1+(2r_*-c)/C$. The same reasoning holds for higher $m$, for which the threshold is no smaller. The estimate is used only under this assumption.
+
+Let $q$ be an exactly normalized reference probability and let $\gamma$ be the independently checked anchored Gram residual bound. Expansion about $q$ leaves the same two rational potential terms as the earlier certificate, plus at most $\gamma\|w-q\|_2^2$. Both distributions are nonnegative, so $w^\mathsf{T}q\ge0$ and
+
+$$
+\frac{\mu}{S}\le
+ 2\max_i((Kq)_i+r_i)-q^\mathsf{T}Kq
+  +\gamma\min\{2,L+\|q\|_2^2\}.
+$$
+
+An exact upper value below $c$ refutes the high-chord assumption on that rectangle. This keeps the same fixed arithmetic enclosure on each closed rectangle and does not use continuity of the empirical probability vector.
+
+## 2. Exact disposition of the real chart
+
+The geometric strip proves a balanced split whenever $S\le819/400=2.0475$. The arclength-circle bound excludes $S\ge87/40$, since the rational guard at $m=39$ is
+
+$$
+\left(1-\frac2{87/40}\right)^2-(1-4c_{39})
+       = \frac{17192}{92682405}>0.
+$$
+
+On the remaining band, we use the exact 462-row parent chart of the earlier $m=40$ proof. Of these rows, 381 already lie strictly below the new threshold by their original, exactly reconstructed energies. Twelve further parent rows are requalified by the mass guard using the same exact factors and weights. This does not interpolate a bound from $m=40$, which would be invalid at the lower threshold.
+
+The surviving gap rectangles from the closed real chart were covered by 84 new exact matrix rows: 63 lens, 18 fine ordinary and 3 ordinary rows. The weighted potentials and guarded Gram residuals were evaluated with direct signed integer products for all 84 new rows, and separately with guarded exact integer limbs. The check on the 12 requalified parent rows independently rebuilt integer reference potentials and regenerated the exact Gram residual. The exact real-domain audit uses the $S$ endpoints and all closed $p$-interval endpoints as atoms, with lower transverse guard $1/S_{\rm right}$ on each slab. It finds 23 gaps before the new rows and none afterwards across 38 slabs and 486 atoms. Removing all tiles touching $p=1/2$, or removing the last new leaf, is detected as incomplete. Thus the argument covers real parameter values and does not merely test polygons on a finite grid.
+
+For the inherited, requalified, and new rows, respectively, the exact lower energy margins are
+
+$$
+\frac{1533141631083485409}{115650755165477611283415040}.
+$$
+
+$$
+\frac{1200446337659464296962254279115703169}{8140543587694770809627976914788616849326080}.
+$$
+
+$$
+\frac{29250476115842822731042290956296849}{33917440690642218095490405340710715785216}.
+$$ The smallest of these is the margin of the combined proof. The parent and patch inputs have immutable digest pins in the companion reproducibility package. All arithmetic needed for acceptance is exact; the numerical proposal stage is not used in this transfer.
+
+No row in the statement is inferred from an all-splits-negative relaxation or from an artificial pseudometric. Separate non-Euclidean obstruction examples to the Ptolemy-only strategy are not counterexamples to this planar problem.
+
+## B.11. The all-pentagon balanced case
+
+**Theorem.** Every convex cyclically labeled pentagon in $H_2$ admits a split with Tomar's actual $E_{\rm bal}\ge0$. More precisely, in a convex-cut decomposition any far edge whose consecutive-pair cut has maximal mass is an admissible choice.
+
+The result holds for cyclic-order degenerations and for either consistent convention for closer-endpoint ties. It is a size case of [Tomar, *Euclidean prices for tensors and graphs*, v5, Conjecture 10.6 and Remark 10.5](https://hexagonmath.org/pdf/2612.00226v5#page=57). Tomar's earlier geometric CAT(0) result for the five-cycle complement concerns the ordinary inequality, not this balanced score. The elementary weighted product bound is the triangle-free case of [Motzkin–Straus](https://doi.org/10.4153/CJM-1965-053-6). Searches by the named problem and cut/Ptolemy terminology in the primary literature found no earlier proof of this stated balanced case; no priority claim.
+
+## Argmax split from Crofton cuts and Ptolemy
+
+Index cyclically modulo five. Euclidean distance is a nonnegative integral of line cut indicators. On a convex boundary, apart from a null set of lines, the smaller side consists of a singleton or a consecutive pair. Record its mass as $s_i$ or $c_i$, the latter for $\{i,i+1\}$. Put $A=\sum_i s_i$, $C=\sum_i c_i$. The perimeter $S$ and chord sum $D$ satisfy $S=2(A+C)$ and $D=4A+6C$. Therefore $H_2=(7D-20S)>0$ is equivalent to $C>6A$. Normalize $C=1$ so $A<1/6$. If one first needs a limiting representation for a convex-order degeneration, the cut weights stay bounded by the perimeter; the finite closed cut cone gives the same distance identities in the limit. No step below supposes that the nearer-endpoint classes are continuous.
+
+Take the consecutive far edge $i,i+1$ with cap endpoints $i-1,i+2$, and set $T=s_i+s_{i+1}$, $q=c_{i-1}+c_{i+1}$. Let $U=d(i,i+2)-d(i,i-1)$ and $V=d(i+1,i-1)-d(i+1,i+2)$. The cuts give $d(i,i+1)=T+q$ and $U+V=2q$. The signed collapse term is $J=3d(i,i+1)-2(U+V)=3T-q$, by the two-vertex specialization of the telescope. If the closer-endpoint classes do not split the far vertices, the charge is zero. If the two are in opposite classes, $U,V\ge0$, or both are nonpositive with their sum nonnegative, in which case both vanish. Thus in the mixed case the charge is $(|U|+|V|)/2=q$. This bounds either consistent convention on exact ties and gives $E_{\rm bal}\ge3T-2q$ in every case.
+
+For the four cyclic vertices $i-1,i,i+1,i+2$, Euclidean Ptolemy bounds the crossing product by the two noncrossing products. Expanding each product in the ten cut masses and dividing by two yields
+
+$$
+c_i(c_{i-1}+c_{i+1})
+ \le s_i(c_{i+2}+s_{i+2})+s_{i+1}(c_{i-2}+s_{i-1}).\qquad\text{(P)}
+$$
+
+Indeed, all other quadratic terms cancel in the difference of the two sides of Ptolemy.
+
+Write $M=\max_i c_i$ and $P=\sum_i c_i c_{i+1}$. The weighted edge sum of a five-cycle (also of its complement) on weights totaling $a$ is at most $a^2/4$: move weight between nonadjacent positive sites until at least one vanishes in the nondecreasing direction, leaving support on a clique of size at most two, and then apply the elementary product bound. Summing (P) and applying this to the distance-two pairs of singleton weights gives $P\le AM+A^2/4<M/6+1/144$. On the other hand, $\sum c_i^2\le M$, so the sum of all pair products of distinct consecutive-pair weights is at least $(1-M)/2$; the complementary cycle contributes at most $1/4$, giving $P\ge1/4-M/2$. The combined bounds imply $M>35/96$.
+
+Choose any $i$ attaining $M$. Inequality (P) gives $Mq\le(M+A)T$, hence $q\le51T/35$, including $T=0$. Our split therefore satisfies $E_{\rm bal}\ge3T-2q\ge3T/35\ge0$. This proves the theorem.
+
+## Audit and scope
+
+Cyclic rotation of the displayed ten-cut formula gives the same five exact polynomial identities, independently checked by integer coefficient expansion. The proof is for every actual convex pentagon, not a finite sample and not a change to the general cutoff above the small case. No particular spectral assertion or ordinary MAX improvement is inferred from the stronger balanced mark.
+
+## B.12. Zero-sum centering and the exact balanced tail from 38
+
+**Theorem.** Every convex-order polygon in Tomar's high-chord class $H_m$ has a split with actual $E_{\rm bal}\ge0$ for all $m\ge38$. The pentagon theorem is independent. The verified unrestricted sizes in this paper are $m=2$ and $m\ge38$.
+
+## Literature and scope
+
+The problem is [Tomar, *Euclidean prices for tensors and graphs*, v5, Remark 10.5 and Conjecture 10.6](https://hexagonmath.org/pdf/2612.00226v5#page=57). Searches for the named balanced problem and for weighted chord, perimeter, and centered distance-kernel bounds found no matching earlier proof of this specific tail. Centering on the zero-sum space is an elementary identity, not a priority claim. The new result uses that identity and exact checks in a new real chart. It leaves the earlier ordinary MAX theorem, the CAT(0) corollary, and the conditional tensor-rank statement unchanged. The examples showing insufficiency of Ptolemy alone are non-Euclidean and do not obstruct this proof.
+
+## 1. Centered residual on the full coordinate set
+
+Let $K$ be the exact outward kernel on a chart tile and $z=w-q$, where $w$ is the rounded empirical probability and $q$ an exact reference probability. For any rational $u_i,t_0$ put
+
+$$
+G^c_{ij}=-K_{ij}+u_i+u_j-t_0 .
+$$
+
+Since $\sum_i z_i=0$, the last three terms cancel in its quadratic form and $z^\mathsf{T}G^c z=-z^\mathsf{T}Kz$. A lower estimate $G^c\succeq-\gamma I$ therefore gives the required upper bound $\gamma\|z\|_2^2$. Combined with the preceding high-chord mass guard, its coefficient is bounded by $\min\{2,L+\|q\|_2^2\}$. The mean-centering terms need not equal exact row means: rounding them cannot affect the zero-mass identity.
+
+For reproducibility let $E$ be the integer scale of the kernel. Take the integer floor of each row mean at scale $E$ for the one-body terms, and the integer floor of their mean for the common subtraction. If $G=E G^c$ and an integer factor proposal is $Y$ at scale $2^{30}$, the shifted residual reconstructed exactly is
+
+$$
+R=(2^{60}/E)G-YY^\mathsf{T}+2^{60-k}I.
+$$
+
+Its maximum absolute row sum $r$ gives $\gamma=2^{-k}+r/2^{60}$, with the symmetric row-sum bound. The verifier guards every reconstruction and subtraction, uses exact integer products (direct or bounded limbs), and does not assume that $K$ has negative type. This is the centered analog of the earlier anchor proof, with the same rational potential terms and site-rounding radii.
+
+## 2. Exact transfer
+
+Write $c_m=2m^2/((2m+1)(4m-1))$. At $m=38$, $c_{38}=2888/11627$. The same independently verified perimeter strip covers $S\le819/400$. At the other end, the arclength-circle guard at $S=87/40$ has positive exact margin $2048/88004763$ over $1-4c_{38}$, so $H_{38}$ excludes all greater perimeters.
+
+The combined chart uses 342 earlier matrix rows verified at the stricter $c_{38}$ threshold (339 raw and three with the mass guard), and 171 centered rows: 22 re-proved from the $m=39$ chart and 149 new rows. The 149 new rows were replayed exactly, with direct signed products for 20 and exact guarded limb products for the rest; the 22 preceding rows were separately recomputed. The independent real-domain audit removes all residual gaps, verifies 38 slabs and 514 atoms, and detects deletion of the equal-share boundary. Among the 513 active rows the exact minimum energy margin is
+
+$$
+\frac{1181754457123648007428292383113270651}
+ {15443471967358821487887788309376998022578176}>0.
+$$
+
+The lower strip, the closed real chart, and the upper guard together prove the result at $m=38$; $c_m$ is increasing, so they also prove the tail. The earlier $m=39$ certificate is retained as a pinned comparison and does not serve as a substitute for these stricter checks. No unrestricted smaller size, except the separately proved $m=2$, is claimed here.
+

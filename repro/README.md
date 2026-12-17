@@ -25,3 +25,8 @@ The preprint proves the geometric statement without spectral assumptions. The gr
 ## Appendix B.8: Nonuniform balanced cover
 
 [Download the balanced-split proof bundle](b8-balanced-certificate.tar.gz). The README gives exact replay commands. The bundle checks the nonuniform perimeter cover, independent parameter coverage, the angular integral, and two height-conditioned quadratures. It requires Python 3 and NumPy, and no network access. This proves the balanced split from m = 75, not the conjecture at every size.
+
+
+## Appendices B.9–B.12: balanced tail from 39 and pentagons
+
+[Download the Version 3 exact proof bundle](b9-b12-balanced-v3.tar.gz). The bundle pins the m = 40 parent chart and the m = 39 and m = 38 patches by SHA-256, proves the strip in two exact quadratures, reconstructs exact parent energies, replays the patch, independently checks real-parameter coverage, and verifies the pentagon identities. See README.txt in the archive. The m = 39 guard applies conditionally under the high-chord assumption. No numerical optimizer is required for replay.
