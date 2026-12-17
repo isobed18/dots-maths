@@ -46,3 +46,13 @@ Run the standard-library Python checkers in the two certificate
 directories as described in the README. The checks verify integer
 polynomial identities, not a numerical sample. Both cases allow
 coincident labels, all closer-cap ties, and the closed high-chord boundary.
+
+## Appendices B.20 and B.23: eleven and thirteen labels
+
+[Eleven-label fixed certificates](balanced-hendecagon-b20.tar.gz) and
+[thirteen-label fixed certificates](balanced-tridecagon-b23.tar.gz).
+Verify each archive manifest and use its README. Both contain only
+standard-library integer replays and mathematical material. They cover
+the closed high-chord boundary and a common split for all closer-cap
+ties. The thirteen-label archive also checks the separate quantitative
+far-chain length bound; the original integer multipliers are unchanged.
