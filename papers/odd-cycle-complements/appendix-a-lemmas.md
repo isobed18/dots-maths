@@ -237,7 +237,7 @@ since $a+U+W\le S$ and $v\le U$. Thus $aW\le h(U)$, which rearranges to the clai
 
 ### All widths, with a strictly lower-layer budget
 
-The $23{:}30$ Istanbul block gives the same quadratic for **any** cut of width $w$ with $2\le w\le m$, not just balanced cuts. Let $U_w$ be total mass at widths strictly less than $w$, and $W_w$ the mass of other width-$w$ cuts crossing the anchor of mass $a$. Then
+The same computation gives the quadratic for **any** cut of width $w$ with $2\le w\le m$, not just balanced cuts. Let $U_w$ be total mass at widths strictly less than $w$, and $W_w$ the mass of other width-$w$ cuts crossing the anchor of mass $a$. Then
 $$
 (2a+U_w)(U_w+W_w)\le 2 S U_w.
 $$

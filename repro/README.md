@@ -1,6 +1,6 @@
 # Reproduce the proof certificates
 
-Companion to [the preprint (PDF)](../papers/odd-cycle-complements/paper.pdf). Check the downloads with `sha256sum -c SHA256SUMS.txt` from this directory before extracting them.
+Companion to [the preprint](../papers/odd-cycle-complements/paper.pdf). Check the downloads with `sha256sum -c SHA256SUMS.txt` from this directory before extracting them.
 
 ## Appendix A: MAX(8) through MAX(13)
 
@@ -8,7 +8,7 @@ Companion to [the preprint (PDF)](../papers/odd-cycle-complements/paper.pdf). Ch
 
 ## Appendix B.5: Balanced split
 
-[Download the audits](appendix-b5-balanced-audits.tar.gz). In the extracted `balanced/` folder, run `python3 strip-audit.py`, `python3 sharpened-audit.py` and `python3 independent-audit.py`. This is the stronger balanced-split result starting at m = 347, not the ordinary marked tail.
+[Download the audits](appendix-b5-balanced-audits.tar.gz). In the extracted `balanced/` folder, run `python3 strip-audit.py`, `python3 sharpened-audit.py` and `python3 independent-audit.py`. This is the original balanced tail starting at m = 347. The Version 2 extension to m = 75 is checked separately below.
 
 ## Appendices B.6–B.7: Diameter-chain proof
 
@@ -21,3 +21,7 @@ OPENBLAS_NUM_THREADS=1 python3 normalized_ptolemy.py normalized-ptolemy-cert.jso
 ```
 
 The preprint proves the geometric statement without spectral assumptions. The graph-tensor exponent interpretation retains Tomar’s hypotheses.
+
+## Appendix B.8: Nonuniform balanced cover
+
+[Download the balanced-split proof bundle](b8-balanced-certificate.tar.gz). The README gives exact replay commands. The bundle checks the nonuniform perimeter cover, independent parameter coverage, the angular integral, and two height-conditioned quadratures. It requires Python 3 and NumPy, and no network access. This proves the balanced split from m = 75, not the conjecture at every size.

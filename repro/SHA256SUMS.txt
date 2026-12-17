@@ -1,3 +1,4 @@
 8d19c58ed88c0bbcdbb7c1c6e02e6caa0c1055e3f249b030375e7a7bf6253b7a  appendix-a-finite-certificates.tar.gz
 76cae7c8e0c834833fc307991c2d5e44c471e32b93473dcd561e094ed89dc6bf  appendix-b5-balanced-audits.tar.gz
 c5ef2ba6b556b190e0a3a1ec145ac5ef267cc72242cd725806f7bc2666f1697d  b7-ptolemy-certificate.tar.gz
+aae4cf27dc15e7774db9ad2e5ba147715d22411e1dc73fff533d4b06179f5f06  b8-balanced-certificate.tar.gz

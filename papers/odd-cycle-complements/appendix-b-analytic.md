@@ -102,7 +102,6 @@ This follows by the angular derivative of $T_\lambda v/|T_\lambda v|$, equal to 
 $$
  L_\lambda\ge \sqrt{c^2+(1-c^2)\lambda^2}, \qquad c=321/500<\cos50^\circ.
 $$
-
 The exact audit verifies a rational cover of the $\lambda$-interval. For $\lambda\le47/100$, use subintervals of width $1/100$, bounding $\int K_\lambda$ at the upper end and $L_\lambda$ at the lower end. For $z=1-\lambda^2$ the degree-six Taylor upper bound for $\int K_\lambda/\pi=\int_0^\pi\sqrt{1-z\sin^2 v}\,dv/\pi$ is
 $$
  1-\sum_{j=1}^{6}\frac{\binom{2j}{j}^{2}}{16^j(2j-1)}\,z^j.
@@ -160,7 +159,6 @@ $$
          \le\varepsilon/2+19E/8+e_x/2,
  \qquad e_x\le\varepsilon+19E/4 .
 $$
-
 Parametrize the upper hull chain by $x$ on a reference circle of length 2 and the lower by $2-x$. Partition the labels into a left group $x\le1/2$ and a right group $x>1/2$, with masses $L=1/2+\alpha,\ R=1/2-\alpha$. Then $|\alpha|\le\sqrt{2e_x}$ by CDF monotonicity.
 
 For a pair in one group, its arc within that group's reference half-circle has length $d_\circ$. The hull arc along the same path has length $d_\circ$ plus the integrated strain $\varphi$ from above. At any point of that arc the probability that a same-group pair traverses it is at most $2ab\le L^2/2$ or $R^2/2$, where $a,b$ are the group masses on either side. Thus that strain contributes at most $\tfrac12\max(L,R)^2 E$ in expectation. Write $s=\min(x,1-x)$. On the same graph and in the same group, $d_\circ=|x-x'|$. On opposite graphs in the same group, the reference gap $d_\circ-|x-x'|$ is $2\min(s,s')$. But Euclidean excess above $|x-x'|$ is also at most $2h$, so we may replace that gap by $2\min(s,s',h)$ and still keep the same nonnegative strain allowance.
@@ -339,7 +337,6 @@ For $\lambda\in[1/400,1/2]$ the exact audit bounds the cutoff at the left endpoi
 $$
    \varepsilon_\lambda/L_\lambda\le(559/200)\varepsilon .
 $$
-
 ### B.5.3 Carry the same imbalance into both distance budgets
 
 Use the deficit variables from the median proof: $e=S-2$, $h$ the transverse span, $z^2=\int_0^1(P_x-1/2)^2$, and left-half mass $1/2+\alpha$. For $0\le s\le1/2$ let $l(s)$, $r(s)$ be the interior masses on the two half-intervals. Then
@@ -553,3 +550,98 @@ $$
 For the fast integer-product reconstruction, split each integer entry of $L$ into two base-$2^{13}$ limbs. A check verifies that the dimension times the square of the largest limb magnitude is below $2^{53}$, so every product and every partial sum in each limb product is an exactly represented binary64 integer. Recombine the integer limbs and check absolute row sums. A separate replay evaluates all matrix products directly in signed integer arithmetic, after checking via row norm bounds that no intermediate dot product can overflow. Neither replay accepts a numerical eigenvalue or an unvalidated Cholesky factor as a certificate.
 
 This contradicts the high-chord threshold $c_m$ for every $m\ge14$ that could have all marks negative according to Appendix B.6. Degenerate, repeated-label, and projection-tie cases follow by the same strict-continuity argument as in Appendix B.6. This does not assert the existence of a nonnegative balanced split below the certified threshold of Theorem 2.
+
+## B.8 A balanced split from separate chain heights and a nonuniform cover
+
+This appendix proves the strengthened balanced tail. The balanced argument uses the actual score in Remark 10.5, not the sufficient angle-only form.
+
+### B.8.1. The angular far bound and count retention
+
+Normalize the diameter horizontally, reflect so the median abscissa $t\le1/2$, take $m$ rightmost labels as the far block, and orient each of its two convex monotone legs toward the right diameter endpoint. Put $R=1-t$, $h$ the full perpendicular span, $a=x-t$, and $s=a/h$. Along a leg, write $p=j/m$ for its known nondecreasing count, $A=(1-p)/p$ and $Q=\frac{m-1}{m}(1-p)\le1-p$. Work only at $j>0$, since the density is weighted by $mj$. By the existing exact telescope the balanced density is bounded below by
+$$
+ \left[p+A+r-Ac-Q|r-c|\right]ds,
+ \qquad r=\nabla B\cdot w,\qquad c=\nabla C\cdot w,
+$$
+where $w$ is the unit forward tangent, $B,C$ the two distance-to-cap-endpoint functions; $dx\ge0$. Define
+$$
+ \delta=(s^2+1/4)^{-1/2},\quad u=s/\sqrt{1+s^2},\quad v=1/\sqrt{1+s^2}.
+$$
+As in the signed suffix lemma, $\|\nabla B-\nabla C\|\le\delta$: the raw slopes differ by at most $1/s$ and the largest angular difference for two slopes separated by that gap is $2\arctan(1/(2s))$. Each individual forward horizontal gradient is at least $u$, with vertical magnitude at most $v$.
+
+#### Far part $s\ge27/20$
+
+We claim the displayed density is bounded below by
+$$
+ g(s)\,dx,\qquad
+ g(s)=\min\{1-\delta^2,\tfrac32(1-\delta)\}.
+$$
+**Small count $0<p\le1/2$.** If $r-c\ge0$, write the density as $p+A+(1-A)c+(1-Q)(r-c)$; since $A\ge1$ and $c\le1$, this is at least $p+1$. If $r-c<0$, the full vector $(1+Q)\nabla B-(A+Q)\nabla C$ has squared norm $(A-1)^2+(1+Q)(A+Q)\|\nabla B-\nabla C\|^2$. Thus the score per $ds$ is at least
+$$
+ p+A-\sqrt{(A-1)^2+(2-p)(A+1-p)\delta^2}.
+$$
+We prove this is at least $g(s)$. The left before the square-root comparison, $p+A-g(s)$, is nonnegative. For $d=\delta\le1/2$ and $x=d^2$, put $g=1-x$; the squared difference reduces to $p^2+2-4p+(4p-p^2-3)x+x^2$. This decreases in $p\le1/2$, and at $p=1/2$ equals $(x-1)(x-1/4)\ge0$. For $d\ge1/2$, put $g=\frac32(1-d)$; the same squared difference multiplied by $p$ factors as
+$$
+ (1-d)(2p-1)\,[\,2dp^2-3dp-8d+2p^2-9p+4\,]/4.
+$$
+The bracket is nonpositive: with $d=1/2+x$ it is $(3+2x)p^2-(21/2+3x)p-8x$. Thus the factored product is nonnegative. Since $g(s)>0$, the $ds$ lower bound also gives its $dx$ version.
+
+**Larger count $1/2\le p\le1$.** Rewrite the negative $r-c$ branch around $\nabla B$, obtaining $p+A+(1-A)r+(A+Q)(r-c)$. Bounding the last term by $-(A+Q)\delta$ retains the smaller coefficient $A+Q$, not $1+Q$. For the nonnegative branch the corresponding bound follows by rewriting around $\nabla C$ and dropping the positive term. In both branches the density is at least $T\,ds+(1-A)u\,dx-W|dy|$, with $T=p+A-(A+1-p)\delta$, $W=(1-A)v$. Since $A\ge1-p$ and $\delta\ge v$,
+$$
+ T-W\ge1-2\delta+p(2\delta-v)\ge1-\delta-v/2>0.
+$$
+The strict last bound follows from $s\ge27/20$, $\delta<7/10$, and $v\le3/5$. Using $|dy|\le ds$ gives the lower horizontal density
+$$
+ p(1+\delta)+A(1-\delta-u+v)+(u-v)-\delta.
+$$
+It increases in $p\in[1/2,1]$: if the coefficient of $A$ is nonpositive this is immediate; otherwise its derivative is at least $-3+5\delta+4u-4v\ge-3+v+4u>0$, because $u\ge4/5$. At $p=1/2$ the bound is $\tfrac32(1-\delta)$, which implies the claim.
+
+#### Near part and quadrature
+
+Use the paired-height bound of Section B.5.1, valid whenever the two cap endpoints are on the designated opposite/own legs in the diameter-median split. After factoring out $m$, the near-part vertical loss is at most $j_0 h(2+h/R)$ for $j_0$ the count at $s=27/20$. Its horizontal primitive is nonnegative on every suffix, since $2u-1$ changes sign only from negative to positive and $2(\sqrt{1+(27/20)^2}-1)-27/20>0$. This proof is unchanged; the original short-paired-crossing bound uses $h/R$ symbolically, not the old strip cutoff. Extend counts by zero on portions before the first far label.
+
+The two branches defining $g$ are positive, increasing, and concave for $s\ge27/20$; concavity of their minimum follows from intersecting hypographs. The exact integer-radical checker proves
+$$
+ \int_{27/20}^{409/100}g(s)\,ds>2+100/409
+$$
+in two ways: a monotone left Riemann sum with 128 intervals, and the concave trapezoid lower bound with eight intervals. In particular any leg extending from the dividing abscissa to $R/h\ge409/100$ has a weighted gain of at least $mj_0h\int g$, more than its charged near loss. If it starts later, the near count is zero and the remaining far integrand is positive. Ties and degenerations follow by the same fixed-split continuity argument as in the prior strip theorem; $h=0$ is the flat case covered directly. Because $R\ge1/2$, the claimed absolute span follows.
+
+### B.8.2. Separate chain heights on the near legs
+
+Normalize the diameter to one, align it horizontally, reflect so the median projection is $t\le1/2$, and let $R=1-t$. The two diameter chains have lengths $1+e_+,1+e_-$, where $e=e_++e_-=S-2$. Write $U_\sigma$ for the largest absolute height on each chain. A chain passes from one diameter endpoint through its highest point to the other; the corresponding ellipse gives
+$$
+ U_\sigma\le \frac12\sqrt{2e_\sigma+e_\sigma^2}.
+$$
+Let $\eta=\max(e_+,e_-)/e$ for $e>0$ and $e_*=257/10000$. For a closed $\eta$ interval $[l,u]$, put
+$$
+ V=\frac12\sqrt{2u e_*+(u e_*)^2},\qquad
+ H=\frac12\left(\sqrt{2l e_*+(l e_*)^2}+\sqrt{2(1-l)e_*+((1-l)e_*)^2}\right).
+$$
+Then $U_\sigma\le V$ separately and $U_++U_-\le H$. In the latter claim the sum is decreasing in $\eta$ by concavity of $x\mapsto\sqrt{2x+x^2}$ and increasing in $e$. Outward rounding each radical preserves both bounds. Use the same **fixed** upper envelope $H$ for the near/far cutoff $a=(27/20)H$ and all horizontal-gradient estimates; one never divides by an upper bound as if it were the actual span.
+
+Keep the exact balanced telescope with its charged variation term. For the near part the horizontal primitive is nonnegative on all suffixes, as in Section B.8.1. Revisit its vertical estimate for a leg on the upper chain. The cap endpoint on the opposite chain gives a nonnegative vertical component; the cap endpoint $c$ on the leg's own chain satisfies $0\le y_c\le U_+$. At levels $y\ge y_c$ the paired-crossing loss is at most 2 per level. At levels $y< y_c$ there is only a descending crossing since the own cap endpoint preceded the leg, and the chord from $c$ to the right endpoint gives $|v_c|\le y_c/(1-x_c)\le U_+/R$. The positive-part loss is at most $2+U_+/R$, over a vertical set of measure at most $U_+$, not $H$. Reflect for the lower leg. Multiplying by its dividing count $j_0$ and by $m$ gives the common bound $mj_0 V(2+2V)$, as $R\ge1/2$.
+
+For the far part, with $s=(x-t)/H$ Section B.8.1 yields $mj\,g(s)\,dx$ with the nonnegative increasing concave function
+$$
+ g(s)=\min\left(1-\frac1{s^2+1/4},\ \frac32\left(1-\frac1{\sqrt{s^2+1/4}}\right)\right).
+$$
+Here $j\ge j_0$, so the far gain is at least $mj_0 H\int_{27/20}^{1/(2H)} g(s)\,ds$. If no far vertex has been traversed at the dividing abscissa, $j_0=0$ and the remaining far density is already nonnegative. These estimates prove the claim once
+$$
+ H\int_{27/20}^{1/(2H)}g(s)\,ds>V(2+2V)
+$$
+is checked on a cover of $[1/2,1]$. The primary exact check uses 300 closed intervals and concave trapezoids; a separate implementation bounds the integral from below by left sums. Each comparison uses only numerator/denominator integer arithmetic and outward square-root enclosures. The endpoint $\eta=1$ includes a flat second chain, and the planar segment $e=0$ is immediate. Strict margins permit convex-order approximation on the closed cutoff; for a fixed split pass the continuous charged variation lower bound, not the possibly discontinuous nearer-endpoint assignment.
+
+### B.8.3. A finite perimeter exclusion
+
+Put $a_m=(2m-1)/((2m+1)(4m-1))$ and $c_m=(1-a_m)/4$. For two independent uniform labels let $\mu=\mathbb E|X-X'|$. Membership in $H_m$ gives $\mu/S>c_m$, while the arclength-circle comparison gives $(1-2/S)^2<a_m$. The thresholds $a_m$ decrease, since the numerator in $a_m-a_{m+1}$ is $8(2m^2-1)$. At $m=75$ we have $a_{75}=\frac{149}{45149}$ and $c_{75}=\frac{11250}{45149}$. The rational guard $(7/107)^2>a_{75}$ excludes $S\ge107/50$.
+
+It remains to exclude $20257/10000\le S\le107/50$. On this band use the kernel of Section B.7, with a nonuniform arclength grid. In a closed parameter rectangle for $(S,p)$, let $r_i$ bound half of the larger adjacent arclength gap at site $i$, scaled by the largest fractional length of that chain on the rectangle. Shared endpoints use the larger chain share. Round radii and all kernel entries up to multiples of $2^{-30}$. The actual site rounding charges at most $r_i$ for every label assigned to site $i$. For the resulting probability vector $w$, the triangle inequality gives
+$$
+ \mu/S\le w^\mathsf{T}Kw+2r^\mathsf{T}w .
+$$
+If $q$ is an exact reference probability vector and the anchored Gram matrix is bounded below by $-\delta I$, expansion at $q$ gives
+$$
+ \mu/S\le 2\max_i((Kq)_i+r_i)-q^\mathsf{T}Kq+2\delta .
+$$
+The last term uses $\|w-q\|_2^2\le2$. The certified residual, not the numerical factorization proposing it, supplies $\delta$.
+
+The exact cover has 549 closed rectangles. Denominators of the parameter endpoints and reference weights are $10^5$ and $2^{22}$ respectively. The rational upper bound is strictly below $c_{75}$ on every rectangle. To cover the real parameter domain, sort all $S$ endpoints and, on each resulting slab, cover $p\in[1/S_{\rm right},1/2]$ by the union of the closed $p$ intervals whose rectangles span the slab. That interval contains the actual parameter range at every point of the slab. The companion package includes a separate rational geometry sweep and exact integer products. Thus $H_m$ for $m\ge75$ implies $S<20257/10000$ at diameter one. Section B.8.2 gives a nonnegative balanced split, as asserted. The perimeter argument uses high chord alone; it never assumes that each ordinary score is negative.
