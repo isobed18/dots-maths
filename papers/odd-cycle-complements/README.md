@@ -2,7 +2,7 @@
 
 İshak Bedir Yorgancı and Codex · 17 December 2026 · Version 1
 
-[Read the preprint](manuscript.md) · [Verify the computations](../../repro/README.md)
+[Download the preprint (PDF)](paper.pdf) · [Read the text](manuscript.md) · [Verify the computations](../../repro/README.md)
 
 - [Appendix A: exact finite cases](appendix-a-finite.md)
 - [Appendix A: supporting sector lemmas](appendix-a-lemmas.md)

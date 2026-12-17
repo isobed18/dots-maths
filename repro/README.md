@@ -1,6 +1,6 @@
 # Reproduce the proof certificates
 
-Companion to [the preprint](../papers/odd-cycle-complements/manuscript.md). Check the downloads with `sha256sum -c SHA256SUMS.txt` from this directory before extracting them.
+Companion to [the preprint (PDF)](../papers/odd-cycle-complements/paper.pdf). Check the downloads with `sha256sum -c SHA256SUMS.txt` from this directory before extracting them.
 
 ## Appendix A: MAX(8) through MAX(13)
 
