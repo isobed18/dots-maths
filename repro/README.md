@@ -1,0 +1,23 @@
+# Reproduce the proof certificates
+
+Companion to [the preprint](../papers/odd-cycle-complements/manuscript.md). Check the downloads with `sha256sum -c SHA256SUMS.txt` from this directory before extracting them.
+
+## Appendix A: MAX(8) through MAX(13)
+
+[Download the finite certificates](appendix-a-finite-certificates.tar.gz). In an empty working directory, extract the archive and run `sh verify-finite.sh` with Python 3. The script checks all eleven sectors with integer arithmetic. The `finite/` directory also contains the separate NumPy integer checkers. Use the same data file and width argument as in `verify-finite.sh`.
+
+## Appendix B.5: Balanced split
+
+[Download the audits](appendix-b5-balanced-audits.tar.gz). In the extracted `balanced/` folder, run `python3 strip-audit.py`, `python3 sharpened-audit.py` and `python3 independent-audit.py`. This is the stronger balanced-split result starting at m = 347, not the ordinary marked tail.
+
+## Appendices B.6–B.7: Diameter-chain proof
+
+[Download the certified diameter-chain proof bundle](b7-ptolemy-certificate.tar.gz). Its README describes the two suffix-radial audits, the 202 normalized rectangle checks and the independent 251-rectangle reconstruction. It includes the rational inputs and checkers; numerical Cholesky only proposes factors, and exact row residuals determine acceptance.
+
+For an end-to-end direct integer check of the normalized boxes after extraction:
+
+```sh
+OPENBLAS_NUM_THREADS=1 python3 normalized_ptolemy.py normalized-ptolemy-cert.json 202
+```
+
+The preprint proves the geometric statement without spectral assumptions. The graph-tensor exponent interpretation retains Tomar’s hypotheses.
