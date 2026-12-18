@@ -56,3 +56,7 @@ standard-library integer replays and mathematical material. They cover
 the closed high-chord boundary and a common split for all closer-cap
 ties. The thirteen-label archive also checks the separate quantitative
 far-chain length bound; the original integer multipliers are unchanged.
+
+## Appendix C: fifteen labels on small supports
+
+[Exact replay instructions and checksums](seven-sites/README.md) for the bounded-support case and six seven-site occupations. These are not an unrestricted fifteen-label proof.
