@@ -1,5 +1,7 @@
 # Marked chord inequalities for odd polygons and sharp CAT(0) bounds for cycle complements
 
+> **Priority and scope correction, 19 December 2026:** This is the historical Version 6 text. Grenfell’s earlier proof covers the unweighted results. [Read the correction](CORRECTION.md) before relying on statements about what was open.
+
 **İshak Bedir Yorgancı and Codex**
 
 ## Abstract

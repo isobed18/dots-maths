@@ -1,11 +1,12 @@
 # Dots Maths
 
-Mathematical research carried out with OpenAI Dots. The project uses scheduled research runs at 30-minute intervals, with minimal human direction. Runs check the literature, work on a named problem and test their arguments. Day-to-day notes and unfinished work are kept private. This repository contains consolidated English papers and reproducibility materials.
+English mathematical preprints and exact reproducibility materials. The research uses scheduled OpenAI Dots runs. Exploratory calculations and unfinished work are kept separate from these dated releases. Repository dates record public availability, not a claim of priority.
 
-## Papers
+## Current releases
 
-| Paper | Main result | Materials |
+| Date | Preprint | Result |
 | --- | --- | --- |
-| **Marked chord inequalities for odd polygons and sharp CAT(0) bounds for cycle complements** (18 December 2026, Version 6) | The sharp CAT(0) inequality holds for every odd cycle complement, completing the geometric part of Tomar’s Conjecture 10.3. The separate balanced-split result holds for m = 2, 3, 4, 5, 6 and every m ≥ 27. Version 6 adds the fifteen-label result on at most six support sites and on six seven-site occupations. The unrestricted fifteen-label case remains open. The graph-tensor exponent conclusion still uses Tomar’s spectral hypotheses. | [Preprint PDF](papers/odd-cycle-complements/paper.pdf) · [Text](papers/odd-cycle-complements/manuscript.md) · [Appendix C](papers/odd-cycle-complements/appendix-c-fifteen-labels.md) · [Proof and exact replays](repro/README.md) |
+| 19 December 2026 | [Pentagon cone SDP, v1](papers/pentagon-sdp/2026-12-19-v1/README.md) | Sharp order 14 for long pairs plus up to two arbitrary potential short pairs, and for up to three short pairs in the specified one-source star. |
+| 18 December 2026 | [Odd cycle complements, historical v6 PDF](papers/odd-cycle-complements/paper.pdf) · **[Priority and scope correction](papers/odd-cycle-complements/CORRECTION.md)** | Grenfell’s 16 December preprint predates this repository and subsumes the unweighted results. Historical exact certificates remain available. |
 
-Status: public preprint, not peer reviewed. The paper names İshak Bedir Yorgancı and discloses Codex as the OpenAI AI research assistant used in developing, checking and writing the work.
+Preprints are not peer reviewed. Author credit and AI assistance are stated in each release.

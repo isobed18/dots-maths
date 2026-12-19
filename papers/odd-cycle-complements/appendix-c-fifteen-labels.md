@@ -1,5 +1,7 @@
 # Appendix C. Exact balanced splits for fifteen labels on small supports
 
+> **Priority and scope correction, 19 December 2026:** This is the historical Version 6 text. Grenfell’s earlier proof covers the unweighted results. [Read the correction](CORRECTION.md) before relying on statements about what was open.
+
 We prove Proposition 4 of the [main text](manuscript.md). Write $H=27D-735S\ge0$, with $D$ the unordered labeled pair-distance sum and $S$ the perimeter. Use Tomar's actual balanced score ([v5, §10.2](https://hexagonmath.org/pdf/2612.00226v5#page=57)), allowing either nearer-cap assignment at equality.
 
 ## C.1. At most six occupied sites
