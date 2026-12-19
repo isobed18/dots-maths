@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 19 December 2026 | [Pentagon cone SDP, release 2](papers/pentagon-sdp/2026-12-19-v2/README.md) | All-order transversal comparison with at most two nonsingleton classes, and a separate donor criterion. |
 | 19 December 2026 | [Pentagon cone SDP, v1](papers/pentagon-sdp/2026-12-19-v1/README.md) | Sharp order 14 for long pairs plus up to two arbitrary potential short pairs, and for up to three short pairs in the specified one-source star. |
 | 18 December 2026 | [Odd cycle complements, historical v6 PDF](papers/odd-cycle-complements/paper.pdf) · **[Priority and scope correction](papers/odd-cycle-complements/CORRECTION.md)** | Grenfell’s 16 December preprint predates this repository and subsumes the unweighted results. Historical exact certificates remain available. |
 
