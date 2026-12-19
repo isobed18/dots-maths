@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 19 December 2026 | [Twelve-site radial links, release 13](papers/pentagon-sdp/2026-12-19-v13/README.md) | Sharp negative-type caps for all twelve-site four-regular links; full ordinary comparison for type 4. |
 | 19 December 2026 | [Pentagon cone SDP, release 12](papers/pentagon-sdp/2026-12-19-v12/README.md) | Unique 60-pair ordinary obstruction core for a fixed 13-site pentagon. |
 | 19 December 2026 | [Pentagon cone SDP, release 11](papers/pentagon-sdp/2026-12-19-v11/README.md) | Complete physical-cap three-row exact-long phase diagram and a separate 13-site ordinary obstruction. |
 | 19 December 2026 | [Pentagon cone SDP, release 10](papers/pentagon-sdp/2026-12-19-v10/README.md) | Six exact obstructions to simultaneous three-row comparison, and a separate all-pair certificate. |
