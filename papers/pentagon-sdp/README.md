@@ -1,5 +1,6 @@
 # Pentagon cone SDP preprints
 
+- [19 December 2026, release 15](2026-12-19-v15/README.md): full Type 5 ordinary comparison and [Release 14 proof erratum](2026-12-19-v15/ERRATUM-v14.md).
 - [19 December 2026, release 14](2026-12-19-v14/README.md): Type-5 ordinary comparison on all bipartite supports, ten slabs, and seven non-CND neighborhoods.
 - [19 December 2026, release 13](2026-12-19-v13/README.md): sharp weighted negative-type caps for twelve-site four-regular links, plus full ordinary comparison for type 4.
 - [19 December 2026, release 12](2026-12-19-v12/README.md): unique 60-pair ordinary obstruction core for a fixed 13-site input, with exact deletion repairs.

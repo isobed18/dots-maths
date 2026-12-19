@@ -1,0 +1,356 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Latin Modern Roman}
+  \setmathfont[]{Latin Modern Math}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Ordinary Gram comparison on the full physical Type 5 box},
+  pdfauthor={İshak Bedir Yorgancı},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Ordinary Gram comparison on the full physical Type 5 box}
+\author{İshak Bedir Yorgancı}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Preprint.} Mathematical and computational assistance: OpenAI
+Codex.
+
+\textbf{Abstract.} Every Type 5 twelve-site radial table in the full
+independent physical edge box admits ordinary Gram comparison at the
+original capacity. An exact cut certificate localizes its negative
+tangent directions. A minimum nonnegative trim then reduces failure to
+four finite families of simplex-contact patterns. Independent rational
+interval contractions and exactly checked linear infeasibility
+certificates exclude those families. No conclusion is claimed for
+path-strengthened comparison or the other unresolved twelve-site links.
+
+\subsection{1. Statement and notation}\label{statement-and-notation}
+
+We use Type 5 from
+\href{https://github.com/isobed18/dots-maths/tree/a5c285c8dea545d39378beceea8d961736fc85f2/papers/pentagon-sdp/2026-12-19-v13}{Release
+13}. The twelve vertices are numbered from zero, and their adjacency
+masks are \((338,645,3082,788,3081,3392,673,1346,169,2122,180,564)\).
+The raw matrix is \(M=2I+F\), with symmetric \(F\) supported on the
+edges, and the edge entries independently in \([0,a]\), \(a=2-\sqrt2\).
+The capacity shift is \(\lambda=\min_{p\in\Delta}p^\top Mp\). Ordinary
+comparison means a matrix \(P\succeq0\) with the diagonal of
+\(K=M-\lambda\mathbf1\mathbf1^\top\) and each off-diagonal entry at most
+the corresponding \(K_{ij}\). Equivalently \(K\) is SPN: any diagonal
+nonnegative remainder may be moved into the PSD part.
+
+\textbf{Theorem.} Ordinary comparison exists for every \(F\) in this
+box.
+
+The certified regions in
+\href{https://github.com/isobed18/dots-maths/tree/0afdd0a8b62d93dd659471794079372b41e32ea2/papers/pentagon-sdp/2026-12-19-v14}{Release
+14} already include all bipartite supports, ten individual edge slabs
+and the union where one of the weak \(K_{2,2}\) edge weights is at most
+\(2-3a\). Their complements supply only strict necessary lower bounds in
+our remaining contact calculations. A certificate addendum closes the
+missing subcut verification for nonadverse support masks in that
+release.
+
+\subsection{2. Stable coordinates and minimal
+trim}\label{stable-coordinates-and-minimal-trim}
+
+Minimize the sum of entries of a retained \(0\le F'\le F\) for which
+\(K'=2I+F'-\lambda\mathbf1\mathbf1^\top\) stays copositive. The set is
+compact, the shift remains the original \(\lambda\), and \(K'\) has a
+zero. Here a zero has nonnegative coordinates summing to one. Its
+residual is \(K'\mu\ge0\), zero on the support. In inverse-one
+convention \(u=\mu/\lambda\), \((2I+F')u\ge\mathbf1\), with equality
+when \(u_i>0\), and \(u_i\le1/2\). Any omitted vertex has all four
+neighbors active and all four incident entries positive, since three
+contacts at cap contribute less than one. Thus each omission set is
+independent. Minimum trim implies that for each positive edge \(ij\)
+some zero has zero residual at both endpoints, by the edge-decrease
+criterion of
+\href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Dickinson--Hildebrand},
+Corollary 25. A weaker compactness argument also suffices: a strictly
+positive residual at at least one endpoint uniformly over all zeros
+permits a small decrement on that edge.
+
+Put \(A=(0,3)\) and \(B=(4,8)\); these four weak vertices induce a
+\(K_{2,2}\). On the zero-sum subspace all coordinate-deletion pencils at
+the other eight vertices are strictly positive throughout the physical
+box. On the full tangent, the only adverse sign masks at the rational
+overcap \(293/500>a\) are \(677,685,692,693,701,948,949\) (bit 11 set to
+zero; complement if necessary). Along a nonzero direction of nonpositive
+tangent energy, the stable coordinates have the common strict signs
+indicated by all seven masks: positive on \(\{2,5,7,9\}\), negative on
+\(\{1,6,10,11\}\). The sign combinations on the ordered weak sites are
+\[
+1000,\quad1100,\quad0010,\quad1010,\quad1110,\quad0011,\quad1011.
+\] A zero coordinate can be assigned either sign, since its terms vanish
+in the corresponding adverse-cut bound. In particular neither ordered
+weak shore can have pattern \(01\) for an oriented nonpositive
+direction, even after choosing signs of ties. Both same-shore double
+deletions are strictly positive on the tangent. These are direct exact
+cut tests: for a fixed tangent vector, minimizing over edge entries uses
+the cap on opposite signs and zero on like signs; use exact principal
+pivots on a difference basis.
+
+If tangent energy is nonnegative, \(K'\) has at most one strictly
+negative eigenvalue and is SPN by
+\href{https://arxiv.org/html/2611.38525v3\#S5.SS1}{Zhou, Lemma 5.4}. The
+same conclusion holds if some zero has residual supported only on stable
+coordinates. Indeed, if \(\mu\) is the sole zero, minimum trim makes all
+its residuals zero. Otherwise \(\nu-\mu\) for another zero has
+nonpositive tangent energy and is strictly positive on the support of
+any nonzero stable residual \(g=K'\mu\), in its orientation. Stable
+signs are fixed on the nonpositive tangent sheet (normalize a stable
+coordinate and use convexity of the affine section). No such direction
+annihilates \(g\). Centering energy along \(\mu\) shows \(K'\) is PSD on
+\(g^\perp\); for \(g=0\) it is congruent to the tangent and a zero line.
+This again gives SPN.
+
+\subsection{3. The only residual
+configurations}\label{the-only-residual-configurations}
+
+Assume the preceding tests have not closed the retained table. Ordered
+by one stable coordinate, distinct zeros are strictly ordered in every
+stable coordinate, with the orientation determined by the sign mask of
+their difference. The zero set is compact, so it has its unique lower
+and upper extremes in this order. An interior zero fills every stable
+coordinate and omits weak sites from only one shore. A zero with at most
+one omission, or with two omissions of which at least one has zero
+residual, gives a PSD principal matrix of order eleven: retain its
+positive support and at most one omitted zero-gradient coordinate,
+orient any test vector to be nonnegative at that extra site, and
+translate along the null law into the orthant. The same conclusion when
+no coordinate is missing is immediate. A copositive matrix with a PSD
+principal submatrix of order one less is SPN by
+\href{https://arxiv.org/abs/1604.02172}{Shaked-Monderer, Lemma 3.1}.
+Consequently an interior zero in the unresolved case omits an entire
+weak shore and has positive residual on both sites. Two zeros cannot
+both omit the same shore by strict double deletion. Opposite complete
+weak omissions are impossible. For clarity, suppose \(\mu\) omits \(A\)
+and \(\nu\) omits \(B\), using the inverse-one mass convention. Write
+\(p=\mu_4+\mu_8,\ q=\nu_0+\nu_3\). Omitted contacts and the cap give
+\(p,q\ge1/a-1=1/\sqrt2\). The allowable difference masks are 685 and
+3147, exchanged by the reflection below; use 685. The exterior neighbors
+\(2,9\) of vertex 3 have \(\nu_i\ge\mu_i\), so the omitted contact in
+\(\mu\) and exact contact in \(\nu\) give \(2\nu_3\le ap\). Likewise the
+exterior neighbors \(10,11\) of vertex 4 have \(\mu_i\ge\nu_i\), so
+\(2\mu_4\le aq\). Consequently \(p\le(1+aq)/2,\ q\le(1+ap)/2\), forcing
+equality at \(p=q=1/\sqrt2\) and \(\nu_0=1/2\). Both omissions in
+\(\mu\) are then saturated, so \(\mu_1=\mu_2=1/2\) and \(F'_{01}=a\).
+The contact at active \(\nu_0=1/2\) forces \(\nu_1=0\), whereas
+\(\mu_1=\mu_2=1/2\) forces \(F'_{12}=0\). Omission of vertex 1 in
+\(\nu\) requires all its incident weights positive, a contradiction. The
+verifier also checks this exclusion by an independent bounded contact
+sweep. Hence there is at most one interior zero.
+
+All four weak edges are retained since an absent edge makes both
+endpoints always active and the already proved incident-sum region
+applies. Each of these edges has a trimming witness with zero residual
+on its endpoints; its nonzero weak residual is then a singleton on the
+complementary adjacent pair. These singleton witnesses must be the
+extremes, by the preceding interior test. Their two weak labels meet
+every edge of the square, so they form one shore. The label interchange
+\((4,10,7,8,0,9,11,2,3,5,1,6)\) exchanges the shores while keeping the
+orientation. We take low residual weak label 0, high residual label 3;
+the reverse order is forbidden by pattern \(01\).
+
+If an extreme has only its singleton weak residual and its companion is
+active, delete the residual site. The retained principal has that law as
+a null vector; a negative direction could be centered to tangent,
+oriented into the positive side of all stable omissions using the other
+zero, and translated along the law into the orthant, contradicting
+copositivity. The principal-deletion lemma closes. Otherwise a pure
+extreme omits both sites of its shore, so no interior zero is possible
+by the two complete-omission tests. The reflection
+\((3,9,6,0,8,10,2,11,4,1,5,7)\) exchanges extremes. These leave the
+one-pure branch in the checks below (both pure cannot both omit the full
+same shore). For two mixed extremes, the interior, if present, is either
+on the same weak shore or on the other. When there is no interior or it
+is on the same shore, mintrim on edges adjoining either extreme's weak
+residual rules out low stable residuals outside \(\{5,7\}\) and high
+stable residuals outside \(\{10,11\}\): all zero laws would have
+positive residual on at least one endpoint of a prohibited edge. If
+there are exactly two zeros, edges between their positive stable
+residual sites are also forbidden. In these sets the only nonedge is
+\(7,11\). Thus in the two-mixed two-zero branch the residual supports
+are exactly \(\{0,7\}\) and \(\{3,11\}\). This last stable--stable
+restriction is \textbf{not} used with an interior law, which fills all
+stable sites.
+
+\subsection{4. Exact final checks}\label{exact-final-checks}
+
+The companion verifier enumerates support masks satisfying the preceding
+omissions and difference signs. Omitted rows are bounded below by one;
+active rows and rows known to have exact contact are equal to one. All
+laws have the same coordinate sum in inverse-one convention. The bound
+at an omitted coordinate gives lower bound \(2-3b\) on each incident
+weight and \(1/b-3/2\) on each neighbor's mass at the rational cap
+\(b=293/500\). Difference rows are equalities when active in both laws,
+and one-sided when just one is active. Their product terms use known
+sign. Every lower or upper bound propagated on the grid is rounded
+\textbf{out} for continuous unknowns, not as if masses or weights lay on
+the grid.
+
+An adverse cut also gives linear budget constraints. With opposite-sign
+weights enlarged to cap, certify positive definiteness after reducing
+just edge \(e\) by \(D_e>0\). A real table capable of a nonpositive
+vector in that sign orthant must satisfy \(\sum_e (b-w_e)/D_e<1\):
+otherwise a convex combination of the positive definite tables lies
+above the actual weights on all crossing positions, with same-sign
+entries at their certified lower bounds. The actual form on that vector
+can only be larger. The same test applies in a coordinate deletion when
+the branch requires an unstable vertex. The remaining bilinear contact
+products are relaxed by the interval product bounds or by the four
+affine corner inequalities for a product on a rectangle. Thus each
+finite linear system is necessary. Approximate LP computation only
+locates candidate nonnegative combinations. A branch is rejected only by
+exact multiplication of nonnegative rational multipliers, using
+\(0\le x_j\le1\), not by a floating objective or an LP status.
+
+The mask conventions can be read off from the weak bits in Section 2. In
+the pure-low case its omission set is \(\{0,3\}\cup S\), where \(S\) is
+a nonempty subset of \(\{5,7\}\): an empty \(S\) would give a PSD
+principal deletion with only one exact omitted coordinate left. The
+possible adverse deletion masks for weak vertex 0 reduce to 692/948, and
+for 3 to 677/693, by disregarding the removed bit. They are required
+only when the corresponding coordinate hyperplane is unstable, otherwise
+the opposite-sign residual argument or the principal repair already
+closes the branch. With the opposite-shore interior, the two successive
+difference masks are in \(\{677,685\}\) and \(\{948,949\}\); with the
+same-shore interior they are in \(\{692,948\}\) and \(\{677,693\}\)
+after dropping duplicate tie choices. In both triples the extreme masks
+are \(\{677,693,949\}\). The source checks the support and sign
+compatibility separately from every arithmetic exclusion.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Candidate family
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Charts
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Exact linear tests
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Certified lower bounds
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Opposite complete omissions & 32 & 0 & interval exclusions \\
+One pure extreme & 960 & 12 & (0.03213) \\
+Opposite-shore interior & 2,700 & 37 & (0.03740) \\
+Mixed, no interior & 1,280 & 190 plus 7 & (0.00407) and (0.00595) \\
+Same-shore interior & 1,728 & 415 & (0.01645) \\
+\end{longtable}
+
+The numerical bounds in the last column are exact rational lower bounds
+obtained by rounding down. The companion replay prints the unrounded
+integer margins and the associated scaling is given in its instructions.
+
+The dated verifier is supplied with its 668 stored multiplier records
+(including seven preliminary checks deferred to product relaxations).
+Exact replay also checks the ten inherited one-edge slab bounds used in
+the final cases. The weak-edge lower bound used there, \(0.2426\), is
+strictly below \(2-3a\). Its default replay performs no floating LP
+search. Real intervals are represented by outward integer endpoints on a
+\(10^{-6}\) grid. Products of scaled endpoints are exact integers below
+\(2^{53}\); for a rational integer quotient \(n/d\) used in a floor or
+ceiling, binary division error is less than \(1/d\), and integral
+quotients are represented exactly. This justifies the directed
+conversion of these endpoints. Nonbudget coefficients are reconstructed
+on the \(10^{-6}\) grid (and product right-hand sides on the
+\(10^{-12}\) grid); positive rational budget contributions are rounded
+downward when verifying the dual sum. The strict integer lower bound for
+that sum over the box \([0,1]^d\) is compared with its exact right-hand
+side. Rejected contact boxes use outward integer-grid enclosures of real
+variables. Each input case of the structural reduction meets one of
+these exhaustive families, and every family is excluded. Hence an
+adverse mintrim does not exist. The resulting comparison for \(F'\) also
+compares the original input, whose upper bounds are only larger.
+
+\subsection{5. Proof supplement to Release
+14}\label{proof-supplement-to-release-14}
+
+The last cut-support step in Release 14 used an outer-cap test but did
+not spell out the intersections needed for nonadverse support masks.
+Positive definiteness of the support-cut matrix alone is not enough to
+justify an entire cut-supported box. In a sign direction with nonadverse
+mask \(t\), restricting its endpoint from \(C_t\) to \(C_s\cap C_t\)
+only removes off-diagonal terms with nonpositive products, so it
+improves the form. For the seven adverse signs \(t\), the companion
+geometry verifier explicitly checks all \(2{,}041\cdot7=14{,}287\)
+intersections with nonadverse support masks \(s\) (\(12{,}098\) distinct
+graphs). Every intersection is strictly positive on the tangent at
+\(293/500\), so the earlier theorem is unchanged. This supplement
+corrects the proof record, not the conclusion of Release 14.
+
+\textbf{Scope.} This is ordinary comparison for the single Type 5 graph
+at all physically allowed independent weights. It neither proves a
+path-strengthened inequality nor closes the other unresolved
+order-twelve types.
+
+\end{document}
