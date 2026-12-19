@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 19 December 2026 | [Pentagon cone SDP, release 7](papers/pentagon-sdp/2026-12-19-v7/README.md) | Two full fine rows except source/target sizes (2,3), an all-short (2,2) theorem, and simultaneous mixed-rectangle transport. |
 | 19 December 2026 | [Pentagon cone SDP, release 6](papers/pentagon-sdp/2026-12-19-v6/README.md) | Dense transported supports and an arbitrary full row in the third rectangle, with both singleton rectangles fully paid. |
 | 19 December 2026 | [Pentagon cone SDP, release 5](papers/pentagon-sdp/2026-12-19-v5/README.md) | Three nonsingleton classes: two complete short rectangles and any matching in a third; a balanced pivot obstruction. |
 | 19 December 2026 | [Pentagon cone SDP, release 4](papers/pentagon-sdp/2026-12-19-v4/README.md) | Three short marks across rectangles, at every order with at most two nonsingleton classes. |

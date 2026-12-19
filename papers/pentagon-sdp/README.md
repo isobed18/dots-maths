@@ -1,5 +1,6 @@
 # Pentagon cone SDP preprints
 
+- [19 December 2026, release 7](2026-12-19-v7/README.md): two full rows with a single flank-size exception, and zero subrectangles with simultaneous transports.
 - [19 December 2026, release 6](2026-12-19-v6/README.md): prescribed-margin transport and the unrestricted-size single full row, plus a sharp contrast-only cutoff.
 - [19 December 2026, release 5](2026-12-19-v5/README.md): two complete short rectangles and a matching with three nonsingleton classes, and a balanced obstruction to the long-pivot ansatz.
 - [19 December 2026, release 4](2026-12-19-v4/README.md): three short marks spread across rectangles, all orders with at most two nonsingleton classes.
