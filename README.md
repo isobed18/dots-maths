@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 19 December 2026 | [Full Type 1 radial box](papers/pentagon-sdp/2026-12-19-v17/README.md) | Ordinary Gram comparison at original capacity through the physical boundary. |
 | 19 December 2026 | [Full Type 6 radial box](papers/pentagon-sdp/2026-12-19-v16/README.md) | Ordinary Gram comparison at original capacity for all independent physical Type 6 weights. |
 | 19 December 2026 | [Twelve-site radial links, release 15](papers/pentagon-sdp/2026-12-19-v15/README.md) | Full physical Type 5 ordinary comparison, with exact certificates. |
 | 19 December 2026 | [Twelve-site radial links, release 14](papers/pentagon-sdp/2026-12-19-v14/README.md) | Ordinary comparison on all Type-5 bipartite supports and seven independent-weight non-CND neighborhoods. |
