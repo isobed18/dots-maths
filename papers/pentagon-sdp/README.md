@@ -1,5 +1,8 @@
 # Pentagon cone SDP preprints
 
-- [19 December 2026, v1](2026-12-19-v1/README.md): arbitrary two paid short pairs and the restricted three-paid same-source star.
+- [19 December 2026, release 4](2026-12-19-v4/README.md): three short marks spread across rectangles, all orders with at most two nonsingleton classes.
+- [19 December 2026, release 3](2026-12-19-v3/README.md): sharp order fourteen for up to three marks in one original short rectangle.
+- [19 December 2026, release 2](2026-12-19-v2/README.md): all-order transversal comparison and a rank-two donor criterion.
+- [19 December 2026, release 1](2026-12-19-v1/README.md): arbitrary two marks and the restricted three-mark same-source star.
 
 The release directories are dated snapshots; later corrections or extensions get a new dated entry.
