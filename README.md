@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 19 December 2026 | [Pentagon cone SDP, release 9](papers/pentagon-sdp/2026-12-19-v9/README.md) | Arbitrarily many complete rows at explicit caps, physical-cap three-row cases, and weighted all-short thin flanks. |
 | 19 December 2026 | [Pentagon cone SDP, release 8](papers/pentagon-sdp/2026-12-19-v8/README.md) | All-short comparison for the remaining ordered (m,2,1,1,3) occupancy; completes the two-full-row range. |
 | 19 December 2026 | [Pentagon cone SDP, release 7](papers/pentagon-sdp/2026-12-19-v7/README.md) | Two full fine rows except source/target sizes (2,3), an all-short (2,2) theorem, and simultaneous mixed-rectangle transport. |
 | 19 December 2026 | [Pentagon cone SDP, release 6](papers/pentagon-sdp/2026-12-19-v6/README.md) | Dense transported supports and an arbitrary full row in the third rectangle, with both singleton rectangles fully paid. |
