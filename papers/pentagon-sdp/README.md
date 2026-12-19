@@ -1,5 +1,6 @@
 # Pentagon cone SDP preprints
 
+- [19 December 2026, release 12](2026-12-19-v12/README.md): unique 60-pair ordinary obstruction core for a fixed 13-site input, with exact deletion repairs.
 - [19 December 2026, release 11](2026-12-19-v11/README.md): complete physical-cap three-row exact-long phase diagram and a separate 13-site ordinary obstruction.
 - [19 December 2026, release 10](2026-12-19-v10/README.md): six exact-long three-row obstructions and a distinct (4)-by-(4) all-pair certificate.
 - [19 December 2026, release 9](2026-12-19-v9/README.md): many complete rows at explicit caps, physical-cap three-row cases, and weighted all-short thin flanks.
