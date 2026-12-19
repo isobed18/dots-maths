@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 19 December 2026 | [Pentagon cone SDP, release 11](papers/pentagon-sdp/2026-12-19-v11/README.md) | Complete physical-cap three-row exact-long phase diagram and a separate 13-site ordinary obstruction. |
 | 19 December 2026 | [Pentagon cone SDP, release 10](papers/pentagon-sdp/2026-12-19-v10/README.md) | Six exact obstructions to simultaneous three-row comparison, and a separate all-pair certificate. |
 | 19 December 2026 | [Pentagon cone SDP, release 9](papers/pentagon-sdp/2026-12-19-v9/README.md) | Arbitrarily many complete rows at explicit caps, physical-cap three-row cases, and weighted all-short thin flanks. |
 | 19 December 2026 | [Pentagon cone SDP, release 8](papers/pentagon-sdp/2026-12-19-v8/README.md) | All-short comparison for the remaining ordered (m,2,1,1,3) occupancy; completes the two-full-row range. |
