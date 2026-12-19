@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 19 December 2026 | [Pentagon cone SDP, release 5](papers/pentagon-sdp/2026-12-19-v5/README.md) | Three nonsingleton classes: two complete short rectangles and any matching in a third; a balanced pivot obstruction. |
 | 19 December 2026 | [Pentagon cone SDP, release 4](papers/pentagon-sdp/2026-12-19-v4/README.md) | Three short marks across rectangles, at every order with at most two nonsingleton classes. |
 | 19 December 2026 | [Pentagon cone SDP, release 3](papers/pentagon-sdp/2026-12-19-v3/README.md) | Sharp order 14 for any at most three marked short pairs in one original rectangle, with all structural long pairs. |
 | 19 December 2026 | [Pentagon cone SDP, release 2](papers/pentagon-sdp/2026-12-19-v2/README.md) | All-order transversal comparison with at most two nonsingleton classes, and a separate donor criterion. |
