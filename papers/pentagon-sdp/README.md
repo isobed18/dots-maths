@@ -1,5 +1,6 @@
 # Pentagon cone SDP preprints
 
+- [19 December 2026, release 10](2026-12-19-v10/README.md): six exact-long three-row obstructions and a distinct (4)-by-(4) all-pair certificate.
 - [19 December 2026, release 9](2026-12-19-v9/README.md): many complete rows at explicit caps, physical-cap three-row cases, and weighted all-short thin flanks.
 - [19 December 2026, release 8](2026-12-19-v8/README.md): all-short comparison for the last ordered 2-by-3 flank.
 - [19 December 2026, release 7](2026-12-19-v7/README.md): two full rows with a single flank-size exception, and zero subrectangles with simultaneous transports.
