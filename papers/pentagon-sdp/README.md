@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [20 December 2026, release 34](2026-12-20-v34/README.md): full A–D terminal orbit, including a three-law repair and the two-law diagonal switch; full E13 remains open.
 - [20 December 2026, release 33](2026-12-20-v33/README.md): full A–C terminal orbit by retained-witness selection and exact two-law repair; full E13 remains open.
 - [20 December 2026, release 32](2026-12-20-v32/README.md): one complete double-site terminal-support orbit via a Schur bound and a three-law Gram repair; full E13 remains open.
 - [20 December 2026, release 31](2026-12-20-v31/README.md): a normalized-zero support restriction for E13 minimum trims, with exact contact certificates; not full E13.

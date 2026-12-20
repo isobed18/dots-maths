@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=18.5mm,bottom=18.5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An opposite-site terminal support in the E13 pentagon cone},pdfauthor={İshak Bedir Yorgancı}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\SPN}{\mathsf{SPN}}
+\newcommand{\ones}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{An opposite-site terminal support in the E13 pentagon cone}
+\author{İshak Bedir Yorgancı}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+For the eleven-site radial pentagon link E13 with independent physical link angles, we exclude a non-\(\SPN\) minimum trim whose terminal optimizing law omits site \(0\) of a three-site class and site \(3\) of the singleton class. Two repairs close the final witness types: a three-law repair on a double-deleted tangent, and a two-law diagonal-switch repair on two different aggregate tangents. All finite exclusions are replayable by integer arithmetic. This is an original-capacity ordinary comparison for the specified terminal pattern, not a theorem for the full E13 box.
+\end{abstract}
+
+\section{Model, order, and first retained witness}
+The cyclic classes are \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), and \(F=\{4,7\}\); neighboring classes are completely joined. Write \(J=\ones\ones^{\mathsf T}\), \(M=2I+U\), with \(0\le U_{ij}\le2-\sqrt2\) on links and zero elsewhere. The unit radial distance table is \(2J-M\), not its entrywise square. Set \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) for the mass-one simplex. A minimum trim decreases link coefficients, minimizes their total, and keeps the copositive shift at the original \(\lambda\). In the proof \(M,U\) are the trimmed matrices and \(K=M-\lambda J\). The original capacity is \(c=2-\lambda\). If \(K=P+N\) with \(P\succeq0\) and \(N\) entrywise nonnegative, set \(G=P+\operatorname{diag}N\), where \(\operatorname{diag}N\) denotes the diagonal matrix of \(N\)'s diagonal. Then \(G/c\) is a unit-diagonal PSD matrix, and \(cJ-G\) dominates the original radial table entrywise. An original minimizing probability law remains a kernel of \(G\): it minimizes the trimmed form too, and its nonnegative quadratic contribution from \(N\) is zero. Thus the comparison has the same capacity. No path constraints are asserted.
+
+Write \(x\) for an inverse-one normalized zero, with \(\sum x_i=1/\lambda\), \(g_x=Kx=Mx-\ones\), and \(x_i(g_x)_i=0\). Every mass is at most \(1/2\). A row is exact if its residual vanishes. Each retained link has an exact witness at both endpoints, with at least one endpoint filled \cite[Corollary 25]{DH}. On total-zero tangents the \(B\)-zero wall is strictly positive, so distinct laws are ordered by increasing \(B\)-mass. For forward secants of distinct laws, the E13 cut certificate \cite{threshold,singleton} gives strict decrease of \(A\)-mass and \(A+C\)-mass, at least two strictly increasing \(B\) coordinates on a forward secant, and pointwise nondecreasing \(B\) coordinates between \(D\)-zero laws. More generally, a total-zero vector of nonpositive raw quadratic energy and positive \(B\)-sum must have at least two positive \(B\) coordinates. The numbered replay, Part 1, checks the order and witness restrictions at the outward rational cap \(a=293/500\).
+
+\begin{theorem}
+If the terminal normalized zero of an E13 minimum trim omits exactly \(\{0,3\}\), then the trim is \(\SPN\).
+\end{theorem}
+
+Assume a non-\(\SPN\) trim with terminal law \(q\) of this shape. A true null law would allow centering onto the total-zero tangent, where the strict \(B\)-zero wall gives at most one negative eigenvalue; the copositive inertia criterion then gives \(\SPN\) \cite[Lemma 5.4]{Zhou}. A law omitting at most one site has a PSD principal of codimension at most one. For any exactly twice-omitting law both missing residuals are positive: if one were exact, deleting the other would leave a true null vector with just one missing coordinate. Orient a negative vector nonnegative there and translate along the null vector, contradicting copositivity. The PSD principal-deletion criterion gives \(\SPN\) \cite[Lemmas 3.1--3.2]{SM}. Part 1 ensures that among the retained \(0\)--\(B\) links some exact witness \(x\) has positive \(D\)-mass. The projected, canonical D-active pair cover in Part 2 has 189 rows. Every enclosed earlier law fills 0 and D, and its residual support is contained in \(B\cup F\); the replay checks these support facts directly. This cover is an outer cover, not a feasibility assertion.
+
+If \(x\) has only positive \(F\)-residuals, put \(\tau=q^{\mathsf T}g_x=x^{\mathsf T}g_q>0\) and \(N=(g_qg_x^{\mathsf T}+g_xg_q^{\mathsf T})/\tau\). This restores both kernels. Each edited \(F\) column has degree four; for \(i=0,D\), \(N_{ij}\le(g_x)_j/x_i\le U_{ij}-(1-3a/2)/x_i\). Thus the repair is genuine, the raw form remains strictly positive on the total-zero, \(B\)-zero wall, and centering by \(q\) and \(x-q\) proves \(K-N\succeq0\).
+
+For the cases with positive \(B\)-residuals, hold the genuine repaired \(F\) entries fixed. With \(r_j=q_j(g_x)_j/\tau\), the B-column part of this same repair is a convex mixture: weight \(r_j\) uses a single full edit in column \(j\), with entries \(g_q(0)/q_j,g_q(D)/q_j\), and weight \(1-\sum_Br_j\) uses no B edit. Part 2 verifies this comparison for the 27 pure singleton-\(B\) rows (one by a zero-coordinate argument), the 45 singleton-\(B\)-plus-\(F\) rows, and 66 of the 72 multi-\(B\) rows, by exact contact bounds and strict signed tangent forms. The remaining raw indices are \(9,10,11,13,49,50\), with all \(F\) coordinates filled. These six indices refer only to the frozen Part 2 ordering.
+
+\section{Second witness and matched chamber}
+The terminal \(0\) row forces at least two retained \(0\)--\(B\) links: the \(F\) neighbors contribute at most \(a\) and one \(B\) neighbor at most \(a/2<1-a\). Among the six remaining earlier types, \(g_x\) is positive at \(B1,B5\); it is also positive at \(B6\) only in origin 49. (We write \(B1,B5,B6\) for sites \(1,5,6\).) In origin 49, \(x\) cannot be the selected exact \(0\)--\(B\) witness, so that origin could already be dropped. The arithmetic retains it for a uniform six-origin cover.
+
+Choose a retained \(0\)--\(B\) link with positive earlier residual at its \(B\) endpoint, and relabel it \(0\)--\(B1\). Its exact witness \(y\) differs from \(x,q\). Part 3 gives 406 interval survivors for these mandatory witnesses: 330 double-\(F\) and 37 single-\(B\)-plus-\(F\) witnesses are excluded by the exact support and repair tests; 39 D-zero witnesses remain. Of these, 24 omit exactly \(\{D,B5\}\) (matched) and 15 exactly \(\{D,B6\}\) (unmatched); both residuals at a two-omission witness are positive. These sets are disjoint.
+
+In a matched chart, \(U_{0,5}=0\). Otherwise the retained \(0\)--\(B5\) link would require another exact witness. The same cover, exchanging \(B1,B5\) (which preserves the relevant earlier raw charts), would force a D-zero witness omitting \(B1\) or \(B6\), not \(B5\). Its \(B\) omission would be incomparable with \(y\)'s, contradicting pointwise \(B\)-order among D-zero laws. This argument is only used in the matched chamber.
+
+Part 4 excludes eight matched charts over origins 9 and 13 by integer contact certificates and four further charts of middle-secant sign 470. For the other twelve charts let \(b=5\). The decisive sign is
+\[
+ (g_x)_b\,y_0>(g_y)_b\,x_0. \tag{1}
+\]
+Here is the certificate normalization that avoids degeneracy when two laws approach. Let \(L=\sum_A(x-y)>0\), \(v=L/2\), \(u_i=|y_i-x_i|/(4L)\), and \(\eta=(g_y)_b/(y_0+(g_y)_b)\). Then \(\sum_Au_i=1/4\), each raw difference is \(8v\) times its signed \(u_i\), and reciprocity gives \(\eta=(g_q)_0/(q_b+(g_q)_0)\). If \(R=(y-x)_B\), \(H=(x-y)_A\), \(\rho=x_D\), the exact shared C and F contacts give
+\[
+ (y-x)_C=(U_{CD}\rho-U_{CB}R)/2,\qquad
+ (y-x)_F=(U_{FD}\rho+U_{FA}H)/2.
+\]
+The positive D residual of \(y\) yields \(\rho/L\le a^2/(2-2a^2)\). For \(r_b=(g_y(b)-g_x(b))/(4L)\), the closed negation of (1) gives \((1-\eta)r_b+\eta u_0\ge0\). These normalized contact and reciprocity constraints, with product envelopes on adjacent closed \(\eta\)-cells, give 37 exact Farkas leaves, all infeasible. The replay also includes the interval signs, variational mass bounds, and the signed cut-deficit rows. No optimizer is needed for verification.
+
+Once (1) holds, form the nonnegative repair
+\[
+ N_{0b}=(g_y)_b/y_0,\qquad
+ N_{Dj}=(g_x)_j/x_D\quad(j\in B,\ j\ne b),\qquad
+ N_{Db}=\big((g_x)_b-x_0N_{0b}\big)/x_D .
+\]
+Entries are symmetric and the others vanish. The three pair reciprocities give \((K-N)q=(K-N)x=(K-N)y=0\). If \(x\) omits \(B1,B5\) only, center \(B5\) with \(q\), \(B1\) with \(y\), and total with \(x\). On the resulting section the repair vanishes, and its raw double-deleted tangent is strictly positive by the exact 1,024-form test. If \(x\) omits all B, instead center \(B5\) with \(q\), the D-repair row applied to \(z_B\) with \(y\) (its \(y\)-value is \(g_y(D)>0\)), and total with \(x\). On this section the other two B coordinates have opposite signs or at most one is nonzero. With a nonzero B sum, orient it positively and use the two-positive-B property to exclude any nonpositive tangent. Zero B sum uses the strict wall. Hence the entire repaired form is PSD in either case.
+
+\section{Unmatched chamber and the diagonal switch}
+Part 5 excludes nine of the 15 unmatched charts in two exact paired-bound steps (seven and two). For the last six, put \(b=6\), \(G=A\cup C\),
+\[
+ \gamma=\frac{(g_y)_b}{y_0}=\frac{(g_q)_0}{q_b},\quad
+ Q_G=\sum_Gq_i,\quad Y_G=\sum_G y_i,\quad
+ t=\min\{(g_q)_D/Q_G,(g_y)_D/Y_G\}>0 .
+\]
+Set \(N_{0b}=\gamma\) and \(N_{Di}=t\) for \(i\in G\). There is at most one nonzero remainder. If it is on the \(y\) equation, add \(e=((g_y)_D-tY_G)/y_0\) to \(N_{D0}\) and set \(N_{DD}=2t\). If instead it is on the \(q\) equation, set \(N_{Db}=d=((g_q)_D-tQ_G)/q_b\), leaving \(N_{DD}=0\). A tie allows either choice. Since \(q_D=y_D=0\), the diagonal does not affect either kernel; both are restored exactly. All entries of \(N\) are nonnegative.
+
+In the first phase the uniform part contributes \(2tz_D(\sum_Gz_i+z_D)\), and disappears on the zero-\((A+C+D)\) section. In the second it contributes \(2tz_D\sum_Gz_i\), and disappears on the zero-\((A+C)\) section. Center total with \(q\), then the appropriate aggregate with \(y-q\), whose value on either aggregate is \(Y_G-Q_G>0\). Let \(h=\gamma-U_{0b}\). The remaining signed entries on the section are \(-h,-e\) or \(-h,-d\). Part 6 verifies the closed polygons
+\[
+\begin{array}{c|ccc}
+ & h & h+\text{remainder} & h+2\text{remainder}\\\hline
+ e\text{ phase} & .080&.315&.825\\
+ d\text{ phase} & .220&.220&.560
+\end{array}
+\]
+with the displayed entries as upper bounds, \(h\ge-U_{0b}^{\max}\), and nonnegative remainder. The proofs even bound the unrelieved rates \(g_y(D)/y_0\) and \(g_q(D)/q_b\), by multiplying through by their positive denominators and canceling the known contact product from \(h\). The 36 integer duals certify the caps; the 55,296 signed Gram forms certify both physical sections at all polygon vertices. Thus \(K-N\succeq0\). But \(x\) is an original zero with \(x_D>0\) and filled \(A\), so the positive uniform charge gives \(x^{\mathsf T}Nx>0\). This contradiction excludes the final witness types.
+
+The last two splits exhaust the witness charts: matched \(24=8+4+12\), unmatched \(15=7+2+6\). This proves the theorem. The numbered replay contains the mathematical data, scope table, and solver-free integer verification. Extract the archive, then run \texttt{sh replay/replay.sh} with Node.js and Python~3. No optimizer or network access is required. No claim is made for other terminal patterns, the full E13 parent, or path-strengthened comparison.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, \emph{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195. \href{https://optimization-online.org/wp-content/uploads/2014/04/4315.pdf}{Author preprint}.
+\bibitem{SM} N. Shaked-Monderer, \emph{SPN graphs: when copositive equals SPN}, Linear Algebra Appl. 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author preprint}, Lemma 3.2. \href{https://arxiv.org/abs/1712.05115}{Corrigendum} (a different theorem).
+\bibitem{Zhou} H. Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, §5.1, Lemma 5.4. \href{https://arxiv.org/html/2611.38525v3\#S5.SS1}{Author preprint}. Only the copositive matrix inertia criterion is used.
+\bibitem{threshold} İ. B. Yorgancı, \emph{The sharp interclass tangent threshold for the eleven-site E13 radial link}, 20 December 2026. \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{Preprint and replay}.
+\bibitem{singleton} İ. B. Yorgancı, \emph{A support restriction for eleven-site pentagon cone comparisons}, 20 December 2026. \href{https://github.com/isobed18/dots-maths/tree/463db2ff5f5a1731d02129ddc1fa531fd3c0a983/papers/pentagon-sdp/2026-12-20-v31}{Preprint and replay}.
+\end{thebibliography}
+\end{document}

@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 20 December 2026 | [E13 A–D terminal support](papers/pentagon-sdp/2026-12-20-v34/README.md) | Original-capacity ordinary Gram comparison when the terminal zero omits one A site and singleton D; one orbit, not full E13. |
 | 20 December 2026 | [E13 A–C terminal support](papers/pentagon-sdp/2026-12-20-v33/README.md) | Original-capacity ordinary Gram comparison when the terminal zero omits one A and one C site; one orbit, not full E13. |
 | 20 December 2026 | [E13 double-site terminal comparison](papers/pentagon-sdp/2026-12-20-v32/README.md) | Original-capacity ordinary Gram comparison when a minimum trim has the two F sites omitted at its terminal zero; full E13 remains open. |
 | 20 December 2026 | [E13 singleton-support restriction](papers/pentagon-sdp/2026-12-20-v31/README.md) | Every non-SPN minimum trim has a singleton-charging normalized zero; full E13 remains open. |
