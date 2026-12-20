@@ -6,7 +6,8 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
-| 20 December 2026 | [E13 double-C two-law structure](papers/pentagon-sdp/2026-12-20-v35/README.md) | A potential non-SPN double-C trim has exactly two optimizing laws, four exact Schur tests and a restricted interclass budget; no full double-C theorem. |
+| 20 December 2026 | [E13 double-C terminal comparison](papers/pentagon-sdp/2026-12-20-v36/README.md) | Full double-C terminal orbit at the original capacity; not full E13. |
+| 20 December 2026 | [E13 double-C two-law structure](papers/pentagon-sdp/2026-12-20-v35/README.md) | A potential non-SPN double-C trim has exactly two optimizing laws, four exact Schur tests and a restricted interclass budget (the terminal case was subsequently closed in release 36). |
 | 20 December 2026 | [E13 A–D terminal support](papers/pentagon-sdp/2026-12-20-v34/README.md) | Original-capacity ordinary Gram comparison when the terminal zero omits one A site and singleton D; one orbit, not full E13. |
 | 20 December 2026 | [E13 A–C terminal support](papers/pentagon-sdp/2026-12-20-v33/README.md) | Original-capacity ordinary Gram comparison when the terminal zero omits one A and one C site; one orbit, not full E13. |
 | 20 December 2026 | [E13 double-site terminal comparison](papers/pentagon-sdp/2026-12-20-v32/README.md) | Original-capacity ordinary Gram comparison when a minimum trim has the two F sites omitted at its terminal zero; full E13 remains open. |

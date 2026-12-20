@@ -1,0 +1,112 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ordinary Gram comparison in the double-C terminal case of E13},pdfauthor={İshak Bedir Yorgancı}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\setlength{\emergencystretch}{2em}
+\title{Ordinary Gram comparison in the double-\texorpdfstring{\(C\)}{C} terminal case of E13}
+\author{İshak Bedir Yorgancı}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We close the double-\(C\) terminal case for the independently weighted eleven-site radial pentagon E13. The argument completes the earlier two-law reduction using an entrywise lower solution for the lifted inverse-one vector. It proves that each of the four remaining scalar Schur inequalities holds at the original capacity, including when a raw Schur cross entry is negative. It does not close the other terminal orbits of E13.
+\end{abstract}
+
+\section{Reduction to a shifted pair}
+E13 has consecutive complete links on the cyclic classes
+\[
+ A=\{0,9,10\},\quad B=\{1,5,6\},\quad C=\{2,8\},\quad D=\{3\},\quad F=\{4,7\}.
+\]
+Let \(M=2I+U\), where \(U\) is zero on the diagonal and nonlinks and has link coefficients in \([0,2-\sqrt{2}]\). Set \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) on the probability simplex and \(K=M-\lambda J\), where \(J=\one\one^{\mathsf T}\). A minimum trim decreases genuine coefficients at fixed \(\lambda\) to minimize their sum, preserving copositivity of \(K\). The distance table is \(2J-M\); the ordinary Gram comparison criterion at capacity \(2-\lambda\) is that \(K\) is a sum of a positive semidefinite matrix and an entrywise nonnegative matrix (\(\SPN\)). A splitting for the trim is sufficient for the original table.
+
+Normalize zeros to mass \(1/\lambda\); they have nonnegative residual \(Mz-\one\), exact on their support, and each entry is at most \(1/2\). As in \cite{v35}, terminal means last in the strict increasing order of total \(B\)-mass of these laws. The marked witness reduction in \cite{v35} uses the minimality of the trim along retained physical edges, via \cite[Corollary~25]{DH}. We use its conclusion at the stated terminal scope.
+
+\begin{theorem}
+If a minimum trim of E13 has a terminal normalized zero omitting exactly \(C\), then its shifted table is \(\SPN\). Thus ordinary Gram comparison holds for this terminal case at the original capacity.
+\end{theorem}
+
+Suppose instead that such a trim is not \(\SPN\). By \cite[Theorem~1 and Section~3]{v35}, it has two normalized zeros \(q,x\), filled precisely on \(S\cup F\) and \(S\cup C\), where \(S=A\cup B\cup D\). Also \(K[S]\succ0\) and
+\[
+ T_- < T := \sum_{i\in A,j\in B}U_{ij} < T_+,
+ \qquad T_-=107/40,\quad T_+=260921/73250 .
+\]
+The preceding result reduces \(\SPN\) to the four inequalities \(H_{cf}\ge-\sqrt{P_{cc}Q_{ff}}\), where \(P,Q,H\) are the two diagonal blocks and the cross block after eliminating \(K[S]\). The diagonals of the shifted pair are nonnegative, since each law is positive on its support and its support principal is PSD. It is sufficient to show that every shifted pair is copositive. We prove this without imposing the sign of its raw cross entry.
+
+Write \(\alpha=293/500\), \(\delta=2-3\alpha\), \(V=U[A,B]\), and \(R=M[S]\). The four incident coefficients at each \(C\) or \(F\) vertex lie in \([\delta,\alpha]\) and have sum at least two: apply its omitted contact with the other law, whose entries are at most \(1/2\). Fix \(c\in C,f\in F\). Write \(b=U[B,c]\), \(a=U[A,f]\), \(d=U_{Dc}\), and \(e=U_{Df}\). Let \(G\) be the raw pair Schur block after eliminating \(R\), with diagonals \(p_0,q_0\) and cross \(h\). Set
+\[
+ w=R^{-1}\one,\quad \mu=1/\lambda-\one^{\mathsf T}w>0,\quad
+ r=1-w_B^{\mathsf T}b-d/2,\quad s=1-w_A^{\mathsf T}a-e/2 .
+\]
+Here \(0<w\le\one/2\) follows by contraction of the half-unit box, and \(\mu>0\) follows from \(K[S]\succ0\). The shifted pair is \(G-(r,s)^{\mathsf T}(r,s)/\mu\), by rank-one elimination.
+
+\section{Bounds and a positive exterior solution}
+The inverse of \(R\) has within-bank blocks \((2I-VV^{\mathsf T}/2)^{-1}\) and \((2I-V^{\mathsf T}V/2)^{-1}\). Since \(\|V\|^2\le\|V\|_F^2\le\alpha T\),
+\[
+ p_0,q_0\;\ge\;2-\alpha^2/2-3\alpha^2/(2-\alpha T_+/2)>3/4.
+\]
+The first two off-diagonal terms of the bipartite inverse series give
+\[
+ h\ge \tfrac14a^{\mathsf T}Vb+\tfrac1{16}a^{\mathsf T}VV^{\mathsf T}Vb-\alpha^2/2.
+\]
+Both bilinear forms have nonnegative coefficients. For a lower bound it suffices to minimize over triples with sum \(2-\alpha\), then over their vertices, the permutations of \((\delta,\alpha,\alpha)\). For such a pair let \(L=a^{\mathsf T}Vb\) and \(D_0=\|a\|^2\|b\|^2=(2\alpha^2+\delta^2)^2\). Set \(\pi_{ij}=a_iV_{ij}b_j/L\), with marginals \(m_i,n_j\). Then
+\[
+ a^{\mathsf T}VV^{\mathsf T}Vb=L^3\mathbb E_{\pi}\!\left[\frac{m_i}{a_i^2}\frac{n_j}{b_j^2}\right]\ge L^3/D_0.
+\]
+Indeed, Cauchy bounds the expectation of the inverse square root of the bracketed variable by \(\|a\|\|b\|\); Jensen for the inverse square root gives the displayed bound. This is the three-step instance of the nonnegative walk estimate of the type used in \cite{BR,v35}. Zero marginals are omitted. The least weighted entries can absorb at most \(\alpha\) each. Filling first the coefficient \(\delta^2\) and then those equal to \(\alpha\delta\) at total \(T_-\) gives
+\[
+ L\ge L_-=\alpha\delta^2+(T_--\alpha)\alpha\delta,
+ \qquad h\ge L_-/4+L_-^3/(16D_0)-\alpha^2/2>-17/200.
+\]
+For the one-vector pressures, set \(u=\one/2-w_A\), \(v=\one/2-w_B\), and \(E=\one^{\mathsf T}u+\one^{\mathsf T}v\). Summing the two core equations gives \(2E=T-(V\one)^{\mathsf T}u-(V^{\mathsf T}\one)^{\mathsf T}v\ge T-3\alpha E\). Thus
+\[
+ r+s\ge 2-\alpha(4-T_-/(2+3\alpha))>0 .
+\]
+
+If the shifted pair fails copositivity, there is a positive vector at which its form is negative. Then \(G\succ0\): for \(h<0\) the preceding bounds give this directly; for \(h\ge0\) failure requires \(h<rs/\mu\le\sqrt{p_0q_0}\) by the two shifted diagonals. On the nonnegative unit arc, the quotient
+\[
+ \frac{((r,s)y)^2}{y^{\mathsf T}Gy}
+\]
+has maximum greater than \(\mu\), whereas each axis gives at most \(\mu\). An interior maximizer is parallel to \(z=G^{-1}(r,s)^{\mathsf T}\) by stationarity and homogeneity. In fact \(z>0\): at least one component is positive. For \(h<0\) use the larger positive pressure and \(\min(p_0,q_0)>|h|\); for \(h\ge0\) use the positive pressure if they have opposite signs, or \((r,s)G^{-1}(r,s)^{\mathsf T}>0\) if both are nonnegative. Hence the maximizer selects the positive rather than the negative ray.
+
+The same-bank off-diagonals of the raw Schur block on \(C\) and on \(F\) are nonpositive, by the within-bank inverse sign. Eliminating the core in the exact support equations for \(x\) and \(q\) yields \(r\le p_0x_c\) and \(s\le q_0q_f\). With \(k=17/150\) we get
+\[
+ z_c\le x_c+kz_f,\qquad z_f\le q_f+kz_c,\qquad 0<z_c,z_f\le Z:=\frac{1}{2(1-k)}=\frac{75}{133}.
+\]
+
+\section{Lifting through the two banks}
+The full inverse-one vector of the raw principal on \(S\cup\{c,f\}\) has exterior entries \(z_c,z_f\). Call its core \(y_S\). Eliminating \(B\) gives
+\[
+ (2I-VV^{\mathsf T}/2)y_A=\one-V\one/2-a z_f+Vb z_c/2 .
+\]
+Subtract the corresponding equation for \(q_A\), which includes both \(F\) sites and no \(C\) site. The missing \(F\) contribution to the difference is nonnegative. For \(t_i=(V\one)_i\), the right side difference is at least \(z_c(\delta t_i/2-\alpha k)\) coordinatewise. Even if it is negative on low-degree rows, the following bound controls the effect on all other rows.
+
+Set \(b_*=3/5\), \(\gamma=\delta/4\), and \(\varepsilon_i=\gamma(b_*-t_i)_+\). Since \((VV^{\mathsf T})_{ij}\le t_i t_j\) and \(t_j(b_*-t_j)_+\le b_*^2/4\),
+\[
+ \big[(2I-VV^{\mathsf T}/2)\varepsilon\big]_i
+ \ge 2\gamma(b_*-t_i)_+-3\gamma b_*^2t_i/8
+ \ge \alpha k-\delta t_i/2 .
+\]
+The second inequality is piecewise linear, with the minimum difference at \(t_i=b_*\), where it is positive. The inverse has nonnegative entries. Therefore \(y_A\ge q_A-z_c\varepsilon\). On \(t_i<b_*\), use \(q_B\le\one/2\), \(\sum_Fq_f\le1\) in its active \(A\) equation to bound
+\[
+ q_{A,i}-z_c\varepsilon_i\ge (1-b_*/2-\alpha)/2-Z\gamma b_*>0.
+\]
+At all other rows \(\varepsilon_i=0\) and \(q_{A,i}>0\). Exchange \(A,B\) and \(C,F\) and use \(x_B\) to prove \(y_B>0\). Finally \(2y_D=1-dz_c-ez_f\ge1-2\alpha Z>0\). All strict arithmetic margins are rational.
+
+The raw principal is positive definite by \(R\succ0\) and \(G\succ0\). Its inverse-one vector is positive, so its unconstrained affine minimizing probability vector is feasible on the full simplex, with the two unused exterior sites set to zero. Its value is at least \(\lambda\), by the original minimum. Thus this entire shifted principal is PSD, contradicting the failed pair test. This proves all four inequalities and the theorem. The usual Schur-complement and inverse-positivity facts enter only as linear algebra; the contact-based lift is specific to the weighted geometry here.
+
+\paragraph{Scope and verification.}
+The result resolves the E13 double-\(C\) terminal support, not the full E13 box, a path-strengthened comparison, or an arbitrary eleven-site CAT(0) table. The proof uses the full marked reduction and endpoint exclusions in \cite{v35}. The accompanying exact arithmetic check is independent of any solver.
+
+\begin{thebibliography}{9}\small
+\bibitem{BR} G. R. Blakley and P. Roy, \emph{A H\"older type inequality for symmetric matrices with nonnegative entries}, 1965. \href{https://doi.org/10.2307/2035908}{Original paper}.
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, \emph{Considering copositivity locally}, 2016. \href{https://optimization-online.org/wp-content/uploads/2014/04/4315.pdf}{Author preprint}.
+\bibitem{v35} İ. B. Yorgancı, \emph{Two optimizing laws in the double-\(C\) terminal problem for E13}, 20 December 2026. \href{https://github.com/isobed18/dots-maths/tree/f217e5ec3436984598c4decc7c0113a5347b2a80/papers/pentagon-sdp/2026-12-20-v35}{Preprint and exact marked replay}.
+\end{thebibliography}
+\end{document}

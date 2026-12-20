@@ -1,5 +1,6 @@
 # Pentagon cone SDP preprints
-- [20 December 2026, release 35](2026-12-20-v35/README.md): two-law rigidity and four shifted Schur tests for a putative double-C obstruction at original capacity, with endpoint budget bands; double-C remains open.
+- [20 December 2026, release 36](2026-12-20-v36/README.md): full double-C terminal ordinary Gram comparison at original capacity by an inverse-one lift; full E13 remains open.
+- [20 December 2026, release 35](2026-12-20-v35/README.md): two-law rigidity and four shifted Schur tests for a putative double-C obstruction at original capacity, with endpoint budget bands; the terminal case was subsequently closed in release 36.
 - [20 December 2026, release 34](2026-12-20-v34/README.md): full A–D terminal orbit, including a three-law repair and the two-law diagonal switch; full E13 remains open.
 - [20 December 2026, release 33](2026-12-20-v33/README.md): full A–C terminal orbit by retained-witness selection and exact two-law repair; full E13 remains open.
 - [20 December 2026, release 32](2026-12-20-v32/README.md): one complete double-site terminal-support orbit via a Schur bound and a three-law Gram repair; full E13 remains open.
