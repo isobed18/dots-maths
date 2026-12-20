@@ -1,5 +1,6 @@
 # Pentagon cone SDP preprints
 
+- [20 December 2026, release 18](2026-12-20-v18/README.md): full Type 3 ordinary comparison, completing the eight nonbipartite four-regular types in the twelve-site census.
 - [19 December 2026, release 17](2026-12-19-v17/README.md): full Type 1 ordinary comparison, including the physical endpoint.
 - [19 December 2026, release 16](2026-12-19-v16/README.md): full Type 6 ordinary comparison on the independent physical box.
 - [19 December 2026, release 15](2026-12-19-v15/README.md): full Type 5 ordinary comparison and [Release 14 proof erratum](2026-12-19-v15/ERRATUM-v14.md).
