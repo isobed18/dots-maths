@@ -1,0 +1,112 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=16.5mm,bottom=16.5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two optimizing laws in the double-C terminal problem for E13},pdfauthor={İshak Bedir Yorgancı}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\SPN}{\mathsf{SPN}}
+\newcommand{\ones}{\mathbf1}
+\setlength{\emergencystretch}{2em}
+\title{Two optimizing laws in the double-\texorpdfstring{\(C\)}{C} terminal problem for E13}
+\author{İshak Bedir Yorgancı}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+In the independently weighted eleven-site radial pentagon E13, consider minimum trims with a terminal optimizing law that omits the two sites of class \(C\). We show that a trim whose shifted matrix is not semidefinite plus nonnegative has exactly two normalized optimizing laws. Its only other law omits the two sites of \(F\). In that two-law configuration we give four necessary and sufficient scalar Schur inequalities for comparison and restrict the possible interclass weight range. We do not prove that a failing input exists or that double-\(C\) comparison holds throughout.
+\end{abstract}
+
+\section{An exact two-law reduction}
+Use consecutive complete links on the cyclic classes
+\[
+A=\{0,9,10\},\quad B=\{1,5,6\},\quad C=\{2,8\},\quad D=\{3\},\quad F=\{4,7\}.
+\]
+Let \(M=2I+U\), with genuine link coefficients in \([0,2-\sqrt2]\), zero diagonal for \(U\), and zero on nonlinks. The distance table is \(2J-M\), where \(J=\ones\ones^{\mathsf T}\). For \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) on the probability simplex, a minimum trim minimizes the sum of genuine coefficients under entrywise decrease while preserving copositivity of the shifted matrix \(K=M-\lambda J\). Below \(M,U\) refer to the trim. For the trimmed table, ordinary Gram comparison at capacity \(2-\lambda\) is equivalent to \(K\) being a sum of a positive semidefinite matrix and an entrywise nonnegative one (\(\SPN\)); discarded coefficients may be added back to the nonnegative part. Conversely a comparison for the trimmed table gives a splitting directly. We make conclusions about this minimum trim and hence obtain sufficient conditions for comparison of the original input.
+
+A normalized zero \(z\) has mass \(1/\lambda\), residual \(g_z=Kz=Mz-\ones\ge0\), and \(z_i(g_z)_i=0\). It has entries at most \(1/2\). Retained links have a zero exact at both ends and filling at least one by Dickinson--Hildebrand \cite[Corollary 25]{DH}. Total-zero secants of equal-mass zeros have energy \(-2 x^{\mathsf T}Ky\le0\). The strict \(B\)-zero wall orders them by increasing \(B\) mass. Every forward secant has at least two strictly increasing \(B\) coordinates; in the sign-wall computation all ties may be assigned the opposite sign. Total \(A\) decreases. The earlier E13 comparison excludes mixed \(A/B\) and mixed \(C/F\) omissions and gives the sharp interclass tangent cutoff \cite{v30}. In particular distinct laws require \(\sum_{A\times B}U_{ab}>2.108178\). A true null law would center to the zero-total tangent, whose strict \(B\)-zero wall bounds the negative index by one; this gives \(\SPN\) \cite[Lemma 5.4]{Zhou}. At most one omission, or two omissions with one exact, gives a PSD deletion and then \(\SPN\) \cite[Lemmas 3.1--3.2]{SM} (in the latter case orient a negative vector nonnegative at the sole remaining omitted coordinate and translate along the null law).
+\begin{theorem}\label{rigid}
+Suppose the terminal normalized zero \(q\) of an E13 minimum trim omits exactly \(C\). If \(K\) is not \(\SPN\), it has exactly two normalized zeros: \(q\), and a law \(x\) omitting exactly \(F\). Their two omitted residuals are positive. In this surviving geometry, the \(\SPN\) question is equivalent to the four inequalities in \eqref{pair}. A putative non-\(\SPN\) trim has \(2.675<T<260921/73250\), where \(T=\sum_{A\times B}U_{ab}\).
+\end{theorem}
+
+\section{Marked witness cover and uniqueness}
+Fix a site of \(C\). All its four links are retained, because at an omitted degree-four site three contact terms give at most \(3(293/500)/2<1\). Each retained \(C\)--\(B\) link has an earlier exact witness. Select such a witness with at most one omitted \(B\) site if one exists. Otherwise every one of the three witnesses is the unique earliest law: if a law omits at least two \(B\) sites it cannot be later, by the two strict \(B\) gains. This same witness is exact on all \(B\).
+
+Choose the marked \(C\)--\(B\) link before quotienting by the remaining symmetry. The replay fixes the mark at \((2,1)\) and produces 439 outward charts. Of 246 eligible charts, 87 satisfy the witness-selection predicate, with 14 vacuous from a zero upper bound on a declared positive mass. The 73 live charts are 26 genuine \(B\cup D\) residue, two \(A0+D\), 36 pure \(F\), and nine mixed \(B/F\). Exact contradictions or repairs close 71, leaving two reflected outer charts for the single support shape in which \(x\) omits both \(F\), fills every other site and has both omitted residuals positive. The reflection interchanges the two laws and the \(A/B\), \(C/F\) classes; this equality of directed enclosures does not make a reflected earlier law globally terminal. Filtering after unmarked canonicalization is not used.
+
+Here are the correction and cap ingredients. Put \(\tau=q^{\mathsf T}g_x=x^{\mathsf T}g_q>0\) and
+\[
+N=(g_qg_x^{\mathsf T}+g_xg_q^{\mathsf T})/\tau.
+\]
+Then \(K-N\) annihilates both laws. For \(g_x\) supported on \(B\cup D\), each affected genuine \(C\)-incident entry remains at least \(.242\): while keeping the other three terms at most \((.586)/2\), exactness at \(q\) forces this. This gives a positive \(B\)-zero tangent. For mixed corrections keep the actual genuine block fixed. Its repaired contact contribution at \(C\) is at least one because any new \(C\)--\(F\) entry is nonpositive, so the same \(.242\) floor remains. The synthetic block is a convex mixture of single selected \(C\) columns or single selected \(F\) rows, with sum caps respectively \(\sum_F g_x(f)/x_c\) or \(\sum_C g_q(c)/q_f\); the fixed mixing weights are proportional to \(x_cg_q(c)\) or \(q_fg_x(f)\), respectively. If only part of \(g_x\) is on \(F\), the reverse mixture includes a zero synthetic correction with the remaining weight. Each atom further decomposes into one-cell changes. All use a common tangent with total mass zero and an additional contrast increasing strictly from \(x\) to \(q\), so the two true kernels center onto it. Product envelopes and exact integer row combinations establish the needed caps; signed matrix checks and clipped interclass budgets establish positivity on the sections. No numerical feasibility is inferred from an outward chart.
+
+For uniqueness, fix the surviving \(x\). If any law \(y\) omits at least two \(B\) sites and has nonzero \(F\) mass, the order-free double-\(F\) companion bound excludes it: a law omitting both \(F\) cannot coexist with such a law (proof and rational replay in the archive). If instead \(y_F=0\), reciprocity gives \(g_y^{\mathsf T}x=g_x^{\mathsf T}y=0\). Thus \(y\) is exact off \(F\), fills \(C\) by degree-four contacts, and is itself an eligible chosen witness with zero \(B\) residual. The cover then forbids its \(B\) omissions. So every law omits at most one \(B\) site. A distinct law also omitting both \(C\) has zero cross energy with \(q\), and extending through \(q\) along their difference contradicts terminality. Every other law fills some \(C\) and \(B\) sites, so it witnesses a retained link and satisfies the selection predicate. It must therefore omit exactly \(F\). Two distinct such laws have zero cross energy; extend their zero line within the simplex until one additional coordinate vanishes. The endpoint still omits \(F\), cannot be \(q\), and contradicts the same selection argument. This proves the two-zero assertion.
+
+\section{Four scalar tests in the surviving shape}\label{criteria}
+Let \(S=A\cup B\cup D\), \(X=x_C>0\), \(Y=q_F>0\). The principal \(K[S\cup F]\) is PSD because \(q\) is copositive and positive throughout that support. Its kernel on that principal is exactly the span of \(q\): any independent kernel direction can be recentered to total zero and moved in both signs within the support; one sign would increase \(B\) by the strict wall. Consequently \(K[S]\) is positive definite. Likewise \(K[S\cup C]\) is PSD by the full-support zero \(x\) there.
+
+In any splitting \(K=L+N\) with \(L\succeq0\), \(N\ge0\) entrywise, both \(q\) and \(x\) are kernels of \(L\), and their nonnegative quadratic contributions from \(N\) are zero. The support of \(N\) is therefore restricted to \(C\times F\) and its transpose: every other pair is filled simultaneously by either \(q\) or \(x\). Eliminate the unchanged positive definite principal \(K[S]\), writing its Schur complement on \(C\cup F\) as
+\[
+\begin{pmatrix}P&H_0\\H_0^{\mathsf T}&Q\end{pmatrix}.
+\]
+We have \(P,Q\succeq0\), \(PX=QY=0\). In the two-zero geometry their ranks are one: a zero Schur block would give an independent kernel on the fully positive support of its law and further zeros by a small perturbation. Thus \(P=a uu^{\mathsf T}\), \(Q=b vv^{\mathsf T}\), where \(a,b\ge0\), \(u=(X_2,-X_1)^{\mathsf T}\) and \(v=(Y_2,-Y_1)^{\mathsf T}\) in local two-coordinate numbering. Kernel preservation forces the corrected cross block to be \(H=tuv^{\mathsf T}\). Positivity of the corrected Schur complement is equivalent to \(|t|\le\sqrt{ab}\), including zero values of \(a\) or \(b\).
+
+Entrywise nonnegative decrements impose \(t u_i v_j\le (H_0)_{ij}\) for all four entries. These constraints give a nonempty interval because the residual product transport already restores both kernels. A lower bound and an upper bound in this interval come from opposite signs of \(u_i v_j\). Its intersection with \([-\sqrt{ab},\sqrt{ab}]\) is nonempty exactly when
+\begin{equation}\label{pair}
+ (H_0)_{ij}\ \ge\ -\sqrt{P_{ii} Q_{jj}}
+ \qquad(i\in C,\ j\in F).
+\end{equation}
+This proves necessity and sufficiency for the actual shifted table, not for an enclosing interval. A failing outward corner is not a failing metric.
+
+\section{An upper interclass bound without a transport search}
+Write \(R=M[S]\), \(w=R^{-1}\ones\), \(\mu=1/\lambda-\ones^{\mathsf T}w>0\). The inverse exists and \(0<w_i\le1/2\) by the contraction \(z\mapsto (\ones-U[S]z)/2\) of the half-unit box, since the core degree is at most three. The positivity of \(\mu\) follows from \(K[S]\succ0\) or the rank-one formula. For an exterior pair \(c\in C,f\in F\), let \(p,q_0,h\) be the two diagonal and cross entries of the \emph{raw} Schur complement after eliminating \(R\), and put \(r=1-w^{\mathsf T}M[S,c]\), \(s=1-w^{\mathsf T}M[S,f]\). The corresponding shifted entries are \(p-r^2/\mu,q_0-s^2/\mu,h-rs/\mu\).
+
+We show that \(h\ge0\) suffices for the inequality for this pair. The case \(rs\le0\) is immediate. Both \(r,s<0\) are impossible: they would force each of the core masses on \(A,B\) to be at least \(1/\alpha-1/2\), where \(\alpha=.586\), and the same exact contact deficit bound as in \cite{v30} gives \(\sum U_{AB}<2.1\). So suppose \(r,s>0\) and \(h<rs/\mu\), the only remaining case. The raw two-site Schur block is positive definite, since its shifted diagonal entries are nonnegative and \(0\le h<rs/\mu\le\sqrt{pq_0}\). Its inverse sends \((r,s)\) to nonnegative exterior masses \(z_c,z_f\), because \(rq_0-hs\ge r(q_0-s^2/\mu)\ge0\), and similarly for the other numerator. Each exterior mass is no larger than the corresponding mass of \(x\) or \(q\): the same-class raw offdiagonals are nonpositive, so \(z_c\le r/p\le x_c\) and \(z_f\le s/q_0\le q_f\). In the core, the inverse has nonnegative within-bank blocks and nonpositive cross-bank blocks by bipartite sign conjugation. Therefore the lifted inverse-one vector on \(A\) is no smaller than \(q_A\), and on \(B\) no smaller than \(x_B\). Its \(D\) coordinate is nonnegative since \(z_c+z_f\le1\) and the two incoming coefficients are at most \(\alpha\). This raw principal is SPD, with nonnegative inverse-one vector. Its unconstrained affine minimum is thus a feasible probability trial for the full table; the capacity shift leaves the principal PSD. This yields \eqref{pair}.
+
+To bound \(h\), put \(T=\sum_{A\times B} U_{ab}\) and \(\delta=2-3\alpha\). Let \(b\) be the \(C\)-column on \(B\), \(a\) the \(F\)-column on \(A\), and \(V=U[A,B]\). The bipartite inverse and isolated \(D\) give
+\[
+ h\ \,\ge\,\, \sum_{k\ge0}\frac{a^{\mathsf T}V(V^{\mathsf T}V)^k b}{4^{k+1}}-\frac{\alpha^2}{2}.
+\]
+Every coefficient of the inverse expression in \(a,b\) is nonnegative. Each exterior triple lies in \([\delta,\alpha]^3\) with sum at least \(2-\alpha=2\alpha+\delta\), by its omitted contact. A lower bound is therefore obtained by taking each triple at a vertex of its lower sum plane, a permutation of \((\delta,\alpha,\alpha)\). For such a pair put \(L=a^{\mathsf T}Vb\) and \(D_0=(2\alpha^2+\delta^2)^2=\|a\|^2\|b\|^2\).
+
+The weighted path estimate used here is a Blakley--Roy type bound \cite{BR}. Put probability \(\pi_{ij}=a_i V_{ij} b_j/L\) on a cross edge, with marginals \(p_i,q_j\), and form the stationary alternating walk of length \(2k+1\) using its conditional transitions. The contribution of any positive path to the matrix product divided by its probability is \(L^{2k+1}\) times the product of \(p_i/a_i^2\) and \(q_j/b_j^2\) over the \(k\) internal sites on each side. Jensen's inequality applied to the logarithm of this product, and nonnegativity of relative entropy against normalized \(a_i^2,b_j^2\), bound its expectation below by \(L^{2k+1}/D_0^k\) (omit zero marginals). Thus
+\[
+ h\,\ge\, \frac{L}{4-L^2/D_0}-\frac{\alpha^2}{2}.
+\]
+The denominator is positive since \(\|V\|\le3\alpha<2\). It suffices that \(L\ge(17/10)\alpha^2\): with \(y=L/\alpha^2\), \(D_*=(2+(\delta/\alpha)^2)^2\), the required inequality is \(y^2+2D_* y-4D_*\ge0\), which is strict at \(17/10\).
+
+For vertex triples the coefficients of \(L\) are \(\delta^2\) once, \(\alpha\delta\) four times, and \(\alpha^2\) four times. If \(T\ge5\alpha\), filling the five least coefficients up to \(\alpha\) gives the lower bound \(L\ge\alpha\delta^2+4\alpha^2\delta+(T-5\alpha)\alpha^2\). Hence all four raw cross entries are nonnegative for
+\[
+ T\ge 5\alpha+\frac{17}{10}-4\delta-\frac{\delta^2}{\alpha}
+   =\frac{260921}{73250}<3.563 .
+\]
+This is a sufficient condition, not a sharp threshold.
+
+\section{The lower interclass bound and exterior mass}
+In the two surviving conductance boxes, if \(T\le107/40=2.675\), the raw total-zero tangent with the coordinate \(C2\) set to zero is strictly positive. The replay checks 480 strict uncut forms and 9,360 clipped exact endpoints in the genuine interclass budget. By the \(C\)-twin exchange the same holds with \(C8\) set to zero. Both marked directed boxes have the same coefficient endpoints for this test.
+
+Here is the one-negative-index argument localized to these two coordinate walls. The total-zero restriction is nonsingular of index one: its strict \(B\)-zero hyperplane has codimension one and the two-law secant is strictly negative. In coordinates \((z,t)\) write its form as \(\|z\|^2-t^2\). Neither \(C\) coordinate vanishes on the negative cone. Both have the same sign there, since on one connected component they agree with the secant. Normalize \(q\) to mass one. Its residual functional on the total-zero tangent can be written as \(b^{\mathsf T}z+\eta t\), choosing the cone's sign so it is nonnegative there. Because it is supported on \(C\), the preceding sign property gives \(\eta\ge\|b\|\). In the full space, with \(s\) the coefficient of that mass-one law, the form completes to
+\[
+\|z+sb\|^2-(t-s\eta)^2+s^2(\eta^2-\|b\|^2).
+\]
+Thus it has at most one negative eigenvalue, and copositivity gives \(\SPN\) \cite[Lemmas 5.4--5.5]{Zhou}. This proves the lower bound, using only the two omitted-coordinate walls.
+
+An accompanying exact contact bound is useful for the remaining interval. Write \(D_\Sigma=x_D+q_D\). The two omitted bank contacts give \(x_A+x_D>1/\alpha\) and \(q_B+q_D>1/\alpha\), with aggregate notation. The sum \(\Phi\) of the \(A\)--\(B\) column totals weighted by \(x_B\), and row totals weighted by \(q_A\), is less than \(6-4/\alpha+2D_\Sigma\) by the exact active \(A\) and \(B\) rows respectively. Nonnegative deficits from \(\alpha\) instead give \(\Phi\ge3\alpha(x_B+q_A)-(9\alpha-T)\), since each site mass is at most \(1/2\). For each \(c,f\), their exact rows give \(x_B+q_A\ge 2/\alpha-2(x_c+q_f)/\alpha-D_\Sigma\). Hence
+\[
+ T<9\alpha-4/\alpha+(2+3\alpha)D_\Sigma+6(x_c+q_f).
+\]
+The exact \(D\) rows give \(D_\Sigma\le1-\tfrac\delta2(x_C+q_F)\), where the parenthesized masses are aggregate. In particular any still-surviving pair has \(x_c+q_f>68699500/812383813>0.0845\) for all four choices, after using \(T>2.675\).
+
+\section{Scope and replay}
+Extract the exact archive and run \texttt{sh replay/replay.sh}; it requires Node.js, Python 3, and standard shell tools, but no numerical optimizer or network access. There is no full terminal double-\(C\), full E13, or path-strengthened comparison claim here. The result reduces a possible obstruction to one two-law geometry and four scalar inequalities on the physical coefficients.
+
+\begin{thebibliography}{9}\small
+\bibitem{BR} G. R. Blakley and P. Roy, \emph{A H\"older type inequality for symmetric matrices with nonnegative entries}, Proc. Amer. Math. Soc. 16 (1965). \href{https://doi.org/10.2307/2035908}{Original paper}.
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, \emph{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195. \href{https://optimization-online.org/wp-content/uploads/2014/04/4315.pdf}{Author preprint}.
+\bibitem{SM} N. Shaked-Monderer, \emph{SPN graphs: when copositive equals SPN}, Linear Algebra Appl. 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author preprint}; \href{https://arxiv.org/abs/1712.05115}{corrigendum}.
+\bibitem{Zhou} H. Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, §5.1, Lemma 5.4. \href{https://arxiv.org/html/2611.38525v3\#S5.SS1}{Author preprint}. Only the copositive matrix inertia criterion is used.
+\bibitem{v30} İ. B. Yorgancı, \emph{The sharp interclass tangent threshold for the eleven-site E13 radial link}, 20 December 2026. \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{Preprint and replay}.
+\end{thebibliography}
+\end{document}
