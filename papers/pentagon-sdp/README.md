@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [20 December 2026, release 28](2026-12-20-v28/README.md): full eleven-site E25 ordinary comparison at original capacity (55/61 parent boxes).
 - [20 December 2026, release 27](2026-12-20-v27/README.md): full eleven-site E3 ordinary comparison at the original capacity (54/61 parent boxes).
 - [20 December 2026, release 26](2026-12-20-v26/README.md): full eleven-site E9 ordinary comparison at the original capacity.
 - [20 December 2026, release 23](2026-12-20-v23/README.md): m=11 capped ordinary comparison and sharp full-box fixed-hyperplane boundary.

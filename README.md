@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 20 December 2026 | [Full eleven-site E25 radial link](papers/pentagon-sdp/2026-12-20-v28/README.md) | Ordinary Gram comparison at original capacity throughout the independent physical box; eleven-site cover 55/61. |
 | 20 December 2026 | [Full eleven-site E3 radial link](papers/pentagon-sdp/2026-12-20-v27/README.md) | Ordinary Gram comparison at original capacity for every independent physical angle assignment; eleven-site cover 54/61. |
 | 20 December 2026 | [Full eleven-site E9 radial link](papers/pentagon-sdp/2026-12-20-v26/README.md) | Ordinary Gram comparison at original capacity for the full independent physical box; eleven-site cover 53/61. |
 | 20 December 2026 | [Full physical seventeen-site pentagon](papers/pentagon-sdp/2026-12-20-v25/README.md) | Ordinary Gram comparison at original capacity across the entire independent physical box. |
