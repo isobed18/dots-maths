@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [20 December 2026, release 23](2026-12-20-v23/README.md): m=11 capped ordinary comparison and sharp full-box fixed-hyperplane boundary.
 
 - [20 December 2026, release 22](2026-12-20-v22/README.md): full independent-angle ordinary comparison for (1,m,3,1,1), m=5–10.
 - [20 December 2026, release 21](2026-12-20-v21/README.md): full E39 ordinary Gram comparison at the original capacity.
