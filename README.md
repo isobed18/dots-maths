@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 20 December 2026 | [Full physical seventeen-site pentagon](papers/pentagon-sdp/2026-12-20-v25/README.md) | Ordinary Gram comparison at original capacity across the entire independent physical box. |
 | 20 December 2026 | [Sharp tangent-inertia threshold](papers/pentagon-sdp/2026-12-20-v24/README.md) | At most one negative tangent mode through m=11; an exact two-mode witness at m=12. |
 | 20 December 2026 | [Pentagon fixed-hyperplane boundary](papers/pentagon-sdp/2026-12-20-v23/README.md) | Capped m=11 comparison; no common PSD tangent hyperplane at the full cap for m≥11. |
 | 20 December 2026 | [Pentagon blow-up family, m=5–10](papers/pentagon-sdp/2026-12-20-v22/README.md) | Full physical ordinary comparison; adds five parent boxes on 12–16 sites. |
