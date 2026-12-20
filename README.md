@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 20 December 2026 | [Pentagon blow-up family, m=5–10](papers/pentagon-sdp/2026-12-20-v22/README.md) | Full physical ordinary comparison; adds five parent boxes on 12–16 sites. |
 | 20 December 2026 | [Full E39 radial box](papers/pentagon-sdp/2026-12-20-v21/README.md) | Ordinary Gram comparison throughout the physical E39 box; eleven-site full-box cover 52/61. |
 | 20 December 2026 | [Full E12 radial box](papers/pentagon-sdp/2026-12-20-v20/README.md) | Ordinary Gram comparison at the original capacity throughout the entire physical E12 box. |
 | 20 December 2026 | [Low-bridge E12](papers/pentagon-sdp/2026-12-20-v19/README.md) | Ordinary Gram comparison at original capacity for bridge decrement at most 1/4. |

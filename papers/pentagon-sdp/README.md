@@ -1,5 +1,6 @@
 # Pentagon cone SDP preprints
 
+- [20 December 2026, release 22](2026-12-20-v22/README.md): full independent-angle ordinary comparison for (1,m,3,1,1), m=5–10.
 - [20 December 2026, release 21](2026-12-20-v21/README.md): full E39 ordinary Gram comparison at the original capacity.
 - [20 December 2026, release 20](2026-12-20-v20/README.md): complete ordinary Gram comparison at original capacity for the E12 physical box.
 - [20 December 2026, release 19](2026-12-20-v19/README.md): full low-bridge E12 ordinary comparison, with exact proof certificates.
