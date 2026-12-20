@@ -1,0 +1,419 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  10pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=19mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Original-capacity Gram comparison on the eleven-site E14 radial link},
+  pdfauthor={İshak Bedir Yorgancı},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Original-capacity Gram comparison on the eleven-site E14 radial
+link}
+\author{İshak Bedir Yorgancı}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Preprint.} Mathematical and computational assistance: OpenAI
+Codex.
+
+\textbf{Abstract.} We prove ordinary Gram comparison for the eleven-site
+pentagon blow-up of sizes \((2,3,3,1,2)\) with independently varying
+physical link angles. The comparison dominates every input distance at
+the original simplex capacity. Strict class-mass sections order the
+optimizing laws, and exact retained-contact and Schur-complement
+certificates cover the fourteen terminal orbits.
+
+\section{Statement}\label{statement}
+
+The cyclic classes are \(A=\{0,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8,9\}\),
+\(D=\{3\}\), and \(F=\{4,7\}\). Consecutive classes are completely
+joined. The adjacency masks are
+\[ (242,1797,106,916,1033,1797,1797,1033,106,106,242). \] Let
+\(a=2-\sqrt{2}\). For symmetric \(U\), choose each genuine entry
+independently in \([0,a]\) and put zero on the diagonal and all
+nonlinks. Write \(J=\mathbf1\mathbf1^{\mathsf T}\), \(M=2I+U\),
+\(d=2J-M\), and
+\[\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp,\qquad \mathcal C=\max_{p\in\Delta}p^{\mathsf T}dp=2-\lambda,\]
+where \(\Delta\) is the probability simplex.
+
+\textbf{Theorem.} There exists \(R\succeq0\) with \(R_{ii}=1\) and
+\(\mathcal C(1-R_{ij})\ge d_{ij}\) for every pair. The comparison has
+simplex capacity exactly \(\mathcal C\).
+
+The graph is a maximal triangle-free link. Each genuine angle lies in
+\([\pi/2,\pi]\), with unit-radius chord \(2-U_{ij}\). Every path of at
+least two links has angular length at least \(\pi\); thus nonlink chords
+have length 2. Every embedded circuit has length at least \(2\pi\), so
+the metric link is CAT(1). The Euclidean metric cone is CAT(0) by the
+metric-cone theorem. Neither triangle inequalities for the comparison
+table nor equality on long pairs is asserted.
+
+Equivalently \(K=M-\lambda J\) is SPN, that is, PSD plus entrywise
+nonnegative. In such a decomposition, move the diagonal of the
+nonnegative summand into the PSD summand and divide that summand by
+\(\mathcal C>0\). Conversely \(K-\mathcal C R\ge0\) entrywise gives the
+decomposition. The comparison's value on \(p\in\Delta\) is
+\(\mathcal C(1-p^{\mathsf T}Rp)\le\mathcal C\); domination gives the
+reverse maximum inequality.
+
+\section{Minimal trim and class
+order}\label{minimal-trim-and-class-order}
+
+Keep \(\lambda\) fixed. Minimize the sum of genuine coefficients over
+coordinatewise decreases that preserve copositivity of \(K\).
+Compactness gives a minimum, and the original minimizing law still has
+zero energy. Restore the original coefficients at the end by adding
+nonnegative slack. Use \(M\) and \(K\) for the trimmed matrices.
+
+A normalized zero law \(z\) has mass \(1/\lambda\), energy zero and
+residual \(g_z=Kz=Mz-\mathbf1\ge0\), vanishing on its active
+coordinates. Hence \(z_i\le1/2\). Put \(\alpha=293/500>a\). An omitted
+site needs at least four active genuine neighbors; F always fills, and
+an omitted degree-four site forces each of its four coefficients to be
+at least \(2-3\alpha=.242\). Dickinson--Hildebrand's retained-edge
+criterion implies that each retained edge has a zero law exact at both
+endpoints, with at least one active. A unique law is therefore a true
+kernel: otherwise a positive residual needs a retained incident edge
+with a different exact witness.
+
+For a tangent sign assignment, put \(\alpha\) on genuinely crossing
+pairs, zero on same-sign pairs, and 2 on the diagonal. This is a lower
+bound for the raw energy in that orthant. The exact census gives 134
+adverse cuts, 302 adverse shared coordinate walls, and two antipodal
+components of 67. The zero sections of mass on \(B\), \(B\cup D\),
+\(C\), \(C\cup D\), \(A\cup C\), and \(A\cup C\cup D\) are strict PSD in
+every outward cut. On the affine section of B mass 1 each adverse form
+is strictly convex. At its exact minimizer the six signs are
+\((+,+,-,-,-,-)\). Convexity and the strict zero sections keep these
+signs on the nonpositive sublevel set. The resulting 67 oriented masks
+are a necessary cover. A tied coordinate can be assigned either sign.
+
+For distinct laws, \((q-x)^{\mathsf T}K(q-x)=-2x^{\mathsf T}Kq\le0\).
+Hence B mass strictly orders the laws and C mass strictly decreases in
+that order. There is a unique terminal law by compactness. A true kernel
+centers the full quadratic form onto the tangent; the strict B-zero
+section leaves at most one negative eigenvalue. The
+one-negative-eigenvalue SPN criterion then applies.
+
+\section{The exact terminal cover}\label{the-exact-terminal-cover}
+
+In a non-SPN matrix every zero law omits at least two sites; exactly two
+omissions require both residuals positive, by the actual-principal and
+small-omission criteria. There are 52 degree-legal labeled omissions in
+18 graph orbits. A fully omitted C cannot occur earlier, and a fully
+omitted B cannot be terminal when a predecessor exists, giving 48 and 50
+allowed labels. Testing common omissions, degree-four floors and strict
+signs gives 1,029 labeled predecessor pairs and 10,308 cut charts. Six
+terminal labels have none. The remaining 44 labels are covered by the
+following orbit representatives.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Omission masks
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Closing mechanism
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3, 10, 11 & Empty or contradictory contact cover and a retained-row sign
+test \\
+5, 260, 261, 772, 773 & C--D witness, signed contact repair,
+complementary three-law completion, or Schur exclusion \\
+9 & Paired witnesses and a three-kernel correction \\
+1025, 1029, 1285 & Signed transport, a D-zero lattice, and directed
+contact exclusions \\
+1797 & Signed B--A star or a repaired Schur Z-matrix \\
+1033 & Actual principal, three-contact repair and final signed Schur
+budget \\
+\end{longtable}
+
+The action is the group of 144 within-class permutations; it transports
+conductances, never averages them. In mask 10 the surviving exact cover
+has sign 240, disjoint from the closed neighborhood of the positively
+residual omitted B site. A retained-edge witness must be exact there,
+but the nonnegative raw row cannot gain residual on this secant. In mask
+3 the fourteen exact exclusions and the remaining inexact earlier B row
+give the same retained-edge contradiction; mask 11 has empty exact
+cover.
+
+A common two-law repair subtracts a nonnegative symmetric matrix \(N\)
+satisfying \(Nx=g_x\), \(Nq=g_q\). For nonzero cross product it can be
+built by transportation with weighted row and column margins. Typically
+the only negative corrected genuine entries lie in a single star. Once
+both kernels are restored, center first in total mass by \(q\), then in
+B mass by \(q-x\). Integer tangent tests check the signed coefficients;
+genuine floors are never imposed on a signed edit without a separate
+restored-contact bound.
+
+For masks 5, 260, 261, 772 and 773, a retained C--D witness leads to
+such repairs or an actual-principal argument. In one 260 case three laws
+each fill just one C site. Cross-residual reciprocity makes the three
+pair corrections symmetric, and the kernels eliminate C, leaving the
+untouched PSD principal. Mixed earlier A-only witnesses for 5, 261 and
+773 use the same strict Schur inequality: eliminating the active BCF
+core from the exact D contact contradicts the simultaneous A residual
+loss and positive B secant. The applicable exact gap is
+\(54295327/121346243\). The pure and singleton branches are separate
+checks.
+
+Mask 9 uses two retained witnesses. Their three-kernel correction is PSD
+by removing its pivot coordinates; only the sign of its last entry
+remains. The 266 unsafe candidates split into 254 contact exclusions and
+12 normalized secant contradictions. For 1025, the D-zero lattice and a
+signed deletion wall yield 14 reflected proof pairs and 723 exact
+terminal leaves. For 1029 and 1285 the last directed overlaps take 59
+and 24 exact three-law exclusions respectively, after their singleton
+and positive-C chapters.
+
+For 1797 a positive C residual demands a retained C--D witness with
+B-only residual. The B-to-A/C transport overflows only on an A-star,
+with cap .344. For an A-only terminal residual, the 48 earlier sources
+fill A and C. Exact mass and end-point inverse inequalities show that
+the repaired Schur complement after eliminating BDF is a Z-matrix with a
+positive kernel. A positive diagonal congruence then makes it a PSD
+Laplacian.
+
+In the integer exclusions, for \(Lz\le b\), \(0\le z_i\le1\), a
+nonnegative multiplier \(y\) proves infeasibility if
+\[\sum_i\min(0,(y^{\mathsf T}L)_i)-y^{\mathsf T}b>0.\] The replay
+reconstructs the outward rows and the elimination tests, not just the
+reported margins.
+
+\section{The final omission orbit}\label{the-final-omission-orbit}
+
+The terminal law \(q\) omits \(\{0,3,10\}\). A reflection interchanges
+the A labels. Split by the support of \(g_q\).
+
+\textbf{D only.} The actual principal \(K[-D]\) has true kernel \(q\).
+The active raw BCF block is SPD since \(3\alpha<2\). Both exact omitted
+A columns touch only B and F, and the corresponding inverse blocks are
+entrywise nonnegative. The omitted Schur block is a copositive Z-matrix
+(translate along the positive core part of \(q\)) and is therefore PSD.
+The actual-principal criterion applies.
+
+\textbf{A and D.} A retained D--F edge supplies an exact earlier witness
+\(y\). Singleton source branches use a 320-vertex exact principal slab.
+Otherwise the second retained A--B requirement supplies \(x\): the final
+paired cover has \(x\) omitting D and a shared omitted B label \(b\) and
+\(y\) filling D. Put \(N_{ab}=g_q(a)/q_b\) on the relevant A sites. Put
+\(N_{Dj}=g_y(j)/y_D\) for other B sites, and subtract
+\(\sum_a N_{ab}y_a/y_D\) from this formula at \(j=b\). Cross-product
+reciprocity checks all three kernels, which remove D and \(b\) and leave
+the unchanged PSD principal on the support of \(x\). The potentially
+negative cell forces retained-row floors and a normalized contact
+budget; its 260 unsafe oriented lifts are exactly excluded.
+
+\textbf{The D-zero chain.} On the D-deleted bipartite face, flip one
+shore in the product order. The quadratic
+\(z^{\mathsf T}Mz/2-\mathbf1^{\mathsf T}z\) is submodular in that order
+and its minimizers on the face are the D-zero laws. For incomparable
+minima, meet and join also minimize; equality of the submodular
+inequality gives orthogonal raw-energy increments on the two disjoint
+changed sets from the meet. Both increments have nonpositive energy by
+the zero-law secant identity, and their two-dimensional span contradicts
+the strict B-zero section. Thus these laws form a chain. Every earlier
+law on that face fills both A and all C and F: the only remaining
+one-A-omitted alternatives in the D-zero contact bank have cross product
+zero with \(q\). Their zero ray from \(q\) extends to a first further B
+omission, disallowed by that same bank. Earlier members have nested B
+support. A latest earlier member exists on the union of the B-zero faces
+separated from \(q\). If it had a distinct earlier D-zero predecessor,
+their supports would nest, their cross product would vanish, and the
+extended zero ray past the latest earlier member would contradict its
+definition. Hence there is at most one earlier D-zero law.
+
+\textbf{Both A, D exact.} Any D-active predecessor is handled on all 21
+raw charts by the A-centered signed transport, 84 exact .430 ratio
+checks and 1,024 B-zero forms. If no earlier law fills D, the
+retained-edge rule gives a distinct earlier witness, hence the unique
+D-zero earlier law \(y\). As it fills both A, reciprocity gives a
+positive B residual. Such a B row needs at least one retained A edge:
+three C neighbors alone cannot reach contact one. The edge has neither
+\(q\) nor \(y\) as witness (they are inexact at A and B respectively),
+so a D-active law must exist, contradiction.
+
+\textbf{One A, D exact.} Reflect so the positive residual is at 0. Any
+earlier law with B-only residual closes by the single A0 star; the 41
+raw records take 78 exact .730 ratio inequalities and 1,024 exact B-zero
+forms. Every D-active predecessor has B-only residual, so otherwise all
+predecessors have D zero. The D-zero chain leaves one earlier law \(y\).
+Reciprocity forces a positive B residual; every such B site has missing
+0--B link by the retained-edge rule. At most one link can be missing in
+the positively residual row at 0. Thus \(g_y\) is supported on
+\(\{D,b\}\) with both positive and \(U_{0b}=0\). The exact shell gives
+three representative source profiles.
+
+Set \(n=g_q(0)/q_b\). For any \(0\le v\le g_y(D)/y_{10}\) subtract the
+nonnegative symmetric contacts
+\[N_{0b}=n,\qquad N_{D,10}=v,\qquad N_{D,0}=(g_y(D)-v y_{10})/y_0.\]
+This restores \(q,y\) as kernels. Removing coordinate 0 by \(y\) and
+centering by \(q\), the remaining raw Schur block on 10 and D has
+nonnegative diagonals and its off-diagonal entry shifts down by \(v\).
+Original copositivity bounds the original cross entry below by minus the
+geometric mean of the diagonals. An insufficient available budget
+implies an opposite-sign negative direction at maximum \(v\). Complete
+it through BCF: the exact omitted contacts make it tangent, and BCF
+residual rows vanish. The nonnegative B and nonpositive C signs follow
+from the block inverse; F reflection leaves nine tested source/cut
+combinations. Pairing the exact and one-sided derivative rows with
+\(q,y\) supplies the normalized secant inequalities. The certificate
+excludes all of these combinations with 34 integer split leaves, 4,610
+positive multipliers and maximum depth five. Thus a nonnegative repair
+with PSD remainder exists.
+
+All permissible terminal orbits now contradict a non-SPN trim. Adding
+back the nonnegative slack proves the theorem.
+
+\newpage
+
+\section{Replay ledger}\label{replay-ledger}
+
+The branch tests use the outward cap \(293/500\) and rational box
+endpoints throughout. The physical cap \(2-\sqrt2\) is smaller, so none
+of the strict positive margins is rounded inward. Each
+constraint-producing step is done before its exact integer verification.
+The certificate archive contains the complete finite arithmetic,
+including the branch membership tests; positive margins alone are not a
+coverage argument.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Check
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Exact scope
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Initial geometry & 67 oriented adverse masks; six positive-definite
+aggregate zero sections \\
+Degree and order shell & \(52=2+6+44\) labels, with 44 labels in 14 live
+orbits \\
+Last mixed A+D branch & 320 principal slab vertices and 260 integer
+infeasibility lifts \\
+Both A, D exact & 21 raw D-active origins, 84 cap exclusions and 1,024
+signed forms \\
+One A, B-only earlier witness & 41 raw origins, 78 cap exclusions and
+1,024 signed forms \\
+Final two-law chamber & 9 reflected inputs; 34 leaves with complete
+split coverage \\
+\end{longtable}
+
+For the last two-law budget test write \(e=g_q(0)\), \(c=g_y(b)\), and
+\(h=g_y(D)\), so \(cq_b=e y_0\). A counterexample to the Schur budget at
+\(v=h/y_{10}\) has a completed tangent \(w\) with \(w_0=0\),
+\(w_{10}<0\), \(w_D>0\) and exact BCF rows. Normalize both sign masses
+to 1, write \(p_i=|w_i|\), and use the two endpoint derivatives
+\[y_{10}(Mw)_{10}\ge h p_D,\qquad y_{10}[-(Mw)_D]\ge h p_{10}.\] The
+identity \(y^{\mathsf T}Mw=w^{\mathsf T}My\) gives
+\(q_b(Mw)_0\le e p_b\). Both four-link omitted rows force coefficients
+at least \(.242+2e\) or \(.242+2c\), respectively. In the A0 row the
+only possible negative terms are at F, with combined negative F mass at
+most \(.586p_D\). Consequently
+\[(Mw)_0\ge (.242+2e)(1-p_b-p_D)-.586^2 p_D.\] The independent split
+cover verifies these inequalities together with the exact stable-row
+relations and the original contact boxes, including all boundary ties.
+The smallest positive integer dual gap in this fixed normalization is
+\(986375402752\); it is not a metric tolerance.
+
+\section{References}\label{references}
+
+\begin{itemize}
+\tightlist
+\item
+  Dickinson and Hildebrand,
+  \href{https://optimization-online.org/wp-content/uploads/2014/04/4315.pdf}{Considering
+  copositivity locally}, Corollary 25.
+\item
+  Shaked-Monderer, \href{https://arxiv.org/html/1604.02172v3\#S3}{SPN
+  graphs: when copositive = SPN}, Lemmas 3.1--3.2.
+\item
+  Zhou, \href{https://arxiv.org/html/2611.38525v3\#S5.SS1}{Asymptotic
+  spectral geometry and the complexity of tensors}, Lemma 5.4 for the
+  matrix criterion only.
+\item
+  Bridson and Haefliger,
+  \href{https://link.springer.com/book/10.1007/978-3-662-12494-9}{Metric
+  Spaces of Non-Positive Curvature}, Definition I.5.6 and Theorem
+  II.3.14.
+\item
+  \href{https://houseofgraphs.org/MTF}{House of Graphs maximal
+  triangle-free census}, for the graph catalogue.
+\end{itemize}
+
+The reproducibility materials regenerate the orientation, chart covers
+and integer certificates without discovery solvers. This result adds a
+single maximal parent, giving 56 of 61 named ordinary eleven-site boxes.
+The ordinary first-failure bracket remains 11--13. No new
+path-strengthened result is claimed.
+
+\end{document}
