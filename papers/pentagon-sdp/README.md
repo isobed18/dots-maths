@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [20 December 2026, release 26](2026-12-20-v26/README.md): full eleven-site E9 ordinary comparison at the original capacity.
 - [20 December 2026, release 23](2026-12-20-v23/README.md): m=11 capped ordinary comparison and sharp full-box fixed-hyperplane boundary.
 - [20 December 2026, release 24](2026-12-20-v24/README.md): sharp physical tangent-inertia threshold for pentagon blow-ups.
 - [20 December 2026, release 25](2026-12-20-v25/README.md): ordinary comparison across the full physical seventeen-site parent box.
