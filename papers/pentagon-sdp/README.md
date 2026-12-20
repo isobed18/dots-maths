@@ -1,5 +1,6 @@
 # Pentagon cone SDP preprints
 
+- [20 December 2026, release 20](2026-12-20-v20/README.md): complete ordinary Gram comparison at original capacity for the E12 physical box.
 - [20 December 2026, release 19](2026-12-20-v19/README.md): full low-bridge E12 ordinary comparison, with exact proof certificates.
 - [20 December 2026, release 18](2026-12-20-v18/README.md): full Type 3 ordinary comparison, completing the eight nonbipartite four-regular types in the twelve-site census.
 - [19 December 2026, release 17](2026-12-19-v17/README.md): full Type 1 ordinary comparison, including the physical endpoint.

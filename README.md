@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 20 December 2026 | [Full E12 radial box](papers/pentagon-sdp/2026-12-20-v20/README.md) | Ordinary Gram comparison at the original capacity throughout the entire physical E12 box. |
 | 20 December 2026 | [Low-bridge E12](papers/pentagon-sdp/2026-12-20-v19/README.md) | Ordinary Gram comparison at original capacity for bridge decrement at most 1/4. |
 | 20 December 2026 | [Full Type 3 radial box](papers/pentagon-sdp/2026-12-20-v18/README.md) | Ordinary Gram comparison at original capacity; completes the eight nonbipartite four-regular families in the twelve-site census. |
 | 19 December 2026 | [Full Type 1 radial box](papers/pentagon-sdp/2026-12-19-v17/README.md) | Ordinary Gram comparison at original capacity through the physical boundary. |
