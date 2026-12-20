@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A support restriction for eleven-site pentagon cone comparisons},pdfauthor={İshak Bedir Yorgancı}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\setlength{\emergencystretch}{2em}
+\title{A support restriction for eleven-site pentagon cone comparisons}
+\author{İshak Bedir Yorgancı}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+Consider the radial link obtained by blowing up the classes of a pentagon to sizes $(3,3,2,1,2)$, with independently varying edge angles. We prove that any fixed-capacity minimum trim that is not semidefinite plus nonnegative has an optimizing law that charges the singleton class. The proof orders the zero laws when the singleton is deleted, reduces a putative obstruction to two laws, and excludes their six possible support sizes by exact certificates. This does not settle the full eleven-site comparison.
+\end{abstract}
+
+\section{Model and theorem}
+Write $A=\{0,9,10\}$, $B=\{1,5,6\}$, $C=\{2,8\}$, $D=\{3\}$, $F=\{4,7\}$ in cyclic order. Consecutive classes are joined completely. Put $a=2-\sqrt2$ and choose an independent coefficient in $[0,a]$ on each of the 25 links. Let $U$ be the symmetric coefficient matrix, zero on the diagonal and off the links. Set
+\[
+ M=2I+U,\quad J=\ones\ones^{\mathsf T},\quad d=2J-M,\quad
+ \lambda=\min_{p\ge0,\ \ones^{\mathsf T}p=1}p^{\mathsf T}Mp,\quad \mathcal C=2-\lambda .
+\]
+The chord on a link is $2-U_{ij}$, corresponding to angle
+$\arccos(1-(2-U_{ij})^2/2)\in[\pi/2,\pi]$. Nonlinks have chord two. Every circuit has at least four edges; the metric link is CAT(1) and its Euclidean cone is CAT(0) \cite{BH}. The entries of $d$ are distances, not their squares.
+
+A \emph{minimum trim} is a table $U'$ minimizing the sum of unordered link entries over $0\le U'\le U$ subject to $K'=2I+U'-\lambda J$ being copositive, that is, nonnegative in quadratic form on nonnegative vectors. It exists by compactness. The simplex minimum stays $\lambda$: the old minimizing law cannot increase in energy and the copositivity constraint prevents a decrease below $\lambda$. A normalized zero of a trim is a vector $x\ge0$ with $\ones^{\mathsf T}x=1/\lambda$ and $x^{\mathsf T}K'x=0$. Its residual is $g_x=K'x=(2I+U')x-\ones$. Copositivity implies $g_x\ge0$ and $x_i(g_x)_i=0$, and the contact equations give $x_i\le1/2$. A row is \emph{exact} when its residual is zero.
+
+\begin{theorem}\label{main}
+If $K'$ for a minimum trim is not $\SPN$, then it has a normalized zero with $x_D>0$. Consequently, if some minimum trim has only $D$-omitting normalized zeros, the original table admits ordinary Gram comparison at its original capacity $\mathcal C$.
+\end{theorem}
+
+Here $\SPN$ means the sum of a positive semidefinite matrix and an entrywise nonnegative matrix. If $K'$ is $\SPN$, then so is $M-\lambda J$, by adding back discarded nonnegative entries. Its diagonal is $\mathcal C$; moving the nonnegative diagonal of the decomposition into the positive semidefinite part gives $R\succeq0$ with $R_{ii}=1$ and $\mathcal C(1-R_{ij})\ge d_{ij}$. The new table has capacity at most $\mathcal C$ by positivity of $R$, and at least $\mathcal C$ by domination. The theorem concerns zeros of a minimum trim, not just minimizers of the original input.
+
+\section{Order on the deleted face}
+Abbreviate the trimmed matrices by $M$ and $K$. Each retained positive link has a normalized zero exact at both endpoints and positive at one endpoint, by the copositive irreducibility criterion \cite[Corollary 25]{DH}. Otherwise a sufficiently small decrease of that entry would preserve copositivity.
+
+For either the full set or the deletion of $D$, the checked strict wall is
+\begin{equation}\label{wall}
+ v^{\mathsf T}Mv>0\qquad
+ (v\ne0,\ \ones^{\mathsf T}v=0,\ \textstyle\sum_{i\in B}v_i=0).
+\end{equation}
+For a given sign pattern put the outward coefficient $293/500$ on genuine crossing links and zero on same-sign links. Its form bounds the actual form from below on that orthant, including boundaries. Exact fraction-free elimination on adjacent-difference bases verifies \eqref{wall} and the parallel walls used in the replay. There are $1024$ full and $512$ deleted sign choices modulo sign reversal. Among the unrestricted tangent forms, $90$ and $39$, respectively, are not positive definite. These counts concern outward forms, not actual optimizer differences.
+
+Distinct normalized zeros have a nonzero tangent difference of energy $-2x^{\mathsf T}Ky\le0$. By \eqref{wall}, the sum of their $B$ masses is a strict ordering coordinate. There is no two-dimensional nonpositive tangent subspace, since it would intersect the wall nontrivially.
+
+Assume all normalized zeros omit $D$ and that $K$ is not $\SPN$. On deletion of $D$, the raw graph is bipartite with shores $A\cup C$ and $B\cup F$. The zeros minimize
+$f(x)=x^{\mathsf T}Mx/2-\ones^{\mathsf T}x$ on that nonnegative face: completing the scalar square in $\ones^{\mathsf T}x$ gives the minimum $-1/(2\lambda)$ with precisely the stated normalization. Under the product order decreasing $A,C$ and increasing $B,F$, $f$ is submodular, since the within-shore terms are diagonal and the cross-shore coefficients are nonnegative. The meet and join of two minimizers are therefore minimizers. For incomparable minimizers their two increments from the meet are nonzero, have disjoint support, and have zero mutual energy by equality in the quadratic meet--join identity. Both increments are tangent and nonpositive in energy. Their span would contradict \eqref{wall}. Hence the zeros form a chain, consistent with increasing $B$ mass.
+
+Every $D$-omitting zero fills $C$ and $F$: an omitted row there would have at most three products of size at most $a/2$. A law filling both $A$ and $B$ would omit only $D$, giving $\SPN$ \cite[Lemma 3.2]{SM}. A law omitting a site in each of $A$ and $B$ is excluded by the earlier E13 support theorem \cite{threshold}. The companion proof also gives an independent argument on the $D$-deleted face. Thus every law omits further sites in $A$ only or $B$ only.
+
+A pair of $B$-only laws has nested supports and zero cross energy, since the law with smaller support cannot charge the residual of the larger one. Extend their zero line in the increasing direction until a further coordinate vanishes. Some coordinate must vanish in finite time because the total mass is fixed. The original omitted $B$ site stays zero, and a newly vanishing site must be in $A$ by the chain directions and the impossibility of omitting $C$. This is the excluded mixed case. Reflection gives the same conclusion for the $A$-only type. If only one law remains, it is full-null by the retained-link condition: a positive residual would require a retained link but could not witness it. Centering by that true null vector makes arbitrary vectors tangent without changing energy. The strict wall then bounds the negative index by one, and the copositive inertia criterion gives $\SPN$ \cite[Lemma 5.4]{Zhou}.
+
+\section{The two-law case}
+Let $x$ be the earlier law with $B$ omissions, and $y$ the later law with $A$ omissions. Each has a positive residual at an omitted site on its own shore. To see this, suppose one has none. On deletion of $D$ it is a true kernel. A negative vector could be centered along that law to make it tangent, and replacing its coordinates by opposite signed absolute values on the two shores could only decrease the raw energy. The term $-\lambda J$ could only decrease it further. With overall sign chosen nonnegative on the omitted shore, translating by the true kernel would contradict copositivity. Thus this principal deletion would be positive semidefinite, giving $\SPN$ \cite[Lemma 3.1]{SM}.
+
+A link between a positive $A$ residual at $y$ and a positive $B$ residual at $x$ cannot be retained, as neither law can witness it. Each omitted degree-five row needs at least four retained links, so both positive own-shore residual sets are singletons. Relabel them to $0$ and $1$, with $U_{01}=0$. All four $D$ links are retained and at least one law is exact there. Reflecting $A\leftrightarrow B$, $C\leftrightarrow F$ and reversing order if needed makes $y$ exact at $D$. If $y$ omits just one $A$ site, the principal deleting that site is positive semidefinite: $y$ is a true kernel there and fills every remaining site except $D$. Any negative vector could be oriented nonnegative at $D$ and translated by $y$, contradicting copositivity. We are left with $k\in\{2,3\}$ omitted $A$ sites at $y$ and $l\in\{1,2,3\}$ omitted $B$ sites at $x$, besides $D$.
+
+\section{Exact exclusion of the six support sizes}
+Use the outward cap $\alpha=585787/10^6>a$. A row with four possible terms and residual $g$ forces every one of its four coefficients to be at least $2-3\alpha+2g$, since all masses are at most $1/2$. Apply this at row $0$ of $y$, row $1$ of $x$, and row $D$ of $x$. Both $D$ rows have the weak floor, also giving lower bounds on their neighbors' masses. A trial on the independent $A$ sites together with the $C$--$D$ star gives the reciprocal-capacity lower bound
+\[
+ \ones^{\mathsf T}x=\ones^{\mathsf T}y\ge S_0=\frac32+\frac{6-4\alpha}{4-2\alpha^2}.
+\]
+The trial uses masses $1/2$ on $A$, $(2-\alpha)/(2(2-\alpha^2))$ on each leaf and $(1-\alpha)/(2-\alpha^2)$ on the center. Normalize by their sum: the energy is at most $1/S_0$.
+
+Write $w=(y-x)/L$ where $L$ is the total positive change, and let $p_i=|w_i|$. Each sign has absolute mass one. Positive coordinates have a $y$-exact row and negative coordinates an $x$-exact row; the bounded crossing terms in the normalized contact equations imply $p_i\le\alpha/2$. The missing $01$ link further gives $2p_0+\alpha p_1\le\alpha$ and $2p_1+\alpha p_0\le\alpha$. The $D$ row of $x$ forces $x_C+x_F\ge1/\alpha$ in aggregate notation, and $x_C\le1$. Thus the increase on $F$ is at most $2-1/\alpha$, and $L\le7/2-1/\alpha<2$. Reciprocity gives $g_y(0)x_0=g_x(1)y_1$, with no $D$ contribution.
+
+The verifier regenerates the normalized contacts and all interval rows, including the products of link coefficients with $p_i$ and their products with $L/2$. Each product is bounded by the linear inequalities obtained from the corners of its current rectangle, with outward rounding. For $Az\le b$ and $0\le z_j\le1$, any nonnegative integer multiplier vector $Y$ with
+\[
+ \sum_j\min\{0,(Y^{\mathsf T}A)_j\}-Y^{\mathsf T}b>0
+\]
+excludes the box. Each split is checked to cover the contracted parent with its two closed children. The complete replay checks:
+\begin{center}
+\begin{tabular}{@{}rrlrr@{}}\toprule
+$k$&$l$&Closure&Decisions&Max. depth\\\midrule
+2&1&Split cover&676&24\\
+2&2&Split cover&306&22\\
+2&3&Single certificate&1&0\\
+3&1&Single certificate&1&0\\
+3&2&Single certificate&1&0\\
+3&3&Single certificate&1&0\\\bottomrule
+\end{tabular}
+\end{center}
+There are $986$ decisions and $147{,}772$ positive integer multiplier entries. The least positive integer separation is $1{,}719{,}153{,}972$ in the scaled row convention, not a margin in the metric. No branch requires the $D$ residual of $x$ to be strict. This proves Theorem~\ref{main}. In particular, if a non-$\SPN$ trim has a $D$-omitting terminal zero, some earlier zero charges $D$. It need not witness a specified retained link.
+
+\section{Scope and reproduction}
+The support condition is distinct from the sharp total $A$--$B$ tangent threshold in \cite{threshold}. For example, set each $A$--$B$ coefficient to $1/4$, each $D$-link to $1/2$, and all others to zero. The raw matrix is positive definite (the two cross-block norms are $3/4$ and $1$) and its unique normalized zero has mass $4/11$ on $A\cup B$, $1/2$ on $C\cup F$, and zero on $D$. The table is already a minimum trim: any $A$--$B$ decrease lowers energy at this law, and any remaining $D$-link decrease gives a negative residual at the exact $D$ row. The resulting total $9/4$ exceeds the published sufficient tangent threshold. This separates the hypotheses, not the comparison conclusions.
+
+Tomar's scalar metric inequalities \cite[\S\S8 and 10.2]{Tomar} concern sums over prescribed graphs or cyclic lists, rather than optimizing supports or elementwise Gram domination at fixed capacity. We make no claim for trims that have a $D$-active zero, for arbitrary eleven-site cones, or for path-strengthened comparison.
+
+Extract the accompanying archive and invoke \texttt{sh replay.sh}. It runs the $4{,}608$ strict wall checks and reconstructs the $986$ contact decisions with Node.js and the Python standard library. No optimizer, network access or floating-point eigensolver is used by the verifier. The accompanying proof includes the direct mixed-omission argument.
+
+\begin{thebibliography}{9}\small
+\bibitem{BH} M. R. Bridson and A. Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Springer, 1999. \href{https://link.springer.com/book/10.1007/978-3-662-12494-9}{Publisher edition}.
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, \emph{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195. \href{https://optimization-online.org/wp-content/uploads/2014/04/4315.pdf}{Author preprint}.
+\bibitem{SM} N. Shaked-Monderer, \emph{SPN graphs: when copositive equals SPN}, Linear Algebra Appl. 509 (2016), 82--113. \href{https://arxiv.org/html/1604.02172v3\#S3}{Author preprint}.
+\bibitem{Zhou} H. Zhou, \emph{Asymptotic Spectral Geometry and the Complexity of Tensors}, 2026, Lemma 5.4 (copositive matrix statement only). \href{https://arxiv.org/html/2611.38525v3\#S5.SS1}{Author preprint}.
+\bibitem{Tomar} T. S. Tomar, \emph{Euclidean prices for tensors and graphs}, version 7, 2026. \href{https://hexagonmath.org/2612.00226v7}{Author preprint}.
+\bibitem{threshold} İ. B. Yorgancı, \emph{The sharp interclass tangent threshold for the eleven-site E13 radial link}, 20 December 2026. \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{Preprint and replay archive}.
+\end{thebibliography}
+\end{document}
