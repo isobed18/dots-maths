@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 20 December 2026 | [Full eleven-site E3 radial link](papers/pentagon-sdp/2026-12-20-v27/README.md) | Ordinary Gram comparison at original capacity for every independent physical angle assignment; eleven-site cover 54/61. |
 | 20 December 2026 | [Full eleven-site E9 radial link](papers/pentagon-sdp/2026-12-20-v26/README.md) | Ordinary Gram comparison at original capacity for the full independent physical box; eleven-site cover 53/61. |
 | 20 December 2026 | [Full physical seventeen-site pentagon](papers/pentagon-sdp/2026-12-20-v25/README.md) | Ordinary Gram comparison at original capacity across the entire independent physical box. |
 | 20 December 2026 | [Sharp tangent-inertia threshold](papers/pentagon-sdp/2026-12-20-v24/README.md) | At most one negative tangent mode through m=11; an exact two-mode witness at m=12. |
