@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=18.5mm,bottom=18.5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An A--C terminal support restriction for the E13 pentagon cone},pdfauthor={İshak Bedir Yorgancı}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\SPN}{\mathsf{SPN}}
+\newcommand{\ones}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{An \texorpdfstring{\(A\)--\(C\)}{A--C} terminal support restriction for the E13 pentagon cone}
+\author{İshak Bedir Yorgancı}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+For the eleven-site radial pentagon link with cyclic class sizes $(3,3,2,1,2)$, we give an ordinary Gram comparison at the original capacity when the terminal optimizing law of a minimum trim omits exactly one site from class $A$ and one from class $C$. An exact witness for a retained edge supplies the earlier law for a nonnegative correction. We verify the correction by exact tangent forms and linear certificates. The result closes one terminal-support orbit, not the whole E13 box.
+\end{abstract}
+\section{Model and statement}
+Let the cyclic classes be $A=\{0,9,10\}$, $B=\{1,5,6\}$, $C=\{2,8\}$, $D=\{3\}$, $F=\{4,7\}$. Join consecutive classes completely and put an independent coefficient in $[0,2-\sqrt2]$ on each link. Write $U$ for the symmetric coefficient matrix, zero on diagonal and nonlinks, and $J=\ones\ones^{\mathsf T}$, $M=2I+U$. The unit-radial distance table is $d=2J-M$, not its entrywise square. On the mass-one simplex $\Delta$ let $\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp$ and $\mathcal C=2-\lambda$.
+
+A minimum trim reduces the link coefficients entrywise, minimizing their sum while keeping $K=2I+U'-\lambda J$ copositive. The feasible set is compact and the simplex minimum remains $\lambda$. Below $M,U$ refer to the trim. A normalized zero $x\ge0$ has mass $1/\lambda$ and $x^{\mathsf T}Kx=0$. Its residual $g_x=Kx=Mx-\ones$ is nonnegative and zero on the support, so $x_i\le1/2$. An exact row has zero residual. Every retained edge has a zero exact at both endpoints and positive at one, by copositive irreducibility \cite[Corollary 25]{DH}. Signed tangent checks order different zeros by increasing $B$ mass: a nonzero secant has energy $-2x^{\mathsf T}Ky\le0$, whereas the zero-$B$ tangent wall is strictly positive. The terminal law is the unique $B$-maximal zero.
+\begin{theorem}\label{main}
+If the terminal law of an E13 minimum trim omits exactly one site of $A$ and one of $C$, then $K$ is positive semidefinite plus nonnegative (\(\SPN\)). The original table admits a unit-diagonal $R\succeq0$ with $\mathcal C(1-R_{ij})\ge d_{ij}$ and comparison capacity $\mathcal C$.
+\end{theorem}
+To pass from the trim to the comparison, add back the discarded entries to the nonnegative part and absorb any diagonal remainder into the positive semidefinite part $\mathcal C R$. The new capacity is at most $\mathcal C$ by $R\succeq0$, and at least $\mathcal C$ by domination.
+
+\section{Selecting a retained-edge witness}
+Suppose the trim is not $\SPN$, and use symmetry to label the omissions of the terminal law $q$ by $0,2$. No zero can have vanishing residual everywhere: a true null vector centers arbitrary vectors to zero total, where the strict zero-$B$ wall gives at most one negative eigenvalue. The copositive inertia criterion then gives $\SPN$ \cite[Lemma 5.4]{Zhou}. Nor can a law omit at most one site. If one of two omitted rows were exact, deleting the other leaves a true null vector filling all but one site. Orient a negative vector nonnegative at that missing site and translate along the null vector to contradict copositivity. A PSD principal deletion gives $\SPN$ \cite[Lemmas 3.1--3.2]{SM}. Thus both omitted $q$ residuals are positive, as are both residuals of any exactly twice-omitting law.
+
+For each orthant put the outward cap $\alpha=293/500$ on crossing links and zero on same-sign links. Its quadratic form bounds the raw energy from below. Exact tangent checks give strict zero-mass walls for $A$, $B$, $A\cup C$ and $A\cup C\cup D$. On each outward slice normalized to $B$-mass one, strict positivity on the $B$-zero wall makes minimization strictly convex. A second strict wall prevents its sign from changing on the nonpositive sublevel. The bordered linear system at the minimum gives 90 oriented patterns. Tied coordinates may take either sign, so every forward secant has at least two strict $B$ increases, at most one $B$ loss, at most one $A$ increase, and no $B$ loss together with an $A$ increase. The total $A$ mass strictly decreases. In particular a law with two or more $B$ omissions is the unique earliest law.
+
+An omitted $A$ or $B$ coordinate common to both laws forces coordinatewise $A$ nonincrease and $B$ nondecrease, by testing both tie signs. If the earlier law omits $D$, its $C$ sites fill. A $B$ loss $P>0$ would be the only such loss with no $A$ increases. Exact contacts on the increasing $C$ sites give aggregate $C$ gain at most $\alpha P$, since $D$ cannot fall from zero. The losing $B$ row then gives $2P\le\alpha^2 P$. Thus $B$ cannot decrease and no $C$ site can increase.
+
+Because $q$ omits the degree-four site 2, every $2$--$B$ link is retained. Each has an earlier exact witness, distinct from $q$. Select one with at most one $B$ omission if it exists. Otherwise the same unique earliest law must witness all three links, and its residual vanishes throughout $B$. Relabel the marked $B$ endpoint to 1 \emph{before} taking the remaining within-class symmetries. Write $x$ for the selected witness.
+
+\section{Exact enclosure and reductions}
+Combine omission masks, residual masks and allowable signs, excluding simultaneous $A/B$ or $C/F$ omissions by the previous E13 theorem \cite{threshold}. The contractor uses contact and mass intervals, the fixed orientation, and the omitted degree-four floor $2-3\alpha=.242$. There are 660 marked outward charts and 367 eligible witnesses for $2$--$1$. Exact weighted row certificates eliminate 52, and two declare an active mass whose upper bound is zero. In 18 charts $x$ omits $D$ and $g_x$ is supported only there. Deleting $D$ leaves a true kernel and all other omissions on one shore of the resulting bipartite graph. Center a hypothetical negative vector on that deletion along $x$; replacing its coordinates by opposite signed absolute values on the two shores cannot increase the zero-total raw energy, and subtracting $\lambda J$ cannot increase it either. Orient the missing shore nonnegative and translate along $x$ to contradict copositivity. That principal deletion is PSD.
+
+The direct decisions remove 70 distinct charts, leaving 297 in none of which $x$ omits 0 or 2. The witness selection leaves 78 necessary charts. These counts are bounds on a cover, not counts of realizable laws.
+
+The linear rows use common mass $m=1/\lambda$, exact contacts, residual reciprocity $x^{\mathsf T}g_q=q^{\mathsf T}g_x$ and outward product envelopes on rectangles. The sharp E13 tangent bound forces the $A$--$B$ coefficient total above $2.108178$ for a nonzero secant \cite{threshold}. A nonnegative trial $v$ gives $m\ge(\ones^{\mathsf T}v)^2/(v^{\mathsf T}Mv)$ and hence the affine bound
+\[
+r^2m+v^{\mathsf T}Mv\ge 2r\,\ones^{\mathsf T}v
+\qquad(r\ge0).
+\]
+For $z=q-x$, let $L=\sum_{z_i>0}z_i$ and $p_i=|z_i|/L$. Both sign banks of $p$ have total one. Contact differences at increasing or decreasing rows give $2p_i\le\alpha$. The smaller sign bank has at most five coordinates and each physical change is at most $1/2$, so $L\le5/2$. Setting $t=L/3$ lets the rectangle bounds express $3tp_i$ and the corresponding contact products without assuming $L\le1$. Integer interval rounding is outward throughout. Nonnegative integer row combinations bound the remaining linear functional on the unit box, either excluding a chart or proving a supporting inequality.
+\section{A common tangent for the two-law repair}
+Let $I=\{0,2\}$ and $J_x=\operatorname{supp}g_x$. The selected $x$ fills $I$, and $q$ fills $J_x$. Write $r_i=g_q(i)$, $s_j=g_x(j)$ and
+\[
+ P=\sum_{j\in J_x}q_js_j=\sum_{i\in I}x_ir_i>0.
+\]
+Set the symmetric nonnegative correction $N_{ij}=r_i s_j/P$ on $I\times J_x$ and its transpose, zero elsewhere. Then $(K-N)q=(K-N)x=0$. For each chart choose a section
+\[
+ \ones^{\mathsf T}u=0,\qquad
+ a\sum_{i\in B}u_i+b\sum_{j\in H}u_j-c u_2-d u_0=0 ,
+\]
+where $a>0$, $b,c,d\ge0$ and $H$ contains only $D$ or $F$ sites omitted by $x$. The second functional strictly increases from $x$ to $q$: the $B$ total increases, $q$ fills $H$, and $q$ omits 0 and 2. Their masses agree, so subtracting linear combinations of the kernels puts any vector in the section without changing its $K-N$ energy. The $\lambda J$ shift vanishes there.
+
+For 71 charts, write $N$ as a convex combination of single-column corrections and their transposes: the atom at $j$ has entries $r_i/q_j$ and weight $q_j s_j/P$. All atoms in a chart use the same section. With $U_{ij}=0$ on nonlinks, a certified upper bound $h$ on $(r_i-U_{ij}q_j)/q_j$ gives lower endpoint $-h$ for the edited coefficient. Its upper endpoint need not increase. In the remaining seven charts one simultaneous box encloses the actual correction. Since $N_{ij}\le r_i/q_j$ and $N_{ij}\le s_j/x_i$, either the row or column contact gives a bound on effective charge.
+
+For each section, test the 1,024 orthants up to sign. Same-sign entries take their lower endpoints, crossing entries their upper endpoints. At a failing outward corner, certify single-edge moves of lengths $\delta_e>0$ on \emph{unedited} genuine edges that yield individually strictly positive forms. If the actual directed improvements $h_e\ge0$ satisfy $\sum_e h_e/\delta_e\ge1$, take convex weights with sum one and each weight at most $h_e/\delta_e$. The actual form in that orthant bounds the resulting convex combination of the strictly positive moved forms. The verifier certifies the weighted inequality using rational slopes rounded downward, then verifies the moved forms by fraction-free elimination. A failed endpoint alone is not a counterexample.
+
+In total the exact replay covers 78 selected charts, with 113,664 tangent forms, 139 single-edge slopes and 25,479 positive integer certificate terms. Positivity on the section and the two true kernels give $K-N\succeq0$, contradicting non-$\SPN$ and proving Theorem~\ref{main}.
+
+\section{Reproduction and scope}
+Extract the archive and run \texttt{sh replay/replay.sh}. It reconstructs the 90 forward signs and marked cover, verifies its digest, and checks all certificates and tangent forms using Node.js, Python~3 and standard shell tools, with no optimizer or network request. The sharp tangent threshold and support exclusions \cite{threshold} are independently proved inputs. The double-$F$ restriction \cite{doubleF} concerns a different terminal orbit. Neither result here asserts a full E13 or path-strengthened comparison.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, \emph{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195. \href{https://optimization-online.org/wp-content/uploads/2014/04/4315.pdf}{Author preprint}.
+\bibitem{SM} N. Shaked-Monderer, \emph{SPN graphs: when copositive equals SPN}, Linear Algebra Appl. 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author preprint}; \href{https://arxiv.org/abs/1712.05115}{corrigendum}.
+\bibitem{Zhou} H. Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, §5.1, Lemma 5.4. \href{https://arxiv.org/html/2611.38525v3\#S5.SS1}{Author preprint}. Only the copositive matrix inertia criterion is used.
+\bibitem{threshold} İ. B. Yorgancı, \emph{The sharp interclass tangent threshold for the eleven-site E13 radial link}, 20 December 2026. \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{Preprint and replay}.
+\bibitem{doubleF} İ. B. Yorgancı, \emph{Eliminating a double-site terminal support in the E13 pentagon cone}, 20 December 2026. \href{https://github.com/isobed18/dots-maths/tree/69dabe55a6d6d7890d9c40af86f52597bb9ad8c0/papers/pentagon-sdp/2026-12-20-v32}{Preprint and replay}.
+\end{thebibliography}
+\end{document}
