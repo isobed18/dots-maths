@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 20 December 2026 | [Sharp E13 interclass tangent threshold](papers/pentagon-sdp/2026-12-20-v30/README.md) | Exact conditional-negative-type cutoff, with original-capacity Gram comparison in the proved strip; full E13 remains open. |
 | 20 December 2026 | [Full eleven-site E14 radial link](papers/pentagon-sdp/2026-12-20-v29/README.md) | Ordinary Gram comparison throughout the independent physical box at original capacity; eleven-site cover 56/61. |
 | 20 December 2026 | [Full eleven-site E25 radial link](papers/pentagon-sdp/2026-12-20-v28/README.md) | Ordinary Gram comparison at original capacity throughout the independent physical box; eleven-site cover 55/61. |
 | 20 December 2026 | [Full eleven-site E3 radial link](papers/pentagon-sdp/2026-12-20-v27/README.md) | Ordinary Gram comparison at original capacity for every independent physical angle assignment; eleven-site cover 54/61. |

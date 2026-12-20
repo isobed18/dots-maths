@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [20 December 2026, release 30](2026-12-20-v30/README.md): sharp E13 interclass tangent threshold and original-capacity ordinary comparison within the certified strip; full E13 remains open.
 - [20 December 2026, release 29](2026-12-20-v29/README.md): full eleven-site E14 ordinary comparison at original capacity (56/61 parent boxes).
 - [20 December 2026, release 28](2026-12-20-v28/README.md): full eleven-site E25 ordinary comparison at original capacity (55/61 parent boxes).
 - [20 December 2026, release 27](2026-12-20-v27/README.md): full eleven-site E3 ordinary comparison at the original capacity (54/61 parent boxes).

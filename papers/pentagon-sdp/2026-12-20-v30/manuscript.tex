@@ -1,0 +1,245 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=21mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The sharp interclass tangent threshold for the eleven-site E13 radial link},
+  pdfauthor={İshak Bedir Yorgancı},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The sharp interclass tangent threshold for the eleven-site E13
+radial link}
+\author{İshak Bedir Yorgancı}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Preprint.} Mathematical and computational assistance: OpenAI
+Codex.
+
+\textbf{Abstract.} We determine the exact total conductance threshold on
+the nine edges between the two three-site classes of the E13 pentagon
+blow-up. Up to that threshold, the distance table is conditionally
+negative semidefinite for every assignment of the other independent
+physical coefficients, and ordinary Gram comparison holds at its
+original capacity. Above the threshold, an explicit coefficient pattern
+destroys conditional negative type. This is not an obstruction to
+ordinary Gram comparison.
+
+\section{Statement}\label{statement}
+
+Let the cyclic classes be \(A=\{0,9,10\}\), \(B=\{1,5,6\}\),
+\(C=\{2,8\}\), \(D=\{3\}\) and \(F=\{4,7\}\). Join consecutive classes
+completely, and put \(a=2-\sqrt2\). Assign all 25 genuine coefficients
+of \(U=U^{\mathsf T}\) independently in \([0,a]\), with zeros on the
+diagonal and on nonlinks. These coefficients describe unit-radius cone
+distances: with \(M=2I+U\) and \(J=\mathbf1\mathbf1^{\mathsf T}\), the
+distance table is \(d=2J-M\). The physical chord is \(2-U_{ij}\) on
+every link, with angle \(\arccos(1-(2-U_{ij})^2/2)\in[\pi/2,\pi]\);
+longer routes truncate at \(\pi\). We test conditional negative type of
+this distance table, not of its entrywise square. As the link is
+triangle-free its circuits have length at least \(2\pi\), so its
+Euclidean metric cone is CAT(0).
+
+Define \(T=\sum_{i\in A,j\in B}U_{ij}\). Let \(t_*\) be the unique root
+in \((.350,.351)\) of \[
+p(t)=(-140+96\sqrt2)t^2+(640-456\sqrt2)t-1016+720\sqrt2.
+\] Set \(T_*=3a+t_*\approx2.10817868744\).
+
+\textbf{Theorem.} If \(T\le T_*\), then \(z^{\mathsf T}Mz\ge0\) whenever
+\(\mathbf1^{\mathsf T}z=0\). For \(T<T_*\) it is strict for \(z\ne0\).
+For every allowed budget larger than \(T_*\), there are independent
+physical coefficients within that budget and a tangent vector of
+strictly negative energy. Hence \(T_*\) is the exact uniform
+conditional-negative-type threshold for the prescribed interclass
+budget.
+
+\textbf{Corollary (ordinary comparison).} At \(T\le T_*\) there is a
+unit-diagonal Gram matrix \(R\succeq0\) with
+\(\mathcal C(1-R_{ij})\ge d_{ij}\), where
+\(\mathcal C=\max_{p\in\Delta}p^{\mathsf T}dp\) is the original
+capacity. In particular the comparison also has capacity \(\mathcal C\).
+
+Indeed, positivity of \(M\) on the tangent makes the centered matrix
+\(-P d P/2\) positive semidefinite, with \(P=I-J/11\). Its Gram points
+\(u_i\) realize the squared distances \(d_{ij}\). At a maximizing
+simplex law \(p\), put \(c=\sum_i p_i u_i\). The directional simplex
+inequalities \((dp)_i\le\mathcal C\) give
+\(\|u_i-c\|^2\le\mathcal C/2\), since the variance about \(c\) is
+\(\mathcal C/2\). Append separate orthogonal coordinates to bring all
+these squared norms up to \(\mathcal C/2\); this only enlarges
+distances. Normalize their Gram matrix to diagonal one. The enlarged
+table has capacity at most \(\mathcal C\) by PSD and at least
+\(\mathcal C\) by domination.
+
+\section{Exact reduction of the tangent
+test}\label{exact-reduction-of-the-tangent-test}
+
+For each sign cut, put all genuine same-sign coefficients at zero and
+put all crossing coefficients outside \(A\times B\) at their maxima.
+This can only decrease the energy of a tangent in that orthant. For the
+crossing coefficients in \(A\times B\), enlarge within the rails to
+saturate the budget whenever the rails permit; then test the vertices of
+that capped budget polytope. The energy is affine in these coefficients.
+
+As an outward filter, use the rational cap \(293/500=.586\) and total
+\(211/100=2.110\). Of the 1,024 sign cuts up to sign complement, 90 are
+adverse before the budget cut; every one has at least four \(A\times B\)
+crossing positions. The saturated test therefore has three capped
+positions, one at \(.352\), and the others zero. Exact projected
+determinant elimination checks 18,720 vertices. The only
+non-positive-definite vertices are 18 each on masks 242 and 250. In mask
+242 the three capped edges form a whole B-column of the \(3\times3\)
+rectangle and the partial edge lies outside that column. The other mask
+has the reflected A-row pattern. The graph reflection interchanges A/B
+and C/F (fixing D), and sign complement sends that reflected mask to
+250. Within-class permutations reduce all exceptional templates to one.
+
+For the physical test it suffices, by monotonic extension, to test the
+budget \(T_*\) itself (or, for strictness, a smaller budget above
+\(3a\)). At \(T_*\) the physical saturated templates have three entries
+\(a\) and one entry \(t_*\). Every template is bounded entrywise by its
+outward counterpart on the crossing positions, since \(a<.586\) and
+\(t_*<.351<.352\). All the nonexceptional certificates therefore apply.
+The exceptional template is handled exactly below at the physical cap
+rather than by the outward filter.
+
+\section{The critical quotient and
+sharpness}\label{the-critical-quotient-and-sharpness}
+
+Choose cut 242, with positive sites \(B\cup F\). In \(A\times B\) put
+\(a\) on the entire column at label 1 and put \(t\) on edge
+\(0\)--\(5\). All other coefficients have the crossing-cap or
+same-sign-zero values of the test. The pairs \((9,10)\), \((2,8)\) and
+\((4,7)\) each contribute an internal difference direction of energy
+eigenvalue 2. In the quotient use total masses on the ordered blocks \[
+(0),\ (9,10),\ (1),\ (5),\ (6),\ (2,8),\ (3),\ (4,7).
+\] Within each block the vector is constant. Eliminate the last block
+total by the zero-total condition. The resulting symmetric \(7\times7\)
+matrix is affine in \(t\) with a rank-two perturbation. Its determinant
+is \(p(t)\), using the above block totals. The first six principal
+minors are positive throughout \([.350,.351]\), and the matrix is
+positive definite at \(t=0\). These statements are checked exactly in
+\(\mathbb Q(\sqrt2)\); determinant and cofactor polynomials have degree
+at most two. The derivative of \(p\) is strictly negative on
+\([0,.352]\) and the bracket for \(t_*\) has opposite determinant signs.
+Thus the quotient is PSD at \(t_*\) and positive definite for
+\(0\le t<t_*\) by affine convexity. Together with the identity on the
+internal block differences, this settles the exceptional template.
+
+At \(t_*\) set the D coordinate of the quotient null direction to
+\(-1\). Exact Cramer signs give all A and C coordinates negative and all
+B and F coordinates positive; no coordinate is zero. In particular
+\(z_0<0<z_5\). Increasing only the partial edge increases \(T\) and
+changes the tangent energy by \(2(t-t_*)z_0z_5<0\). This is a physical
+perturbation since \(t_*<a\). It gives a counterexample to the uniform
+tangent property at every larger budget by selecting an arbitrarily
+small increase. It does not settle the ordinary comparison outside the
+proved strip.
+
+\section{Two optimizer-support
+consequences}\label{two-optimizer-support-consequences}
+
+Write \(q\) for a minimizing law scaled to \(\sum_i q_i=1/\lambda\),
+with \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\). The residual
+\(Mq-\mathbf1\) is nonnegative and vanishes at active sites, so
+\(q_i\le1/2\). Put \(\alpha=293/500\) and \(s=2-1/\alpha\). Every
+omitted row with four active neighbors forces their total mass to be at
+least \(1/\alpha\) and each of the four coefficients to be at least
+\(2-3\alpha\). This applies also to an exact omitted row.
+
+Consider two active shores \(L,R\), whose deficits
+\(\Delta_L=\sum_{i\in L}(1/2-q_i)\) and \(\Delta_R\) are both at most
+\(s\). Let \(X_j\) be the sum of coefficients linking \(j\in R\) to
+\(L\), and let \(T_{LR}=\sum_jX_j\). By summing the exact \(L\) contacts
+and discarding any additional nonnegative terms, \[
+T_{LR}\le4s+2\sum_{j\in R}(1/2-q_j)X_j.
+\] The exact individual \(R\) contacts also give
+\(X_j\le4(1/2-q_j)+2\alpha s\). Hence \[
+T_{LR}\le4s+(8+4\alpha)s^2=22162028/10731125<2.1.
+\]
+
+If a law omits a site in C and one in F, their degree-four rows force A
+and B to be fully active, with both banks' masses at least
+\(1/\alpha-1/2\). Use \(L=A\), \(R=B\): the bound lies inside the
+unconditional strip above. If a law omits a site in A and a site in B,
+label them 0 and 1. Their four remaining neighbors are the disjoint
+fully active shores \(L=(A\setminus\{0\})\cup C\) and
+\(R=(B\setminus\{1\})\cup F\), each of mass at least \(1/\alpha\). The
+same total applies now to the twelve edges between these shores. The
+outward tangent cut test with this twelve-edge budget and the eight
+contact floors checks 62,968 exact corners and is strictly positive. It
+does not constrain the coefficient on 0--1 or any D edge. Thus these two
+support patterns give conditional negative type, and consequently
+ordinary comparison, without imposing the nine-edge budget as a
+hypothesis.
+
+\section{Reproducibility and scope}\label{reproducibility-and-scope}
+
+The outward cut filter uses exact fraction-free elimination on integer
+matrices; the critical quotient uses exact rational pairs for
+\(u+v\sqrt2\) with rational enclosures for signs. The archive
+reconstructs all 18,720 corners, checks the exceptional patterns, and
+recomputes the determinant and Cramer signs without a numerical
+eigensolver. The additional support test is reproduced separately from
+the sharp cutoff. These statements are restricted E13 results. It does
+not settle the full E13 physical box or change the eleven-site
+maximal-parent cover.
+
+\textbf{References.} The input metric uses Bridson and Haefliger,
+\href{https://link.springer.com/book/10.1007/978-3-662-12494-9}{Metric
+Spaces of Non-Positive Curvature}, Definition I.5.6 and Theorem II.3.14.
+The graph family is indexed using the
+\href{https://houseofgraphs.org/MTF}{House of Graphs maximal
+triangle-free catalogue}.
+
+\end{document}
