@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Eliminating a double-site terminal support in the E13 pentagon cone},pdfauthor={İshak Bedir Yorgancı}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\SPN}{\mathsf{SPN}}
+\newcommand{\ones}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{Eliminating a double-site terminal support in the E13 pentagon cone}
+\author{İshak Bedir Yorgancı}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+For the eleven-site radial pentagon link with class sizes $(3,3,2,1,2)$, we exclude one terminal support pattern at the original metric capacity: a non-SPN minimum trim cannot have a terminal optimizing law that omits exactly the two sites of the class following the singleton. The proof combines a Schur complement estimate with a repair using three optimizing laws. It requires no interval search and does not settle the full E13 comparison.
+\end{abstract}
+
+\section{Model and ordered zeros}
+The cyclic classes are $A=\{0,9,10\}$, $B=\{1,5,6\}$, $C=\{2,8\}$, $D=\{3\}$ and $F=\{4,7\}$. Consecutive classes are joined completely. The symmetric link coefficients $U_{ij}$ vary independently in $[0,2-\sqrt2]$ and are zero on the diagonal and off the links. The unit-radial distance matrix is $2J-M$, where $J=\ones\ones^{\mathsf T}$ and $M=2I+U$; the link chord is $2-U_{ij}$, not its square. Put $\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp$, for the mass-one simplex $\Delta$, so the original capacity is $2-\lambda$.
+
+A minimum trim minimizes the sum of link coefficients under entrywise decrease while keeping $K=M'-\lambda J$ copositive, where $M'$ is the trimmed raw matrix. Such a trim exists, preserves $\lambda$, and has normalized zeros $x\ge0$ with $\ones^{\mathsf T}x=1/\lambda$ and $x^{\mathsf T}Kx=0$. Below $M$ and $U$ denote the trimmed matrices. Let $g_x=Kx=Mx-\ones$. We have $g_x\ge0$, $x_i(g_x)_i=0$, and $x_i\le1/2$. A row is exact at a law when its residual is zero. Every retained link has a normalized zero exact at both endpoints and positive at one, by copositive irreducibility \cite[Corollary 25]{DH}. Write $\SPN$ for a sum of a positive semidefinite and an entrywise nonnegative matrix. A $\SPN$ trim gives ordinary Gram comparison for the original input at the same capacity by adding back the discarded entries and normalizing the diagonal of the positive semidefinite part \cite{support}.
+
+Use the outward rational cap $\alpha=293/500$, and set $\delta=2-3\alpha=121/500$. For distinct zeros $x,y$, $y-x$ has total zero and $M$-energy $-2x^{\mathsf T}Ky\le0$. The strict $B$-zero tangent wall orders distinct laws by increasing total $B$ mass; the final, or terminal, law exists by compactness. We use three other consequences of the exact E13 signed-wall check: along a forward secant the total $A$ mass strictly decreases, at most one $A$ coordinate increases and at most one $B$ coordinate decreases, and no $A$ increase can accompany a $B$ decrease. To reproduce these facts, use each signed outward matrix with crossing coefficients $\alpha$ and same-sign coefficients zero. On its tangent with $B$-mass one, the $B$-zero wall gives strict convexity. The nonpositive sublevel is convex and the sign of the $A$ mass cannot change by the strict $A$-zero wall. For each coordinate whose zero wall is strict, the same argument fixes its sign. The bordered linear system for the unique minimizer identifies these signs exactly. The $90$ retained oriented sign patterns give the coordinate counts above, allowing zero coordinates to take either orthant sign.
+
+\begin{theorem}\label{main}
+If the terminal normalized zero of an E13 minimum trim omits exactly $F=\{4,7\}$, then the trim is $\SPN$. In particular the original distance table has ordinary Gram comparison at its original capacity under this hypothesis.
+\end{theorem}
+
+\section{Possible earlier laws}
+Assume the trim is not $\SPN$, and let $q$ be the terminal zero omitting $F$. In a non-$\SPN$ trim a zero cannot omit at most one site \cite[Lemma 3.2]{SM}. Moreover, both omitted residuals of $q$ must be positive. If one were exact, delete the other: $q$ is a true kernel on this principal deletion and fills all but the one exact omitted site. Any negative direction could be oriented nonnegative there and translated along $q$, contradicting copositivity. The resulting positive semidefinite principal deletion gives $\SPN$ \cite[Lemma 3.1]{SM}.
+
+Both omitted $F$ rows require $q_A+q_D\ge1/\alpha$, using aggregate notation. Hence $q_A\ge1/\alpha-1/2>1$, so an earlier law $x$ fills all of $A$ by strict $A$ order. It also fills $C$: an omitted $C$ row would give $x_B\ge1/\alpha-1/2$, so $q_B$ also exceeds this lower bound. With $s=2-1/\alpha$, both three-site banks at $q$ are then active and have deficits $\sum(1/2-q_i)\le s$. Their exact contacts give the $A$--$B$ total bound
+\[
+ T_{AB}\le4s+4(2+\alpha)s^2=\frac{22162028}{10731125}<2.1 .
+\]
+Indeed each cross-column sum at $j$ is at most $4(1/2-q_j)+2\alpha s$. Summing the opposite contacts bounds the cross total by $4s+2\sum_j(1/2-q_j)c_j$, where $c_j$ is the corresponding column sum, giving the stated formula. The previously proved E13 tangent bound is strict in this range \cite{threshold}; a nonzero earlier secant is impossible.
+
+An earlier $x$ cannot omit $D$. If it did, it would fill both $F$ sites by their degree four, and the $D$ row would give $x_F\ge1/\alpha-1$. In each $F$ row compare the positive $q$ residual with the exact $x$ row. Since at most one $A$ coordinate gains and $q_D\le1/2$, the gain from its $A,D$ neighbors is at most $\alpha(1/2+1/2)=\alpha$. Thus $2x_f<\alpha$ at each $f\in F$, and $x_F<\alpha<1/\alpha-1$, a contradiction.
+
+Nor can $x$ omit both $F$ sites: then $x^{\mathsf T}Kq=0$, and $q+t(q-x)$ for sufficiently small $t>0$ would remain a nonnegative normalized zero with larger $B$ mass. Below we exclude two or more $B$ omissions for any earlier law. The sole remaining shape is one omitted $B$ site and one omitted $F$ site; both residuals are positive by the same principal-deletion argument used for $q$.
+
+\section{Schur bound for at least two omitted B sites}
+Suppose $x$ omits at least two $B$ sites, fills $A,C,D$, and has nonzero $x_F$. Let $e=q-x$. The rows of $A,C,D$ are exact at both laws. Eliminate them from the contact differences. Use
+\[
+ d=2-\tfrac12\sum_{c\in C}U_{cD}^2,\qquad d_0=2-\alpha^2,\qquad
+ t_b=\tfrac12\sum_{c\in C}U_{Dc}U_{cb}.
+\]
+In the remaining coordinates $B,F$, the Schur blocks $S_B,S_F$ and cross block $L$ are
+\begin{align*}
+ S_B&=2I-\tfrac12 U_{AB}^{\mathsf T}U_{AB}-\tfrac12 U_{CB}^{\mathsf T}U_{CB}-tt^{\mathsf T}/d,\\
+ S_F&=2I-\tfrac12 U_{AF}^{\mathsf T}U_{AF}-U_{FD}U_{FD}^{\mathsf T}/d,\\
+ L_{fb}&=-\tfrac12\sum_{a\in A}U_{fa}U_{ab}+U_{fD}t_b/d .
+\end{align*}
+At each $F$ site, the omitted row of $q$ and degree four imply $U_{fa}\ge\delta$ and $\sum_{a\in A}U_{fa}\ge2-\alpha$. For each $b$ omitted by $x$, its contact and the exact $C$ contacts give $\sum_{a\in A}U_{ab}\ge2-2\alpha+2x_Dt_b$, by using $2x_c\le1-U_{cD}x_D$. Consequently
+\[
+ L_{fb}\le p-\xi-\alpha^3 x_D,\qquad
+ p=\alpha^3/d_0,\quad \xi=\alpha(4-6\alpha)/2.
+\]
+For this inequality use $\sum_A U_{fa}U_{ab}\ge \alpha(4-6\alpha+2x_Dt_b)$, $t_b\le\alpha^2$, and $1/d_0-x_D>0$.
+
+If there is one live $B$ site $\ell$, its exact row permits eliminating it as well. For omitted $b$ denote the resulting blocks by
+\[
+ L'_b=L_b-L_\ell (S_B)_{\ell b}/(S_B)_{\ell\ell},
+ \qquad S'_F=S_F-L_\ell L_\ell^{\mathsf T}/(S_B)_{\ell\ell}.
+\]
+If there is no live $B$ site, keep $L'=L$, $S'_F=S_F$. In either case the $F$ equation is
+\begin{equation}\label{sf}
+ g_q(F)-g_x(F)=\sum_{b\in B\setminus\operatorname{supp}(x)} L'_b q_b-S'_F x_F .
+\end{equation}
+Here $x_F$ denotes the two-vector where multiplied by a matrix.
+
+For the live-site elimination set $\beta=\sum_{a\in A}U_{a\ell}$, $k=\delta/2$ and $v=\alpha^2+\alpha^4/d_0$. Then $L_{f\ell}\le p-k\beta$, $(S_B)_{\ell b}\le0$, $|(S_B)_{\ell b}|\le v+\alpha\beta/2$ and $(S_B)_{\ell\ell}\ge2-v-\alpha\beta/2$. If $\beta\ge p/k$, the correction cannot increase any $L_{fb}$. Otherwise
+\[
+ \frac{(p-k\beta)(v+\alpha\beta/2)}{2-v-\alpha\beta/2}
+ \le \frac{pv}{2-v},
+\]
+by $kv(2-v)\ge p\alpha$ and cross-multiplication. Thus all omitted columns are bounded entrywise by $r-\alpha^3x_D$, where $r=p-\xi+pv/(2-v)=468793847/41037750000$.
+
+In all cases $S'_F$ is positive definite: $S_F\succeq(2-3\alpha^2-2\alpha^2/d_0)I$, $|L_{f\ell}|\le3\alpha^2/2$, and the lower bound on $(S_B)_{\ell\ell}$ at $\beta\le3\alpha$ gives $S'_F\succ .059I$. If there is no live site, if $\beta\ge p/k$, or if $x_D\ge .057$, the omitted columns are strictly negative; dotting \eqref{sf} with $x_F$ is impossible. The left side is positive by $g_q(F)>0$ and complementarity at $x$.
+
+In the remaining case $x_D<.057$ and $\beta<p/k<1.005$. Then $|L_{f\ell}|<.295$ and $(S_B)_{\ell\ell}>1.29$, giving $S'_F\succ .420 I$. Both $F$ sites of $x$ must fill: otherwise their row would have value at most $\alpha(1.5+.057)<1$. Their exact rows yield $w=\sum_F x_f\ge1-\alpha(1.5+.057)=.087598$. The dot product of the first term on the right of \eqref{sf} with $x_F$ is at most $rw$ because there are two omitted $B$ sites, each with $q_b\le1/2$. But $x_F^{\mathsf T}S'_Fx_F>.210w^2>rw$. This contradiction completes the reduction.
+
+\section{Complementary witnesses and the repair}
+Each of the two $F$ sites at $q$ requires all four of its incident links to be retained. An exact witness for one such link is earlier than $q$ and must fill the specified $F$ site: it cannot be exact at its sole omitted $F$ site. Hence there are earlier laws $x,y$, ordered $x\prec y$, omitting opposite $F$ sites.
+
+They must omit the same $B$ site. If their $B$ omissions differ, one $B$ coordinate decreases by $P>0$ between them. It is the only decreasing $B$ coordinate and all $A$ coordinates are nonincreasing. Let $d_*=(x_D-y_D)_+$. The exact $C$ rows show that the sum of positive changes on $C$ is at most $\alpha(P+d_*)$. The newly omitted $B$ row has a nondecreasing residual, so $2P\le\alpha^2(P+d_*)$ and $d_*>0$. At the newly omitted $F$ site, its raw change would then be strictly negative: its own mass fell, its $A$ neighbors did not increase, and $D$ decreased. This contradicts its nondecreasing residual.
+
+Write their omissions as $\{b,f\}$ and $\{b,g\}$ respectively, so $F=\{f,g\}$. Define a symmetric nonnegative matrix $N$ supported on the three unordered pairs
+\[
+ N_{fb}=g_q(f)/q_b,\qquad N_{gb}=g_q(g)/q_b,\qquad
+ N_{fg}=g_x(f)/x_g=g_y(g)/y_f .
+\]
+The last equality is $y^{\mathsf T}Kx=x^{\mathsf T}Ky$. Reciprocity with $q$ gives $N_{gb}x_g=g_x(b)$ and $N_{fb}y_f=g_y(b)$. Thus $K-N$ annihilates $q,x,y$. Using $x,y$, any vector can be centered to zero on both $F$ coordinates without changing its $K-N$ energy. On the remaining principal set this form is unchanged from $K$; it is positive semidefinite because $q$ is a full-support copositive zero there. This proves $K-N\succeq0$, contradicting non-$\SPN$ and establishing Theorem~\ref{main}.
+
+\newpage
+\section{Scope and exact replay}
+The archive checks all rational inequalities and regenerates the $90$ signed endpoint patterns without a solver. The proof uses the earlier sharp tangent threshold \cite{threshold} only to eliminate a two-heavy-bank configuration. It does not close E13 when the terminal support has another shape, and says nothing about path-strengthened comparison. Scalar distance-sum inequalities for odd cyclic lists \cite{Tomar} have a different objective and do not imply this support theorem.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, \emph{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195. \href{https://optimization-online.org/wp-content/uploads/2014/04/4315.pdf}{Author preprint}.
+\bibitem{SM} N. Shaked-Monderer, \emph{SPN graphs: when copositive equals SPN}, Linear Algebra Appl. 509 (2016), 82--113. \href{https://arxiv.org/html/1604.02172v3\#S3}{Author preprint}.
+\bibitem{threshold} İ. B. Yorgancı, \emph{The sharp interclass tangent threshold for the eleven-site E13 radial link}, 20 December 2026. \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{Preprint and replay}.
+\bibitem{support} İ. B. Yorgancı, \emph{A support restriction for eleven-site pentagon cone comparisons}, 20 December 2026. \href{https://github.com/isobed18/dots-maths/tree/463db2ff5f5a1731d02129ddc1fa531fd3c0a983/papers/pentagon-sdp/2026-12-20-v31}{Preprint and replay}.
+\bibitem{Tomar} T. S. Tomar, \emph{Euclidean prices for tensors and graphs}, version 7, 2026. \href{https://hexagonmath.org/2612.00226v7}{Author preprint}.
+\end{thebibliography}
+\end{document}

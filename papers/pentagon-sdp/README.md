@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [20 December 2026, release 32](2026-12-20-v32/README.md): one complete double-site terminal-support orbit via a Schur bound and a three-law Gram repair; full E13 remains open.
 - [20 December 2026, release 31](2026-12-20-v31/README.md): a normalized-zero support restriction for E13 minimum trims, with exact contact certificates; not full E13.
 - [20 December 2026, release 30](2026-12-20-v30/README.md): sharp E13 interclass tangent threshold and original-capacity ordinary comparison within the certified strip; full E13 remains open.
 - [20 December 2026, release 29](2026-12-20-v29/README.md): full eleven-site E14 ordinary comparison at original capacity (56/61 parent boxes).
