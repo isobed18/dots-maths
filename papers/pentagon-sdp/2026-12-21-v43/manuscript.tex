@@ -1,0 +1,105 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=17mm,bottom=17mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{The two-\(A\), one-\(C\) terminal support in eleven-site Gram comparison}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We complete the terminal orbit q517 of ordinary Gram comparison for independently weighted eleven-site radial link E13. It consists of minimum trims with a terminal minimizing law omitting two \(A\) sites and one \(C\) site. A capped signed repair closes the mixed \(B+D\) companions after an exact contact audit; twenty additional exact tests close the \(A+D\) companions. This is one terminal orbit at the original capacity, not the full E13 box or a path-strengthened comparison.
+\end{abstract}
+
+\section{Model and reduction to a marked bank}
+Let the cyclic classes be \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), \(F=\{4,7\}\). Each pair of neighboring classes is completely linked with independent real entries in \([0,2-\sqrt2]\); other entries of the symmetric matrix \(U\) vanish. Set \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\), and \(K=M-\lambda\one\one^{\mathsf T}\), where \(\Delta\) is the probability simplex. Ordinary Gram comparison at capacity \(2-\lambda\) is equivalent to \(K\in\SPN\), the sum of the positive-semidefinite and entrywise nonnegative cones. A normalized minimizing law \(z\) is a nonnegative zero of \(K\) of mass \(1/\lambda\); its residual \(g_z=Mz-\one\) is nonnegative and zero on filled sites, and \(z_i\le1/2\). Write \(O_z\) for its omissions and \(H_z\) for its positive residual support. A label is exact if its residual is zero.
+
+Under a non-\(\SPN\) hypothesis, minimize the sum of genuine coefficients among all downward trims preserving copositivity at the same \(\lambda\). This does not change \(\lambda\), and a split of the trim suffices for the original table. A retained genuine edge has a minimizing law exact at both endpoints and filling at least one \cite[Corollary~25]{DH}. Use the established E13 support and order reductions \cite{v30,v39}: laws are strictly ordered by total \(B\)-mass, every forward secant gains on at least two \(B\) sites, an \(A\)-gain forces pointwise \(B\) nondecrease, and there is at most one increasing \(A\) site. An earlier \(D\)-zero law implies \(B\) nondecrease and \(C\) nonincrease. Shared omitted \(A\) implies \(A\) nonincrease and \(B\) nondecrease. Law omissions cannot mix \(A,B\) or mix \(C,F\). Omission of a degree-four site forces all four neighbors filled and incident coefficients at least \(2-3a\) at the outward cap \(a=293/500\). A full null implies comparison by the strict \(B\)-zero wall and the copositive one-negative-direction criterion \cite{v30,v39,Z}; a double omission with at most one charge gives comparison by \cite[Lemma~3.2]{SM}.
+
+\begin{theorem}
+In the E13 reduction the terminal orbit with omission set \(\{0,9,2\}\) has ordinary Gram comparison at the original capacity.
+\end{theorem}
+
+Suppose to the contrary that a non-\(\SPN\) minimum trim admits such a terminal law \(q\), and put \(I_0=O_q\). The at-most-singleton residual cases are covered by \cite{v41}. After exchanging the two omitted \(A\) labels if needed, the remaining positive residual sets have masks \(5,513,517\), with bit \(i\) of weight \(2^i\). Each includes \(A_0\). Choose \(F4\) as the position with the larger \emph{actual product} \(q_fU_{0f}\); it exceeds \(0.0605\) because the three \(B\) terms contribute at most \(0.879\). The retained edge \(0\)--\(4\) therefore has a witness \(x\) earlier than \(q\). By the opposite-\(F\) exclusion \cite{v39}, we can choose this witness exact at both \(F\) sites, while keeping the original product mark: if it charges \(F7\), the retained edge to \(F7\) has another witness, which fills \(F4\) and also witnesses the original edge.
+
+An exact outward bank covers the ordered pair \(x,q\). It uses the principal tangent sign cuts from \cite{v30}, the legal support rules above, interval contact equations, minimum-mass trial bounds, and relative relabeling only by the stabilizer of the labels \(A_0,C_2,F4\) and of \(I_0\). Supports with zero residual and one or weakly charged double omission are already excluded. The packet independently replays the 90 orientations and regenerates this bank. Of 1,378 outward charts, 12 are vacuous by the active-upper and reciprocal checks. Imposing exactness at both F labels removes 288; the singleton residual mask at \(q\) removes 269 more. These are disjoint steps in that order. The remaining 809 charts have the following partition.
+\[
+\begin{array}{l|r|l}
+\text{companion type}&\text{charts}&\text{closure}\\\hline
+\text{positive residuals only on }B&585&\text{rank-one routing \cite{v42}}\\
+\text{singleton positive }D\text{ residual, }O_x\subset B\cup D&48&\text{bipartite deletion}\\
+\text{positive residuals on }B\text{ and }D&144&\text{bounded signed repair, 240 cap faces}\\
+O_x=H_x\in\{\{9,3\},\{10,3\}\}&20&\text{exact A--D row tests}\\
+O_x=\{2,8\}\text{ or }\{9,8\}&12&\text{physical cap cancellation}
+\end{array}
+\]
+These are covering charts, not counts of realized laws. We prove the remaining closures below.
+
+\section{Signed repair for the \(B+D\) branch}
+Here \(x\) fills \(A,C,F\), has \(x_D=0\), omits at least one \(B\), and has positive residual at \(D\) and some \(B\). Let \(h=g_x,r=g_q,d=q_D>0\), and write
+\[
+ H_D=d h_D,\qquad S_C=x_2r_2,\qquad H_B=\sum_{b\in B}q_bh_b,
+ \qquad E=H_D-S_C.
+\]
+If \(E\le0\), use \cite{v42}. Otherwise send the full \(C_2\) supply \(S_C\) to \(D\). Assign synthetic decrements \(\eta_i\ge0\) at \(A_i,D\), \(i=0,9\), satisfying \(d\eta_i\le r_i\) and \(d\sum x_i\eta_i=E\). Route the remaining residual of \(q\) to the positive-residual \(B\) columns by the rank-one formula of \cite{v42} using the remaining residual and normalizer \(H_B\). Reciprocity ensures the correct total. This restores both actual kernels. As in \cite{v42}, the resulting raw table is a convex combination of single-\(B\)-outlet tables, each with the \(D\) edits held fixed and with exact \(q\)-pressure. It suffices that each atom be nonnegative on the two-centered section
+\(\sum_{I_0}t_i=\sum_{I_0^c}z_j=0\); center using the actual \(q,x\) only \emph{after} averaging. The \(C_2\) column has four genuine capped entries and exact pressure; none can be negative.
+
+Let \(\beta=1/a-3/2\). At the \(B\) outlet \(b\) the exact row of \(q\) gives \(q_b\ge(1-a)/2\), and the omitted row \(C_2\) gives \(d\ge\beta\). An \(A\) column with its synthetic entry \(-\eta\) and five nonnegative genuine slots therefore has genuine sum at least \(2+2\beta\eta\). If its outlet slot is negative, \(-\nu\), its other four capped coefficients have sum at least \(2+(1-a)\nu+2\beta\eta\). In the latter case the cap deficits give a simplex truncated by the bound on \(\eta\). In the nonnegative case, each fixed-\(\eta\) slice is a box cut by a mass constraint; the only possible interior-\(\eta\) vertices occur when its mass threshold hits a box corner. Thus the only required slices are both endpoints and the breakpoints \(2+2\beta\eta=ka\) in range.
+
+The accompanying exact Schur checker proves that the atoms are positive on the two-centered section with \((\eta_0,\eta_9)\) capped by \((1/2,1/2)\), and also by \((9/10,0)\). It uses the 128 outward sign cuts on the core and capped column vertices, as in \cite{v42}; common reversal of the core signs is immaterial. The shifted term vanishes on the section, and the original comparison follows if these bounds allow the stated routing.
+
+\paragraph{Collective capacity and the individual cap faces.}
+Write \(m=\sum_B x_b\), \(X=x_0+x_9\), \(\delta=2-3a\), and \(c=a\delta/2\). The exact rows of \(x\), and the degree-four lower bounds at omitted \(C_2\) in \(q\), give
+\[
+ X\ge\beta+\delta m/2,qquad
+ (1-c)X\ge 1-a-am+a(E+H_B),\qquad
+ h_D+a(E+H_B)+c(X+m)\le2a-1.              \tag{1}
+\]
+Indeed \(x_{C_2}+x_{C_8}\le1-\delta m/2\) by the two exact C rows, and the omitted B row with \(x_{A_{10}}\le1/2\) gives the first inequality. At each of \(A_0,A_9\), the omitted row of \(q\) gives \(\sum_F U_{if}\ge\delta+2r_i\). The two exact F rows of \(x\) then give \(\sum_F x_f\le1-\delta X/2-(x_0r_0+x_9r_9)\), where reciprocity gives \(x_0r_0+x_9r_9=E+H_B\). The exact A rows give \(X\ge1-a(m+\sum_F x_f)\), and the omitted D row gives \(1+h_D\le a\sum_{C\cup F}x_i\). These yield the other two inequalities.
+
+In fact \(E\le dX/2\). Otherwise, using \(d\ge\beta\) and \(h_D\ge E/d\), (1) would give
+\[
+ uX\ge1-a-am,qquad wX+cm<2a-1,quad
+ u=1-c-a\beta/2,\quad w=(1+a\beta)/2+c .
+\]
+Using the first inequality of (1) as the other lower bound for \(X\), the smallest possible \(wX+cm\) is at their intersection. The exact affine evaluation exceeds \(2a-1\) by \(2899299541/345549937000>0\), a contradiction.
+
+For \(q\) with mask 513 or 517 use both \(1/2\) caps; for mask 5 use \((9/10,0)\) because \(r_9=0\). Write \(t_i\) for these caps. The available \(D\)-capacity is \(\sum_i x_i\min(r_i,dt_i)\). If it is smaller than \(E\), then \(\sum_i x_i(r_i-dt_i)_+>H_B\). When both \(1/2\) caps bind, this is excluded by the collective bound. In all other cases failure requires one of the individual inclusive faces
+\[
+ x_i(r_i-dt_i)\ge H_B .
+\]
+There are 240 such faces over the 144 marked \(B+D\) charts. The exact linear certificates use the contact equations, product envelopes, reciprocity, the marked-product inequality, the capacity and mass lower bounds, and the collective bound. All 240 faces are refuted, so the stated signed repair fits every actual companion in these charts.
+
+\section{The other companion profiles}
+For a singleton positive \(D\) residual with \(O_x\subset B\cup D\), \(x\) is a kernel of \(K[-D]\). That raw graph is bipartite, and its remaining omissions are on one shore. Center a hypothetical negative vector along \(x\) to total zero; fold by absolute values with opposite signs on the shores, keeping omitted sites nonnegative. Raw energy cannot increase; subtracting the capacity shift cannot increase it either. Translation along \(x\) gives a nonnegative vector of negative energy, contradicting copositivity. Hence \(K[-D]\succeq0\), and \cite[Lemma~3.1]{SM} applies.
+
+In each of the twenty \(A+D\) profiles the only possible A rise from \(x\) to \(q\) is at \(A_{10}\), and \(B\) does not decrease. Put \(\Delta=q-x\). The exact F rows bound each F loss by \(a(q_D+(\Delta_{10})_+)/2\); the originally omitted A row \(j\) then gives the necessary inequality
+\[
+ 2\Delta_j+h_j-r_j\le a^2\bigl(q_D+(\Delta_{10})_+\bigr).
+\]
+The sign cut determines the linear value of the positive part. The subtraction of \(r_j\) is essential at a charged shared omission. Appending this row and reciprocity to the contact system refutes all eleven O520 and all nine O1032 charts in this bank.
+
+Finally, for \(O_x=\{2,8\}\) or \(\{9,8\}\), set \(C=q_8>0\) and now use the physical cap \(a_*=2-\sqrt2\), \(\delta_*=2-3a_*\). The change of the other C coordinate is nonpositive or zero. In the first case, if one B mass falls by \(p\), the earlier exact row gives \(2p\le a_*C\) since no A rises; in the second case shared A omission makes \(p=0\). Write \(d'=x_D-q_D\). The newly filled C8 row gives \(2C\le a_* d'-\delta_* B+(a_*-\delta_*)p\), where \(B\) is the net B gain. This forces \(d'>0\). A hypothetical A increase would force \(2P\le a_*F^-\le a_*^2P\) from the exact F rows, so A cannot increase and F is nondecreasing. With \(A\) total A loss and \(F\) total F gain, exact rows and equal mass give
+\[
+ F\le a_*(A+d'),\quad
+ 2d'\le a_*(C+F),\quad B\ge (1-a_*)(A+d')-C.
+\]
+The physical identity \(a_*^2-4a_*+2=0\) gives the cancellation of \cite{v39}: put \(v=a_* /(2-a_*^2)\), \(u=a_*v\), and \(k=a_* -\delta_*(1-a_*)=2\delta_*\). Then \(d'\le uA+vC\), \(ku=\delta_*(1-a_*)\), and \(1-\delta_*-a_*(a_*-\delta_*)/2-kv=2\delta_*>0\). Even weakening \(2C\) to \(C\) yields \(2\delta_*C\le0\), impossible. This covers the remaining twelve profiles.
+
+\paragraph{Replay and scope.}
+The exact replay includes the marked bank, standard-library integer certificate checking, explicit sign-section Schur verification, and optional Node.js regeneration. It covers 260 integer contradiction decisions and both cap tables. It also verifies a physical two-law example with strictly positive D excess; that example is not an obstruction. The result completes one terminal orbit, giving 14 of the 21 terminal cases of E13. The full E13 parent is open and the full eleven-site ordinary cover remains 56/61.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} \textbf{437} (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{SM} N. Shaked-Monderer, SPN graphs: when copositive=SPN, \emph{Linear Algebra Appl.} \textbf{509} (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}; \href{https://arxiv.org/abs/1712.05115}{corrigendum}.
+\bibitem{Z} Zhou, \href{https://arxiv.org/html/2611.38525v3#S5.SS1}{author preprint, v3, Lemma 5.4}.
+\bibitem{v30} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{Sharp E13 interclass tangent threshold}, 2026.
+\bibitem{v39} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/433fcc333df4318e9828b2ef81590de451bf05f8/papers/pentagon-sdp/2026-12-21-v39}{Three witness exclusions for the weighted radial link E13}, 2026.
+\bibitem{v41} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/9f0834acec9c4d253d0682429b7955882b645798/papers/pentagon-sdp/2026-12-21-v41}{A sharp raw-core bound and singleton-residual comparison in E13}, 2026.
+\bibitem{v42} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/19a74008da5d57cdb199c70c87d8ca47092a48da/papers/pentagon-sdp/2026-12-21-v42}{Residual companion criteria for ordinary Gram comparison in E13}, 2026.
+\end{thebibliography}
+\end{document}

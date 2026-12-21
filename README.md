@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [E13 full q517 terminal comparison](papers/pentagon-sdp/2026-12-21-v43/README.md) | Completes the full two-A, one-C omission orbit at original capacity; 14/21 E13 terminal cases, full E13 open. |
 | 21 December 2026 | [E13 residual companion criteria](papers/pentagon-sdp/2026-12-21-v42/README.md) | B-supported companions and the B+D balance test for the two-A, one-C omission support; q517 remains open. |
 | 21 December 2026 | [E13 singleton-residual comparison](papers/pentagon-sdp/2026-12-21-v41/README.md) | Sharp eight-site raw core eigenvalue floor and ordinary comparison for every singleton residual on the two-A, one-C omission support; q517 remains open. |
 | 21 December 2026 | [E13 exact repair tests](papers/pentagon-sdp/2026-12-21-v40/README.md) | Necessary and sufficient tests for actual disjoint two-law and overlapping three-law configurations; q513 remains open. |
