@@ -1,0 +1,95 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{Exact repair tests for double-\(A\) terminal supports in E13}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We give two necessary and sufficient tests for ordinary Gram comparison at the original capacity of the weighted radial link E13. For a terminal law omitting two \(A\) sites and a second law with disjoint omissions, the existence of a semidefinite plus nonnegative split is exactly a strictly convex quadratic minimization on a box cut by one equality. In an overlapping three-law configuration with a shared omitted \(A\) site and two laws omitting \(D\), the test simplifies to the sign of one forced correction. Neither test asserts that every physical input passes, or that a failing configuration is realized.
+\end{abstract}
+
+\section{Normalization and the raw core}
+The cyclic link classes of E13 are \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), \(F=\{4,7\}\). Neighboring classes are completely linked with independent coefficients in \([0,2-\sqrt2]\). Put \(M=2I+U\), \(J=\one\one^{\mathsf T}\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) on the probability simplex, and \(K=M-\lambda J\). The trim preserves copositivity at this \(\lambda\); below we consider the comparison of the particular trimmed table. An ordinary Gram comparison at capacity \(2-\lambda\) is equivalent to a split \(K=P+N\), \(P\succeq0\), \(N\ge0\) entrywise, abbreviated \(\SPN\). Synthetic corrections \(N_{ij}\) at nonlinks are allowed in this ordinary comparison.
+
+A normalized law \(z\ge0\) has sum \(1/\lambda\), \(Mz=\one+g_z\), \(g_z=Kz\ge0\) and \(z_i g_z(i)=0\). A site is exact when its residual vanishes. In any \(\SPN\) split, a zero of \(K\) is a kernel vector of \(P\) and has zero \(N\)-energy. In particular an entry of \(N\) must vanish if both its endpoints are filled by any one of the laws. These are standard zero-face properties \cite{DH,H}, and the tests below concern their specific joint repair geometry.
+
+A terminal law has maximal total \(B\) mass among the normalized laws. The strict wall excludes distinct ties. Let \(q\) be terminal, omitting exactly \(I=\{0,9\}\) and \(S=V\setminus I\). The raw core \(R=M[S]\) is positive definite in the non-\(\SPN\) E13 setting. Indeed \(K[S]\succeq0\) by copositivity and the strictly positive zero \(q_S\). An additional kernel direction can be centered by \(q_S\) to have total zero. If its total \(B\)-mass vanishes, the strictly positive \(B\)-zero tangent wall of \cite{v30,v35} excludes it. Otherwise one of its two sufficiently small perturbations increases total \(B\)-mass while remaining a zero, contradicting terminality. Thus the only kernel of \(K[S]\) is the span of \(q_S\), and adding \(\lambda J[S]\) makes \(R\) positive definite. The first test below can alternatively be applied whenever \(R\succ0\) is verified from the input, without terminality.
+
+\section{Disjoint omissions: a box-constrained quadratic}
+\begin{theorem}
+Let \(x\) be a second normalized law filling both sites of \(I\), with omission set \(L\subseteq S\), and suppose \(R\succ0\). For \(i\in I\) and \(j\in L\), put \(s_i=x_i g_q(i)\) and \(c_j=q_j g_x(j)\). Let
+\[
+ \mathcal T=\{t\in\mathbb R^L:0\le t_j\le c_j,\ \sum_j t_j=s_0\}.
+\]
+For \(t\in\mathcal T\) form the columns \(u_0(t),u_9(t)\) from \(M[S,0],M[S,9]\) by decreasing their entries in row \(j\) by \(t_j/(x_0q_j)\), \((c_j-t_j)/(x_9q_j)\), respectively. Define \(Z(t)=x_0u_0(t)-x_9u_9(t)\). Then
+\[
+ K\in\SPN\quad\Longleftrightarrow\quad
+ \min_{t\in\mathcal T}Z(t)^{\mathsf T}R^{-1}Z(t)\le 2(x_0^2+x_9^2).
+\]
+There is no sign requirement on the corrected columns. This is a test for an actual pair of laws on one table, not for an outward box of unrelated weights.
+\end{theorem}
+
+Because \(I,L\) are disjoint, the zero-face restriction forces every potentially nonzero entry of \(N\) to connect \(I\) to \(L\). Necessarily \(Nq=g_q\) and \(Nx=g_x\). Therefore \(T_{ij}=x_i q_j N_{ij}\) is a nonnegative transportation with exactly the stated margins. Reciprocity gives \(\sum_i s_i=\sum_j c_j\), so \(\mathcal T\) is nonempty. Conversely any transport defines an entrywise nonnegative symmetric \(N\) and restores both kernels at the original \(\lambda\). Exact omitted contacts merely set the corresponding margin to zero.
+
+In the raw table \(M-N\), both \(q\) and \(x\) solve the same equations with right side \(\one\). Eliminate \(R\). On the two-site block the raw Schur matrix
+\[
+ S_I=2I_2-[u_0\ u_9]^{\mathsf T}R^{-1}[u_0\ u_9]
+\]
+annihilates \(x_I>0\). The diagonal and off-diagonal relations show that this \(2\times2\) matrix is PSD exactly when \(u_0^{\mathsf T}R^{-1}u_9\ge0\), including the zero matrix. Set \(W=x_0u_0+x_9u_9\). The support equations give \(W=R(q_S-x_S)\) and the kernel equations give \(W^{\mathsf T}R^{-1}W=2\|x_I\|^2\), regardless of transport. Then
+\[
+ W^{\mathsf T}R^{-1}W-Z^{\mathsf T}R^{-1}Z=4x_0x_9u_0^{\mathsf T}R^{-1}u_9 .
+\]
+This proves the raw PSD criterion. Since \((K-N)q=0\), centering along \(q\) to total zero proves shifted PSD from raw PSD without changing the original capacity. Shifted PSD conversely implies raw PSD.
+
+The objective is strictly convex in its nonfixed coordinates: the coefficient of \(t_j\) in \(Z(t)\) is \(-2e_j/q_j\), and \(R^{-1}\succ0\). Therefore the minimum is unique on this compact box section. For rational data, an exact finite solver enumerates lower, free and upper states for the at most \(|L|\) nonfixed coordinates. On each face solve the free stationary equations with the sum constraint, retaining feasible candidates; a fully fixed face is just tested directly. The global minimizer is stationary on its minimal face, so this enumeration is complete. In the E13 B/D case \(|L|\le4\); when \(L=\{b,D\}\) there is just one free transport parameter and the stationary point is clamped to an interval. The accompanying small arithmetic routine illustrates exact face evaluation and is independent of a numerical optimizer.
+
+\section{An overlapping three-law pressure test}
+Now assume the same terminal omissions of \(q\), and let \(x\) omit exactly \(\{9,D\}\) with both its omitted residuals strictly positive. Let another law \(y\) omit \(D\), fill \(A_0,A_9\), and have all its other omissions in \(B\). The presence of one or more exact omitted \(B\) sites is allowed. We retain the same capacity.
+
+\begin{theorem}
+In this actual three-law configuration,
+\[
+ K\in\SPN\quad\Longleftrightarrow\quad q_D g_y(D)\ \ge\ y_0 g_q(0).
+\]
+When comparison is possible, the nonnegative correction is uniquely forced by the three laws.
+\end{theorem}
+
+Put \(T=V\setminus\{D\}\). On this face the only possible decrement is at pairs \(9,b\), for omitted \(B\) sites of \(y\): \(x\) fills every other site of \(T\), while \(y_9>0\). It is forced to be \(n_b=g_y(b)/y_9\). Let \(N_B\) be the symmetric matrix on \(T\) with just those entries, and let \(P_T=K[T]-N_B\). It kills \(y_T\); it also kills \(x_T\) because \(\sum_b n_b x_b=g_x(9)\) by reciprocity and \(x_D=y_D=0\). Its principal with site 9 removed is unchanged from \(K\), hence PSD by the full positive support of \(x\). Eliminating the 9 coordinate along the kernel \(y_T\) shows \(P_T\succeq0\).
+
+Because \(q_D>0\), any full repair may change the \(D\) column only at sites 0 and 9. It must make \(q\) a kernel, so these entries of the decrement are
+\[
+ \sigma=\frac{g_q(0)}{q_D}=\frac{g_x(D)}{x_0}>0,
+ \qquad
+ \xi=\frac{g_q(9)-\sum_b n_b q_b}{q_D}
+     =\frac{g_y(D)-\sigma y_0}{y_9}.
+\]
+The equalities follow from reciprocity with \(x\) and \(y\). The \(D\) diagonal is fixed by \(q_D>0\). For these values the full repaired matrix \(P\), even if \(\xi<0\), kills \(q\) and restricts to \(P_T\). Eliminate the \(D\) coordinate along \(q\) to prove \(P\succeq0\). Thus a nonnegative split exists exactly when \(\xi\ge0\). A negative \(\xi\) for \emph{actual} laws is a genuine obstruction; its sign in an outward interval relaxation does not establish their existence.
+
+This construction supplies a necessary inequality for any additional \(D\)-active law \(z\) under the adverse sign \(\gamma=-\xi>0\):
+\[
+ z_9\sum_b n_b z_b+\sigma z_0z_D\le\gamma z_Dz_9
+\]
+because \(z^{\mathsf T}Pz\ge0\) and \(z^{\mathsf T}Kz=0\). In particular if \(z\ne q\) then \(z_9>0\). Otherwise the inequality forces \(z_0=0\) and \(Pz=0\); from the displayed corrections \(g_z\) is supported only on \(\{0,9\}\). Its cross energy with \(q\) is zero. Extending their zero line a short distance through \(q\) is feasible since \(q\) fills the common face, contradicting its terminality under the strict \(B\)-order. Thus \(z_0/z_9\le \gamma/\sigma\) for such an actual \(D\)-active companion, regardless of its other omitted sites.
+
+A separate bound uses just \(q,x\), even without a \(D\)-zero \(y\). On \(V\setminus\{9\}\), subtract the symmetric correction \(\sigma\) at \((0,D)\). The result kills \(q,x\) on that principal, and removing coordinate 0 leaves the unchanged PSD support of \(q\); hence it is PSD by eliminating 0 along \(x\). For any zero \(z\) exact at 9, expansion of \(z^{\mathsf T}Kz=0\) now gives
+\[
+ 2\sigma z_0z_D\le (2-\lambda)z_9^2.
+\]
+If \(z_D>0\) and \(z_9=0\), equality again implies \(z_0=0\), zero cross with \(q\), and the same terminal contradiction unless \(z=q\). Consequently every distinct \(D\)-active exact-9 witness fills site 9.
+
+Neither criterion supplies existence of any of these simultaneous optimizing laws. Other support types and the remaining actual feasibility questions in q513 are not resolved by this note. There is no new closed terminal orbit, full-box or path-strengthened claim.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} Dickinson and Hildebrand, \emph{Considering copositivity locally}, \href{https://optimization-online.org/wp-content/uploads/2014/04/4315.pdf}{author preprint}.
+\bibitem{H} Hildebrand, \emph{Minimal zeros of copositive matrices}, \href{https://arxiv.org/abs/1401.0134}{author preprint}.
+\bibitem{v30} Yorgancı, \emph{The sharp interclass tangent threshold for the eleven-site E13 radial link}, \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{preprint and replay}.
+\bibitem{v35} Yorgancı, \emph{Two optimizing laws in the double-C terminal problem for E13}, \href{https://github.com/isobed18/dots-maths/tree/f217e5ec3436984598c4decc7c0113a5347b2a80/papers/pentagon-sdp/2026-12-20-v35}{preprint and replay}.
+\end{thebibliography}
+\end{document}
