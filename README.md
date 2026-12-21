@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [E13 full q521 terminal comparison](papers/pentagon-sdp/2026-12-21-v52/README.md) | Completes the q521 terminal orbit at original capacity; 15/21 E13 terminal orbits are covered. Full E13 remains open. |
 | 21 December 2026 | [E13 three-charged-residual branch](papers/pentagon-sdp/2026-12-21-v51/README.md) | Closes terminal residual mask 521 within the q521 orbit and adds the remaining all-B-omitted comparisons; only 13 profiles in residual mask 9 remain. |
 | 21 December 2026 | [E13 dominant-residual deletion](papers/pentagon-sdp/2026-12-21-v50/README.md) | 18 new profiles; one-live-F companion slice complete for terminal residual mask 521; 26 multi-residual profiles remain. |
 | 21 December 2026 | [E13 exact-D branch of q521](papers/pentagon-sdp/2026-12-21-v49/README.md) | Both A residuals positive and D exact: 22 new profiles closed, leaving 44 in the D-charged branches. |

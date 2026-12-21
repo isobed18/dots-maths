@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{The complete q521 terminal comparison at original capacity}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+A retained third law can force the whole nonnegative part of an E13 Gram repair. For the sole-\(A\), charged-\(D\) terminal residual pattern, ordinary comparison then reduces to the sign of one transported entry. Exact normalized secant constraints settle the five remaining all-\(F\)-live profiles, and retained witnesses settle the last eight one-live-\(F\) profiles. Together with the earlier branches this proves the full ordinary q521 terminal comparison at the original capacity. It does not settle the full E13 box.
+\end{abstract}
+
+\section{Setup}
+The cyclic E13 classes are \(A=\{0,9,10\},B=\{1,5,6\},C=\{2,8\},D=\{3\},F=\{4,7\}\), with independent coefficients in \([0,2-\sqrt2]\) on genuine links between consecutive classes. Put \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) on the probability simplex, and \(K=M-\lambda\one\one^{\mathsf T}\). A normalized law \(x\) is a nonnegative zero of \(K\) of mass \(1/\lambda\). Its residual is \(g_x=Kx=Mx-\one\ge0\), zero at filled sites, and all masses are at most \(1/2\). Exactness means zero residual. Ordinary original-capacity comparison is the split \(K=P+N\) with \(P\) positive semidefinite and \(N\) entrywise nonnegative, denoted \(K\in\SPN\).
+
+A q521 terminal law \(q\) omits exactly \(\{0,9,3\}\). In the remaining residual mask 9 its positive residuals are at \(0,D\); site 9 is exact. We use the fixed-capacity minimum trim and strongest actual marked companion reduction of \cite{v45}. A retained edge has an exact witness positive at an endpoint by \cite[Corollary~25]{DH}. As in the prior proofs, the symbol \(x\prec y\) refers to strict increase in total \(B\)-mass in the putative non-SPN trim.
+
+\begin{theorem}\label{full}
+For an E13 minimum trim preserving the original capacity, suppose a terminal law omits precisely \(\{0,9,3\}\). Then ordinary Gram comparison holds at that capacity. This is the complete q521 terminal omission orbit.
+\end{theorem}
+
+Indeed zero and singleton terminal residuals are settled in \cite{v45}. Both charged \(A\) sites with \(D\) exact are covered in \cite{v49}. All three sites charged are covered in \cite{v51}. The two remaining charged sets are the twin-equivalent pair \(\{0,D\}\) and \(\{9,D\}\). Relabel the charged \(A\) site as 0 and its actual strongest retained \(F\) maximizer as 4, including ties. By \cite{v45,v46}, a putative obstruction must have a selected \(D\)-active, both-\(F\)-exact companion with at least two charges, all in \(B\). The proofs below finish precisely the profiles left in this sole-\(A\) branch.
+
+\section{An actual three-law equivalence}
+\begin{lemma}\label{triple}
+Let \(q,x,y\) be actual laws of one E13 table. Suppose \(q\) omits \(\{0,9,D\}\) with residual supported exactly on \(\{0,D\}\). Let \(x\) fill \(0,9,D\), with its residual supported exactly on two \(B\) sites \(b,w\), which \(q\) fills. Its omitted sites are disjoint from those of \(q\). Suppose \(y\) omits exactly \(\{b,D\}\), both charged. With \(h=g_x,r=g_q\), then
+\[
+ K\in\SPN\quad\Longleftrightarrow\quad q_bh_b\ge x_0r_0.
+\]
+\end{lemma}
+\begin{proof}
+In an \(\SPN\) split each law gives zero energy to both parts; it is a kernel of the PSD part and no nonnegative correction can join two filled sites of the same law. As the two first omission sets are disjoint, \(N\) is supported between them. The exact residual equations and positivity of the opposite law's masses reduce this to \(\{0,D\}\times\{b,w\}\) and its transpose. The law \(y\) fills \(0,w\), so \(N_{0w}=0\). The only correction compatible with these constraints is
+\[
+ N_{0b}=r_0/q_b,\qquad
+ N_{Dw}=h_w/x_D,\qquad
+ N_{Db}=(h_b-x_0r_0/q_b)/x_D.
+\]
+Symmetry gives the transposed entries. Reciprocity with \(y\) yields \(q_b g_y(b)=y_0r_0\) and \(x_Dg_y(D)=y_wh_w\), so this matrix restores all three kernels even if its last entry is negative. Remove the \(D\) coordinate of any vector by subtracting a multiple of \(x\), and then \(b\) by a multiple of \(q\); \(q_D=x_b=0\) makes this possible without undoing the first removal. The remaining principal of \(K-N\) is unchanged from \(K\). It is PSD because \(y\) fills that principal and is a zero: a small signed perturbation of \(y\) within its support stays nonnegative, forcing the quadratic form to be nonnegative. Thus \(K-N\succeq0\), and a nonnegative split exists exactly when \(N_{Db}\ge0\). The argument is about actual laws, not independent feasibility of any interval boxes.
+\end{proof}
+
+\section{Closing the remaining all-F-live companions}
+After \cite{v51}, five live marked profiles in residual mask 9 have both \(F\) sites filled in \(x\): IDs \(10,14,18,22,26\) in the marked catalogue of \cite{v46}. The companion \(x\) pays at \(B1,B5\), omits exactly those sites and fills \(B6\). If the comparison fails, the ratio of its two residuals exceeds \(13/10\) by \cite{v47}. In particular one of the two closed adverse ratio inequalities can be imposed.
+
+Every retained \(A0\)--paid-\(B\) edge requires a witness \(y\ne x,q\). Such an edge exists because the three other terms in the \(q\) contact at \(A0\) contribute at most \(3a/2<1\), for \(a=293/500\). The relative all-paid join for these and the adjacent two-paid O98 profiles was regenerated exactly. Double-\(F\) and single-\(F\)-plus-\(B\) witnesses are excluded by the order-free companion bounds of \cite{v35}; the single-\(F\) signs, shared \(B\) omission, retention of live \(B\), and both \(D\)--\(F\) floors are verified on the boxes. The remaining opposite-shore \(D\)-zero law \(y\) is unique by \cite{v45}. If it omits \(B6\), then \(x\prec y\), \(x\) is exact there and the other two \(B\) sites are omitted by \(x\). This is impossible by the exact-\(B\) lemma of \cite{v51}. Hence \(y\) charges a paid site \(b\).
+
+Because \(q\) charges \(A0\) and \(y\) charges \(b\), a retained \(A0,b\) link would require a different exact witness; the prior join and uniqueness exclude that. Thus \(U_{0b}=0\). Both omitted-contact rows, \(A0\) of \(q\) and \(b\) of \(y\), have exactly four remaining potential contributors. The physical cap gives the paired lower bounds \(U_{ij}\ge .242+2g(i)\) on the respective four links. Recomputing the joined intervals after the zero and the .242 floors leaves 24 boxes, eight in each of origins \(14,18,26\) and none in \(10,22\). In the final arithmetic choose a retained paid-\(B\) link maximizing the actual product \(q_jU_{0j}\) among paid \(B\) sites. Its product obeys \(|J|q_jU_{0j}\ge .121+r_0\) by the other three capped contacts. The relative bank contains every such mark; the maximality rows are used only after making this choice.
+
+\paragraph{Normalized secant constraints.}
+For each remaining box put \(y-x=\epsilon\,\sigma p\), with \(\epsilon>0,\ p\ge0\), and with the positive and negative masses of \(\sigma p\) separately normalized to one. The three-law order fixes \(\sigma\) as a weak sign choice. The verifier imposes the exact \(C,F\) differences and all other applicable rows, and uses bilinear envelopes both for original products and for the normalized differences. From \(x_b=y_b=q_D=y_D=0\), \(x_w=0\) and reciprocity, \(x_D=\epsilon p_D,\ y_w=\epsilon p_w\) and
+\[
+ p_D g_y(D)=p_w h_w .
+\]
+If comparison fails, Lemma~\ref{triple} gives \(q_bh_b< x_0r_0\). Since \(y_0=x_0-\epsilon p_0\), \(q_b g_y(b)=y_0r_0\), and \(g_y(b)-h_b=\epsilon(M\sigma p)_b\), a necessary weak adverse inequality is
+\[
+ x_0[-(M\sigma p)_b]\le p_0 h_b .
+\]
+Both relations survive after division by \(\epsilon\): explicitly
+\[
+ \epsilon\,[x_0(M\sigma p)_b+p_0h_b]
+ =x_0g_y(b)-y_0h_b
+ =y_0(x_0r_0/q_b-h_b) .
+\]
+The signed row is lifted term by term, without a sign assumption on its total. With the positive and negative directional masses each normalized to one, every active signed coordinate is bounded by \(a/2\): its exact row on the law in which that coordinate gains positive mass bounds its diagonal contribution by the opposite-shore contribution \(a\). The same argument with reversed sign covers a loss. Zero secants are not introduced as true laws; the normalized envelopes include boundary points outwardly. For reproducibility, the additional cascade rows can be written with
+\(L_j=y_j-x_j\) for \(j\in B\setminus\{b\}\), \(S=\sum_F(y-x)\), \(d=x_D\),
+\(m=3a^2/2\), \(\delta=2-3a\) and \(\beta=(4a-5a^2)/2\):
+\[
+\begin{aligned}
+ (1-m)S&\le m\sum_jL_j+ad,\\
+ aS&\ge(2-a^2)d+\tfrac{\delta}{2}\sum_j(\delta+2h_j-4x_j)L_j,\\
+ h_b-g_y(b)&\ge\sum_j[\beta+a(h_b+h_j)-2ax_j]L_j-a^2d .
+\end{aligned}
+\]
+The first is the summed exact \(A,F\) comparison. For the second, eliminate the exact \(C\) differences in the \(D\) row and use
+\(U_{DC}^{\mathsf T}U_{Cj}\ge\delta(\delta+2h_j-4x_j)\); the bound on the \(C\)-column sum follows by deleting the three capped \(A\) terms from the \(x\) contact at \(j\). For the third, eliminate exact \(A,C\) differences in the \(b\) row. The capped \(A,C\) columns have sums bounded below by \(2+2h_b\) and \(2+2h_j-4x_j\), giving the overlap shown by expanding cap-deficit products. The \(F\) gain terms can only strengthen the third inequality. Each \(L_j\) and each \(F\) gain is weakly nonnegative in these directed boxes.
+
+The replay also uses the two closed Lorentz secant sectors of \cite{v49}, based on the order \(x\prec y\prec q\). In the 24 boxes, the two residual-ratio directions and the two Lorentz sectors give 96 exact contradiction certificates (11,394 positive integer weights, least gap 2182655621547853). This completes the five listed profiles.
+
+
+\section{The last one-live-F profiles}
+The eight remaining origins are \(68,76,84,92,345,365,385,405\). They again have \(x\) paid at \(B1,B5\), exact elsewhere, this time with precisely one \(F\) site filled. The relative all-paid join yields 1036 outward boxes: 876 double-\(F\), 60 single-\(F\)-plus-\(B\) and 100 opposite \(D\)-zero witnesses. The first two groups are excluded with the same fully checked \cite{v35} premises: the single omitted \(F\) of \(y\) was filled in \(x\), the other \(F\) weakly gains, \(y\) keeps \(x\)'s live \(B6\), and both \(D\)--\(F\) coefficients have the four-contact lower bound. All rows put \(x\prec y\prec q\).
+
+For the remaining group, uniqueness again gives one opposite \(D\)-zero law. If it charges the uncharged-by-\(x\) site \(B6\), then \(x\) is exact there and omits an \(F\) site, impossible by \cite[Lemma~1]{v45} (also by the exact-\(B\) lemma of \cite{v51}). Otherwise it charges a paid \(B\) site and the same uniqueness reasoning forces its \(A0\) link to zero. After imposing that zero and the eight four-contact floors, exact interval rerouting leaves no boxes at all, without selecting a largest paid product. This excludes the last eight origins and finishes Theorem~\ref{full}.
+
+\section{The actual two-paid criterion without a third law}
+For a pair \(q,x\) as in Lemma~\ref{triple}, without assuming \(y\), there is an exact two-column transport criterion. It applies also when \(q\) charges all three of its omitted sites. Let \(I\) be the charged set of \(q\), and \(H=M[V\setminus\{b,w\}]\). Then \(H\succ I_{\rm mat}/20\), where \(I_{\rm mat}\) is the identity matrix: the 256 signed raw all-cap forms after subtracting \(I_{\rm mat}/20\) are positive definite by exact elimination, and lower-bound the actual raw energy in each orthant. Suppose \(x\) fills \(I\), and the two omission sets are disjoint with zero residual at every other omitted site. The supported correction is exactly described by
+\[
+ 0\le n_i\le r_i/q_w,\qquad \sum_{i\in I}x_i n_i=h_w,\qquad
+ N_{iw}=n_i,\quad N_{ib}=(r_i-q_wn_i)/q_b .
+\]
+The corrected raw two-site Schur complement annihilates the strictly positive vector \((q_b,q_w)\), because the raw law difference is a kernel. A symmetric two-by-two matrix with that kernel is PSD exactly when its weak diagonal is nonnegative. Thus ordinary comparison is equivalent to
+\[
+ \min_{n}\bigl(U_{V\setminus\{b,w\},w}-n\bigr)^{\mathsf T}
+       H^{-1}\bigl(U_{V\setminus\{b,w\},w}-n\bigr)\le2,
+\]
+with \(n\) extended by zero outside \(I\). This is a strictly convex quadratic on a compact interval for residual mask 9 and a polygonal section for mask 521; the replay illustrates exact stationary and clamped-edge evaluation. The scope is an actual pair with the given support, not a proof of feasibility over an interval box.
+
+\paragraph{Ledger and replay.}
+Of the 144 original multi-residual marked profiles, releases 47--51 (in particular \cite{v47,v50,v51}) remove respectively 60, 18, 22, 18 and 13 new profiles. The present 5+8 give the last 13, without overlaps. The 108 singleton companions were handled separately in \cite{v46}. These are exhaustion counts for outward marked profiles, not realizability counts. The detached replay verifies the 96 normalized sectors, all retained-witness dispositions and the two-paid raw floor without a numerical optimizer; the optional Node.js run regenerates both base catalogues and all marked joins. The E13 terminal-orbit count increases from 14 to 15 of 21. The full E13 box, the 56 of 61 complete parent comparisons, and the ordinary first-failure and path-strengthened thresholds do not change.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} \textbf{437} (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v35} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/f217e5ec3436984598c4decc7c0113a5347b2a80/papers/pentagon-sdp/2026-12-20-v35}{Two optimizing laws in the double-C terminal problem for E13}, 2026.
+\bibitem{v45} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/98499dd60ded3efadf4d5a5524e5e0348487c63e/papers/pentagon-sdp/2026-12-21-v45}{A single residual class for an eleven-site Gram repair}, 2026.
+\bibitem{v46} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/69fccf23285049d4cab147002fc51fa5bd1bc2e7/papers/pentagon-sdp/2026-12-21-v46}{Singleton deletion and balanced residuals in eleven-site Gram comparison}, 2026.
+\bibitem{v47} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/302688d74ea161030c8c7ececcdeda2837c54e68/papers/pentagon-sdp/2026-12-21-v47}{Pressure-centered repair for eleven-site Gram comparison}, 2026.
+\bibitem{v48} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/dac57e6fdd34d5c3c4bcb34b66e54a6dde375412/papers/pentagon-sdp/2026-12-21-v48}{The double-F companion slice of E13}, 2026.
+\bibitem{v49} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/73cd7c7d13f6783af3ac6fc7b2d7f3ecd17843dd/papers/pentagon-sdp/2026-12-21-v49}{The exact-D branch of the q521 terminal comparison}, 2026.
+\bibitem{v50} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/654b157433e35a7740bcb07e7ccf9c3124c071de/papers/pentagon-sdp/2026-12-21-v50}{Dominant-residual deletion in the E13 companion problem}, 2026.
+\bibitem{v51} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/c0d766e958c6b5dc1690b353839acc3cfa5fee1a/papers/pentagon-sdp/2026-12-21-v51}{The three-charged-residual branch of the q521 terminal comparison}, 2026.
+\end{thebibliography}
+\end{document}
