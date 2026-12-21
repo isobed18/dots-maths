@@ -1,0 +1,93 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{A-supported terminal repairs in the eleven-site E13 cone}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We prove the original-capacity ordinary Gram comparison in the four-omission E13 terminal case whenever the reference law has a positive residual at an omitted \(A\) site. A retained edge of maximal actual \(A\)--\(F\) pressure supplies an exact witness. The signed witness census and two distinct routes for choosing a second witness reduce the mixed branches to a previously established \(B\)-supported repair. With the prior singleton cases, only the double-\(C\), \(A\)-exact residual pattern remains.
+\end{abstract}
+
+\section{Setting and structural inputs}
+The cyclic classes of the E13 link are \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), \(F=\{4,7\}\). The symmetric zero-diagonal matrix \(U\) is supported between consecutive classes, with coefficients in \([0,2-\sqrt2]\). Write \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) for the probability simplex \(\Delta\), and \(K=M-\lambda\one\one^{\mathsf T}\). Ordinary comparison at the original capacity is the assertion \(K\in\SPN\), the sum of a PSD matrix and a nonnegative matrix \cite{v31}. At fixed \(\lambda\), minimize the sum of retained genuine coefficients over downward trims preserving copositivity. A splitting for such a trim gives one for the input by adding back the entrywise differences. Below the laws and matrices are those of the trim.
+
+An optimizing law \(w\) has mass \(1/\lambda\), coordinates in \([0,1/2]\), and residual \(g_w=Kw=Mw-\one\ge0\) vanishing on its support. A site is \emph{exact} when its residual is zero and \emph{charged} when positive. An omitted degree-four site forces all four neighbors live and all four links retained: three terms at most \(a/2\) cannot contribute one, where \(a=293/500>2-\sqrt2\). A retained link has a witness exact at both endpoints and positive at at least one, by minimality and \cite[Corollary~25]{DH}. We use the order on laws of a putative non-\(\SPN\) trim: increasing total \(B\) mass, with at least two strict \(B\) gains on every forward secant \cite{v30,v38}. A \(D\)-omitting law cannot precede an \(F\)-omitter \cite{v38}. If a later law omits exactly \(\{b,D\}\) for \(b\in B\), an earlier \(F\)-omitter cannot be exact at \(b\) \cite{v45}. There is no mixed \(A/B\) or \(C/F\) omission \cite{v38,v39}. The \(D\)-deleted face contains at most one law omitting a \(B\) site, by the submodular chain and zero-line extension in \cite{v31,v45}; that argument works even when other laws elsewhere are \(D\)-active. Finally, an actual companion with nonempty residual support contained in \(B\) suffices for the \(q773\) comparison by \cite{v53}, regardless of order.
+
+By \cite[Lemma~3.2]{SM}, under the non-\(\SPN\) hypothesis each law omits at least two sites, and if it omits exactly two then both are charged. A globally exact law is ruled out by the total-zero \(B\)-mass wall and the copositive inertia argument in \cite{v45}.
+
+\begin{theorem}
+Suppose a minimum trim has a terminal optimizing law \(q\) with omission set \(\{0,9,2,8\}\) (mask \(773\)). If \(g_q(0)>0\) or \(g_q(9)>0\), ordinary Gram comparison holds at the original capacity.
+\end{theorem}
+
+\section{Strongest mark and finite classification}
+Assume the trim is not \(\SPN\). Choose a charged \(i\in\{0,9\}\) and a maximizer \(f\in F\) of the \emph{actual} product \(q_fU_{if}\). The three \(B\) contacts contribute at most \(3a/2\), so the marked product is greater than \((1-3a/2)/2=.0605\). In particular this edge is retained and \(U_{if}>.121\). Label the whole configuration so \(i=0,f=4\), including the choice in a tie. Choose the witness \(x\) exact at both \(F\) sites by the switch from \cite{v39,v45}: if the first witness charges the other \(F\), its degree-four row retains a second edge to \(i\). A witness for the second edge cannot charge the first \(F\), by the opposite-\(F\) exclusion of \cite{v39}. It is then exact at both; if it omits the first \(F\), the degree-four rule makes \(i\) positive. Hence the original edge still has a witness. In particular \(x\ne q\) and \(x\) is earlier than the terminal \(q\).
+
+The reproducibility packet enumerates outward enclosures indexed by the two omission and residual supports and a compatible difference sign, before and after canonicalization fixing the marked labels. The independent link intervals and both laws' linear contact relations at fixed link weights are relaxed together: sum and pressure bounds, reciprocity, support and order restrict the boxes; a strict positive lower signed form precludes that secant. Endpoints are outward rounded on the \(10^{-6}\) grid. The mark uses only the weaker necessities \(U_{04}\ge .121\) and \(q_4\ge .0605/.586\), not a tie-breaking inequality. All relabelings used for bounds move every law and the edge table together. There are 10,488 raw, 2,594 relative canonical and 1,434 outward rows including singleton mask 1. Counting a residual mask as the sum of the corresponding powers of two, the remaining five forms (up to swapping like sites) have the following partitions:
+\[
+\begin{array}{c|r|r|r|r|r|r|r}
+g_q\text{ mask} & \text{rows} & \text{vacuous} & \text{switched} &
+B & B+D & D & A+D\\ \hline
+5,261 \ (\text{each}) &238&6&42&122&48&16&4\\
+513,517,773 \ (\text{each})&240&6&42&122&48&16&6
+\end{array}
+\]
+The six vacuous rows per mask have either a zero upper bound on an asserted live mass or a strict-support contradiction to \(q^{\mathsf T}g_x=x^{\mathsf T}g_q\). The switched rows need not be pointwise infeasible; they are bypassed by choosing a both-\(F\)-exact witness. \(B+D\) rows omit \(D\) and a nonempty subset of \(B\), with \(A,C,F\) full. If only one \(B\) site is omitted it is the charged \(b\). Pure-\(D\) rows fill \(A,C,F\) and omit only \(D\) and possibly \(B\). \(B\)-only rows are covered by \cite{v53}. We exclude all other choices below.
+
+\section{Deleting or excluding the D-omitting types}
+\paragraph{\(A+D\).}
+We need this exclusion even without a first mark. The full unmarked directed census for the eight nonempty masks, after zero live-upper checks, shows that an earlier law omitting \(D\) and any \(A\) omits exactly one \(A\) and \(D\), charging both. It gives \(d=q_D\ge222797/10^6\), nondecreasing \(B\) from \(x\) to \(q\), and allows only the \(A10\) coordinate to rise, and only when that is the omitted \(A\). Both F sites are live in both laws, and the earlier C sites are live. These bounds in particular contain the marked \(A+D\) rows.
+
+Let \(\Delta=q-x\), \(L=\sum_B\Delta_b\) and \(u=(\Delta_{10})_+\). Subtracting the contact equations gives
+\[
+ 2x_C=U_{CB}\Delta_B+U_{CD}d-g_q(C),\qquad
+ 2\Delta_F=-U_{FA}\Delta_A-U_{FD}d.
+\]
+Insert these into the \(D\) difference (where \(x_D=0\), \(q_D=d>0\)). Using \(g_q(C),g_x(D)\ge0\) and \(L\ge0\) gives
+\[
+ (2-2a^2)d\ \le\
+ \left(2-\frac{\|U_{DC}\|^2+\|U_{DF}\|^2}{2}\right)d
+ \ \le\ a^2(L+u).
+\]
+At any rising \(A10\) coordinate, the contact difference and the nonnegative \(B\) change imply \(2u+g_x(A10)\le a^2(u+d)\): each of two \(F\) losses is at most \(a(u+d)/2\). Hence \(u\le a^2d/(2-a^2)\), also true when \(u=0\). On the other hand \(x\)'s omitted \(A\) needs pressure at least one, so \(\sum_B x_b\ge 1/a-1\) since \(\sum_Fx_f\le1\). This gives the incompatible lower and upper bounds
+\[
+ \frac{2-2a^2-a^4/(2-a^2)}{a^2}\,\frac{222797}{10^6}
+ \ \le\ L\ \le\ \frac52-\frac1a .
+\]
+The left endpoint exceeds the right by \(437924231310397/35554449199000000>0\).
+
+\paragraph{Pure \(D\).}
+Delete \(D\). Here \(x\) is a true kernel of the shifted principal submatrix. Center a putative negative vector along \(x\) to total mass zero; its shifted energy is unchanged and equals its raw energy. The raw deletion is bipartite on \(A\cup C\) and \(B\cup F\). Replacing the vector by opposite signed absolute values on the two shores, with \(B\cup F\) nonnegative, can only lower its raw energy. Restoring the rank-one shift can only lower it further. The resulting vector can be translated along \(x\) into the orthant, as all exact omitted coordinates were on its nonnegative shore. This preserves shifted energy and contradicts copositivity. The principal deletion is PSD, giving \(\SPN\) by \cite[Lemma~3.1]{SM}. The same argument covers a law omitting only \(D\), even if its residual at \(D\) is zero.
+
+\section{Routing a B+D witness}
+Suppose the first witness \(x\) is of type \(B+D\), and choose a charged \(b\in B\) of \(x\). If both omitted A sites of \(q\) are charged, at least one of their links to \(b\) is retained; otherwise the three available neighbors \(A10,C2,C8\) contribute at most \(3a/2\) to the omitted \(b\) row. Take a witness \(y\) on such a retained link \(i\)--\(b\). If only one omitted \(A\) is charged, the nonsingleton case has a charged \(c\in C\); the degree-four rule instead ensures the edge \(c\)--\(b\) is retained. Take its witness \(y\). In both cases \(y\) differs from \(q,x\), by exactness at the paid endpoints.
+
+In either route \(y\) fills \(F\). If \(y\) followed \(x\), it could not omit \(F\) by the \(D\)-zero order rule. If \(y\) preceded \(x\), omitting two or more \(B\) at \(x\) would leave fewer than two strict \(B\) gains; in the remaining shape \(O_x=\{b,D\}\), the exact-\(b\) exclusion applies. This rules out an \(F\)-omitting \(y\) in both orders.
+
+For the first route \(y\) is exact at \(i\) and fills both \(F\), so it is itself a witness for the true strongest \(i\)--\(F\) link in \(q\). Relabel the complete configuration for that mark and apply the same census. The only category not already treated is \(B+D\), which would produce a second \(D\)-zero law with a \(B\) omission, contradicting the deleted-face uniqueness and \(x\ne y\).
+
+For the second route \(y_D>0\). If \(y_D=0\), it cannot omit \(C\) or \(F\) by the degree-four rule; an additional \(B\) omission contradicts uniqueness as before, an additional \(A\) omission was excluded by the unmarked \(A+D\) argument, and omission of \(D\) alone gives a PSD deletion. The retained \(c\)--\(D\) link thus has the witness \(y\), which is exact at \(c,D\) and positive at \(D\) and both \(F\) sites. The separately marked \(C\)--\(D\) census contains exactly 30 such outward rows for each of the six \(C\)-charged residual masks, including masks 5 and 261. All have nonempty residual support in \(B\) (four support profiles of counts \(9,7,7,7\)), so \cite{v53} again gives a comparison. This finishes the proof.
+
+\paragraph{Scope and reproducibility.}
+The detached certificate contains all three replayable witness banks and the exact classification checks. A row is an outward enclosure, not a realization. The new scope is the five mixed \(A\)-positive masks; the empty and singleton masks already follow from \cite{v53}. Only mask \(260\), with both \(C\) sites charged and both omitted \(A\) sites exact, remains in \(q773\). This does not change the 15 of 21 complete E13 terminal orbits or the 56 of 61 full eleven-site parents. The problem differs from positive semidefinite completion with fixed equality entries on series-parallel graphs \cite{Laurent}, as well as from the problem of realizing all pair distances with path constraints.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{SM} N. Shaked--Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\bibitem{Laurent} M. Laurent, The real positive semidefinite completion problem for series-parallel graphs, \emph{Linear Algebra Appl.} 252 (1997), 347--366. \href{https://pure.uvt.nl/ws/files/1216905/Real.pdf}{Author copy}.
+\bibitem{v30} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{E13 tangent threshold}, preprint version 30 (2026).
+\bibitem{v31} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/b22e8c81ed425c9d19da808554e099298e9f0e44/papers/pentagon-sdp/2026-12-20-v31}{E13 support restriction}, preprint version 31 (2026).
+\bibitem{v38} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/4b35a706cafb0624ece160d62c44718445aec2be/papers/pentagon-sdp/2026-12-21-v38}{The three-omission terminal case of E13}, preprint version 38 (2026).
+\bibitem{v39} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/433fcc333df4318e9828b2ef81590de451bf05f8/papers/pentagon-sdp/2026-12-21-v39}{Three witness exclusions for the weighted radial link E13}, preprint version 39 (2026).
+\bibitem{v45} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/98499dd60ded3efadf4d5a5524e5e0348487c63e/papers/pentagon-sdp/2026-12-21-v45}{A single residual class for an eleven-site Gram repair}, preprint version 45 (2026).
+\bibitem{v53} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/f373968ccf9a6cf5b6000028c86dc77c9f4aba58/papers/pentagon-sdp/2026-12-21-v53}{Singleton and \(B\)-supported repairs in the E13 terminal problem}, preprint version 53 (2026).
+\end{thebibliography}
+\end{document}
