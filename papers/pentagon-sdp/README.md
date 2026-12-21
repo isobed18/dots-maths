@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 76](2026-12-21-v76/README.md): ordinary comparison on the E32 q10 region with live A–F weight sum at most 127/250, and an exact physical table separating ordinary comparison from the raw opposing Schur test. Full q10 remains open.
 - [21 December 2026, release 75](2026-12-21-v75/README.md): full original-capacity ordinary comparison for the reflected E32 four-site omission orbit q106, via a contrast estimate and two calibrated witnesses. No terminality assumption.
 - [21 December 2026, release 74](2026-12-21-v74/README.md): original-capacity ordinary comparison in the E32 terminal two-site omission orbit q5 of minimal trims, by a protected-row argument and exact support screening. Full E32 remains open.
 - [21 December 2026, release 73](2026-12-21-v73/README.md): full original-capacity ordinary comparison for the reflected E10 one-B-plus-pair omission orbit, via calibrated signed repair and two four-dimensional rational bounds.

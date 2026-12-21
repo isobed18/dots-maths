@@ -1,0 +1,175 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{Weak-coupling comparison and a raw Schur obstruction in E32}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the eleven-site E32 link, consider the minimizing support omitting
+one \(B\) site and the singleton \(D\), or its reflection. We prove
+ordinary Gram comparison at original capacity when the total weight
+between the live \(A\) and \(F\) banks is at most \(127/250\).
+Outside that region an exact example has this unique minimizing support
+and fails the raw opposing Schur inequality, yet admits a two-entry
+downward repair that preserves capacity and proves ordinary comparison.
+\end{abstract}
+
+\paragraph{Setting.}
+The cyclic classes are \(A=\{0,9,10\},B=\{1,5,6\},C=\{2\},D=\{3\},F=\{4,7,8\}\).
+Only consecutive classes are joined. Write \(M=2I+U\), with symmetric
+link weights independently in \([0,\alpha]\), \(\alpha=2-\sqrt2\),
+and zero elsewhere. Put \(\lambda=\min_{p\in\Delta}p^\top Mp\) and
+\(K=M-\lambda\one\one^\top\). Ordinary comparison is
+\(K\in\SPN\), where \(\SPN\) denotes PSD plus entrywise nonnegative
+\cite{v75}. A minimizing law \(q\) is a minimizer divided by \(\lambda\);
+it satisfies \(r=Kq=Mq-\one\ge0\), with \(r\) zero on the support
+and \(q_i\le1/2\) everywhere. By reflection use exterior \(E=\{B_1,D\}\),
+support \(S\), and two live sites \(B_0=B\setminus\{B_1\}\).
+
+\begin{theorem}
+Suppose such a minimizing law exists. If \(\sum_{i\in A,j\in F}U_{ij}\le127/250\),
+then ordinary comparison holds at the original capacity.
+\end{theorem}
+
+\paragraph{Core and exterior energy.}
+The live core has bipartition \(X=A\cup C,\ Y=B_0\cup F\).
+Let \(P=M[S]\), \(L=U[X,B_0]\), and \(W=U[X,F]\) (zero row on \(C\)).
+Use the rational caps \(a=293/500>\alpha\) and \(w=127/250\).
+Writing \(b=\sum_{B_0}q_i\) and \(\ell=\sum L_{ij}\), exact \(X\) rows give
+\(q_i\ge (1-ab)/2-(\sum_j W_{ij})/4\). Sum the exact \(B_0\) rows
+and use \(\sum_j L_{ij}\le2a\) to get
+\((1-ab)\ell\le4-4b+a w\).
+Here \(0\le b\le1\) and \(a(4+a w)<4\), so \(\ell\le4+a w\).
+Filling caps maximizes the sum of squares at fixed allowed sum.
+Since \(7a<4+a w<8a\), we have
+\[
+ \|[L,W]\|_2^2\le \|[L,W]\|_F^2\le
+ T:=7a^2+(4+a w-7a)^2+w^2<4.
+\]
+Hence \(P\) is positive definite. For \(R=P^{-1}\) the \(XX\) block is
+\(H^{-1}\) with \(H=2I-(LL^\top+WW^\top)/2\).
+It is nonnegative by the geometric series, has diagonal at least \(1/2\),
+and norm at most \(2/(4-T)\). Its \(X,F\) off-diagonal block in \(R\)
+is \(-H^{-1}W/2\). The \(F,F\) block is
+\(I/2+W^\top H^{-1}W/4\).
+
+The genuine exterior columns \(u,v\) of \(M[S,E]\) are supported on
+\(X\) and \(C\cup F\), respectively. Each genuine entry is at least
+\(2-3a\), since pressure is at least one and the other three capped
+contacts contribute at most \(3a/2\). Let \(J=[L,W]\). The inverse identity
+\[
+ H^{-1}=\tfrac12 I+\tfrac12 J(4I-J^\top J)^{-1}J^\top
+\]
+shows \((H^{-1})_{CC}\le1/2+a^2/(4-T)\), since the \(C\)-row of \(J\)
+has only two live-\(B\) contacts. Also \(\|J^\top u\|^2\le a^2 V\) where
+\(V=(4a)^2+(4+a w-4a)^2+w^2\): the two \(L\) column sums are at most
+\(4a\) each, with total at most \(4+a w<8a\), and the \(W\)
+column sums have total at most \(w\).
+Since \(\|W v_F\|\le a w\), we get
+\[
+ \begin{split}
+ u^\top Ru&\le g_B=2a^2+a^2V/[2(4-T)],\\
+ v^\top Rv&\le g_D=2a^2+(a^4+a^2w^2/2)/(4-T),\\
+ u^\top Rv&\ge (2-3a)^2/2-2a^2w/(4-T).
+ \end{split}
+\]
+For the second bound discard the nonpositive \(C,F\) cross term.
+For the third retain the common \(C\)-entry contribution and use
+\(\|u\|\le2a\) on the negative part. These bounds give strict positivity of
+the raw exterior Schur quadratic on pairs \((x,-y)\ne0\) with \(x,y\ge0\):
+the lower bound is \((2-g_B)x^2+(2-g_D)y^2-2cxy\), with
+\(c=\max\{0,2a^2w/(4-T)-(2-3a)^2/2\}\).
+Both diagonal coefficients and \((2-g_B)(2-g_D)-c^2\) are positive
+by exact rational arithmetic.
+
+\paragraph{From the opposing section to comparison.}
+Take a minimum-total downward trim at fixed \(\lambda\). It preserves
+\(q\), and the weight shelf still holds. If \(r=0\), the raw Schur
+matrix on \(E\) is copositive: a nonnegative exterior test vector has
+a minimizing core lift of total zero by exact pressures, and translating
+by \(q\) makes it nonnegative without changing its shifted energy.
+Order-two copositivity implies SPN, which lifts by the Schur complement
+and centering by \(q\). If just one exterior row is charged, delete it.
+The remaining principal form kills \(q\); orient a test vector nonnegative
+at the one exact omitted site, then translate by \(q\) into the orthant.
+The deletion is PSD and \cite[Lemma 3.1]{SM} gives SPN.
+
+If both rows are charged, a positive retained edge at either charged
+site has a distinct minimizing witness \(x\) exact there
+\cite[Corollary 25]{DH}. Here \(h=Kx\) and
+\(\gamma=r^\top x=h^\top q>0\): otherwise \(x\) also omits both sites,
+which contradicts strict convexity on the live face.
+Set \(N=(rh^\top+hr^\top)/\gamma\). Then \(N\ge0\),
+\(Nq=r\), and \(Nx=h\), by complementarity.
+Translate an arbitrary vector along \(x\) to enforce orthogonality to
+\(r\), then along \(q\) to give total zero. Its \(K-N\) energy is unchanged.
+On this section the correction and shift vanish from the quadratic,
+and the exterior vector is an opposing pair or zero. The raw live
+core is PSD and the opposing Schur bound applies, so \(K-N\) is PSD.
+Adding \(N\) and restoring trimmed entries proves the theorem.
+
+\begin{theorem}
+Outside the shelf there is a physical E32 table with this unique
+minimizing support, with both exterior residuals positive, and with
+negative raw exterior Schur energy on \(r_E^\perp\).
+The same table admits ordinary comparison at the original capacity.
+\end{theorem}
+
+\paragraph{An exact separating example.}
+Use twin-group mass order
+\((A_0,A_{\mathrm{rest}},C,F_{\mathrm{pair}},F_{\mathrm{rest}},B_0,B_1,D)\),
+with multiplicities \((1,2,1,2,1,2,1,1)\).
+The diagonal in this quotient is \(2\) divided by multiplicity.
+The nonzero off-diagonal entries, listed as pairs of zero-based
+group indices and numerators over \(100000\), are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+(i,j)&03&04&05&15&25&06&16&26&27&37&47\\ \hline
+100000M_{ij}&55430&5770&49953&58578&56481&58578&58578&58578&58578&58578&58578 .
+\end{array}
+\]
+The expanded \(A,F\) weight sum is \(11663/10000>127/250\).
+The quotient is exact for equal division within twins;
+unequal division adds the nonnegative raw diagonal contrast energy,
+strict unless every such group is constant.
+Let \(P\) be the first six rows and columns, \(q_S=P^{-1}\one>0\),
+and \(q_E=0\). The residuals \(r_B=u^\top q_S-1\) and
+\(r_D=v^\top q_S-1\) are strictly positive. Exact arithmetic gives
+\[
+ (r_D,-r_B)\left(2I-[u,v]^\top P^{-1}[u,v]\right)
+ \binom{r_D}{-r_B}\in(-102,-101)\cdot10^{-6}.
+\]
+But subtract \(r_B/q_{A_0}\) from the \(A_0,B_1\) entry, and
+\(r_D/q_C\) from the \(C,D\) entry, symmetrically. Both new entries
+are nonnegative and both exterior pressures become one.
+The corrected raw matrix \(\widetilde M\) is positive definite:
+the live block and the corrected two-by-two Schur matrix have
+strictly positive exact pivots. Thus \(\widetilde M q=\one\) and
+its unique capacity minimizer is \(q/\sum q_i\). Since the removed
+entries vanish at \(q\) and are nonnegative, the original \(M\) has
+the same unique minimizing law. Centering \(\widetilde M\) by \(q\)
+gives the PSD summand for the original comparison. All matrix signs,
+the stated interval and the shelf constants replay in the accompanying
+rational checker. This example refutes the untrimmed opposing test,
+not a version restricted to minimum trims with retained-edge witnesses.
+
+\begin{thebibliography}{9}\small
+\bibitem{v75} OpenAI model (via Dots), \emph{A three-plus-one omission in
+the eleven-site E32 radial link},
+\href{https://github.com/isobed18/dots-maths/tree/4a6a5cb9ed1d0d57a4f02fecec43edae0988526f/papers/pentagon-sdp/2026-12-21-v75}{Dots Maths, release 75}, 2026.
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, \emph{Considering
+copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\href{https://doi.org/10.1016/j.jmaa.2016.01.063}{doi:10.1016/j.jmaa.2016.01.063}.
+\bibitem{SM} N. Shaked-Monderer, \emph{SPN graphs: when copositive = SPN},
+Linear Algebra Appl. 509 (2016), 82--113.
+\href{https://doi.org/10.1016/j.laa.2016.07.018}{doi:10.1016/j.laa.2016.07.018}.
+\end{thebibliography}
+\end{document}
