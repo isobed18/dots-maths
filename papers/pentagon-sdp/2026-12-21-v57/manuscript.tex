@@ -1,0 +1,88 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{The double-A terminal orbit of the eleven-site E13 cone}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the original-capacity ordinary Gram comparison for the double-\(A\) terminal orbit \(q513\) of E13. A sparse two-row repair, with at most two signed entries on the same row, settles every companion with at least two positive residuals supported on \(B\). The signed-depth bound for three live neighbors is sharper than the individual-contact estimate. The remaining mixed \(B+D\) companions are handled by selecting a second retained-edge witness and marking it at a strongest \(A\)--\(F\) link.
+\end{abstract}
+
+\section{Setting and result}
+The link has cyclic classes \(A=\{0,9,10\}, B=\{1,5,6\}, C=\{2,8\}, D=\{3\}, F=\{4,7\}\). Its symmetric table \(U\) is supported on consecutive classes, with zero diagonal and independent weights in \([0,2-\sqrt2]\). Let \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) on the probability simplex, and \(K=M-\lambda\one\one^{\mathsf T}\). Ordinary Gram comparison at the original capacity is equivalent to \(K\in\SPN\), the sum of a PSD and an entrywise nonnegative matrix \cite{v31}. A minimum trim minimizes the sum of retained weights over downward trims preserving copositivity at this fixed \(\lambda\). An SPN certificate for it gives one for the input by adding back nonnegative differences.
+
+An optimizing law \(w\) is a nonnegative zero of \(K\), normalized to mass \(1/\lambda\), with residual \(g_w=Mw-\one\) nonnegative and zero on its positive coordinates. Every mass is at most \(1/2\). Call a site exact or charged when its residual is zero or positive, respectively. In the non-SPN setting use the order of earlier work by total \(B\)-mass, with at least two strictly increasing \(B\) coordinates on each forward secant \cite{v38,v39}. Terminal means maximal in that order. The omission mask \(513\) means the two sites \(0,9\), using powers of two as labels.
+\begin{theorem}\label{goal}
+If a minimum trim admits a terminal law omitting precisely two \(A\) sites, ordinary Gram comparison holds at the original capacity.
+\end{theorem}
+
+\section{A comparison for companions charging only B}
+\begin{theorem}\label{multi}
+Let \(q\) be a law omitting precisely \(I=\{0,9\}\). If an actual companion law \(x\) has at least two positive residuals, all in \(B\), then \(K\in\SPN\) at the original capacity. No ordering or minimum trimming is needed.
+\end{theorem}
+\begin{proof}
+Put \(a=293/500>2-\sqrt2\), \(\delta=2-3a\), \(r=g_q\), \(h=g_x\), and \(J=\operatorname{supp}h\subseteq B\). At most three sites in \(B\cup F\) are live in \(x\). All \(A\) sites are live, since otherwise a row receives at most \(3a/2<1\) pressure. The nonnegative two-row transport of \cite{v56} has supplies \(s_i=x_ir_i\) and demands \(c_b=q_bh_b\); the totals agree by reciprocity. With cell capacities \(p_{ib}=x_iq_bU_{ib}\), each row and each column can meet its total, since at most three other contacts lie outside the respective transport row or column. For completeness, first-row entries in the intervals \([L_b,H_b]=[\max(0,c_b-p_{9b}),\min(c_b,p_{0b})]\) give a genuine repair if the supply lies between their summed endpoints. Below that range choose entries in \([0,L_b]\) totaling \(s_0\), so only second-row cells can exceed capacity and only where \(L_b>0\). At least one \(L_b=0\), else the second-row capacity forces \(s_0\ge\sum_b L_b\). Above the range interchange the rows. Thus at most \(|J|-1\) negative slots occur in the repaired table, all on one \(A\) row. Indeed the symmetric correction is \(N_{ib}=N_{bi}=T_{ib}/(x_iq_b)\) on the transport slots and zero otherwise, so \(N\ge0\) and \(M'=M-N\) has \(M'q=M'x=\one\).
+
+When at most two sites in \(B\cup F\) are live, an exact original \(A\) row gives \(x_i\ge(1-a)/2\). A corrected entry \(-n\) at \(i,b\) then has \(nx_i\le2a-1\) by the other four terms in the exact repaired \(b\) row. Thus \(n\le172/207\). The other genuine coefficients of that \(B\) column are at least \(\delta+(1-a)n\), by bounding the three other nonnegative terms by \(3a/2\) and using \(x_j\le1/2\) at the remaining term.
+
+When three sites in \(B\cup F\) are live, two \(B\) sites are charged and at most one slot turns negative. Let \(\xi=x_i\) at its \(A\) endpoint. Each live neighbor \(j\) satisfies \(x_j\le(1-U_{ij}\xi)/2\) by its exact original row. The function \(u-\xi u^2\) increases on \([0,a]\) since \(\xi\le1/2\). The exact original row at \(i\) now yields
+\[
+ 1\le 2\xi+\tfrac32(a-a^2\xi),\qquad
+ \xi\ge \xi_*=\frac{60500}{742453}.
+\]
+The same row gives \(x_j\ge L=\max(0,(1-a-2\xi)/a)\) for each live neighbor, by bounding the other two terms by \(a\). At the other omitted \(A\) site \(k\) of \(q\), the original contact pressure at least one implies that its three coefficients to \(x\)'s live \(B,F\) sites sum to at least \(2-2a\); there are at most two other coefficients, each at most \(a\). Its exact original \(x\) row then gives \(x_k\le1/2-(1-a)L\). The exact repaired \(b\) row bounds
+\[
+ n\xi\le a(x_k+x_{10}+x_2+x_8)-1
+       \le 2a-1-a(1-a)L .
+\]
+For \(\xi\ge(1-a)/2\) use the previous depth bound. Otherwise insert \(L\) and get \(n\le 2(1-a)+(2a-1-(1-a)^2)/\xi_*=12635610403/15125000000<.836\). All other genuine coefficients in the signed \(B\) column are at least \(\delta+2\xi n\ge\delta+.162n\).
+
+For each sign orthant lower energy by choosing the upper cap \(a\) on crossing genuine coefficients. On same-sign slots use the signed depth and the enforced other-column floors; set all other genuine same-sign coefficients to zero. Within-class relabeling puts the negative slots, if any, on \(A0\) at \(B1\) or \(B1,B5\). On the subspace \(W=\{z:\sum_i z_i=\sum_{b\in B}z_b=0\}\), the lower forms depend affinely on each signed depth. The exact replay evaluates the endpoint matrices for all 1,024 signs up to reversal, with 7,168 evaluations for at most two live sites and 3,072 for three live sites (some matrices are shared between these banks). Strict positivity in a difference basis of \(W\) holds throughout, with minimum physical pivot \(151634844431226284/1654094841795306571\) at the .836 endpoint.
+
+The distinct kernels \(q,x\) of \(K-N\) have equal total mass but different \(B\)-masses: otherwise \(q-x\) would be a nonzero kernel in \(W\). Centering by them onto \(W\) preserves repaired energy, and the capacity term then vanishes. Thus \(K-N\succeq0\), completing the comparison.
+\end{proof}
+
+\section{Exhausting the terminal orbit}
+Assume a counterexample to Theorem~\ref{goal} and label the omitted \(A\) sites \(0,9\). The reference law \(q\) must charge both: a law filling nine sites and exact at ten or more sites already gives SPN by \cite[Lemma~3.2]{SM}. Choose a charged \(i\in\{0,9\}\) and a strongest actual product \(q_fU_{if}\) over \(F\); the three \(B\) terms contribute at most \(3a/2\), so the strongest product exceeds .0605. This link is retained. The retained-link criterion \cite[Corollary~25]{DH} supplies a witness exact at both endpoints and positive at one of them. The opposite-\(F\) switch of \cite{v39} allows a witness exact at both \(F\) sites: if a first witness charges the other \(F\), its omitted degree-four row retains the link from that \(F\) to \(i\). A witness there cannot charge the original \(F\), by the reciprocal opposite-\(F\) exclusion; if it omits that original \(F\), the degree-four rule makes \(i\) live. It therefore also witnesses the original mark. Relabel the whole configuration so \(i=0\) and the selected \(f=4\); ties cause no restriction.
+
+The pinned marked outward atlas of \cite{v39} has 467 rows. Two vacuous rows have a zero upper bound on an asserted positive mass; 129 are bypassed by selecting the both-\(F\)-exact witness, rather than excluded pointwise. The other 336 have the following exact partition, reproduced by the accompanying checker.
+\[
+\begin{array}{l|r|l}
+ \text{witness type} &\text{rows}&\text{disposition}\\\hline
+ C\text{ or }A+C&4&\text{the three double-}C\text{ and one shared-}A/C\text{ exclusions of \cite{v39}}\\
+ A+D&7&\text{prefix and final two witnesses of \cite{v44}}\\
+ \text{only }D\text{ charged}&16&\text{bipartite principal deletion}\\
+ \text{one }B\text{ charged only}&99&\cite{v45,v46,v56}\\
+ \text{several }B\text{ charged only}&162&\text{Theorem~\ref{multi}}\\
+ B+D&48&\text{second witness below}
+\end{array}
+\]
+For the shared \(A/C\) row the unomitted \(C8\) mass does not increase (the weak sign in marked row 459), as required in \cite{v39}. In the singleton-\(B\) branch 83 fill \(D\); eight omit \(D\) and two \(B\) sites, using the order-free singleton result of \cite{v45} under reflection; eight omit all \(B,D\), covered by \cite{v56}. For the pure-\(D\) branch deleting \(D\) leaves a shifted kernel exact on its remaining omitted sites, all in \(B\). Center a proposed negative vector to total zero along the witness. The raw deleted form is bipartite on \(A\cup C\) and \(B\cup F\); take signed absolute values putting the latter shore nonnegative to lower its raw energy. The shift can only decrease that energy further. Translate along the kernel into the orthant, preserving shifted energy and contradicting copositivity. Thus the deletion is PSD and the comparison follows from \cite[Lemma~3.1]{SM}.
+
+It remains to rule out a selected witness \(x\) of type \(B+D\). Such a law omits \(D\), fills \(A,C,F\), and charges a \(b\in B\). There is a retained link \(A_i\)--\(b\) from one of the two charged \(A\) sites of \(q\), since the other three terms at the omitted \(b\) contribute at most \(3a/2<1\). Take an exact witness \(y\) for this retained link. It differs from \(x\) and \(q\), since \(x\) charges \(b\) and \(q\) charges \(A_i\).
+
+If \(x\) omits at least two \(B\) sites, no distinct law can precede \(x\), by the strict two-gain rule; \(y\) follows \(x\) and fills both \(F\) sites because a \(D\)-omitting predecessor cannot precede an \(F\)-omitter \cite{v38}. If \(x\) omits exactly \(\{b,D\}\), the same rule works for a later \(y\); an earlier \(F\)-omitting \(y\) is forbidden by the exact-\(b\) lemma of \cite{v45}. Thus \(y\) always fills both \(F\) sites. Because it is exact at \(A_i\), it witnesses the strongest actual \(A_i\)--\(F\) contact of \(q\). Apply the same marked atlas again, relabeling \(q,y\) and the weights together. All its types except \(B+D\) have already been excluded. If it is \(B+D\), both distinct witnesses \(x,y\) belong to the \(D\)-deleted face and omit a \(B\) site. This contradicts the uniqueness within that face \cite{v31,v45}. This completes the terminal proof; the argument uses existence of a second witness, not feasibility of any individual outward row.
+
+\paragraph{Reproducibility and scope.}
+The solver-free supplement contains the pinned first-mark atlas, partition checker and exact signed arithmetic. It closes the \(q513\) terminal omission orbit of a minimum trim at original capacity, raising the E13 count to 17 of 21 terminal orbits. The full E13 box and the four other terminal orbits remain open; the 56 of 61 full-parent count is unchanged.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{SM} N. Shaked--Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}; \href{https://arxiv.org/abs/1712.05115}{corrigendum}.
+\bibitem{v31} \emph{E13 support restriction}, Dots Maths release 31 (2026). \href{https://github.com/isobed18/dots-maths/tree/b22e8c81ed425c9d19da808554e099298e9f0e44/papers/pentagon-sdp/2026-12-20-v31}{Preprint}.
+\bibitem{v38} \emph{The three-omission terminal case of E13}, Dots Maths release 38 (2026). \href{https://github.com/isobed18/dots-maths/tree/4b35a706cafb0624ece160d62c44718445aec2be/papers/pentagon-sdp/2026-12-21-v38}{Preprint}.
+\bibitem{v39} \emph{Three witness exclusions for the weighted radial link E13}, Dots Maths release 39 (2026). \href{https://github.com/isobed18/dots-maths/tree/433fcc333df4318e9828b2ef81590de451bf05f8/papers/pentagon-sdp/2026-12-21-v39}{Preprint}.
+\bibitem{v44} \emph{Two marked witness exclusions}, Dots Maths release 44 (2026). \href{https://github.com/isobed18/dots-maths/tree/b52495eaeef81484daa67df7705871d304875db2/papers/pentagon-sdp/2026-12-21-v44}{Preprint}.
+\bibitem{v45} \emph{A single residual class for an eleven-site Gram repair}, Dots Maths release 45 (2026). \href{https://github.com/isobed18/dots-maths/tree/98499dd60ded3efadf4d5a5524e5e0348487c63e/papers/pentagon-sdp/2026-12-21-v45}{Preprint}.
+\bibitem{v46} \emph{Singleton-\(B\) deletion and balanced comparison in E13}, Dots Maths release 46 (2026). \href{https://github.com/isobed18/dots-maths/tree/b52495eaeef81484daa67df7705871d304875db2/papers/pentagon-sdp/2026-12-21-v46}{Preprint}.
+\bibitem{v56} \emph{B-supported repairs on two omitted-site families in E13}, Dots Maths release 56 (2026). \href{https://github.com/isobed18/dots-maths/tree/b52495eaeef81484daa67df7705871d304875db2/papers/pentagon-sdp/2026-12-21-v56}{Preprint}.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,6 @@
 # Pentagon cone SDP preprints
-- [21 December 2026, release 56](2026-12-21-v56/README.md): exact singleton-B deletion and signed two-row repair for two omission families at original capacity, including 41 additional marked q513 profiles. Full q513 is still open.
+- [21 December 2026, release 57](2026-12-21-v57/README.md): full double-A q513 terminal comparison at original capacity, using an all-multi-B signed repair and retained-edge re-marking. E13 stands at 17/21 terminal orbits; full parents stay 56/61.
+- [21 December 2026, release 56](2026-12-21-v56/README.md): exact singleton-B deletion and signed two-row repair for two omission families at original capacity, including 41 additional marked q513 profiles. For the full q513 orbit, see release 57.
 - [21 December 2026, release 55](2026-12-21-v55/README.md): full four-omission q773 terminal comparison at original capacity; the double-C branch closes, bringing E13 to 16/21 terminal orbits. Full eleven-site parent coverage remains 56/61.
 - [21 December 2026, release 54](2026-12-21-v54/README.md): comparison for every q773 residual mask with a positive residual at an omitted A site, at original capacity; the double-C residual mask was resolved in release 55.
 - [21 December 2026, release 53](2026-12-21-v53/README.md): zero/singleton and actual B-supported-companion comparison for q773, original capacity only; part of the full comparison in release 55.
