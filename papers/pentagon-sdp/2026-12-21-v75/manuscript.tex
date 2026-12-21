@@ -1,0 +1,175 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{A three-plus-one omission in the eleven-site E32 radial link}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for independently
+weighted E32 tables admitting a minimizing law with the \(B\cup D\) omission
+or its reflection. A two-witness repair turns the exterior problem into a
+norm estimate on the contrasts of the three-site bank. The proof does not
+require an order on minimizing laws.
+\end{abstract}
+\paragraph{Setting.}
+The five successive classes of E32 are
+\(A=\{0,9,10\}, B=\{1,5,6\}, C=\{2\}, D=\{3\}, F=\{4,7,8\}\).
+Only cyclically consecutive classes are joined. Let \(M=2I+U\), with
+\(U\) symmetric, supported on those links and independently weighted in
+\([0,\alpha]\), \(\alpha=2-\sqrt2\). Let
+\(\lambda=\min_{p\in\Delta}p^\top Mp\) on the probability simplex and
+\(K=M-\lambda\one\one^\top\).
+Ordinary original-capacity Gram comparison is \(K\in\SPN\), the sum of a
+PSD matrix and an entrywise nonnegative one \cite{v74}. A minimizing law
+is a minimizer divided by \(\lambda\), with mass \(Q=1/\lambda\) and residual
+\(Kq=Mq-\one\ge0\), zero on its support. Every coordinate is at most \(1/2\).
+\begin{theorem}
+If a minimizing law omits exactly \(B\cup D\), or exactly the reflected
+\(F\cup C\), then \(K\in\SPN\).
+\end{theorem}
+
+\paragraph{Core and positive definite deletion.}
+By reflection use support \(S=A\cup F\cup C\), exterior \(E=B\cup D\).
+First take a minimum-total downward trim of the link weights at fixed
+\(\lambda\). It keeps \(q\) minimizing since its value cannot increase and
+the minimum stays fixed. Any SPN decomposition of the trim extends by
+restoring the removed nonnegative coefficients.
+The live block \(P=M[S]\) is the bipartite \(AF\) block with diagonal
+\(2I\) and off-diagonal \(W=U[A,F]\), plus the isolated diagonal \(2\)
+at \(C\), so \(q_C=1/2\).
+The uniform probability vector on the six independent sites \(B\cup F\) gives \(1/3\);
+moving a small mass to \(C\) strictly decreases it, since its \(C\)-row
+value is at most \(\alpha/2<1/3\). Thus \(Q>3\).
+Put \(p_A=\sum_Aq_i-1\), \(p_F=\sum_Fq_i-1\), \(T=\sum_{ij}W_{ij}\).
+The omitted rows give \(p_A,p_F\ge1/\alpha-3/2>0\).
+Each entry in a triple is at least that triple's mass minus one, so
+the exact \(A,F\) row sums imply
+\[
+ 2p_A+Tp_F\le1,\qquad 2p_F+Tp_A\le1 .
+\]
+As \(p_A+p_F=Q-5/2>1/2\), we have \(T<2\).
+In particular \(\|W\|_F^2\le\alpha T<2\alpha\), so the \(AF\) block
+has least eigenvalue greater than \(.917\).
+
+Write \(R=P^{-1}\). Its within-shore blocks have operator norm at most
+\(1/(2-\alpha)\) and are nonnegative by the geometric series for
+\(H^{-1}\), \(H=2I-WW^\top/2\), and its reverse-shore analogue.
+The \(AF\) block is \(-Z=-H^{-1}W/2\).
+Since \(WW^\top\one\le\alpha T\one\), the same series gives
+\(\sum Z\le1/(2-\alpha)\).
+For genuine exterior columns \(u_i=M[S,i]\), the \(B\) type is supported
+on \(A,C\), and the \(D\) type on \(F,C\). Within-type pairings
+\(u_i^\top Ru_j\) lie in \([0,b]\), and cross pairings in
+\([-c,\alpha^2/2]\), where
+\[
+ b=3\alpha^2/(2-\alpha)+\alpha^2/2<.901,\qquad
+ c=\alpha^2/(2-\alpha)<.243.
+\]
+The raw exterior Schur form after deleting any \(B\) site is at least
+\((2-2b)\|z_B\|^2+(2-b)z_D^2-2\sqrt2 c\|z_B\||z_D|\).
+Its determinant bound \((2-2b)(2-b)-2c^2\) is positive.
+Thus deleting any \(B\) site leaves a raw positive definite matrix.
+
+\paragraph{When all \(B\) rows are exact.}
+If only \(D\) has positive residual, delete it; if no row has positive
+residual, keep all sites. Write \(V\) for the retained exterior columns.
+For each nonnegative exterior vector \(y\), the minimizing raw lift
+\((-RVy,y)\) has sum zero by \(q_S^\top V=\one^\top\) and \(q_S=R\one\).
+Adding a large multiple of \(q\) makes it nonnegative without changing
+its shifted energy, because \(q\) is in the kernel on the retained
+sites. Thus the retained exterior Schur matrix is copositive. In the
+deletion case it is a \(Z\)-matrix by the within-type bound, and is
+PSD (taking absolute values cannot increase its energy). The raw
+deletion is PSD; centering along \(q\) makes the shifted deletion PSD,
+so \cite[Lemma 3.1]{SM} yields SPN. With no deletion, the order-four
+Schur matrix is SPN \cite[Theorem 5.1]{SM}. Subtract its nonnegative
+summand on the exterior and lift to the core to obtain a PSD raw
+matrix still sending \(q\) to \(\one\). Centering proves the shifted
+matrix PSD, and adding back the nonnegative summand proves the claim.
+
+\paragraph{Repair and the three-site sum.}
+Let \(r=Kq\), and suppose some \(B\) row is charged, meaning \(r_i>0\).
+The row has a positive retained link. Irreducibility at that link
+gives a law \(x\) exact at the charged site
+\cite[Corollary 25]{DH}; in particular \(x\ne q\).
+Every \(B\) site is live in \(x\): a shared \(B\) omission would put
+two distinct minimizers in a strictly convex face by the raw deletion.
+Write \(h=Kx,\ \gamma=x^\top r=q^\top h>0,\ t=h_S/\gamma\),
+\(e=\one_B\) on \(E\), and \(\sigma=e^\top x_E>0\).
+Define the symmetric nonnegative repair
+\[
+ N_{SS}=0,\qquad N_{SE}=t r_E^\top,\qquad
+ N_{EE}=(h_E e^\top+e h_E^\top)/\sigma.
+\]
+It satisfies \(Nq=r\) and \(Nx=h\) by complementarity.
+Since \(K-N\) kills both laws, shift a test vector along \(x\)
+to make its \(B\)-sum zero and along \(q\) to make its total zero.
+The shifted rank-one term and the exterior quadratic term of \(N\)
+now vanish. Eliminating \(P\) reduces the proof to
+\[
+ (\widetilde V z)^\top R(\widetilde V z)\le2\|z\|^2
+ \quad(e^\top z=0),\qquad \widetilde V=M[S,E]-tr_E^\top .
+\]
+
+\paragraph{Contrast estimate.}
+Every corrected column has \(q_S\)-pressure one and its four
+genuine coefficients are in \([2-3\alpha,\alpha]\):
+the other three give at most \(3\alpha/2\), synthetic entries are
+nonpositive, and each \(q_i\le1/2\).
+Synthetic parts can be on \(F\) for \(B\) columns or on \(A\) for
+the \(D\) column, but not both. Indeed, if \(h\) charges an \(F\) site,
+then \(x\) omits that site and all its four neighbors must be live,
+since three capped neighbors cannot give pressure one. In particular
+all of \(A\) is live in \(x\). The shared \(C\) entries are genuine.
+
+With \(a=.586>\alpha\), stationarity gives
+\(3/2-\sum_Fq_i\ge2p_A(3/2-\sum_Aq_i)\), since its left side
+is \(\sum W_{ij}q_{A,i}/2\) and the corresponding \(A\) deficit
+is at most \(T/4\). The \(D\)-row cap then yields
+\[
+ r_D/p_A\le (2a-1)/p_A-a+2ap_A<.490,
+ \qquad 1/a-3/2\le p_A\le1/2.
+\]
+Convexity reduces this strict bound to the two rational endpoints.
+Reflection gives \(r_i/p_F<.490\) for each \(i\in B\).
+Since \(q_S^\top t=1\), the synthetic absolute column sums
+on their bank are bounded by \(.490\).
+
+Three numbers in an interval of length \(d\) have centered squared
+norm at most \(2d^2/3\), as seen at the endpoints of the three-dimensional
+cube. On the \(B\)-sum-zero section, genuine \(B\) row ranges are at most
+\(.344=4a-2\); each genuine \(D\) coefficient is at most \(a\).
+The synthetic bank contributes squared row norm at most \(.490^2\):
+for \(D\) use its absolute column sum, and for \(B\) the row range
+\(t_i\max_B r\), with the same absolute-sum bound.
+Apply rowwise Cauchy--Schwarz on the orthogonal \(B\)-contrast and \(D\)
+coordinates, then use the \(AF\) spectral bound and the isolated \(C\):
+\[
+ \frac{(\widetilde V z)^\top R(\widetilde V z)}{\|z\|^2}\le
+ \frac{2(.344)^2+3a^2+(.490)^2}{.917}
+ +\frac{(2/3)(.344)^2+a^2}{2}
+ =\frac{72881933}{39300000}<2
+\]
+for \(z\ne0\). Thus \(K-N\) is PSD, proving the claim.
+The accompanying checker evaluates the scalar inequalities exactly.
+
+\begin{thebibliography}{9}\small
+\bibitem{v74} OpenAI model (via Dots), \emph{A terminal two-site omission in
+the eleven-site E32 radial link},
+\href{https://github.com/isobed18/dots-maths/tree/167322a3f0e40124add1e2061dc62b51879e3932/papers/pentagon-sdp/2026-12-21-v74}{Dots Maths, release 74}, 2026.
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, \emph{Considering
+copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\href{https://doi.org/10.1016/j.jmaa.2016.01.063}{doi:10.1016/j.jmaa.2016.01.063}.
+\bibitem{SM} N. Shaked-Monderer, \emph{SPN graphs: when copositive = SPN},
+Linear Algebra Appl. 509 (2016), 82--113.
+\href{https://doi.org/10.1016/j.laa.2016.07.018}{doi:10.1016/j.laa.2016.07.018}.
+\end{thebibliography}
+\end{document}
