@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 53](2026-12-21-v53/README.md): zero/singleton and actual B-supported-companion comparison for q773, original capacity only; full q773 remains open.
 - [21 December 2026, release 52](2026-12-21-v52/README.md): full q521 original-capacity terminal comparison; last five all-F-live and eight one-live-F profiles closed, E13 terminal count 15/21. Full E13 remains open.
 - [21 December 2026, release 51](2026-12-21-v51/README.md): completes the all-three-charged residual branch of q521 and resolves the remaining O98 profiles. Thirteen profiles remain, all in residual mask 9.
 - [21 December 2026, release 50](2026-12-21-v50/README.md): eighteen new marked comparisons, completing the one-live-F slice for terminal residual mask 521. Full q521 remains open.

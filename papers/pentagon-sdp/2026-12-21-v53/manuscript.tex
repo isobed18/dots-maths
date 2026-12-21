@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\title{Singleton and \(B\)-supported repairs in the E13 terminal problem}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+For the four-omission E13 branch \(q773\), we prove ordinary Gram comparison at the original capacity when the reference law has at most one positive residual, or when a second law has nonempty residual support contained in \(B\). The first proof uses a positive inverse pairing and principal deletion. The second reduces two signed contact patterns to exact nine-dimensional corner tests, with a pressure bound resolving the single exceptional corner. The mixed terminal problem remains open.
+\end{abstract}
+
+\section{Setup and statement}
+The E13 classes in cyclic order are \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), \(F=\{4,7\}\). The symmetric matrix \(U\) is supported on links between consecutive classes and has independent coefficients in \([0,2-\sqrt2]\) there. Put \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) on the probability simplex, and \(K=M-\lambda\one\one^{\mathsf T}\). An optimizing law \(x=p/\lambda\) has residual \(g_x=Kx=Mx-\one\ge0\), zero on \(\operatorname{supp}(x)\), and each mass at most \(1/2\). The matrix \(K\) is copositive by definition. Ordinary comparison at the original capacity is \(K=P+N\), with \(P\succeq0\) and \(N\ge0\) entrywise (an SPN split). One can put any nonnegative diagonal correction in \(P\), so \(P+\lambda\one\one^{\mathsf T}\) is a Gram comparator of diagonal \(2\), with distances no smaller than the input distances and the same minimizing capacity.
+\begin{theorem}
+Assume an optimizing law \(q\) omits exactly \(O=\{0,9,2,8\}\). Each of the following conditions implies ordinary comparison:
+\begin{enumerate}
+\item At most one entry of \(g_q\) is positive. If none is positive, \(K\succeq0\).
+\item There is an optimizing law \(x\) with nonempty positive residual support contained in \(B\). Its other omissions need not be filled by \(x\); no order assumption on \(q,x\) is needed.
+\end{enumerate}
+\end{theorem}
+The omission set is conventionally labelled \(q773\), by the sum of the four corresponding powers of two. The conditions do not imply that every mixed case satisfies either hypothesis.
+
+\section{Exact omitted sites and principal deletion}
+Let \(a=293/500>2-\sqrt2\), \(\delta=2-3a\), \(S=V\setminus O\) and \(R=M_{SS}\). Its two left sites \(A10,D\) meet the right sites \(B,F\) in seven possible entries, so \(R\) is positive definite (\(a\sqrt7<2\)). Its inverse, conjugated by the bipartition signs, is entrywise nonnegative by the convergent Neumann series; its right-right block is at least \(I/2\) entrywise.
+
+For any exact omitted A column \(\alpha\) on the right, let \(z=R^{-1}\alpha\), with \(-L=z_{A10}\), \(-H=z_D\), and let \(Z_F=\sum_{f\in F}z_f\). By the inverse signs, \(L,H,z_B,z_F\ge0\). Also \(\one^{\mathsf T}z=q_S^{\mathsf T}\alpha=1\). Write \(p,f\) for the right columns of \(A10,D\), \(f\) supported on \(F\); put \(s=\sum f\) and \(b=2-\|f\|^2/2\ge2-a^2\). The right and \(D\) equations yield
+\[
+ H=\frac{(\alpha_F+Lp_F)\cdot f}{2b}
+ \le\frac{as(1+L)}{2b},\quad
+ Z_F\le a(1+L)+sH/2,\quad
+ \max_{B}z_b\le a(1+L)/2 .
+\]
+An omitted C column has coefficients \(c\) on \(B\) and \(\ell\) at \(D\). All four are at least \(\delta\), since the three remaining contacts contribute at most \(3a/2\). Its total coefficient sum is at least \(2\), giving \(\Delta=3a-\sum c\le4a-2\). Since \(\sum_Bz=1+L+H-Z_F\), the mixed inverse pairing is bounded below by
+\[
+ c^{\mathsf T}z_B-\ell H\ \ge\
+ a(1+L-Z_F)-\Delta\max_B z_b
+ \ \ge\ a(1+L)\left(\delta-\frac{a^3}{2-a^2}\right)>0 .
+\]
+The last scalar at \(L=0\) is \(3656422301/51768875000\).
+
+For two omitted C columns, eliminate the right diagonal and then the \(A10\) pivot \(A_0=2-\|p\|^2/2\). The inverse pairing is
+\[
+ \frac{c\cdot c'}2+\frac{QQ'}{4A_0}
+ +\frac{(\ell-JQ/(4A_0))(\ell'-JQ'/(4A_0))}{G},
+\quad Q=c\cdot p_B,\quad J=p\cdot f,\quad G=b-J^2/(4A_0)>0 .
+\]
+Here \(Q\le3a^2,\ J\le2a^2,\ A_0\ge2-5a^2/2\), so both bracketed factors are at least \(12420525097/142688750000>0\). Two A columns pair nonnegatively by the inverse sign on the right. Retain all the exact omitted sites and delete any charged site. The raw exterior pairs have no links and the Schur complement of \(R\) on these exact sites is a Z matrix by the pairings just shown. Given a nonnegative exterior vector, take its raw minimizing core lift, then add a sufficiently large multiple of \(q\) to make the lift nonnegative. This preserves shifted energy because \(q\) is an exact kernel of the shifted retained matrix. Copositivity of \(K\), and domination of shifted by raw energy, show that the raw Schur complement is copositive. A symmetric copositive Z matrix is PSD, by replacing a vector with its absolute value. Consequently the raw retained matrix is PSD. Centering any vector along \(q\) to total mass zero then proves the shifted retained principal is PSD. If one site was deleted, apply \cite[Lemma~3.1]{SM}; otherwise this proves \(K\succeq0\).
+
+\section{The signed \(B\)-supported repair}
+Let \(r=g_q,\ h=g_x\), and \(\tau=q^{\mathsf T}h=x^{\mathsf T}r>0\). Put \(N=(rh^{\mathsf T}+hr^{\mathsf T})/\tau\); it is nonnegative, zero on all structural nonlinks, and \(K-N\) annihilates \(q,x\). Because \(q\) omits \(O\), each \(q_b\ge(2-a)/4\) from its contact with \(A10\). Therefore \(\sum_Bq>1\), whereas \(\sum_Bx\le1\) since \(x\) omits a charged B site. Together with their equal total masses, the two kernels let us test \(K-N\) only on \(W=\{v:\sum_Vv=\sum_Bv=0\}\), where the shift vanishes.
+
+Write \(U'=U-N\). Every repaired C contact is exact at \(q\), so its four coefficients lie in \([\delta,a]\) and sum to at least \(2\). Only exterior A--B entries can be negative. At most one in either A row is negative, since otherwise the other three contacts could not reach \(1\). A negative entry \(-\eta_{ib}\) satisfies
+\[
+ \eta_{ib}q_b\le a\sum_{j\in B\cup F,\ j\ne b}q_j-1
+ \le 2a-1-\frac{a q_D}{2}(U_{D4}+U_{D7}).
+\]
+Here the three unedited B masses are at most \(1/2\) and the two exact F contacts give \(\sum_F q\le1-q_D(U_{D4}+U_{D7})/2\). Also \(q_D\ge1/a-3/2\) from either original omitted C contact. Consequently \(\eta_{ib}\le344/707<.490\), and if any depth is at least \(.400\), the two D--F coefficients sum to at most \(306/605<.506\).
+
+For each of 1,024 sign masks up to simultaneous reversal use diagonal \(2\) and genuine crossing coefficients \(a\) for a lower quadratic form in that orthant. Use same-sign coefficients \(\delta\) at C, zero elsewhere, and \(-.490\) at the possibly negative positions. B permutations reduce these positions to \(\{(0,1),(9,1)\}\) and \(\{(0,1),(9,5)\}\), including cases with fewer negative cells. The basis of \(W\) uses differences between each free coordinate and the anchor \(6\) in B or \(10\) in its complement. Exact Bareiss pivots give strict positivity of all distinct-B forms, and of every same-B form except mask \(500\). In this sign cut the positive sites are \(\{2,4,5,6,7,8\}\). The same-sign B5/B6 pair in each C row dominates a point of the segment joining \((\delta,a)\) and \((a,\delta)\), because its sum is at least \(2-2a=\delta+a\). If all negative depths are at most \(.400\), test the four joint C choices with depth \(.400\) and D--F both capped by \(a\). Otherwise use depth \(.490\) and the two crossing D--F endpoints \((.506,0),(0,.506)\), whose segment dominates the actual pair, yielding eight tests. All twelve forms are strictly positive on \(W\). Convex interpolation and the fixed-orthant order prove the needed bound, including zero coordinates. The detached standard-library checker regenerates these forms and checks all pivots in exact arithmetic. Thus \(K-N\succeq0\), proving the second condition while preserving the structural-long distances.
+
+\paragraph{Scope and prior work.}
+The general copositive principal-deletion lemma is prior work, and the retained-link witness criterion of \cite[Corollary~25]{DH} is not itself a proof that every mixed case has a \(B\)-supported witness. Unlike the related E14 branch, E13 has three A sites and two C sites. The result does not close \(q773\), change the 15 of 21 complete E13 terminal orbits, or strengthen the comparison to a path metric.
+
+\begin{thebibliography}{9}\small
+\bibitem{SM} N. Shaked--Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172}{arXiv:1604.02172}.
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\end{thebibliography}
+\end{document}
