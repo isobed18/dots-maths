@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [E13 witness exclusions](papers/pentagon-sdp/2026-12-21-v39/README.md) | Opposite F omissions, a singleton F residual, and an exact physical-cap exclusion for the double-A terminal case; q513 remains open. |
 | 21 December 2026 | [E13 three-omission terminal comparison](papers/pentagon-sdp/2026-12-21-v38/README.md) | Full q261 terminal orbit at original capacity; E13 terminal cover 13/21, full E13 still open. |
 | 21 December 2026 | [E13 exact-A0 branch](papers/pentagon-sdp/2026-12-21-v37/README.md) | Closes the three-omission case with exact A0 and both C residuals positive; positive A0 residual remains outside the theorem. |
 | 20 December 2026 | [E13 double-C terminal comparison](papers/pentagon-sdp/2026-12-20-v36/README.md) | Full double-C terminal orbit at the original capacity; not full E13. |

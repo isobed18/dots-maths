@@ -1,0 +1,93 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{Three witness exclusions for the weighted radial link E13}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We prove three analytic restrictions for a minimum trim of the eleven-site E13 link. Opposite omissions with reciprocal exactness at the two \(F\) sites cannot occur among distinct optimizing laws. A singleton positive \(F\) residual also gives original-capacity comparison when both \(F\) sites are omitted, allowing exact \(B\) omissions. Finally, an earlier law omitting just the two \(C\) sites is incompatible with a later law omitting two \(A\) sites: a coefficient cancels at the physical cap \(2-\sqrt2\). These restrictions reduce the double-\(A\) terminal problem but do not resolve it.
+\end{abstract}
+
+Write \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), \(F=\{4,7\}\), with complete links between consecutive cyclic classes. Let \(M=2I+U\), \(J=\one\one^{\mathsf T}\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) and \(K=M-\lambda J\). Here \(\Delta\) is the probability simplex and physical link coefficients are in \([0,2-\sqrt2]\). A minimum trim decreases genuine coefficients at fixed \(\lambda\), preserving copositivity and minimizing their sum. Ordinary Gram comparison at capacity \(2-\lambda\) is equivalent to \(K\in\SPN\), the sum of a PSD and an entrywise nonnegative matrix. A splitting for a trim suffices for the input.
+
+A normalized law \(x\) is a copositive zero of mass \(1/\lambda\). Its site masses satisfy \(x_i\le1/2\), and \(g_x=Mx-\one\) is nonnegative and exact (zero) at every positive site. Omission of a degree-four site forces all four neighbors live and every incident coefficient at least \(2-3a\) at coefficient cap \(a\). We assume a minimum trim with \(K\notin\SPN\) and use the previously established total-zero \(B\)-mass wall and signed secants \cite{v30,v35,v38}. Distinct laws are ordered by increasing total \(B\) mass, with at least two strict \(B\) gains in every forward secant; an \(A\) rise forces \(B\) pointwise nondecreasing, and at most one \(A\) rises. A shared omitted \(B\) forces \(A\) pointwise nonincreasing; a shared omitted \(A\) forces \(A\) pointwise nonincreasing and \(B\) pointwise nondecreasing (choose the common zero sign adversely in the signed wall test). No law omits both an \(A\) and a \(B\), or both a \(C\) and an \(F\). As usual, an exact global kernel gives \(\SPN\) by centering and the one-negative-direction criterion \cite{Zhou}. A PSD principal of codimension one also gives \(\SPN\) \cite[Lemma~3.1]{SM}.
+
+\section{Opposite \texorpdfstring{\(F\)}{F} omissions}
+\begin{theorem}
+There are no distinct laws \(x,y\) in a non-\(\SPN\) E13 minimum trim such that each omits one of the two \(F\) sites and is exact at the site designated as omitted by the other.
+\end{theorem}
+
+Order \(x\) before \(y\), denote the \(F\) site designated as omitted at \(y\) by \(f\), and let \(f'\) be the other. Both laws fill \(A,C,D\). Set \(d=y_D-x_D\), \(z=x_f\), \(a=293/500\), \(\delta=2-3a\). The total positive \(A\) change \(p\) satisfies \(2p\le az\): if nonzero there is one increasing \(A\) row, \(B\) does not decrease, and \(f\) is the sole possibly decreasing \(F\) site. The \(f\)-row comparison gives \(2z+g_y(f)\le a p + U_{fD}d\). If \(d\le0\), this forces \(z=g_y(f)=p=0\). The equality in the \(f\) row, with its positive incident links, then forces \(d=0\) and all \(A\) coordinates unchanged.
+
+In this last situation a decreasing \(B\) coordinate of loss \(t\) would be the only one, and its earlier exact row gives \(2t\le a\sum_C(\Delta c)_+\le a^2t\), by the two exact \(C\) rows. Thus \(B\) only increases. These same rows give \(C^-\le aL\), where \(L>0\) is the total \(B\) gain and \(C^-\) the total \(C\) loss. The exact later rows at increasing \(B\) sites give \(2L\le3a C^-\), impossible. Thus \(d>0\). For positive \(d\), a \(B\) loss again forces no \(A\) rise and the bound \(2t\le a^2t\), so \(B\) is pointwise nondecreasing.
+
+If a \(B\) omission remains at \(y\), it is shared, therefore all \(A\) nonincrease and there are only two increasing \(B\) sites. Write \(A^-\) for total \(A\) loss. The four-link floor at \(f\) gives \(ad\ge 2z+\delta A^-\). The exact \(C\) rows, exact later \(B\) rows and exact \(D\) row give
+\[
+ C^-\le a(L+d),\qquad L\le a(A^-+C^-),\qquad 2d\le aC^-+az ,
+\]
+because \(f'\) was absent earlier. These imply
+\[
+ d/L\ge\frac{\delta(1/a-a)}{a(1+\delta)}
+ =\frac{95953}{257547}>
+ \frac{171698}{742453}=\frac{a^2}{2-3a^2/2}\ge d/L.
+\]
+Otherwise \(y\) fills \(B\); its sole possible residual is at \(f\). If positive, delete \(f\), orient any hypothetical negative direction nonnegative at the at most one remaining exact omission, and translate along \(y\). This gives a PSD deletion, completing the proof.
+
+In particular at a marked retained edge \(A_i\)--\(F4\) of a charged omitted \(A_i\), one can choose the witness exact at both \(F\) sites. If the first law charges \(F7\), that omission forces \(A_i\)--\(F7\) retained. A witness for the latter is distinct from the first. It must fill \(F4\) by the theorem, is exact there, and therefore witnesses the original edge. The retained-edge witness rule is Corollary 25 of \cite{DH}. This argument does not need any retained \(B\)--\(C\) floor.
+
+\section{A singleton positive \texorpdfstring{\(F\)}{F} residual with both \texorpdfstring{\(F\)}{F} sites omitted}
+\begin{theorem}
+If a normalized law omits both \(F\) sites and has exactly one positive residual, located at one of them, the E13 minimum trim is \(\SPN\).
+\end{theorem}
+
+Delete the charged site \(f\). The law \(x\) is a true kernel on the deletion. The exact omitted \(F\) site is denoted by its column \(v\). All \(A,C,D\) are live; if no \(B\) is omitted, the one exact omission gives PSD by orientation and translation. Otherwise at most two \(B\) sites are live.
+
+Let \(P_0\) on \(A\cup C\cup D\) be the isolated \(A\) block plus the \(C\)--\(D\) star; \(z_D\) is its column on \(C\), \(\rho=(2-\|z_D\|^2/2)^{-1}\), and \(d_0=\rho(1-\one^{\mathsf T}z_D/2)\ge\rho(1-a)\), with \(a=293/500\). The \(A\)-deficit of \(v\) is at most \(4a-2\) by its exact pressure at \(x\). For any \(B\) column \(u\), let \(c=u_C^{\mathsf T} z_D/2\le a^2\) and \(r=u^{\mathsf T}P_0^{-1}\one=\sum u/2-d_0c\). Since \(v\) is on \(A,D\), the star inverse gives
+\[
+ u^{\mathsf T}P_0^{-1}v
+ =u_A^{\mathsf T}v_A/2-\rho c v_D
+ \ge a(r-1)+2a-3a^2-c(\rho v_D-ad_0)
+ \ge a(r-1)+\eta,
+ \qquad \eta=2a-3a^2-\frac{a^4}{2-a^2}>.07.
+\]
+The first lower bound uses \(\sum_Au\ge2r+2d_0c-2a\) and the \(A\)-deficit bound for \(v\). It applies to live and omitted \(B\) columns.
+
+Append the live \(B\) columns \(W\). This raw support is bipartite \((A\cup C)\mid(B_{\mathrm{live}}\cup D)\) and SPD, since its cap rectangular squared norm is at most \(a^2(6+\sqrt{24})<4\) from the two-bank quotient. In the Schur block \(S=2I-W^{\mathsf T}P_0^{-1}W\), off-diagonals are nonpositive and \(S^{-1}\ge0\) entrywise. Let \(b=x_{B_{\mathrm{live}}}\); then \(Sb=\one-W^{\mathsf T}P_0^{-1}\one\). The columnwise bound above yields \(W^{\mathsf T}P_0^{-1}v\ge-aSb+\eta\one\). For an exact omitted \(B\) column \(u\), its exact pressure reads \(r-u^{\mathsf T}P_0^{-1}Wb=1\); the within-bank inverse signs and block inverse therefore yield \(u^{\mathsf T}P^{-1}v\ge\eta\) on the full raw support \(P\). Crosses of two omitted \(B\) columns are nonnegative in the inverse pairing by the same signs. Thus the raw exterior Schur block on the exact omissions has nonpositive off-diagonals. For nonnegative exterior coordinates, translate the raw minimizing lift along \(x\) into the orthant; any negative raw Schur energy would also be negative at the shifted kernel. Copositivity followed by absolute values therefore gives PSD of the Schur block. The raw deletion is PSD, and centering along \(x\) gives shifted PSD at the original capacity.
+
+\section{A physical-cap exclusion for the double-\texorpdfstring{\(A\)}{A} terminal case}
+\begin{theorem}
+Let \(q\) omit exactly two \(A\) sites. In the non-\(\SPN\) E13 order, there is no earlier law \(x\) omitting exactly the two \(C\) sites. There is also no earlier law omitting one of those two \(A\) sites and one \(C\) site if the other \(C\) mass does not rise.
+\end{theorem}
+
+Here use the \emph{physical} \(a=2-\sqrt2\), \(\delta=2-3a\). First let \(x\) omit both \(C\), and set \(C=\sum_C q_c>0\), \(d=x_D-q_D\). If \(B\) is nondecreasing the omitted \(C\) rows force \(d>0\). If there is a \(B\) loss of size \(p>0\), it is unique, \(A\) is nonincreasing, and the earlier exact \(B\) row gives \(2p\le aC\). If \(d\le0\), the omitted \(C\) rows would instead imply \(C\le ap\), a contradiction. Thus \(d>0\) regardless. With \(B\) nondecreasing, an \(A\) rise \(P>0\) would satisfy \(2P\le aF^-\) in the exact \(A\) row, whereas the exact \(F\) rows with \(D\) falling give \(F^-\le aP\). Hence all \(A\) nonincrease in every case, and all \(F\) nondecrease.
+
+Let \(A\) be total \(A\) loss, \(F\) total \(F\) gain and \(B\) net \(B\) gain. The exact \(F,D\) rows and equal mass give
+\[
+ F\le a(A+d),\quad d\le a(C+F)/2,\quad B=A+d-C-F\ge(1-a)(A+d)-C.
+\]
+The two omitted \(C\) rows with floor \(\delta\) give \(C\le ad-\delta B+(a-\delta)p\), where \(p=0\) if there is no \(B\) loss. Therefore
+\[
+ [1-\delta-a(a-\delta)/2]C\le kd-\delta(1-a)A,\qquad k=a-\delta(1-a).
+\]
+Put \(u=a^2/(2-a^2)\), \(v=a/(2-a^2)\); the exact \(D\) bound gives \(d\le uA+vC\). The physical identity \(a^2-4a+2=0\) gives \(k=2\delta\), \(ku=\delta(1-a)\), \(1-\delta-a(a-\delta)/2-kv=2\delta>0\). It follows that \(2\delta C\le0\), impossible. The proof works also if the omitted \(C\) residuals are exact.
+
+For the second assertion put \(C=q_c>0\) for the newly filled \(C\) site. The shared omitted \(A\) gives \(A\) nonincrease and \(B\) nondecrease componentwise. The newly filled \(C\) row gives \(2C\le ad-\delta B\); in particular \(d>0\) and \(F\) nondecreases. The other \(C\) site's nonincrease allows its contribution to be discarded in the exact \(D\) upper bound, and only increases the lower bound on \(B\) from mass. The same three displayed inequalities apply, with \(p=0\), and the cancellation again contradicts \(C>0\).
+
+These results concern original-capacity ordinary comparison in the stated support configurations. They neither resolve the full double-\(A\) terminal orbit, nor give an E13 full-box or path-strengthened result.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} Dickinson and Hildebrand, \emph{Considering copositivity locally}, \href{https://optimization-online.org/wp-content/uploads/2014/04/4315.pdf}{author preprint}.
+\bibitem{SM} Shaked-Monderer, \emph{SPN graphs: when copositive equals SPN}, \href{https://arxiv.org/abs/1604.02172v3}{author preprint}.
+\bibitem{Zhou} Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, \S5.1 Lemma 5.4, \href{https://arxiv.org/html/2611.38525v3\#S5.SS1}{author preprint}; only the copositive inertia criterion is used.
+\bibitem{v30} Yorgancı, \emph{The sharp interclass tangent threshold for the eleven-site E13 radial link}, \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{preprint and replay}.
+\bibitem{v35} Yorgancı, \emph{Two optimizing laws in the double-C terminal problem for E13}, \href{https://github.com/isobed18/dots-maths/tree/f217e5ec3436984598c4decc7c0113a5347b2a80/papers/pentagon-sdp/2026-12-20-v35}{preprint and replay}.
+\bibitem{v38} Yorgancı, \emph{The three-omission terminal case of E13}, \href{https://github.com/isobed18/dots-maths/tree/4b35a706cafb0624ece160d62c44718445aec2be/papers/pentagon-sdp/2026-12-21-v38}{preprint and replay}.
+\end{thebibliography}
+\end{document}

@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 39](2026-12-21-v39/README.md): three analytic E13 witness exclusions at the original ordinary capacity; the double-A terminal orbit remains open.
 - [21 December 2026, release 38](2026-12-21-v38/README.md): full E13 three-omission terminal orbit (q261), completing the positive-A0 branches; ordinary comparison only at the original capacity.
 - [21 December 2026, release 37](2026-12-21-v37/README.md): exact-A0 branch of the E13 three-omission problem at original capacity, with a relative marked join and exact certificate cover; not full q261 or E13.
 - [20 December 2026, release 36](2026-12-20-v36/README.md): full double-C terminal ordinary Gram comparison at original capacity by an inverse-one lift; full E13 remains open.
