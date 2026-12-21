@@ -1,0 +1,190 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{Whole-bank-plus-one Gram comparison in E32}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the independently weighted eleven-site E32 pentagon blow-up, we
+prove ordinary Gram comparison at original capacity whenever a minimizing
+law omits the full \(B\) bank and one \(F\) site, or the reflected pattern.
+We use different hyperplane sections according to whether the omitted
+\(F\) site has positive residual. No terminal or ordering condition is imposed.
+\end{abstract}
+
+The cyclic classes are \(A=\{0,9,10\},B=\{1,5,6\},C=\{2\},D=\{3\},F=\{4,7,8\}\).
+In \(M=2I+U\), consecutive classes have independent symmetric link weights
+in \([0,2-\sqrt2]\), and all other entries of \(U\) vanish. Define
+\(\lambda=\min_{p\in\Delta}p^\top Mp\), where \(\Delta\) is the probability simplex, and
+\(K=M-\lambda\one\one^\top\). Ordinary Gram comparison at original capacity
+is \(K\in\SPN\), the cone of sums of a PSD matrix and an entrywise nonnegative
+matrix \cite{v75}. A minimizing law \(q=p/\lambda\) satisfies
+\(r=Kq=Mq-\one\ge0\), \(r_iq_i=0\), \(q_i\le1/2\).
+A coordinate with positive residual is called charged.
+
+\begin{theorem}
+If a minimizing law has support exactly the complement of \(B\cup\{f\}\) for
+some \(f\in F\), or the reflected support, then \(K\in\SPN\).
+\end{theorem}
+
+\paragraph{Core bounds.}
+Use reflection to take exterior \(E=B\cup\{f\}\) and support \(S=E^c\).
+Write \(P=M[S]\), \(V=M[S,E]\), \(Q=\sum q_i=1/\lambda\),
+\(a=293/500\), and \(\delta=2-3a\).
+The minimum of \(y^\top My/2-\one^\top y\) on the orthant is \(-Q/2\),
+by minimizing along each ray. A competitor uses only \(B,F,C,D\).
+Put \(t=(1-3a/2)/(2+a-3a^2/2)\) on \(C,D\), and \((1-at)/2\)
+on each of the six \(B,F\) sites. With those links all at the larger cap
+\(a\), the chosen rows have pressure one, so its value at the actual
+weights is at most minus half its mass. Thus
+\[
+ Q\ge 3+\frac{2(1-3a/2)^2}{2+a-3a^2/2}
+ =\frac{3121000}{1035453}>\frac{1507}{500}.
+\]
+Sum the seven exact core rows. Each core edge has endpoint mass at least
+\(Q-5/2\), hence total core weight is at most
+\((7-2Q)/(Q-5/2)<w=486/257<2\).
+For shores \(X=A\cup D\) and \(Y=(F\setminus\{f\})\cup C\), write
+\(P=\left(\begin{smallmatrix}2I&J\\J^\top&2I\end{smallmatrix}\right)\).
+Then \(\|J\|_2^2\le aw\), so \(P\succ(47/50)I\).
+For \(R=P^{-1}\), each shore diagonal block is nonnegative, has
+diagonal at least \(1/2\), and has row sums at most \(1/(2-a)\):
+indeed \(JJ^\top\one\le aw\one<2a\one\), likewise on the other shore,
+and the block inverse expands into a geometric series.
+The cross-shore block is nonpositive.
+
+Each exterior column \(v\) has four genuine entries in \([\delta,a]\) with
+sum at least two: use \(q^\top v\ge1\) and \(q_i\le1/2\).
+In particular its \(A\)-sum is at least \(2-a\).
+On the two shores, the inverse row bounds give
+\(v^\top Rv\le4a^2/(2-a)<1\), discarding the nonpositive mixed term.
+By Cauchy--Schwarz in \(R\), the raw Schur block for any two exterior
+columns is strictly positive definite (the two-column Gram has trace
+less than two). Thus the core plus any at most two exterior sites is
+raw positive definite. Also every minimizing law keeps both live
+\(F\) sites: their four incident weights lie in the core and sum to less
+than two, so omission would give pressure below one.
+
+\paragraph{At most one charge.}
+The pairings \(v_i^\top Rv_j\) are positive for distinct columns.
+Indeed set \(e=U_{CD}\) and eliminate \(Y\) in \(P\). A \(B\)-column of
+\(C\)-entry \(c\) becomes \(u_A-ce\,e_D/2\) on \(X\), where \(e_D\)
+is the \(D\) coordinate vector. The \(f\)-column stays on \(X\).
+The common \(A\) diagonal gives at least \(\delta(2-a)/2\).
+In a \(B,B\) pairing the two negative terms together lose at most
+\(a^3(1/(2-a)-1/2)\); the off-diagonal \(D\)-row sum gives this
+bound. For \(B,f\) the full \(D\)-row sum gives loss at most
+\(a^3/[2(2-a)]\). All remaining terms are nonnegative.
+Both lower bounds are positive.
+
+On deleting the sole charged index if there is one, all remaining
+exterior columns satisfy \(q_S^\top V=\one^\top\).
+Their raw Schur block \(2I-V^\top RV\) is copositive:
+for exterior \(z\ge0\), the lift \((-RVz,z)\) has total zero since
+\(Pq_S=\one\). Add enough \(q\) to make the lift nonnegative;
+\(q\) is a kernel vector on the retained submatrix of \(K\).
+Thus its energy, equal to the raw Schur energy, is nonnegative.
+This Schur block has nonpositive off-diagonal entries, hence is PSD
+by comparison with the coordinatewise absolute value of a test vector.
+The retained raw block is PSD, and its centered block is PSD as well:
+subtract the appropriate multiple of \(q\) to make a test vector
+sum to zero. If one index was deleted, Lemma~3.1 of \cite{sm} gives SPN.
+
+\paragraph{At least two charges.}
+Among downward trims retaining \(\lambda\), choose one minimizing total
+weight, by compactness. It retains \(q\) as a minimizing law, because
+its value at \(q\) cannot increase. A decomposition there lifts to the
+original table by restoring the removed nonnegative entries, so
+use the trimmed table in what follows. If there are now fewer than two
+charges use the preceding argument.
+Mark \(f,D\) when \(f\) is charged, and otherwise mark a charged
+\(B\) site and \(C\). A marked entry is positive by the genuine
+entry bound. Minimality prevents reducing it at fixed capacity;
+Corollary~25 of \cite{dh} supplies a distinct minimizing law \(x\)
+with both marked residuals zero, normalized to have total \(Q\).
+Put \(h=Kx\ge0\), \(\gamma=x^\top r=q^\top h\).
+If \(\gamma=0\), both laws lie on the core plus at most two
+uncharged exterior sites, where raw strict convexity excludes
+distinct minima. Also \(x\) has positive \(B\)-mass, since otherwise
+both laws lie on the core plus \(f\).
+
+For a nonnegative exterior vector \(b\) with \(b^\top x_E>0\), set
+\[
+ N_{SS}=0,\qquad N_{SE}=h_S r_E^\top/\gamma,\qquad
+ N_{EE}=\frac{h_E b^\top+b h_E^\top}{b^\top x_E},\qquad N_{ES}=N_{SE}^\top .
+\]
+By complementarity \(N\ge0\), \(Nq=r\), \(Nx=h\).
+Shift any test vector first by \(x\) to put its exterior part \(z\)
+in \(b^\perp\), then by \(q\) to make its total zero, preserving
+\(K-N\) energy. On this section the exterior repair has zero energy.
+Thus it suffices that \(\|\widetilde Vz\|^2\le (2\cdot47/50)\|z\|^2\)
+there, where \(\widetilde V=V-N_{SE}\); this follows by completing
+the square in \(P\). Each calibrated column has \(q_S\)-pressure one,
+and entries outside genuine contacts are nonpositive. Since
+\(\widetilde V\le V\), every genuine coefficient still lies in
+\([\delta,a]\) and the genuine coefficients sum to at least two.
+
+\emph{Charged \(f\).} The mark forces \(h_D=0\), and the two live
+\(F\) sites have zero residual for \(x\). The only possible synthetic
+entry of \(\widetilde V\) is therefore in row \(C\), column \(f\).
+Its magnitude is at most \(r_f/q_C\), as \(\gamma\ge q_C h_C\).
+From \(q_C=(1-eq_D)/2\), \(q_D\le(1-eq_C)/2\) and the three
+capped \(A\) terms in the \(f\)-row, we obtain
+\[
+ r_f/q_C\le (2a-1)/(1/2-e/4)-ae/2\le 2(2a-1)=0.344.
+\]
+The last function is convex on \([0,a]\), and its endpoint values
+give the bound. Choose \(b=\one_B\). On \(\sum_B z_i=0\), the
+squared row norm for the three \(B\) coefficients is at most
+\((2/3)(4a-2)^2\) for each of the four genuine rows: this is the
+maximum squared contrast on an interval of width \(a-\delta\).
+For \(f\) the squared coefficient norm is at most
+\(4a^2+0.344^2\). The sum of the two squared norm bounds bounds the
+section operator norm squared, by Cauchy--Schwarz on the two
+orthogonal input components. It is strictly less than \(2\cdot47/50\).
+
+\emph{Exact \(f\).} The mark forces \(h_C=0\), and \(f\) is
+unchanged. The only possible synthetic coefficients are the three
+\(B\)-columns at \(D\). If \(h_D>0\), then \(x_D=0\);
+the three \(F\) contacts contribute at most \(3a/2\), so \(e\ge\delta\).
+The exact \(f\) pressure implies \(q_D\ge p_0=1/a-3/2\).
+Thus \(r_j/q_D\le\beta=(2a-1)/p_0-a\delta/2\) for every \(j\in B\),
+using \(q_C=(1-eq_D)/2\); this bounds each synthetic magnitude.
+Choose \(b\) equal to \(3/2\) on \(B\) and one on \(f\).
+For a row with \(B\)-coefficients \(g_i\) and \(f\)-coefficient \(c\),
+the squared row norm on \(z_f=-(3/2)\sum_B z_i\) is
+\[
+ \sum_i(g_i-\bar g)^2+
+ \frac{(\bar g-3c/2)^2}{1/3+9/4}.
+\]
+The boxes for \((g_1,g_2,g_3,c)\) are
+\([\delta,a]^4\) at each \(A\) row,
+\([\delta,a]^3\times\{0\}\) at \(C\), and
+\([-\beta,0]^3\times[\delta,a]\) at \(D\); all other rows vanish.
+The displayed convex quadratic has a maximum at a vertex of each box.
+The exact sum of the five row maxima is
+\(104976092912358597/56733875000000000<2\cdot47/50\)
+(see the accompanying rational checker).
+This proves the section bound in both cases. Therefore \(K-N\) is PSD,
+and \(K\in\SPN\) at the original capacity.
+
+\begin{thebibliography}{9}
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand,
+Considering copositivity locally, \emph{J. Math. Anal. Appl.} (2016),
+\href{https://doi.org/10.1016/j.jmaa.2016.01.063}{doi:10.1016/j.jmaa.2016.01.063}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN,
+\emph{Linear Algebra Appl.} (2016),
+\href{https://arxiv.org/abs/1604.02172}{arXiv:1604.02172}.
+\bibitem{v75} OpenAI model (via Dots),
+\href{https://github.com/isobed18/dots-maths/tree/4a6a5cb9ed1d0d57a4f02fecec43edae0988526f/papers/pentagon-sdp/2026-12-21-v75}{A three-plus-one omission in the eleven-site E32 radial link}, 2026.
+\end{thebibliography}
+\end{document}
