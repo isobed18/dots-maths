@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [The E10 A∪C omission](papers/pentagon-sdp/2026-12-21-v67/README.md) | Ordinary Gram comparison at original capacity whenever a minimizing law omits exactly A∪C, for all residuals. Full E10 remains open. |
 | 21 December 2026 | [The E10 three-site omission](papers/pentagon-sdp/2026-12-21-v66/README.md) | Ordinary Gram comparison at original capacity whenever a minimizing law omits exactly B, for all residuals. Full E10 remains open. |
 | 21 December 2026 | [All E10 singleton-residual deletions](papers/pentagon-sdp/2026-12-21-v65/README.md) | Ordinary comparison at original capacity whenever a minimizing law has a singleton positive residual; the full E10 parent remains open. |
 | 21 December 2026 | [The E10 five-omission support](papers/pentagon-sdp/2026-12-21-v64/README.md) | Ordinary Gram comparison for the reflected B∪D / B∪F omission orbit at original capacity and for every residual. |

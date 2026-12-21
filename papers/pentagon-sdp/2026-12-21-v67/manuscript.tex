@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{The four-site \(A\cup C\) omission in the eleven-site E10 radial link}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity throughout the E10 sector in which a minimizing law omits both two-site classes next to the three-site class. The link weights vary independently over the entire physical box, and the residuals at the four omitted sites are unrestricted. The proof uses residual-weighted centering and bounds the four exterior signs directly. Two small exact interval certificates handle the opposite-bank and three-against-one sign patterns without a mixed inverse-sign assumption.
+\end{abstract}
+
+\paragraph{Setup.}
+Let \(A=\{0,9\}, B=\{1,5,6\}, C=\{2,8\}, D=\{3,10\}, F=\{4,7\}\) be cyclic classes with complete genuine links between consecutive classes. Put \(\alpha=2-\sqrt2\) and \(M=2I+U\), with \(U\) zero on nonlinks and on the diagonal and independently in \([0,\alpha]\) on the genuine links. Let \(\lambda\) be the minimum of \(p^\top Mp\) on the probability simplex and \(K=M-\lambda\mathbf1\mathbf1^\top\). For a nonnegative minimizing law \(q\) normalized to mass \(1/\lambda\) write \(r=Kq=Mq-\mathbf1\) for its nonnegative residual. A site is live when its mass is positive, and exact when its residual is zero. The exact live rows give \(q_i\le1/2\). Ordinary Gram comparison at original capacity \(2-\lambda\) is the \(\SPN\) condition \(K=P_0+N_0\) for some \(P_0\succeq0\) and entrywise \(N_0\ge0\) \cite{v63,v66}.
+
+\begin{theorem}\label{main}
+If an E10 table has a minimizing law omitting exactly \(A\cup C\), then it has ordinary Gram comparison at original capacity. No condition on the residuals at the four omitted sites is imposed.
+\end{theorem}
+
+\section*{Centering on the exterior residual}
+Put \(E=A\cup C,\ S=B\cup D\cup F\). Work with a minimum downward trim at capacity \(\lambda\), as in \cite{v66}; the reference law remains a minimizing law, and a split of the trim is a split of the original table after restoring nonnegative slack. The zero- and singleton-residual cases are already covered by \cite{v65,v66}. Otherwise take a retained genuine edge at a charged site \(i\in E\), and use the retained-edge criterion \cite[Corollary 25]{DH} to choose a minimizing law \(x\) exact at \(i\). Such an edge exists by the pressure at \(i\), and \(x\ne q\). Let \(h=Kx\) and \(\gamma=q^\top h=x^\top r\).
+
+If \(\gamma=0\), then \(x\) omits every \(q\)-charged site and \(h_S=0\). If all of \(S\) is live at \(x\), then \(x+\varepsilon(x-q)\) is a nonnegative normalized zero for sufficiently small positive \(\varepsilon\): its shifted energy is zero as \(x^\top Kq=0\), but its residual at \(i\) is negative, impossible. An omitted degree-four site forces all four of its neighbors live, since three terms of size at most \(\alpha/2\) cannot supply pressure one. An omission of \(B\) by \(x\) would therefore force all of \(E\) live, contrary to \(x_i=0\). An omission of \(D\) forces \(C,F\) live; then \(h\) is supported in \(A\), and exactness at \(i\in A\) leaves at most one charge. An omission of \(F\) is reflected. The known zero- or singleton-residual results apply.
+
+For \(\gamma>0\), subtract \(N=(rh^\top+hr^\top)/\gamma\). It is nonnegative and the shifted remainder kills both laws. They center any vector onto \(\mathbf1^\top y=r^\top y=0\) since they have equal mass, \(r^\top q=0\), and \(r^\top x=\gamma>0\). There \(y^\top N y=0\), so only the raw form \(M\) needs to be bounded.
+
+The live block \(P=M[S]\) is \(2I_B\) plus the \(F,D\) core
+\[
+ P_I=\begin{pmatrix}2I_F&W\\W^\top&2I_D\end{pmatrix},\qquad 0\le W_{ij}\le\alpha .
+\]
+It is positive definite because \(\|W\|\le2\alpha<2\). Let \(V=M[S,E]\) and \(z=y_E\). The unconstrained core minimizer \(y_S=-P^{-1}Vz\) already has the correct total, since \(Pq_S=\mathbf1\) and \(V^\top q_S=\mathbf1+r|_E\) give \(\mathbf1^\top y_S=-(\mathbf1+r|_E)^\top z=-\mathbf1^\top z\). The effective form is thus
+\[
+ z^\top H z,\qquad H=2I_E-V^\top P^{-1}V,\qquad (r|_E)^\top z=0 .
+ \tag{1}
+\]
+If \(z\) is nonnegative, translate its minimizing lift by a large multiple of \(q\) into the nonnegative orthant. Its shifted energy does not change because \(Kq=r\), \(q^\top Kq=0\), and \(r^\top y=0\). Copositivity proves (1) nonnegative. A nonpositive \(z\) is the same by reversal.
+
+\section*{Both banks have opposite signs internally}
+Use the outward rational cap \(a=293/500>\alpha\). Write \(\ell(v,w)=v^\top P^{-1}w\). On the \(F,D\) core let \(J\) be the inverse after reversing the signs of the \(D\) coordinates, so \(J\) is entrywise nonnegative by the geometric series. The norm of a same-bank inverse block is at most \(1/[2(1-a^2)]\), and that of the cross block is at most \(a/[2(1-a^2)]\), by the singular values of \(W\). Thus
+\[
+ H_{ii}\ge 2-\tfrac32a^2-\frac{a^2}{1-a^2},\qquad
+ -\frac{a^3}{1-a^2}\le\ell(v_A,v_C)\le\tfrac32a^2 .
+\]
+The mixed pairing has the positive contribution from the isolated \(B\) rows and the negative contribution from the \(F,D\) cross inverse. Same-bank pairings are nonnegative. If both \(A\) and \(C\) have one weakly positive and one weakly negative coordinate, the same-bank cross terms in (1) are nonnegative. Each row has at most one detrimental mixed term of each sign type. Dropping favorable terms and using \(2|z_i z_j|\le z_i^2+z_j^2\) leaves the strictly positive diagonal reserve \(2-3a^2-a^2/(1-a)\).
+
+\section*{Opposite pure banks}
+After sign reversal and reflection, the total positive mass in \(A\) is one and the total magnitude in \(C\) is \(t\in[0,1]\). Average the columns within each bank using those masses. Denote their \(B\) parts by \(b,c\) and their \(F,D\) parts by \(f,d\), respectively. If a bank has zero total, its average may be any of its columns. Write \(p=f^\top q_F,\ s=d^\top q_D\), and let \(\rho_1,\rho_2\) be the averaged residuals. By (1), \(\rho_1=t\rho_2\). Because \(q_b=1/2\) for \(b\in B\),
+\(\sum b=2(1+\rho_1-p)\), \(\sum c=2(1+\rho_2-s)\).
+
+For vectors capped by \(a\), \(\|b\|^2\le a\sum b\) and \(b^\top c\ge a(\sum b+\sum c-3a)\), the latter by multiplying coordinatewise deficits. These bound the isolated-\(B\) energy \(\|b-tc\|^2/2\). On substituting the two pressures, the residual contribution is \(-a t(1+t)\rho_2\le0\), which can be dropped in the upper energy bound. Since \(2\|z\|^2\ge1+t^2\), the remainder after subtracting core energy is at least
+\[
+ \begin{aligned}
+ &\bigl[1-a(1-p)-f^\top J_{FF}f\bigr]\\
+ &\quad +t\bigl[a(4-2p-2s-3a)-2f^\top J_{FD}d\bigr]\\
+ &\quad +t^2\bigl[1-a(1-s)-d^\top J_{DD}d\bigr].
+ \end{aligned}
+ \tag{2}
+\]
+For fixed \(W,t\) the subtracted expression is convex in \((f,d)\), so it suffices to verify (2) at the sixteen two-column cap corners. The exact certificate below bounds the three coefficients from below and minimizes their quadratic on \([0,1]\).
+
+\section*{One bank mixed}
+After global reversal and reflection let the two \(A\) coordinates be \(u\) and \(-1\) with \(u\ge0\), and let \(C\) have nonnegative total \(t\). Write the positive \(A\), negative \(A\), and averaged \(C\) columns in the form \((b_+,f_+),(b_-,f_-),(c,d)\). Let \(p=f_+^\top q_F,\ n=f_-^\top q_F,\ s=d^\top q_D\) and \(\rho_+,\rho_-,\rho_C\) be their residuals, so
+\(\rho_-=u\rho_++t\rho_C\).
+
+For the isolated-\(B\) energy \(\|u b_+-b_-+tc\|^2/2\), use the cap upper bound on each squared norm, the lower capped overlap on opposite signs, and the upper bound
+\(b_+^\top c\le a(\sum b_++\sum c)/2\) on the same signs. After substituting pressures, the upper bound is
+\[
+ a\Big[(1-2u-2t)(1-n)+(u^2+ut-2u)(1-p)
+       +(t^2+ut-2t)(1-s)+3a(u+t)\Big].
+ \tag{3}
+\]
+Here the discarded residual contribution is
+\(-a(u+t+1)(u\rho_++t\rho_C)\le0\).
+The raw interior source after the \(D\) sign reversal is \((u f_+-f_-,-td)\). Subtract its \(J\)-energy and (3) from \(2+2u^2+t^2\le2\|z\|^2\). This gives the quadratic with matrix \(T\) in coordinates \((1,u,t)\):
+\[
+\begin{array}{ll}
+T_{00}=2-a(1-n)-\ell_F(f_-,f_-),&
+T_{01}=a(2-p-n)-3a^2/2+\ell_F(f_-,f_+),\\
+T_{11}=2-a(1-p)-\ell_F(f_+,f_+),&
+T_{02}=a(2-s-n)-3a^2/2-\ell_{FD}(f_-,d),\\
+T_{22}=1-a(1-s)-\ell_D(d,d),&
+T_{12}=-a(2-p-s)/2+\ell_{FD}(f_+,d).
+\end{array}
+\tag{4}
+\]
+Here \(\ell_F,\ell_D,\ell_{FD}\) use the respective blocks of \(J\).
+
+Again the subtracted energy is convex in the interior columns for fixed \(u,t,W\). Each column has pressure at least \(L=1-3a/2\) on its interior bank, since the total contribution from \(B\) is at most \(3a/2\). Each core mass \(q_i\) in \(D,F\) is at least \(m=(1-a)/(2-a^2)\): a neighboring mass is at most \((1-W_{ij}q_i)/2\) by its exact row, and summing the two terms bounds \(1-2q_i\le a(1-aq_i)\). Since \(am>L\), the two-coordinate capped pressure region has exactly the five vertex forms
+\[
+ (a,0),\quad(0,a),\quad(a,a),\quad(L/q_1,0),\quad(0,L/q_2).
+\]
+These include the two intercepts of the clipped corner. For each of the \(125\) column triples the certificate verifies \(T_{00},T_{11}>0,\ T_{01}\ge0\) and
+\[
+ T_{22}-\frac{\min(T_{02},0)^2}{T_{00}}-
+          \frac{\min(T_{12},0)^2}{T_{11}}>0 .
+ \tag{5}
+\]
+Dropping nonnegative cross terms as necessary proves nonnegativity on \((1,u,t)\ge0\). The sign sectors exhaust every exterior vector with mixed signs; zero coordinates are allowed by weak signs, including \(t=0\).
+
+\paragraph{Exact interval replay.}
+Use the rational box \([0,a]^4\) for \(W\). The entrywise nonnegative \(J\) is monotone in all entries of \(W\) by the convergent geometric series for the gauged inverse; evaluate it exactly at each subbox's two corners. Row sums with the gauge signs bound \(q_F,q_D\), intersected with \([m,1/2]\) and tightened using the exact live rows. Bisect a longest side, breaking ties by the first variable. In (2) the exact rational lower quadratic is minimized on the full unit interval. In (4) the pressure vertices use these same rational coordinate enclosures; the two fractional vertex pressures are kept exactly \(L\). Since the choices of \(f_+\) and \(f_-\) are independent for fixed \(d\), the two subtracted terms of (5) can each be maximized separately. The replay closes \(83\) boxes for (2) and \(87\) boxes for (4)--(5), each to depth at most \(19\), with lower bounds greater than \(9/10000\) and \(1/10000\) respectively. All operations use exact fractions.
+
+Together the bounds prove (1), and hence Theorem~\ref{main}. This fills the full \(A\cup C\) omission sector, strengthening the \(B\)-only companion criterion of \cite{v66}. It does not close other remaining omission sectors of E10.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P.\,J.\,C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v63} Three sharp negative-type bounds for the eleven-site E10 radial link, Dots Maths v63. \href{https://github.com/isobed18/dots-maths/tree/main/papers/pentagon-sdp/2026-12-21-v63}{Preprint and replay}.
+\bibitem{v65} All singleton-residual deletions for the eleven-site E10 radial link, Dots Maths v65. \href{https://github.com/isobed18/dots-maths/tree/main/papers/pentagon-sdp/2026-12-21-v65}{Preprint and replay}.
+\bibitem{v66} The three-site omission in the eleven-site E10 radial link, Dots Maths v66. \href{https://github.com/isobed18/dots-maths/tree/main/papers/pentagon-sdp/2026-12-21-v66}{Preprint and replay}.
+\end{thebibliography}
+\end{document}
