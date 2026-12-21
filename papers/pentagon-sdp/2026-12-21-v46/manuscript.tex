@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{Singleton deletion and balanced residuals in\\eleven-site Gram comparison}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We give two tests for ordinary Gram comparison at the original capacity of the eleven-site radial link E13. A minimizing law filling \(A,C,D\), exact at both \(F\) sites and charging just one \(B\) site forces a positive-semidefinite principal deletion. Three positive residuals in \(B\) admit a two-law repair when their maximum-to-minimum ratio is at most \(71/50\). The single-residual test rules out 108 of 252 companion profiles in a previously reduced terminal problem; the full terminal case is not closed.
+\end{abstract}
+\section{Setup and the deletion theorem}
+Let \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), and \(F=\{4,7\}\) be the cyclic classes. The symmetric table \(U\) has independent entries in \([0,2-\sqrt2]\) on links between consecutive classes and zero elsewhere. Put
+\[
+ M=2I+U,\qquad \lambda=\min_{p\in\Delta}p^{\mathsf T}Mp,\qquad
+ K=M-\lambda\one\one^{\mathsf T},
+\]
+where \(\Delta\) is the probability simplex. A law \(x\) is a nonnegative zero of \(K\) normalized to mass \(1/\lambda\). Its residual \(g_x=Kx=Mx-\one\) is nonnegative and vanishes at positive coordinates. Those coordinates do not exceed \(1/2\). An exact coordinate has zero residual and may be omitted, i.e., have zero mass. Ordinary Gram comparison at capacity \(2-\lambda\) is equivalent to \(K\in\SPN\), the sum of the PSD and entrywise nonnegative cones \cite{v31}.
+\begin{theorem}\label{single}
+Suppose a law \(x\) fills \(A,C,D\), is exact at both \(F\) sites, and has a single positive residual at \(b\in B\). Then \(K[-b]\succeq0\) and \(K\in\SPN\). No minimum-trim or ordering hypothesis is required.
+\end{theorem}
+After deleting \(b\), \(x\) restricts to a true kernel. If the surviving omissions all have a common weak sign in a proposed negative direction, orient that direction nonnegative there and translate along \(x\) into the orthant. This contradicts copositivity. Thus at most one surviving omission is always harmless. A PSD deletion implies the claimed split by \cite[Lemma~3.1]{SM}.
+
+If both \(F\) sites are filled, relabel \(b=1\) and center along \(x\) to total zero. For any sign choice, the outward quadratic form sets opposite-sign links to \(a=293/500\) and same-sign links to zero, lowering energy. On the difference basis \(e_i-e_{10}\), the 512 signs up to global reversal have just ten forms not certified strictly positive:
+\[
+120,\ 232,\ 240,\ 244,\ 248,\ 252,\ 496,\ 500,\ 504,\ 508
+\]
+(bit \(i\) denotes a weakly nonnegative coordinate, with site 0 fixed weakly negative). Both undeleted \(B\) sites are weakly nonnegative in each of these, so translation rules out any negative energy there as well.
+
+With \(F\) omissions we instead prove that the raw matrix \(M[-b]\) is PSD. Let \(P\) be its raw principal matrix on the filled sites; we check \(P\succ0\). Its raw Schur complement on the exact omissions is copositive: lift a nonnegative exterior vector to the raw minimizing extension, and translate on the support by a large multiple of \(x\). The shifted energy is unchanged and becomes nonnegative by copositivity, so the original raw energy is nonnegative as well. Every exterior pair in the nontrivial cases is a raw nonlink. We show that all inverse pairings are nonnegative, making the Schur complement a \(Z\)-matrix (nonpositive off-diagonals); a symmetric copositive \(Z\)-matrix is PSD by replacing coordinates by their absolute values. Centering along \(x\) then shows shifted PSD.
+
+\section{Contact bounds for the raw Schur complement}
+The base \(P_0\) is \(2I\) on \(A\) and a \(C\)--\(D\) star of weights \(z=U_{CD}\) and diagonal two. Set
+\[
+ t=4a-2,\quad \rho_z=(2-\|z\|^2/2)^{-1},\quad
+ \rho=(2-a^2)^{-1},\quad d_0=\rho_z(1-\one^{\mathsf T}z/2),\quad
+ m=a/2,\quad\zeta=\rho a^3.
+\]
+Write \(R(v)=v^{\mathsf T}P_0^{-1}\one\), \(\ell(v,w)=v^{\mathsf T}P_0^{-1}w\). For a \(B\) column \(u=(u_A,u_C)\), put \(c_u=u_C^{\mathsf T}z/2\). For an \(F\) column \(v=(v_A,v_D)\), star inversion gives
+\begin{align*}
+ R(u)&=(\one^{\mathsf T}u)/2-d_0c_u,& R(v)&=(\one^{\mathsf T}v_A)/2+d_0v_D,\\
+ \ell(u,u')&=u^{\mathsf T}u'/2+\rho_zc_uc_{u'},&
+ \ell(v,v')&=v_A^{\mathsf T}v'_A/2+\rho_zv_Dv'_D,\\
+ \ell(u,v)&=u_A^{\mathsf T}v_A/2-\rho_zc_uv_D .
+\end{align*}
+Mixed pairings are at least \(-\zeta\). An exact omitted column has coefficient sum at least two by its contact equation and the half-mass bound, so the total deficit from its caps is at most \(t\) for \(F\) and \(5a-2\) for \(B\). For an exact omitted \(F\) column \(v\) and any capped \(B\) column \(u\), we have
+\[
+ \ell(u,v)+a(1-R(u))\ge \eta:=2a-3a^2-\rho a^4>0. \tag{1}
+\]
+In fact the expression equals
+\(a-\sum_Au_i(a-v_i)/2-m\one^{\mathsf T}u_C+c_u(a d_0-\rho_zv_D)\).
+The losses are at most \(at/2,a^2,\rho a^4\), using \(v_D\le a\).
+Put
+\[
+ s_*=2-a^2(5/2+\rho a^2),\quad s_2=2-2a^2(5/2+\rho a^2),\quad
+ c_0=2-\rho a^2,\quad s_0=2-3a^2/2,\quad w_*=c_0-3am.
+\]
+
+\paragraph{Both F sites omitted.}
+Append the zero, one or two live \(B\) columns \(W\) to \(P_0\). The live block \(S=2I-W^{\mathsf T}P_0^{-1}W\) is a \(Z\)-matrix with eigenvalues at least \(s_2>0\), by the bound on each base overlap and row sum. Thus \(S^{-1}\) is nonnegative, and \(B\)--\(B\) pairings cannot decrease. For exact omitted \(B\) column \(u\), put \(T=W^{\mathsf T}P_0^{-1}u\ge0\). Full pressure gives \(R(u)-1=T^{\mathsf T}x_B\) and \(Sx_B=\one-R(W)\), writing \(R(W)\) entrywise by columns. Thus the full \(B\)--\(F\) pairing is at least \(\eta+T^{\mathsf T}S^{-1}[W^{\mathsf T}P_0^{-1}v+a(\one-R(W))]\ge\eta\) by (1).
+
+The difference of the responses of the two omitted \(F\) columns to each live \(B\) column is bounded by \(w=(m+\rho a^2)t\): the responses on cap deficits are evaluated with coefficients in \([-\rho a^2,m]\), and each deficit total is at most \(t\). Polarization in the \(S^{-1}\) form loses at most \(w^2/(2s_2)\), since there are at most two responses. The base \(F\)--\(F\) overlap is at least \((3a^2-2at)/2\) from the \(A\) caps alone. The net lower bound is positive.
+
+\paragraph{One F site omitted, zero or two live B sites.}
+With two live \(B\) sites there is only one remaining omission. With none, append the sole live \(F\) column \(w\), whose pivot \(s_w=2-\ell(w,w)\) is at least \(w_*>0\). For omitted \(B,F\) columns \(u,v\), put \(g_u=\ell(u,w)\) and \(g_v=\ell(v,w)\). Exact pressures give \(R(u)-1=g_u(1-R(w))/s_w\). The full \(B\)--\(F\) pairing by (1) is at least
+\[
+ \eta+(g_u/s_w)[a+g_v-aR(w)]\ \ge\ \eta-\zeta(a+\zeta)/w_*>0.
+\]
+The bracket lies in \([a-\rho a t,a+\zeta]\) by expanding the star formula and using \(F\) cap deficits. For two omitted \(B\) columns the update loses at most \(\zeta(3a^2/2)/w_*\), since the mixed responses lie in \([-\zeta,3a^2/2]\). The base overlap is at least \([5a^2-2a(5a-2)]/2\), so the full pairing is positive.
+
+\paragraph{One F site omitted, one live B site.}
+Append live \(B,F\) columns \(W,w\), raw nonneighbors. Their Schur block is \(S=\bigl(\begin{smallmatrix}s&-e\\-e&s_w\end{smallmatrix}\bigr)\), where \(s=2-\ell(W,W)\ge s_*\), \(s_w=2-\ell(w,w)\ge w_*\), and \(e=\ell(W,w)\). Let \(u,v\) be the omitted \(B,F\) columns, put \(T=\ell(u,W)\ge0,\ g=\ell(u,w)\ge-\zeta\), and
+\[
+ P_1=\ell(W,v)+a(1-R(W)),\qquad P_2=\ell(w,v)+a(1-R(w)).
+\]
+Now \(R(u)-1=T x_B+g x_F\) and \(S(x_B,x_F)^{\mathsf T}=(1-R(W),1-R(w))^{\mathsf T}\). The full pairing is at least \(\eta+(T,g)S^{-1}(P_1,P_2)^{\mathsf T}\) by (1). With \(V=\one^{\mathsf T}W_C\),
+\begin{align*}
+ P_1&=a-\sum_AW_i(a-v_i)/2-mV+c_W(a d_0-\rho_z v_D),\\
+ P_2&=a-\sum_Aw_i(a-v_i)/2+\rho_z w_D(a\one^{\mathsf T}z/2-(a-v_D)).
+\end{align*}
+Thus \(\eta\le P_1\le a\), \(a-\rho at\le P_2\le a+\zeta\), \(P_1\le a-m(1-\rho t)V\), and \(s\ge s_0-mV-\rho m^2V^2\). The last two give \(P_1/s\le Q:=a/s_0\) because \(V\le2a\) and \(s_0(1-\rho t)\ge a(1+\rho a^2)\).
+
+If \(e\le0\), then \(|e|\le\zeta\) and \(s_w-e^2/s\ge w_*-\zeta^2/s_*>0\). Both components of \(S^{-1}(P_1,P_2)^{\mathsf T}\) are nonnegative by \(w_*\eta>\zeta(a+\zeta)\) and \(s_*(a-\rho at)>\zeta a\). The second is at most \((a+\zeta)/(w_*-\zeta^2/s_*)\). Subtracting this bound times \(\zeta\) from \(\eta\) leaves a positive number.
+
+If \(e\ge0\), put \(j=\one^{\mathsf T}w_A,\ j_0=5a-2\), and \(L(j)=c_0-mj-(mj)^2/s_*\). Here \(e\le mj\), \(s_w\ge c_0-mj\), and \(L(j)>0\) through \(3a\), so \(S\succ0\). From \(\one^{\mathsf T}u_A\ge2-2a\), capped overlap gives \(g\ge m(j-j_0)_+-\zeta\). The first component of the inverse applied to \((P_1,P_2)\) is nonnegative, and the possible loss is at most
+\[
+ [\zeta-m(j-j_0)_+]_+(a+\zeta+Qmj)/L(j).
+\]
+This bound increases up to \(j_0\) and is less than \(\eta\) there. Beyond \(j_0\), while the numerator is positive, clearing the denominator gives the convex quadratic
+\(\eta L(j)-(\zeta-m(j-j_0))(a+\zeta+Qmj)\), positive and with positive derivative at \(j_0\). Once the numerator vanishes there is no loss. The rational strict guards are checked in the replay. This proves all raw Schur cases and completes Theorem~\ref{single}.
+
+\section{Three positive B residuals}
+\begin{theorem}\label{wall}
+Let \(q,x\) be laws for the same physical E13 table. Suppose \(r=g_q\) vanishes on \(B\), \(h=g_x\) is positive at every \(B\) site and zero elsewhere, and \(q^{\mathsf T}h>0\). If \(\max_{b\in B}h_b/\min_{b\in B}h_b\le71/50\), then \(K\in\SPN\) at the original capacity.
+\end{theorem}
+\begin{proof}
+Write \(\gamma=q^{\mathsf T}h=x^{\mathsf T}r>0\). The nonnegative correction \(N=(rh^{\mathsf T}+hr^{\mathsf T})/\gamma\) restores both kernels of \(K-N\). Subtract a multiple of \(q\) to reach \(h^{\mathsf T}v=0\), then a multiple of \(x\) to reach \(\one^{\mathsf T}v=0\). This preserves repaired energy; on the section both the shift and correction vanish.
+
+If the \(B\) coordinates have a common weak sign, they are all zero and the strict \(B\)-zero wall in \cite{v45} applies. Otherwise use the sign-outward form on all eleven sites in the basis \(e_i-e_{10}\), at integer scale 1000. The exact inertia calculation over 1024 masks modulo reversal gives 30 indefinite mixed-\(B\) forms, all nonsingular with one negative eigenvalue; other mixed-\(B\) forms are positive. For each indefinite form \(H\), write \(\bar h\) for the covector of \(h\) in this basis. A negative value \(\bar h^{\mathsf T}H^{-1}\bar h\) gives a negative line \(H^{-1}\bar h\), whose \(H\)-orthogonal complement is the required wall and is positive by inertia. Permuting the \(B\) twins and dividing by the minimum puts the ordered residual vector in the triangle with vertices \((1,1,1),(1,1,R),(1,R,R)\), \(R=71/50\). All six bilinear pairings of these vertices under each inverse are strictly negative. The largest of the 180 exact values is \(-2311482031123/308099090046580000\) at the stated scale. Expanding in barycentric coordinates finishes the wall test and proves the split.
+\end{proof}
+
+\section{Terminal application and replay}
+The earlier reduction \cite{v45} forces an actual marked companion filling \(A,C,D\), exact at both \(F\) sites and charging only \(B\) for a putative mixed-charge obstruction at terminal omission set \(\{0,9,3\}\) (q521). Theorem~\ref{single} rules out 108 of the 252 outward profiles. The other 144 have multiple \(B\) residuals before any balance filter. These are counts of outward profiles, not realizations. Theorem~\ref{wall} is sufficient and does not apply to a zero \(B\) residual. Neither theorem closes q521, the full E13 box, or a path-strengthened comparison.
+
+The Python standard-library replay checks all 512 deletion forms, the exact Schur guards, all 1024 tangent inertias, and the 180 bilinear endpoints. The marked catalogue and classifier independently recover the stated counts from the supplied outward profiles. The inherited \(B\)-zero wall is replayable in \cite{v45}.
+
+\begin{thebibliography}{9}\small
+\bibitem{SM} N. Shaked--Monderer, SPN graphs: when copositive=SPN, \emph{Linear Algebra Appl.} \textbf{509} (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}, \S3; \href{https://arxiv.org/abs/1712.05115}{corrigendum}.
+\bibitem{v31} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/b22e8c81ed425c9d19da808554e099298e9f0e44/papers/pentagon-sdp/2026-12-20-v31}{E13 singleton-support restriction and exact local replay}, 2026.
+\bibitem{v45} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/98499dd60ded3efadf4d5a5524e5e0348487c63e/papers/pentagon-sdp/2026-12-21-v45}{A single residual class for an eleven-site Gram repair}, 2026.
+\end{thebibliography}
+\end{document}
