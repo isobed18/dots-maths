@@ -1,0 +1,87 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\SPN}{\mathrm{SPN}}
+\newcommand{\Cn}{\mathcal C}
+\title{Three sharp negative-type bounds for the eleven-site E10 radial link}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the eleven-site pentagon blow-up \(E10=C_5(2,3,2,2,2)\), we find sharp uniform bounds for conditional negative type of the radial distance table under three different constraints on the link coefficients. Two cutoffs concern a bound on each link, either throughout the graph or only at the three-site class. The third concerns the sum over the twelve links at that class and is attained by an exceptional clipped-box vertex. Each bound implies ordinary Gram comparison at original capacity throughout its certified region. We also give an exact physical table with distinct optimizing laws of equal mass on the three-site class.
+\end{abstract}
+
+\paragraph{E10 and notation.}
+Take consecutive classes \(A=\{0,9\}, B=\{1,5,6\}, C=\{2,8\}, D=\{3,10\}, F=\{4,7\}\), with all consecutive-class joins and no other links. This is the maximal triangle-free pentagon blow-up with 24 links and 11 sites \cite{catalogue}. Let \(\alpha=2-\sqrt2\) and assign genuine coefficients independently in \([0,\alpha]\) in the symmetric zero-diagonal table \(U\). The distance matrix is \(d=2J-M\), where \(M=2I+U\), \(J=\mathbf1\mathbf1^\top\). On a link the chord \(2-U_{ij}\) corresponds to an angle in \([\pi/2,\pi]\); any route of two or more links has angle at least \(\pi\). Thus this is the usual unit-radial metric table of a triangle-free CAT(0) graph cone \cite{BH}. We use \emph{conditional negative type of \(d\)}, not of its entrywise square. It is equivalent to nonnegative energy \(z^\top Mz\) on the total-zero tangent space \(H=\mathbf1^\perp\).
+
+Let \(E_B\) be the set of twelve genuine links incident to a site in \(B\), and write \(T_B=\sum_{ij\in E_B}U_{ij}\), with one term for each unordered link.
+
+\begin{theorem}\label{thm}
+The following three cutoffs are sharp for uniform conditional negative type on E10:
+\begin{enumerate}
+\item If every link has coefficient at most \(s\), the cutoff is
+\[
+ s_0=\frac{\sqrt{133}-10}{3}=0.5108541982\ldots .
+\]
+\item If every link in \(E_B\) has coefficient at most \(s\), with all other links allowed the full physical interval, the cutoff is the positive root \(s_B=0.4648977366\ldots\) of
+\[
+ (10-8\sqrt2)s^2+(24-18\sqrt2)s+16\sqrt2-65/3=0 .
+\]
+\item If \(T_B\le T\), with all individual links allowed the full physical interval, the cutoff is \(T_0=3\alpha+t_0=2.2310531377\ldots\), where \(t_0=0.4736938248\ldots\) is the positive root of
+\[
+ (-570+400\sqrt2)t^2+(4584-3244\sqrt2)t-348+248\sqrt2=0 .
+\]
+\end{enumerate}
+In each family every table at or below the bound is of conditional negative type, and the form on \(H\) is strict below the bound. For each larger budget, the corresponding family contains a physical table with a strictly negative tangent.
+\end{theorem}
+
+\paragraph{Orthant reduction.}
+We use the outward sign method as in the distinct E13 setting \cite{v30}. For a sign mask of \(z\), setting same-sign coefficients to zero and increasing crossing coefficients can only decrease \(z^\top Mz\) within that orthant. This is not an entrywise monotonicity claim about unrestricted quadratic forms. We use integer outward coefficients \(a=586/1000>\alpha\) and check positive definiteness on \(H\) by fraction-free elimination. There are \(1{,}024\) masks modulo global sign. The twin permutations and the reflection \((A\,C)(D\,F)\) give \(192\) automorphisms and act on the checked masks.
+
+\paragraph{Proof of the all-link cutoff.}
+At rational outward cap \(511/1000\) on every link, the only adverse mask up to reversal is \(773=A\cup C\). Its physical crossing table uses coefficient \(s\) at the cut edges and zero on all others. Within-class differences are diagonal with eigenvalue two. On the class-constant subspace, the reflection splits the form into even and odd parts. In the odd part take the common coordinates \(x,-x\) on \(A,C\), \(y,-y\) on \(D,F\), and zero on \(B\). Its energy is \(8(x^2+y^2)-16sxy\), strictly positive in the physical interval. In the even part take \(x\) on \(A,C\), \(y\) on \(D,F\), and \(-4(x+y)/3\) on \(B\) to impose total zero. Its matrix has diagonal \(56/3-32s,56/3\) and off-diagonal \(32/3-8s\), with determinant \((64/3)(11-20s-3s^2)\). Hence at \(s_0\) it is semidefinite and above it the physical cut table has a negative tangent. All other masks are strict at the outward test and hence nonnegative at the cutoff on their respective orthants. Interpolation of each uniform cut matrix with \(2I\) gives strictness below \(s_0\).
+
+\paragraph{Proof of the individual \(B\)-link cutoff.}
+Set the outward cap \(466/1000\) for \(E_B\) and \(a\) elsewhere. Only masks \(242=B\cup F\) and \(917\), related by reflection and reversal, are adverse. For \(242\), the class-total quotient in cyclic order has diagonal \((1,2/3,1,1,1)\), with off-diagonal bonds \(AB=BC=s\), \(AF=DF=\alpha\) and \(CD=0\). Total zero eliminates the \(F\) total. The determinant on the resulting \(4\times4\) form is the stated quadratic, and its first three leading minors are positive across \([.464,.466]\) (the leading block is affine and positive at both endpoints). The determinant is positive at .464, negative at .466, and strictly decreasing there. Thus the quotient is PSD at its root, and the negative last Schur pivot supplies a physical negative tangent just above it. At \(s=0\) all cuts are strictly positive by the outward test with fixed non-\(B\) cap \(a\). Affine interpolation in \(s\) gives strictness below the root, including in the exceptional orbit.
+
+\paragraph{Proof of the aggregate \(B\)-link cutoff.}
+After taking noncrossing entries to zero, the feasible crossing coefficients of \(E_B\) lie in the box \([0,\alpha]^k\) clipped by sum \(\le3\alpha+t_0\), where \(k\) is the number crossing. The vertices are the unfractional box vertices of sum at most \(3\alpha\), and, if \(k\ge4\), the vertices with exactly three coefficients \(\alpha\), one \(t_0\), and all others zero. This follows by perturbing two interior coordinates oppositely, or one coordinate if the sum is not tight. A maximal vector can also be obtained by padding crossing entries up to the allowed sum when there are at least four slots, or saturating all slots otherwise.
+
+At full outward cap \(a\), 69 masks are adverse, reducing to 14 under the automorphisms. At the outward partial value \(476/1000\), the checker tests \(13{,}988\) padded maximal templates and \(2{,}481\) unfractional vertices across these masks. The unfractional vertices all pass, and exactly 16 maximal templates fail the strict test: twelve on canonical mask \(404=C\cup F\), and four on \(406\). Every exception has three full bonds and the partial bond forming one \(2\times2\) block from two \(B\) labels into \(C\), with the spare \(B\) site isolated. The sign difference of the spare \(B\) at masks 404 and 406 changes no coefficient of the weighted table. Swapping twins reduces the whole exception to full bonds \(12,18,25\) and fractional bond \(58\), with the non-\(B\) crossing bonds at \(\alpha\). Here \(ij\) denotes the edge on labels \(i,j\).
+
+On the total-zero basis \(e_i-e_{10}\), \(i=0,\ldots,9\), put the \(i=8\) vector last. The first nine leading minors of the physical exceptional form are independent of the fractional entry \(t=U_{58}\) and strictly positive. The determinant is 64 times the stated aggregate polynomial (the same polynomial is the determinant of the eight-class quotient after imposing total zero). It decreases strictly for positive \(t\), with positive value at .473 and negative value at .475. These facts follow by the exact quadratic-field checks in the supplement. In particular the exceptional physical form is PSD at \(t_0\), and fails immediately above it. Every nonexceptional physical vertex is dominated componentwise on the crossing slots by its matching rational test. It therefore supplies a nonnegative energy on its orthant at the cutoff. Any vector with crossing sum strictly below \(T_0\) has positive weight on a strict unfractional vertex in a convex representation of its coefficients; hence strict positivity holds below the cutoff. Masks already strict at the full outward cap need no clipped test. The physical exceptional table with \(t>t_0\) arbitrarily close to \(t_0\) furnishes a negative tangent within any larger aggregate budget. This and the preceding two arguments prove Theorem~\ref{thm}.
+
+\begin{proposition}\label{gram}
+Throughout each of the three certified regions, there is a unit-diagonal \(R\succeq0\) with \(\Cn(1-R_{ij})\ge d_{ij}\) for all pairs, where \(\Cn=\max_{p\in\Delta}p^\top dp\) is the original capacity. The enlarged table has the same capacity.
+\end{proposition}
+\begin{proof}
+Let \(\lambda=2-\Cn=\min_{p\in\Delta}p^\top Mp>0\). Normalize a minimizing law \(q\) to total mass \(1/\lambda\), and let \(K=M-\lambda J\), \(g=Kq\ge0\). Then \(q^\top g=0\). The nonnegative matrix \(N=\lambda(g\mathbf1^\top+\mathbf1 g^\top)\) satisfies \(Nq=g\) and has zero quadratic form on \(H\). Thus \(K-N\) kills \(q\) and is PSD by centering any vector onto \(H\) along \(q\). Move the nonnegative diagonal of \(N\) into the PSD part \(P\), leaving \(N'\ge0\) with zero diagonal. With \(R=P/\Cn\), the result is \(\Cn(J-R)=d+N'\ge d\). Domination gives capacity at least \(\Cn\), and \(R\succeq0\) gives at most \(\Cn\).
+\end{proof}
+
+\newpage
+\begin{proposition}\label{tie}
+There is a physical minimum trim on E10 with two distinct normalized optimizing laws having the same total \(B\) mass.
+\end{proposition}
+\begin{proof}
+Keep only the bonds of the path \(B_5\)--\(A\)--\(F\)--\(D\)--\(C\)--\(B_1\) at \(\alpha\), isolating \(B_6\); subscripts here are site labels. Within-class differences give diagonal energy two. In the reflection-odd class-constant sector use coordinates \((b,-p,q,-q,p,-b)\) on this path. The energy is
+\[
+ 4(b-\alpha p)^2+8(1-\alpha)\bigl(q-\alpha p/(1-\alpha)\bigr)^2 ,
+\]
+since \(8-4\alpha^2-8\alpha^2/(1-\alpha)=0\). In the reflection-even sector the signs in these squares are positive and the remaining coefficient of \(p^2\) is \(8-4\alpha^2-8\alpha^2/(1+\alpha)>0\). Thus \(M\succeq0\). It has a tangent null direction with path coordinates \((\alpha,-1,\sqrt2,-\sqrt2,1,-\alpha)\) and zero at \(B_6\). The positive symmetric vector with each endpoint mass \((4+\sqrt2)/16\), each adjoining \(A,C\) mass \((3+\sqrt2)/16\), each inner \(F,D\) mass \((2+\sqrt2)/16\), and isolated mass \(1/2\), satisfies \(Mq=\mathbf1\) exactly. Hence it is a normalized optimizer, and a small perturbation in either direction along the null vector gives distinct optimizers of identical \(B\) mass. Any nonzero downward change on a positive link decreases energy at the positive law, so this table is a minimum trim at its own capacity.
+\end{proof}
+
+\paragraph{Scope and replay.}
+The proof concerns three sharp uniform \emph{tangent} thresholds. Negative tangent energy is not an ordinary-comparison obstruction. The full E10 ordinary box, and in particular any strict ordering restricted to non-\(\SPN\) trims, is not decided here. Eleven-site full-parent coverage remains 57 of 61 after the E13 closure \cite{v62}. The supplement tests all displayed counts and the quadratic-field determinants without a numerical eigensolver.
+\begin{thebibliography}{9}\small
+\bibitem{catalogue} House of Graphs, \href{https://houseofgraphs.org/MTF}{Catalogue of maximal triangle-free graphs}.
+\bibitem{BH} M. Bridson and A. Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Definition I.5.6 and Theorem II.3.14. \href{https://link.springer.com/book/10.1007/978-3-662-12494-9}{Publisher}.
+\bibitem{v30} The sharp interclass tangent threshold for E13, Dots Maths v30. \href{https://github.com/isobed18/dots-maths/blob/6745e90ceb6823d7a44a497582dd6312119bebb9/papers/pentagon-sdp/2026-12-20-v30/manuscript.pdf}{Preprint}.
+\bibitem{v62} Ordinary Gram comparison throughout the E13 radial box, Dots Maths v62. \href{https://github.com/isobed18/dots-maths/blob/6745e90ceb6823d7a44a497582dd6312119bebb9/papers/pentagon-sdp/2026-12-21-v62/manuscript.pdf}{Preprint}.
+\end{thebibliography}
+\end{document}

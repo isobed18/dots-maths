@@ -1,0 +1,114 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{All singleton-residual deletions for the eleven-site E10 radial link}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the independently weighted E10 unit-radial link, any minimizing law with just one positive residual forces a positive semidefinite principal deletion. This gives ordinary Gram comparison at original capacity without terminality or ordering assumptions. The proof combines contact-restricted exact tangent forms with an analytic Schur argument that uses the physical link cap in the borderline equality.
+\end{abstract}
+
+\paragraph{Setting.}
+The cyclic link classes are \(A=\{0,9\}, B=\{1,5,6\}, C=\{2,8\},D=\{3,10\},F=\{4,7\}\), with complete consecutive-class joins. Let \(M=2I+U\), with \(U\) symmetric, zero off genuine links and on the diagonal, and genuine coefficients independently in \([0,\alpha]\), \(\alpha=2-\sqrt2\). Put \(K=M-\lambda J\) where \(\lambda\) is the simplex minimum of \(M\). A normalized minimizing law \(q\) has mass \(1/\lambda\) and nonnegative residual \(g=Mq-\mathbf1=Kq\), zero on the live sites; its masses are at most \(1/2\). Write \(a=293/500>\alpha\), \(\delta=2-3a\) and \(c_{\min}=1/a-1\).
+
+\begin{theorem}
+If \(g\) has exactly one positive entry, at \(j\), then \(K[-j]\succeq0\) and \(K\in\SPN\). In particular ordinary Gram comparison holds at the original capacity.
+\end{theorem}
+
+Since \(q\) is a true kernel on the deletion, any vector there can be centered to total zero along \(q\). If the remaining omitted coordinates have a common weak sign, orient them nonnegative and translate along \(q\) to the orthant; the unchanged shifted energy is nonnegative. For other signs it suffices to prove nonnegative raw energy on total zero.
+
+\section*{Exact sign and omission census}
+For a lower form in a given orthant, use coefficient \(a\) on genuine crossing links and zero on same-sign links, except for the same-sign floor \(\delta\) at any omitted degree-four site. This floor follows from pressure one with at most three other terms bounded by \(a/2\). Any omitted site needs at least four live neighbors, so the outer census contains \(88\) nonempty labeled omission sets, including \(11\) singletons. Up to graph symmetry we delete \(0,1,\) or \(3\). In the \(512\) sign masks per deletion, keep only those where the exact omissions split signs and the lower form is not strictly positive. This leaves no case for deletion of \(1\); the remaining rows are as follows, writing a mask as the sum of \(2^i\) over its labels.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+Deletion & Omission masks & Adverse split sign masks \\ \hline
+\(0\)&\(517,769,773\)&\(404\)\\
+\(0\)&\(521,1537,1545\)&\(788,900,916\)\\
+\(3\)&\(1033,1544,1545\)&\(773,789,901,917\)\\
+\(3\)&\(1034,1064,1066,1096,1098,1128,1130\)&\(98,114,226,242,246,498\)
+\end{tabular}
+\end{center}
+The companion Python checker rederives these rows by integer fraction-free elimination on a total-zero basis.
+
+\section*{Clipped coefficient tests}
+The following caps are imposed only when warranted by actual contacts, and replacing crossing entries means taking an affine lower form over a clipped cube. A capped cube vertex is obtained from endpoint coordinates plus at most one interior coordinate for each independent tight affine cap.
+
+\paragraph{The \(A,C\) omissions after deleting \(0\).}
+Both \(A\) sites are omitted. If both \(C\) sites are omitted, take either exact \(c\in C\). If one \(C\) is live, take that \(c\) and let \(x=q_c\); in the first case use \(x=0\). Then \(q_b\ge(1-ax)/2\) and \(q_d\ge(1-a-ax)/(2-a^2)\). The latter follows because each \(D\)--\(F\) product is at most \(a(1-aq_d)/2\) by the reciprocal exact \(F\) row; both \(A\) masses are zero. Using the exact row at \(c\) therefore gives
+\[
+ \tfrac12\sum_{b\in B}U_{bc}
+       +\frac{1-a}{2-a^2}\sum_{d\in D}U_{dc}\le1 ,
+\]
+since the remaining coefficient of \(x\) is at least
+\(2-3a^2/2-2a^2/(2-a^2)>0\).
+Swap the two \(C\) labels if necessary so \(c=8\); sign mask \(404\) is unchanged. These five crossing entries have a 40-vertex clipped cube. All these forms pass the strict test.
+
+\paragraph{Both \(A\) sites omitted and at least one \(D\) omitted.}
+Write \(c=\sum_Cq_c\). An omitted \(D\) implies \(c\ge c_{\min}\) because \(F\) has total at most one. Exact \(B\) gives \(q_b\ge(1-ac)/2\). Summing the exact \(C\) equations and dropping any \(D\) contribution gives
+\[
+ \sum_{b,c'}U_{bc'}\le4(1-c)/(1-ac)
+ \le4(2a-1)/a^2<2.003518 .
+\]
+Use this cap for the six crossing \(B\)--\(C\) entries in the second table row and in the third with omission \(1545\). The 102 vertices give 918 and 408 strictly positive forms respectively.
+
+\paragraph{One \(A\) live, both \(D\) omitted.}
+For the rest of the third row, relabel \(A\) so \(x=q_9>0\), and let \(c=\sum_C q_c\). In a closed shelf
+\(x\in[x_0,x_1]\subseteq[0,1/2]\), \(c\in[c_0,c_1]\subseteq[c_{\min},1]\), set
+\[
+ m=\tfrac{1-a(c_1+x_1)}2,\quad w=\tfrac{1-ax_1}2,\quad
+ b=\max(0,c_{\min}-3m).
+\]
+Exact \(B,F\) give \(q_b\ge m,q_f\ge w\), and the omitted \(A\) row gives \(\sum_B(q_b-m)\ge b\). Exact \(C\) gives the weighted total \(\sum_{b,c'}q_bU_{bc'}=2(1-c)\). If the unweighted total is \(T\), each \(B\)-column load is at least \(T-4a\). Summing the weighted loads yields the two caps
+\[
+ T\le \min\left\{
+ \frac{4(1-c_0)}{1-a(c_0+x_1)},\
+ \frac{2(1-c_0)+4ab}{m+b}\right\}.
+\]
+The first uses the pointwise lower bound at actual \(c\) and its decreasing ratio in \(c\); the second uses the excess \(B\) mass. It is valid also when \(T-4a<0\), because actual excess contributions are nonnegative.
+
+Let \(J_B,J_F\) be the crossing coefficient totals from the live \(A\) site into \(B,F\), respectively. All three \(A\)--\(B\) links of this row cross on the four signs. The exact \(A\) row and the lower mass bounds give
+\[
+ mJ_B+wJ_F\le1-2x_0,\qquad
+ (m+b)J_B+wJ_F\le1-2x_0+2ab .
+\]
+For the second, each \(A\)--\(B\) load is at least \(J_B-2a\), with the same nonnegative-excess reasoning. Exact \(F\) rows give \(\sum_F q_f=1-x\sum_F U_{9f}/2\). The omitted \(D\) contact then forces \(J_F\le2(c_1-c_{\min})/x_0\) when \(x_0>0\); otherwise use \(2a\). Thus a product of two rational clipped cubes encloses the six \(B\)--\(C\) coefficients and the crossing coefficients of the live \(A\) row. All other coefficients retain their orthant endpoints. The second checker bisects shelves in the coordinate of larger normalized width, using \(x\) on ties, until every product-vertex lower form is strictly positive. For the four signs in this row it verifies \(63{,}326\) strict forms in \(27\) leaves at depth at most six. The \(A\)-twin relabeling preserves these sign masks.
+
+\newpage
+\section*{Analytic deletion with both \(D\) sites and some \(B\) omitted}
+It remains to delete the charged \(D\) in the last table row. All \(A,C,F\) sites are live. There are at most two live \(B\) sites. Only in this section use the physical \(\alpha\) in the estimates. Put \(W=U_{AF}\) and let \(P_0\) be the raw base core on \(A,C,F\); it has the \(A,F\) bipartite block and isolated \(2I_C\). An omitted \(B\) forces \(\sum_Aq_A\ge(1-\alpha)/\alpha\). Exact \(F\) gives \(q_f\ge(1-\alpha\sum_Aq_A)/2\) since both \(D\) sites are omitted. Summing exact \(A\) rows and discarding any \(B\) load now bounds \(\sum W_{ij}\le4(2\alpha-1)/\alpha^2=2\). Put \(H=2I_A-WW^\top/2\). It is a positive definite \(Z\)-matrix and \(H\mathbf1\ge h\mathbf1\) for \(h=2-\alpha=2(1-\alpha)/\alpha\), using \(W_{ij}\le\alpha\) and \(\sum W_{ij}\le2\). Hence \(H^{-1}\mathbf1\le\mathbf1/h\).
+
+For a capped \(B\) column \(u=(u_A,u_C,0)\) and the remaining exact omitted \(D\) column \(v=(0,v_C,v_F)\), define \(\rho(u)=u^\top P_0^{-1}\mathbf1\), \(\ell(u,v)=u^\top P_0^{-1}v\). The exact \(D\) pressure and half-mass bound give total deficit from its four caps at most \(4\alpha-2\). Block inversion yields
+\begin{align*}
+ \ell(u,v)+\alpha(1-\rho(u))
+ &=\alpha-\tfrac12u_C^\top(\alpha\mathbf1-v_C)
+       -u_A^\top H^{-1}\!\left[\alpha\mathbf1-W(\alpha\mathbf1-v_F)/2\right]\\
+ &\ge\alpha-\alpha(4\alpha-2)/2-2\alpha^2/h=0 .
+\end{align*}
+The final equality uses the physical cap; replacing \(\alpha\) by the outward rational bound there is not justified.
+
+Append the live \(B\) columns \(L\) to the base core. The Schur matrix
+\(S=2I-\ell(L,L)\) is a positive definite \(Z\)-matrix: the pairings are entrywise nonnegative and their row sums are at most \(2(\alpha^2+2\alpha^2/h)<2\). For an exact omitted \(B\) column \(u\) the pressure equations give
+\[
+ \rho(u)-1=T^\top q_B,\quad T=\ell(L,u)\ge0,\qquad
+ q_B=S^{-1}(\mathbf1-\rho(L)).
+\]
+The full inverse pairing of \(u,v\) is therefore at least
+\(T^\top S^{-1}[\ell(L,v)+\alpha(\mathbf1-\rho(L))]\ge0\).
+Pairings of two exact omitted \(B\) columns are nonnegative by the same inverse signs. If no \(B\) is live, interpret the update as absent and use the base inequality directly with \(\rho(u)=1\).
+
+The raw exterior consists of the exact other \(D\) site and the omitted \(B\) sites, with no genuine links between exterior sites. Thus its raw Schur complement is a \(Z\)-matrix. It is copositive by lifting a nonnegative exterior vector to its minimizing core response and translating along \(q\) in the shifted deletion; the raw form dominates the shifted one. A symmetric copositive \(Z\)-matrix is PSD by taking absolute values. This proves raw PSD and, by centering along \(q\), shifted PSD on the deletion. In all cases the codimension-one principal-deletion criterion \cite[Lemma~3.1]{SM} now gives \(K\in\SPN\), proving the theorem.
+
+\paragraph{Scope.}
+This result covers arbitrary supports with one charged residual, without a tangent budget or minimum trim assumption. The five-omission orbit is separately covered with arbitrary residuals in \cite{v64}. The multiple-residual cases in other orbits and the full E10 parent remain unresolved here.
+\begin{thebibliography}{9}\small
+\bibitem{SM} N. Shaked--Monderer, SPN graphs: when copositive equals SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\bibitem{v64} The five-omission support of the eleven-site E10 radial link, Dots Maths v64. \href{https://github.com/isobed18/dots-maths/tree/main/papers/pentagon-sdp/2026-12-21-v64}{Preprint and replay}.
+\end{thebibliography}
+\end{document}

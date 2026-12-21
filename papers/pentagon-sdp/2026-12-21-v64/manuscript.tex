@@ -1,0 +1,99 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\linespread{0.98}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{The five-omission support of the eleven-site E10 radial link}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity throughout the E10 support sector in which a minimizing law omits the three-site class and both sites of a nonadjacent two-site class. There is no restriction on the positive residuals of the omitted sites. The repair uses an exact retained-edge witness, including when its cross energy with the reference law is zero, and allows synthetic nonnegative subtractions on nonlinks. A four-variable rational interval check certifies the inverse sign needed to turn the exterior Schur complement into a positive semidefinite matrix.
+\end{abstract}
+
+\paragraph{E10 and notation.}
+The cyclic classes are \(A=\{0,9\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3,10\}\), \(F=\{4,7\}\). Genuine links join consecutive classes completely. Let \(M=2I+U\), where the symmetric zero-diagonal \(U\) has independently chosen genuine coefficients in \([0,2-\sqrt2]\) and zeros on nonlinks. Write \(J=\mathbf1\mathbf1^\top\),
+\(\lambda=\min_{p\in\Delta}p^\top Mp\) on the probability simplex, and \(K=M-\lambda J\). A normalized law \(q\) is a nonnegative zero of \(K\) with mass \(1/\lambda\), and \(r=g_q=Mq-\mathbf1=Kq\) is its nonnegative residual. Every mass is at most \(1/2\) and a positive mass is exact (residual zero). Ordinary Gram comparison at the original capacity \(2-\lambda\) follows from \(K\in\SPN\), the sum of the PSD and entrywise nonnegative cones \cite{v63}.
+
+\begin{theorem}\label{main}
+If an E10 input table admits a normalized minimizing law omitting exactly \(E=B\cup D\) or \(B\cup F\), then it has ordinary Gram comparison at original capacity. Neither terminality nor any assumption on the number of charged omitted sites is needed.
+\end{theorem}
+
+By reflection it suffices to take \(E=B\cup D\). In a minimum downward trim at fixed \(\lambda\), the input \(q\) remains a zero: its energy cannot increase on the nonnegative orthant and cannot become negative. A split of the trim gives one of the input by restoring the nonnegative slack. We may therefore use the retained-edge criterion \cite[Corollary~25]{DH}: each retained genuine edge has a law exact at both endpoints and live at at least one. An omitted degree-four site forces all four neighbors live and all four links retained, since \(3a/2<1\) for \(a=293/500>2-\sqrt2\).
+
+\section*{The calibrated exterior inverse signs}
+The live core \(S=A\cup C\cup F\) consists of isolated \(2I_C\) and an \(A,F\) bipartite block. Put \(W=U_{AF}\), \(P=M[S]\), \(G_A=2I_A-WW^\top/2\), and \(Z=G_A^{-1}W/2\); then \(P\succ0\) since \(\|W\|\le2a<2\). Its same-bank inverse blocks are entrywise nonnegative and its \(A,F\) inverse block equals \(-Z\), with \(Z\ge0\). The core masses are
+\[
+ q_C=\tfrac12\mathbf1,\qquad
+ q_A=G_A^{-1}(\mathbf1-W\mathbf1/2),\qquad
+ q_F=(\mathbf1-W^\top q_A)/2 .
+\]
+Each \(A,F\) mass is at least \(m=(1-a)/(2-a^2)\). For example, at mass \(q_i\) each product with one live neighbor is at most \(a(1-aq_i)/2\) by its exact row and monotonicity in the coefficient for \(q_i\le1/2\); there are two such terms.
+
+Consider a changed \(B\)-column \(u=(u_A,u_C,-t_F)\) and a changed \(D\)-column \(v=(-t_A,v_C,v_F)\) in core order \(A,C,F\). All genuine entries are in \([0,a]\), \(t_A,t_F\ge0\), and the columns are calibrated: \(u^\top q_S=v^\top q_S=1\). The allowance for synthetic slots is important: they are created by subtracting a nonnegative correction on nonlinks, not a change to the input link geometry.
+
+\begin{lemma}\label{mixed}
+Any two calibrated columns of the same type have nonnegative \(P^{-1}\) pairing. Any calibrated pair of opposite types has strictly positive \(P^{-1}\) pairing.
+\end{lemma}
+\begin{proof}
+For same-type columns the assertion follows entrywise from the inverse signs. For mixed columns, let \(Q_A=\sum_Aq_A,Q_F=\sum_Fq_F,L=\mathbf1^\top Z\mathbf1\). Capped overlap in \(C\) gives
+\[
+ \frac{u_C^\top v_C}{2}\ge
+ a\bigl(2-a-u_A^\top q_A-v_F^\top q_F
+                    +t_A^\top q_A+t_F^\top q_F\bigr).
+\]
+Expand \(u^\top P^{-1}v\), use \(u_A,v_F\le a\mathbf1\), and cancel the same-bank inverse penalties using
+\((P^{-1})_{AA}\mathbf1=q_A+Z\mathbf1\) and its \(F\) counterpart. This yields
+\[
+ u^\top P^{-1}v\ge
+ a(2-a)-a^2(Q_A+Q_F+L)
+ -a\,t_A^\top Z\mathbf1-a\,\mathbf1^\top Zt_F-t_A^\top Zt_F .
+\]
+The exterior contact equations bound the synthetic masses by
+\[
+ t_A^\top q_A\le R_D:=a(1+Q_F)-1,\qquad
+ t_F^\top q_F\le R_B:=a(1+Q_A)-1 .
+\]
+These upper bounds must be nonnegative for calibrated columns to exist. The inverse identities give
+\(\mathbf1^\top(P^{-1})_{AA}\mathbf1\le1+aL\) and likewise for \(F\); for instance \(2(P^{-1})_{AA}=I+ZW^\top\) and \(W^\top\mathbf1\le2a\mathbf1\). Thus \(Q_A,Q_F\le1-(1-a)L\) and \(Q_A+Q_F+L\le2+(2a-1)L\).
+
+The three synthetic losses are nondecreasing in \(t_A,t_F\) coordinatewise. For either fixed vector their sum is affine in the other; consequently its maximum on the two mass simplices is attained by concentrating each allowed mass at one of its two sites. The four corresponding lower bounds are
+\[
+ a(2-a)-a^2(Q_A+Q_F+L)
+ -\frac{aR_D\sum_jZ_{ij}}{q_i}
+ -\frac{aR_B\sum_i Z_{ij}}{q_j}
+ -\frac{R_DR_B Z_{ij}}{q_iq_j},
+ \qquad i\in A,\ j\in F ,
+\]
+where the two sums in the subtracted terms are the respective row and column sums.
+
+A rational interval check proves all four strictly positive throughout \(W\in[0,a]^{2\times2}\) whenever the calibration bounds allow a pair. It encloses \(G_A^{-1}\) using the explicit two-by-two inverse, clips core masses to \([m,1/2]\), and uses the preceding bounds for \(R_B,R_D\) and \(Q_A+Q_F+L\). Bisecting the longest interval (first index in a tie) yields \(1{,}096\) closed leaves, maximum depth 12, with least positive lower bound greater than \(1/6000\). All denominators in admitted interval operations are verified positive. The companion standard-library script replays every inequality in exact fractions.
+\end{proof}
+
+\section*{Restoring the two laws}
+First suppose the reference law has a charge. Since any omitted site \(e\in E\) has two neighbors in \(C\) and two in \(A\) or \(F\), some retained \(e\)--\(C\) edge has a distinct witness \(x\) exact at \(e\). Let \(h=g_x\), \(\gamma=q^\top h=x^\top r\), and decompose \(h\) into \(h_S,h_E\) by zero padding. Reciprocity is from symmetry of \(K\).
+
+If \(\gamma>0\), take \(N_0=(rh_S^\top+h_Sr^\top)/\gamma\). This is nonnegative, supported between \(E,S\), and satisfies \(N_0 q=r,\ N_0 x=h_S\). In particular \(x_E\ne0\). If \(\gamma=0\), then \(h_S=0\) and \(x\) omits every \(q\)-charged site. If \(x\) fills \(S\), a small backwards extension \(x+\epsilon(x-q)\) is a nonnegative normalized zero since \(x^\top Kq=0\) and it contains the support of \(q\). Its residual at the marked \(e\) is \(-\epsilon r_e<0\), impossible. If both \(B,D\) contain a \(q\)-charge, their omitted degree-four rows at \(x\) force all \(S\) live, so this case is impossible. If only \(B\) is charged, \(x\) fills \(A,C\); some \(f\in F\) must therefore be omitted. The degree-four rule at \(f\) forces all \(D\) live, so \(x_E\ne0\). Subtract the symmetric synthetic correction with \(N_{0,if}=r_i/q_f\) for \(q\)-charged \(i\in B\). This gives \(N_0q=r,\ N_0x=0=h_S\), since \(x_i=x_f=0\). For a charge only in \(D\), use the same argument with \(A\) in place of \(F\) and all \(B\) live.
+
+In either case let \(w=\mathbf1_E\) padded by zero and set
+\[
+ N_1=(h_Ew^\top+wh_E^\top)/(w^\top x).
+\]
+It gives \(N_1 q=0,\ N_1 x=h_E\) because \(h_E^\top x=0\). Thus \(M'=M-N_0-N_1\) has \(M'q=M'x=\mathbf1\) and an unchanged core \(P\). Every genuine entry in an exterior column of \(M'\) is positive: a nonpositive entry would leave only three capped positive terms for its exact calibrated pressure, while synthetic terms are nonpositive. The calibrated columns consequently satisfy Lemma~\ref{mixed}. The exterior \(E\) has no genuine internal links; \(N_1\) only decreases its off-diagonals. The raw Schur complement \(H_E\) has nonpositive off-diagonals with strictly negative entries across \(B,D\). Eliminating the core from \(M'(x-q)=0\) gives \(H_E x_E=0\). A nonzero nonnegative null vector for this \(Z\)-matrix is positive: a zero row coordinate cannot be adjacent to a positive coordinate by a strictly negative entry, and the mixed pairs connect all of \(E\). Diagonal congruence by \(x_E\) makes \(H_E\) a nonnegative weighted Laplacian. Thus \(M'\succeq0\). The matrix \(M'-\lambda J\) kills \(q\); centering along \(q\) proves it PSD. Both corrections are nonnegative, giving the required split.
+
+If the reference residual vanishes, take the original exterior columns without corrections. They are calibrated, so the same raw Schur complement is a \(Z\)-matrix. For a nonnegative exterior vector, lift by its raw minimizing core coordinates and translate along the positive core of \(q\) into the orthant. The shifted energy is unchanged since \(Kq=0\), and the raw energy before translation is at least that shifted energy. Copositivity gives that the raw Schur complement is copositive. It is PSD by taking absolute values, so centering along \(q\) again yields the shifted PSD assertion. This proves Theorem~\ref{main}.
+
+\paragraph{Scope.}
+The result covers the two reflected five-omission patterns at the original capacity, beyond the need for any of the three weight budgets in \cite{v63}. The E13 theorem of \cite{v62} does not cover this distinct parent. The full E10 box remains open. No path inequalities are imposed.
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v63} Three sharp negative-type bounds for the eleven-site E10 radial link, Dots Maths v63. \href{https://github.com/isobed18/dots-maths/tree/main/papers/pentagon-sdp/2026-12-21-v63}{Preprint and replay}.
+\bibitem{v62} Ordinary Gram comparison throughout the E13 radial box, Dots Maths v62. \href{https://github.com/isobed18/dots-maths/blob/6745e90ceb6823d7a44a497582dd6312119bebb9/papers/pentagon-sdp/2026-12-21-v62/manuscript.pdf}{Preprint}.
+\end{thebibliography}
+\end{document}

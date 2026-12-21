@@ -1,4 +1,7 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 65](2026-12-21-v65/README.md): all singleton-residual deletions on E10; original-capacity ordinary comparison when exactly one omitted site charges, independent of support and ordering.
+- [21 December 2026, release 64](2026-12-21-v64/README.md): ordinary original-capacity comparison for the E10 reflected five-omission orbit B∪D / B∪F, all residual patterns; E10 full box still open.
+- [21 December 2026, release 63](2026-12-21-v63/README.md): three sharp uniform negative-type thresholds for the distinct E10 radial link, with original-capacity comparison on those regions only; 57/61 full parent boxes.
 - [21 December 2026, release 62](2026-12-21-v62/README.md): ordinary Gram comparison throughout the E13 physical box at original capacity. Closes q1545 and assembles the exhaustive 21-case terminal cover; full eleven-site parent coverage is 57/61.
 - [21 December 2026, release 61](2026-12-21-v61/README.md): full triple-A, double-C q1797 terminal comparison at original capacity. E13 stands at 20/21 terminal orbits, only q1545 remains; full parents stay 56/61.
 - [21 December 2026, release 60](2026-12-21-v60/README.md): full triple-A, one-C q1541 terminal comparison at original capacity. E13 stands at 19/21 terminal orbits; full parents stay 56/61.

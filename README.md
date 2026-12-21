@@ -18,6 +18,9 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [All E10 singleton-residual deletions](papers/pentagon-sdp/2026-12-21-v65/README.md) | Ordinary comparison at original capacity whenever a minimizing law has a singleton positive residual; the full E10 parent remains open. |
+| 21 December 2026 | [The E10 five-omission support](papers/pentagon-sdp/2026-12-21-v64/README.md) | Ordinary Gram comparison for the reflected B∪D / B∪F omission orbit at original capacity and for every residual. |
+| 21 December 2026 | [Three sharp E10 negative-type bounds](papers/pentagon-sdp/2026-12-21-v63/README.md) | Exact uniform and aggregate thresholds, with original-capacity ordinary comparison on the certified regions; full parent count remains 57/61. |
 | 21 December 2026 | [Full eleven-site E13 radial box](papers/pentagon-sdp/2026-12-21-v62/README.md) | Ordinary Gram comparison throughout the independent physical box at original capacity; all 21 terminal representatives covered, raising the eleven-site parent cover to 57/61. |
 | 21 December 2026 | [E13 full q1797 terminal comparison](papers/pentagon-sdp/2026-12-21-v61/README.md) | Closes the triple-A, double-C terminal orbit at original capacity; 20/21 E13 terminal orbits, 56/61 full eleven-site parents. |
 | 21 December 2026 | [E13 full q1541 terminal comparison](papers/pentagon-sdp/2026-12-21-v60/README.md) | Closes the triple-A, one-C terminal orbit at original capacity; 19/21 E13 terminal orbits, 56/61 full eleven-site parents. |
