@@ -6,8 +6,9 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
-| 21 December 2026 | [E13 q773 A-supported terminal repairs](papers/pentagon-sdp/2026-12-21-v54/README.md) | Covers every q773 residual pattern with a positive residual at an omitted A site; only the double-C mask remains open in q773. |
-| 21 December 2026 | [E13 q773 singleton and B-supported repairs](papers/pentagon-sdp/2026-12-21-v53/README.md) | Proves the zero/singleton and actual B-supported-companion cases of q773; full q773 and E13 remain open. |
+| 21 December 2026 | [E13 full q773 terminal comparison](papers/pentagon-sdp/2026-12-21-v55/README.md) | Closes the four-omission terminal orbit at original capacity, including the double-C branch; 16/21 E13 terminal orbits and 56/61 full parents. Full E13 remains open. |
+| 21 December 2026 | [E13 q773 A-supported terminal repairs](papers/pentagon-sdp/2026-12-21-v54/README.md) | Covers every q773 residual pattern with a positive residual at an omitted A site; the double-C mask was resolved in release 55. |
+| 21 December 2026 | [E13 q773 singleton and B-supported repairs](papers/pentagon-sdp/2026-12-21-v53/README.md) | Proves the zero/singleton and actual B-supported-companion cases of q773; part of the full q773 comparison in release 55. |
 | 21 December 2026 | [E13 full q521 terminal comparison](papers/pentagon-sdp/2026-12-21-v52/README.md) | Completes the q521 terminal orbit at original capacity; 15/21 E13 terminal orbits are covered. Full E13 remains open. |
 | 21 December 2026 | [E13 three-charged-residual branch](papers/pentagon-sdp/2026-12-21-v51/README.md) | Closes terminal residual mask 521 within the q521 orbit and adds the remaining all-B-omitted comparisons; only 13 profiles in residual mask 9 remain. |
 | 21 December 2026 | [E13 dominant-residual deletion](papers/pentagon-sdp/2026-12-21-v50/README.md) | 18 new profiles; one-live-F companion slice complete for terminal residual mask 521; 26 multi-residual profiles remain. |

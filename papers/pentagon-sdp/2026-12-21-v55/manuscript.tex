@@ -1,0 +1,102 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{The four-omission terminal case of the eleven-site E13 cone}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We prove the ordinary Gram comparison at the original capacity for the full four-omission terminal orbit \(q773\) of the eleven-site E13 radial cone. Earlier comparisons reduce this orbit to a law charged only at its two omitted \(C\) sites. A retained \(C\)--\(D\) edge gives a companion law. Its marked outward cover splits into a known \(B\)-supported comparison and seven families of repairs for witnesses with positive residual on \(F\). We use two-kernel centering and exact sign-domain bounds for five families, and a Schur complement with a positive null vector for the other two.
+\end{abstract}
+
+\section{Setting and result}
+The cyclic classes of the link are \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), \(F=\{4,7\}\). The weight matrix \(U\) has zero diagonal and entries in \([0,2-\sqrt2]\) on consecutive classes, zero elsewhere. Put \(M=2I+U\) and let \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\), where \(\Delta\) is the probability simplex. The ordinary comparison at original capacity is equivalent to \(K=M-\lambda\one\one^{\mathsf T}\in\SPN\), a sum of a real PSD and an entrywise nonnegative matrix \cite{v31}. Keep \(\lambda\) fixed and minimize the sum of link weights over downward trims keeping \(K\) copositive. A splitting for a minimum trim extends to the input by adding back the nonnegative differences. Below all matrices and laws are for the trim.
+
+An optimizing law \(w\ge0\) is normalized to total \(1/\lambda\); its residual \(g_w=Kw=Mw-\one\ge0\) vanishes on its support. In particular \(w_i\le1/2\). An omitted site is called charged if its residual is positive, exact otherwise. If the trim were not \(\SPN\), the order of laws used below is by increasing total mass on \(B\), as in \cite{v38}. Terminal means maximal in this order.
+
+\begin{theorem}\label{thm:q}
+If the minimum trim admits a terminal law with omission set \(\{0,9,2,8\}\) up to permutations within each class, then the ordinary Gram comparison holds at the original capacity.
+\end{theorem}
+
+\section{The retained-edge reduction}
+Let \(q\) be the terminal law in the theorem, with the displayed labeling; suppose the trim is not \(\SPN\). The case of at most one charged site is excluded by \cite{v53}. Any remaining mask with a charged \(A\) site falls under \cite{v54}. Thus \(r=g_q\) is positive at both \(C\) sites and zero elsewhere. Here and below a mask is the sum of \(2^i\) over the labeled sites \(i\). The omission mask is \(773\), the residual mask \(260\).
+
+Put \(a=293/500>2-\sqrt2\), \(\delta=2-3a=.242\). An omitted \(C\) site gets pressure at least one from four possible neighbors. Deleting any one leaves pressure at most \(3a/2<1\). Hence every such contact is live and retained; in particular \(C2\)--\(D\) is retained. It cannot be decreased while preserving copositivity, by the minimum-weight-sum choice. The single-entry feasible-direction criterion \cite[Corollary~25]{DH} gives an actual optimizing law \(x\) exact at both \(C2,D\) and positive at at least one endpoint. It does not require \(D\) to be live in \(x\). The witness is distinct from \(q\) because \(r_{C2}>0\); it precedes the terminal law.
+
+In a putative non-\(\SPN\) trim, each law omits at least two sites, and both are charged when there are exactly two \cite[Lemma~3.2]{SM}. The global-null-law exclusion in \cite{v45} ensures a nonempty residual. These restrictions are used in the atlas.
+
+The resulting marked \(C2\)--\(D\) outward cover is the \(260\) section of the exact atlas in \cite{v54}. It enumerates both omission and residual supports and the compatible secant signs, with bounds from the normalized contact equations, reciprocity and order. Its relative canonicalization fixes the omitted pair of \(A\) sites and the mark, simultaneously relabeling both laws and the coefficient table. The group fixing the reference omission set has 48 elements; fixing \(C2\)--\(D\) leaves 24. No independent relabeling of a single law is used. There are 155 outward rows, not 155 assertions of realizability. Every companion fills \(A,C\), every residual is nonempty and supported on \(B\cup F\), and any \(D\)-omitting row is \(B\)-only. The 89 \(B\)-only rows give the comparison by \cite{v53} with no condition on the position of \(D\). The other 66 fill \(D\) as well and have the following complete classification, verified from the exact atlas in the accompanying appendix:
+\[
+\begin{array}{r|cc|r|l}
+\text{omission mask of }x&\text{omitted }B&\text{omitted }F&
+\text{rows}&\text{comparison}\\ \hline
+112&2&1&12&\text{atomic sign-domain bound}\\
+114&3&1&12&\text{atomic sign-domain bound}\\
+130&1&1&4&\text{coupled sign-domain bounds}\\
+144&0&2&2&\text{coupled sign-domain bounds}\\
+146&1&2&8&\text{coupled sign-domain bounds}\\
+178&2&2&12&\text{Schur argument, one live }B\\
+242&3&2&16&\text{Schur argument, no live }B
+\end{array}
+\]
+
+\section{Common repair and sign-domain certificates}
+For an \(F\)-paying row put \(h=g_x\) and \(\gamma=q^{\mathsf T}h=x^{\mathsf T}r>0\), by reciprocity and the strict supports. Define
+\[
+N=(rh^{\mathsf T}+hr^{\mathsf T})/\gamma,\qquad M'=M-N .
+\]
+Then \(N\ge0\) entrywise and \(M'q=M'x=\one\), since \(r^{\mathsf T}q=h^{\mathsf T}x=0\). Only \(C\)--\(B\) and \(C\)--\(F\) coefficients change. The former remain nonnegative: in an exact repaired \(C\) row three other genuine contributions total at most \(3a/2\), and any synthetic contributions can only be nonpositive. With \(\eta_{cf}=r_ch_f/\gamma\) the magnitude of a synthetic \(C\)--\(F\) term, the same argument gives lower bounds in the exact repaired rows:
+\[
+U'_{cj}\ \ge\ \delta+2\sum_f\eta_{cf}q_f
+\quad(j\in B\cup D),\qquad
+U'_{fj}\ \ge\ \delta+2\sum_c\eta_{cf}x_c
+\quad(j\in A\cup D,\ x_f=0).
+\]
+For a live \(F\) site the second bound is not used.
+
+The two kernels of \(K-N\) center any vector onto
+\(W=\{v:\one^{\mathsf T}v=\sum_{b\in B}v_b=0\}\) without changing its energy. Indeed, the two kernels have the same total mass, but distinct totals on \(B\): \(\sum_Bq_b\ge1.0605\) by the exact \(q_B\) rows and \(q_{A10}\le1/2\), whereas \(\sum_Bx_b\le1\) unless \(x\) fills \(B\). In the \(144\) rows, where both laws fill \(B\), the marked bounds give \(q_A\le x_A\) and \(U_{bC}\ge.310\); the exact contact differences give \(2(q_b-x_b)=U_{bA}(x_A-q_A)+U_{bC}x_C>0\) for every \(b\). The capacity term vanishes on \(W\).
+
+In masks \(112,114\), the sum of the two synthetic magnitudes at the unique omitted \(F\) is at most \(1/2\). The appendix establishes this by splitting at \(\sum_C r_c=(1-a)/4\); on the upper branch, the implied \(C\)--\(D\) pressure floor and the exact live contacts bound \(x_D\) and the sole possible live \(B\) coordinate. The resulting strict rational caps on that branch are \(2194245161/4433000000\) and \(23719289/50500000\), respectively. Convexly distribute a budget \(1/2\) over one-entry atoms and the zero atom. On a fixed sign orthant a crossing synthetic term can be dropped, while a same-sign synthetic term is retained. The genuine floors and crossing upper bounds give \(1{,}024\) positive rational forms on \(W\) after using symmetry between the \(C\) and \(F\) labels for the relaxed atomic forms. The least pivot is \(138342883597/1385307755199\).
+
+In masks \(130,144,146\) put \(t_c=\sum_f\eta_{cf}\) and \(m=\max_C t_c\). Exact contacts at \(q_D\) and the live \(q_f\) give, in the three families respectively, \(m<.570,.450,.443\) by interval rational arithmetic. The bound is on a single row total, not on the sum of the two totals. For high bands the \(q_B\) and \(q_F\) contacts give upper bounds on the \(A10\)--\(B\) sum. For \(130,144\) a lower bound on \(q_D\) also caps the sum of the two \(D\)--\(F\) weights. On an orthant choose upper bounds for crossing genuine coefficients and lower bounds for same-sign ones. For the capped \(A10\)--\(B\) bank the extremes put all available crossing mass on one crossing edge; for a capped pair of crossing \(D\)--\(F\) terms test both saturated endpoints, and if only one crosses use its individual cap. The synthetic distribution has the form \((\eta_{c4},\eta_{c7})=t_c(\theta,1-\theta)\). When both \(F\) sites are omitted, the lower forms are affine in \(\theta\), and the two endpoints are related by symmetry of the relaxed banks. Split each \(t_c\) interval where an affine floor meets a constant floor. On each rectangle the lower matrix is affine, so positivity at all vertices is sufficient on that orthant. The exact sign tests on \(W\) give \(134{,}144,\ 49{,}664,\ 43{,}008\) strict forms respectively. These checks, the atlas bindings, and the rational pressure inequalities are included in the appendix. The five families therefore have \(K-N\succeq0\).
+
+\section{Schur complement with few live B sites}
+For masks \(178,242\) both \(F\) sites are omitted and at most one \(B\) is live. The following argument is valid for arbitrary \(h\) on the omitted \(B,F\) sites; in particular it does not assume only one charged \(F\). Let \(P_0=M'[A\cup C\cup D]\), the direct sum of isolated \(A\) entries and the raw \(C\)--\(D\) star. It is positive definite. Write \(z=(U_{DC2},U_{DC8})\), \(Z=(z_1+z_2)/2\), \(\rho_z=(2-\|z\|^2/2)^{-1}\) and \(d_0=\rho_z(1-Z)\). A corrected \(B\) column \(w\) is nonnegative on \(A,C\) and zero on \(D\), whereas an exterior \(F\) column \(v\) is nonnegative on \(A,D\) and equals \(-\nu\) on \(C\) with \(\nu\ge0\). Put \(c_w=w_C^{\mathsf T}z/2\) and \(R(w)=w^{\mathsf T}P_0^{-1}\one\). Star inversion and the exact \(x\) rows give
+\[
+ w^{\mathsf T}P_0^{-1}v
+ =\tfrac12(w_A^{\mathsf T}v_A-w_C^{\mathsf T}\nu)
+ -\rho_z c_w(v_D+z^{\mathsf T}\nu/2)
+ \ \ge\ a(R(w)-1)+G,\qquad G>0.
+\]
+The appendix gives the pressure inequalities for \(G\), including \(c_w\le aZ\le a^2\) for the no-live-\(B\) bound, and the exact symmetric grid check with \(96\) intervals per axis for one live \(B\) (4,656 cells). If no \(B\) is live, exterior \(B\) columns have \(R(w)=1\). When there is one live \(B\), call its column \(w\), its mass \(b\) and its pivot \(s=2-w^{\mathsf T}P_0^{-1}w>0\). For an exterior \(B\) column \(u\), set \(t_u=w^{\mathsf T}P_0^{-1}u\ge0\); for \(F\) set \(t_v=w^{\mathsf T}P_0^{-1}v\). Exactness gives \(R(u)-1=bt_u\) and \(1-R(w)=sb\). The enlarged block \(P\) satisfies
+\[
+u^{\mathsf T}P^{-1}v
+ \ \ge\ G+(t_u/s)\,[a(1-R(w))+t_v]\ \ge\ G.
+\]
+The \(B\)--\(B\) inverse pairings are nonnegative since the inverse restricted to \(A,C\) is entrywise nonnegative, including the one-live-\(B\) gluing. The base \(F\)--\(F\) pairing is at least \(2a(1-a)\) from the \(A,D\) pressure and the nonpositive \(C\) entries of both columns. The one-live-\(B\) gluing can reduce that bound only for opposite-sign responses, leaving a strict margin \(545386682042847607/1911633376975875000\) by the pressure bounds in the exact appendix.
+
+There are no exterior--exterior off-diagonal entries before taking the Schur complement. Thus the exterior Schur complement of \(M'\) has nonpositive off-diagonals. It kills the strictly positive exterior coordinates of \(q\), by \(M'(q-x)=0\) and \(x=0\) there. Congruence by their positive diagonal makes it a graph Laplacian, hence PSD. Therefore \(M'\succeq0\), and by centering along \(x\) onto the total-zero hyperplane, \(K-N\succeq0\) as well. Nonnegativity of \(N\) concludes the comparisons for \(178,242\) and completes the proof of Theorem~\ref{thm:q}.
+
+\paragraph{Scope and reproducibility.}
+The exact appendix provides proof details, the immutable marked bank, its 155-row disposition and Python/Node.js replays with integer or rational arithmetic. The classification uses the independently regenerable bank of \cite{v54}. These repairs close the \(q773\) terminal orbit, taking the E13 count to 16 of 21 terminal orbits. They do not close the full E13 box, change the 56 of 61 full-parent count, or assert path-strengthened comparison. PSD completion results preserving specified entries on series-parallel graphs \cite{Laurent} do not supply this fixed-capacity entrywise comparison; the raw E13 link is not series-parallel.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{SM} N. Shaked--Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\bibitem{Laurent} M. Laurent, The real positive semidefinite completion problem for series-parallel graphs, \emph{Linear Algebra Appl.} 252 (1997), 347--366. \href{https://pure.uvt.nl/ws/files/1216905/Real.pdf}{Author copy}.
+\bibitem{v31} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/b22e8c81ed425c9d19da808554e099298e9f0e44/papers/pentagon-sdp/2026-12-20-v31}{E13 support restriction}, preprint version 31 (2026).
+\bibitem{v38} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/4b35a706cafb0624ece160d62c44718445aec2be/papers/pentagon-sdp/2026-12-21-v38}{The three-omission terminal case of E13}, preprint version 38 (2026).
+\bibitem{v45} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/98499dd60ded3efadf4d5a5524e5e0348487c63e/papers/pentagon-sdp/2026-12-21-v45}{A single residual class for an eleven-site Gram repair}, preprint version 45 (2026).
+\bibitem{v53} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/f373968ccf9a6cf5b6000028c86dc77c9f4aba58/papers/pentagon-sdp/2026-12-21-v53}{Singleton and \(B\)-supported repairs in the E13 terminal problem}, preprint version 53 (2026).
+\bibitem{v54} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/484037884192b0f00accc1c833f5d953a7f341a9/papers/pentagon-sdp/2026-12-21-v54}{A-supported terminal repairs in the eleven-site E13 cone}, preprint version 54 (2026).
+\end{thebibliography}
+\end{document}
