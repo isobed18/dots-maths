@@ -1,0 +1,146 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\SPN}{\mathrm{SPN}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{The three-site omission in the eleven-site E10 radial link}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for every independently weighted E10 radial link admitting a minimizing law that omits exactly the three-site class. Three residual coordinates may be charged arbitrarily. The two-law repair uses residual-weighted centering and a three-by-three \(Z\)-matrix; an exact deletion check proves its order-two principal inequalities. We also give a sufficient companion criterion for a different four-omission support, and a sharp stability bound for an alternative, unweighted centering repair.
+\end{abstract}
+
+\paragraph{Setup.}
+Let \(A=\{0,9\},B=\{1,5,6\},C=\{2,8\},D=\{3,10\},F=\{4,7\}\) be the cyclic classes of the eleven-site E10 link. Genuine links join consecutive classes completely. Put \(\alpha=2-\sqrt2\), \(M=2I+U\), where \(U\) is symmetric, zero on the diagonal and on nonlinks, and in \([0,\alpha]\) on genuine links. Let \(\lambda=\min_{p\in\Delta}p^\top Mp\) for the probability simplex \(\Delta\), and \(K=M-\lambda\mathbf1\mathbf1^\top\). A normalized minimizing law \(q\) satisfies \(\mathbf1^\top q=1/\lambda\), \(q\ge0\), \(q^\top Kq=0\); write \(g_q=Mq-\mathbf1=Kq\) for its residual, and call \(i\) exact for \(q\) when \((g_q)_i=0\). The residual is nonnegative and vanishes at live sites (positive coordinates). All masses are at most \(1/2\), by the exact live rows. As in \cite{v63}, ordinary Gram comparison at capacity \(2-\lambda\) is equivalent to \(K\in\SPN\), the sum of the PSD and entrywise nonnegative cones.
+
+Write \(a=293/500>\alpha\) and \(\delta=2-3a=121/500\). Every omitted site has at least four live neighbors, since \(3a/2<1\). In particular when a degree-four site is omitted all its neighbors are live. A degree-legal omission set means a set all of whose sites have at least four neighbors outside it. The earlier census \cite{v65} has maximum omission size five, with just the reflected patterns \(B\cup D\) and \(B\cup F\) of size five. The latter are already settled \cite{v64}.
+
+\begin{lemma}\label{null}
+If any minimizing law has zero residual, E10 has ordinary comparison. Thus in a non-\(\SPN\) E10 table every minimizing law has at least two positive residuals.
+\end{lemma}
+\begin{proof}
+Larger omission patterns are covered by \cite{v64}; let \(E\) be the set of at most four omissions, \(S=E^c\), and \(Kq=0\). Adding a sufficiently large multiple of \(q\) to any vector with nonnegative \(E\)-coordinates makes it nonnegative without altering its energy. Thus \(K\) is nonnegative on all such vectors. In particular \(P=K[S]\succeq0\) and each column of \(K[S,E]\) belongs to the range of \(P\): test a unit exterior vector plus an arbitrary real multiple of a core kernel vector. The generalized Schur complement
+\(H=K[E]-K[E,S]P^+ K[S,E]\) is copositive, by the minimizing lift on the unrestricted core coordinates. The equality of the copositive and \(\SPN\) cones through order four \cite[Theorem 5.1]{SM} splits \(H\) into a PSD part and a nonnegative part. Subtract the latter only on \(E\times E\); the remainder is PSD by Schur congruence. The case \(E=\varnothing\) is immediate by translation. The singleton-residual result of \cite{v65} proves the last assertion.
+\end{proof}
+
+\section*{Full comparison when the three-site class is omitted}
+\begin{theorem}\label{fullB}
+If a minimizing law omits exactly \(B\), then ordinary Gram comparison holds at the original capacity. There is no restriction on the residual on \(B\).
+\end{theorem}
+
+\begin{lemma}\label{deletion}
+Suppose \(q\) is a minimizing law omitting \(B\). For each \(b\in B\), the raw form \(M\) is nonnegative on \(\{y:\mathbf1^\top y=0,\ y_b=0\}\).
+\end{lemma}
+\begin{proof}
+Permute \(B\) to make \(b=1\). A degree-four omitted \(B\) row forces each of its genuine slots to be at least \(2-3\alpha\) by the half-mass bound. In each sign orthant use the independent rational outward cap \(a\) on crossing genuine links, floor \(2-3a\) on same-sign genuine links touching \(B\), and zero on other same-sign entries. Use the consecutive differences of the ten retained labels as a basis of their total-zero section. The deleted bit can be fixed at zero, and sign reversal fixes bit \(10\) at zero, leaving \(512\) forms. Exactly seven are not positive definite:
+\[
+ 240,\quad 248,\quad 773,\quad 781,\quad 789,\quad 901,\quad 917.
+\]
+For \(248,781,789,901\), use the exact physical coefficients \(\alpha\) and \(2-3\alpha\) instead. Exact elimination in \(\mathbb Q(\sqrt2)\) gives eight positive pivots and a zero final pivot in each case.
+
+For the other three masks restrict the raw core on \(S=B^c\). In the order \(A,F,D,C\) it is a capped four-bank path. Its off-diagonal norm, even at the outward cap, is bounded by \(2a\varphi<2\), where \(\varphi=(1+\sqrt5)/2\). Both the actual core \(P=M[S]\) and the outward corner \(P_0\) are therefore positive definite. Put \(q_0=P_0^{-1}\mathbf1\) and \(q_S=P^{-1}\mathbf1\). For each genuine core edge \(ij\) write its deviation from the orthant corner as \(\sigma_{ij}d_{ij}\) with \(0\le d_{ij}\le a\), where \(\sigma=-1\) on crossing edges and \(+1\) otherwise. The three corners violate either a coordinate nonnegativity or the pressure bound \(\sum_{A\cup C}q_i\ge 1/a\), the latter from any omitted \(B\) row. Take the violated test \(\ell^\top q_S\ge L\), write \(\beta=P_0^{-1}\ell\), and put \(\eta=L-\ell^\top q_0>0\). The resolvent identity gives the exact necessary budget
+\[
+ \eta\le \ell^\top(q_S-q_0)
+ =-\sum_{ij}\sigma_{ij}d_{ij}(\beta_iq_j+\beta_jq_i)
+ \le\sum_{ij}d_{ij}\frac{(-\sigma_{ij}\beta_i)_++(-\sigma_{ij}\beta_j)_+}{2}.
+\]
+Here \((u)_+=\max(u,0)\). On the chosen orthant dropping zero-budget deviations and reducing the others to equality with this budget can only lower the form. The resulting cube slice has endpoint vertices with at most one fractional coordinate. Checking these vertices gives strictly positive forms: \(140,132,140\) respectively, with least normalized pivot \(1554829490907821428/6181499419053705357\) in the consecutive-difference basis. Thus the actual form is nonnegative in every orthant. The accompanying exact replay derives the census, tests the field boundary, and regenerates all three slices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fullB}]
+For a fixed-capacity minimum downward trim, the given \(q\) remains a minimizing law, and it suffices to split the trim: any restored slack is nonnegative. Use this trim as \(M\) and put \(r=g_q\). By Lemma~\ref{null} and \cite{v65} it suffices to consider at least two charges.
+Take a retained genuine edge at a charged site of \(B\). There is one because the omitted row has pressure at least one. The retained-edge criterion \cite[Corollary~25]{DH} gives a minimizing law \(x\) exact at both endpoints, with at least one live; in particular \(x\ne q\). Let \(h=g_x\), \(\gamma=q^\top h=x^\top r\). Since the live raw core \(P=M[B^c]\) is positive definite, strict convexity on the core simplex gives \(x_B\ne0\). If \(\gamma=0\), then \(h_S=0\) and \(x\) omits all charged sites of \(q\). Precisely two sites of \(B\) can be omitted by \(x\), and the marked one is exact for it. Thus \(h\) is zero or has just one charge, already covered.
+
+For \(\gamma>0\), subtract the nonnegative matrix \(N=(rh^\top+hr^\top)/\gamma\). Then \(Nq=r\) and \(Nx=h\). The shifted remainder kills \(q,x\), so it suffices to prove nonnegative energy on \(\mathbf1^\top y=0,\ r^\top y=0\), using their equal mass and \(r^\top x=\gamma\), \(r^\top q=0\) to center. There the correction vanishes quadratically.
+
+Write \(U_B=M[S,B]\). Fix \(z=y_B\) and minimize raw energy in the core with total zero. The unconstrained minimizer is \(-P^{-1}U_Bz\); its sum is \(-(\mathbf1+r|_B)^\top z\). Adjusting by \(\lambda(r|_B^\top z)q_S\) enforces the required sum at additional cost \(\lambda(r|_B^\top z)^2\). The resulting effective form is
+\[
+ Z=2I_B-U_B^\top P^{-1}U_B+\lambda(r|_B)(r|_B)^\top.
+\]
+All order-two principal submatrices of \(Z\) are PSD by Lemma~\ref{deletion}. We show \(Z\) has negative off-diagonal entries.
+
+For two columns \(u,v\) of \(U_B\), only the four endpoints \(G=A\cup C\) of the path are nonzero. Each pressure is at least one, so \(\sum_G u,\sum_G v\ge2\), and each deficit vector \(a\mathbf1-u,a\mathbf1-v\) has mass at most \(4a-2\). Consequently \(u^\top v/2\ge 2a(1-a)\) on \(G\). Eliminate the endpoint block \(2I_G\) from \(P\); let \(T=P[G,D\cup F]\) and let \(H\) be the interior Schur complement. The two disjoint \(2\times2\) blocks of \(T\) have norm at most \(2a\), and the interior off-diagonal block has norm at most \(2a\), so
+\(H\succeq (2-2a-2a^2)I\).
+The inverse pairing equals the endpoint dot product divided by two plus the \(H^{-1}\)-pairing between \(T^\top u/2\) and \(T^\top v/2\). Each of the four coordinates of their difference has absolute value at most \(a(4a-2)/2\), from the nonnegative endpoint deficits. Polarization therefore gives
+\[
+ u^\top P^{-1}v\ \ge\ 2a(1-a)-
+ \frac{a^2(4a-2)^2}{4(2-2a-2a^2)}
+ =\frac{911816}{2206375}>\frac25.
+\]
+In contrast \(0\le r_i\le2a-1\) and \(\lambda\le2\), so the residual term on any off-diagonal is at most \(2(2a-1)^2<3/50\).
+
+Finally \(r|_B\ge0\) is nonzero. A vector \(z\) orthogonal to it either has mixed signs, or vanishes at some charged site. In the latter case it is supported on at most two sites. In the former, split into its nonnegative and nonpositive parts, each supported on at most two sites; their cross energy is nonnegative since \(Z\) has nonpositive off-diagonals. Thus \(z^\top Zz\ge0\) in both cases. The shifted remainder is PSD, proving the comparison.
+\end{proof}
+
+\section*{Stability of an unweighted centering repair}
+For \(E=B\), put \(S=E^c\). A marked companion \(x\) for \(q\) is another minimizing law exact at some \(q\)-charged site of \(B\). Write \(r=g_q,\ h=g_x,\ \gamma=q^\top h=x^\top r\), using symmetry. Set
+\[
+ \tau_*=\text{positive root of }\quad
+ 11598468750t^2+8907493000t-2514926967=0
+ \quad(0.21956536649\ldots).
+\]
+\begin{theorem}\label{B}
+Consider the unweighted centering section that imposes zero total mass on \(B\). Suppose \(q\) omits exactly \(B\) and has a marked companion \(x\).
+If \(\gamma=0\), ordinary comparison holds. If \(\gamma>0\), ordinary comparison holds whenever
+\[
+ \frac{\bigl(\max_{i\in B}r_i-\min_{i\in B}r_i\bigr)\max_{j\in D\cup F}h_j}{\gamma}
+ \ \le\ \tau_* .
+ \tag{1}
+\]
+Thus, with a marked companion, uniform reference residual on \(B\) or no charged interior site in the companion suffices.
+\end{theorem}
+\begin{proof}
+The raw live core \(M[S]\) is positive definite: in the order \(A,F,D,C\) its unsigned off-diagonal norm is at most \(2\alpha\varphi<2\), by entrywise domination by the capped path blow-up and the four-vertex path eigenvalue \(\varphi=(1+\sqrt5)/2\). Thus the objective is strictly convex on the core simplex, so \(x_B\ne0\) for any distinct minimizing law. If \(\gamma=0\), then \(h_S=0\) and \(x\) omits all \(q\)-charged sites. By Lemma~\ref{null} and \cite{v65} we need only consider at least two charges in \(r\). Since \(x_B\ne0\), precisely two \(B\) sites are omitted by \(x\). One is exact by the mark, so at most one residual remains in \(h\), and the same treatments apply.
+
+For \(\gamma>0\) pad \(h_S,h_E\) and \(w=\mathbf1_E\) by zero and subtract the nonnegative matrices
+\[
+ N_0=\frac{rh_S^\top+h_Sr^\top}{\gamma},\qquad
+ N_1=\frac{h_Ew^\top+wh_E^\top}{w^\top x}.
+\]
+They restore both laws: \(N_0q=r,\ N_0x=h_S,\ N_1q=0,\ N_1x=h_E\). The latter identities use \(h^\top x=0\), and both \(q,x\) have mass \(1/\lambda\).
+For \(M'=M-N_0-N_1\), the shifted remainder \(M'-\lambda\mathbf1\mathbf1^\top\) kills \(q,x\). Their masses on \(B\) differ, so their span centers any vector onto
+\[
+ W_B=\{y:\ \mathbf1^\top y=0,\ \textstyle\sum_{i\in B}y_i=0\}.
+\]
+On this section the quadratic form of \(N_1\) vanishes.
+
+Every genuine entry on \(B\)--\(A\) and \(B\)--\(C\) of \(M'\) is between \(\delta\) and \(a\): the restored exact row at each site of \(B\) has four genuine slots against masses \(\le1/2\) and its synthetic terms, if any, are nonpositive. Each slot must contribute at least \(1-3a/2\). Any charged interior site for \(x\) lies in only one of \(D,F\), since omissions in both would be adjacent degree-four omissions. Subtracting the common minimum of \(r|_B\) in every synthetic debit column changes no energy on \(W_B\), because the \(B\) sum vanishes. Consequently the synthetic part on \(W_B\) has entries in \([-\tau_*,0]\) on just one of \(B\times D,B\times F\). Other genuine entries remain in \([0,a]\). Lemma~\ref{wall} below proves that \(M'\) is nonnegative on \(W_B\), so the shifted remainder is PSD and \(K\in\SPN\).
+\end{proof}
+
+\begin{lemma}\label{wall}
+On \(W_B\), all matrices with diagonal \(2\), genuine coefficients in \([0,a]\) with the \(B\)-incident ones in \([\delta,a]\), and synthetic coefficients in \([-t,0]\) on \(B\times D\) (or \(B\times F\)), are positive semidefinite if and only if \(0\le t\le\tau_*\). This threshold applies to this coefficient box, not to all actual geometric repairs.
+\end{lemma}
+\begin{proof}
+Reflect to \(B\times D\). In each sign orthant an entrywise lower quadratic form uses \(a\) on crossing genuine links and the genuine floors on the others, and uses \(-t\) on same-sign synthetic slots and zero on crossing synthetic slots. Let its restricted matrix in the anchored difference basis be \(H_m(t)\), where \(m\) is the mask of one sign and the two signs are identified up to global reversal. For each block \(B\) and \(B^c\), the basis takes the difference between each nonfirst label and the first label, in increasing label order. There are \(1024\) such forms of dimension nine.
+
+The exact replay checks strict positivity at \(t=219/1000\), and finds six final-pivot failures at \(t=11/50\), namely \(406,436,438,468,470,500\). All other forms are positive at the larger endpoint; the leading order-eight blocks of the six exceptional forms are positive definite throughout the interval by affine convexity. For each exceptional form the determinant is \(-32/244140625\) times the quadratic defining \(\tau_*\). These determinant identities require only three exact evaluations: the variable part in each exceptional form has rank at most two, since \(D\) has constant sign there and the affected edge block is one rectangle. The Schur criterion proves nonnegativity at the root; smaller \(t\) cannot lower energy in the applicable orthant. For sharpness, at the root take the kernel vector with last difference coordinate equal to \(1\). The replay verifies strict sign compatibility by multiplying by the determinant of the leading block and checking the quadratic Cramer numerators in the Bernstein basis on the same rational interval. At least one synthetic same-sign pair is nonzero, so increasing \(t\) makes this vector's energy strictly negative in the corresponding lower form. This form itself is in the coefficient box.
+\end{proof}
+
+\section*{Omission of \(A\cup C\): a charged-companion criterion}
+\begin{theorem}\label{AC}
+If a minimizing law \(q\) omits exactly \(A\cup C\) and some minimizing law \(x\) has nonzero residual supported entirely on \(B\), then E10 has ordinary comparison at original capacity.
+\end{theorem}
+\begin{proof}
+Singleton residuals are covered by \cite{v65}. Otherwise \(h=g_x\) charges at least two \(B\) sites. An omitted \(B\) site forces every \(A,C\) site live at \(x\). On the reference support, \(B\) is isolated, so \(q_b=1/2\) for every \(b\in B\); hence \(\gamma=q^\top h>0\). The correction \(N=(g_qh^\top+hg_q^\top)/\gamma\) restores both laws and changes genuine edges only. Every altered entry belongs to a charged \(B\) row, which is restored exactly at \(x\). Such a row has four genuine slots, and the other three terms contribute at most \(3a/2\); each slot therefore has coefficient at least \(\delta\). In particular two entire \(B\) incidence rows have floor \(\delta\); all other genuine entries are nonnegative.
+
+Center using \(q,x\) onto \(W_{A\cup C}=\{y:\mathbf1^\top y=\sum_{i\in A\cup C}y_i=0\}\). The same orthant lower form, without synthetic slots and with floor \(\delta\) on two designated \(B\) incidence rows, is strictly positive on this section. The exact replay checks all \(1024\) forms in a consecutive-difference basis after relabeling the two rows by \(1,5\). The smallest elimination pivot is \(1885065604/19582236401\). Thus \(K-N\succeq0\).
+\end{proof}
+
+\paragraph{Remaining cases.}
+In a minimum downward trim, a retained edge touching a charged omitted site gives an exact companion by the local feasible-direction criterion \cite[Corollary~25]{DH}, but the \(B\)-support condition in Theorem~\ref{AC} does not follow merely from edge retention. Theorem~\ref{fullB} closes the sector omitting exactly \(B\), whereas Theorem~\ref{AC} does not close the complete four-omission sector. The full E10 box remains open.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P.\,J.\,C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{SM} N. Shaked-Monderer, SPN graphs: when copositive=SPN, \emph{Linear Algebra Appl.} 509 (2016). \href{https://arxiv.org/abs/1604.02172v3}{Version 3}.
+\bibitem{v63} Three sharp negative-type bounds for the eleven-site E10 radial link, Dots Maths v63. \href{https://github.com/isobed18/dots-maths/tree/main/papers/pentagon-sdp/2026-12-21-v63}{Preprint and replay}.
+\bibitem{v64} The five-omission support of the eleven-site E10 radial link, Dots Maths v64. \href{https://github.com/isobed18/dots-maths/tree/main/papers/pentagon-sdp/2026-12-21-v64}{Preprint and replay}.
+\bibitem{v65} All singleton-residual deletions for the eleven-site E10 radial link, Dots Maths v65. \href{https://github.com/isobed18/dots-maths/tree/main/papers/pentagon-sdp/2026-12-21-v65}{Preprint and replay}.
+\end{thebibliography}
+\end{document}

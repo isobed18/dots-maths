@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 66](2026-12-21-v66/README.md): full original-capacity ordinary comparison in the E10 B-omission sector for all residuals, plus a criterion for the separate A∪C omission.
 - [21 December 2026, release 65](2026-12-21-v65/README.md): all singleton-residual deletions on E10; original-capacity ordinary comparison when exactly one omitted site charges, independent of support and ordering.
 - [21 December 2026, release 64](2026-12-21-v64/README.md): ordinary original-capacity comparison for the E10 reflected five-omission orbit B∪D / B∪F, all residual patterns; E10 full box still open.
 - [21 December 2026, release 63](2026-12-21-v63/README.md): three sharp uniform negative-type thresholds for the distinct E10 radial link, with original-capacity comparison on those regions only; 57/61 full parent boxes.
