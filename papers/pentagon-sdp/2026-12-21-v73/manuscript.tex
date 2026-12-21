@@ -1,0 +1,91 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{One omission in the three-site class and an omitted pair in E10}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for the independently weighted eleven-site E10 sector in which a minimizing law omits one \(B\) site and both \(D\) sites, or the reflected pair. A signed correction from two witness laws makes every off-diagonal of the repaired three-coordinate Schur complement strictly negative. The computation is reduced to two four-dimensional rational inequality tests on the same block.
+\end{abstract}
+
+\paragraph{Setting.}
+The consecutive classes of the E10 link are \(A=\{0,9\},B=\{1,5,6\},C=\{2,8\},D=\{3,10\},F=\{4,7\}\), with complete links between consecutive classes. The raw table \(M=2I+U\) has independent link coefficients in \([0,\alpha]\), \(\alpha=2-\sqrt2\), and zero on off-diagonal nonlinks. Define \(\lambda=\min_{p\in\Delta}p^\top Mp\) on the simplex, and \(K=M-\lambda\one\one^\top\). Ordinary Gram comparison at original capacity means that \(K\) is PSD plus entrywise nonnegative \cite{v69}. Normalize minimizing laws to total \(1/\lambda\); then \(Kq=Mq-\one\ge0\), with equality at each live site, and \(q_i\le1/2\).
+
+\begin{theorem}
+If the omission set of some minimizing law is exactly \(\{b\}\cup D\) or \(\{b\}\cup F\) for a site \(b\in B\), the E10 table has ordinary Gram comparison at original capacity.
+\end{theorem}
+
+\section*{Witnesses and the shared core}
+Reflect to the exterior \(E=(B\setminus B_0)\cup D\), where \(B_0\) is the live pair in \(B\). Take a minimum downward trim at fixed \(\lambda\), which preserves the reference law \(q\). On the live core \(S=F\cup A\cup B_0\cup C\), the four classes form a balanced path. Its block \(P\) is positive definite: the cap adjacency norm is \(\alpha(1+\sqrt5)<2\) on the class quotient, and all twin-contrast blocks vanish. Write \(R=P^{-1}\).
+
+If the reference residual \(r=Kq\) is zero or singleton use the known comparisons \cite{v65,v66}. Otherwise choose a companion \(x\) exact at a charged exterior site via the retained-edge criterion \cite[Corollary 25]{DH}. Let \(h=Kx\). If \(\gamma=q^\top h=x^\top r=0\), then \(h_S=0\), and the exact marked site is absent at \(x\). The core strict convexity implies \(x\) has a live exterior site distinct from the mark, since \(x\ne q\). On the three exterior sites only one could then charge in \(h\), settled by the zero or singleton comparison. Thus we may assume \(\gamma>0\).
+
+Subtract \(N=(rh^\top+hr^\top)/\gamma\). Both laws are now fully calibrated for \(M'=M-N\) (their image is \(\one\)). Its live core remains \(P\), and a genuine exterior column \(p\) becomes \(p'=p-(r_i/\gamma)h_S\); therefore \(p'^\top q_S=1\). The four genuine entries of a corrected column are still strictly positive, since all other entries are nonpositive and three capped contacts cannot give pressure one. Their sum is at least two.
+
+\paragraph{Coordinates and two pressure bounds.}
+Write \(W=U[A,F]\) and let \(G=P_0^{-1}\) on the base \(P_0=M[A\cup F\cup C]\) (the \(C\) pair is isolated there). Let \(L\) be the two live \(B_0\) columns on that base, supported on \(A,C\). Their two-dimensional Schur complement \(S_0=2I-L^\top GL\) is positive definite with nonpositive off-diagonal, and \(S_0^{-1}\ge0\). Put \(q^0=G\one\), \(y=q_{B_0}\), and use \(Q_X\) for a class sum. The two exterior pressure bounds imply \(Q_C\le1\) and \(Q_A,Q_F\ge1/\alpha-1\). The base AF inverse has a strictly positive inverse-one vector (eliminate either side, whose reduced right side is positive). Thus \(Q_A+Q_F\le Q_A^0+Q_F^0\). With \(\sum W\ge3\alpha\) the maximum of the latter convex function over the clipped cube is at a three-cap corner, where it equals \(\sqrt2\); the all-cap corner gives a strictly smaller value. Since \(Q_A+Q_F\ge\sqrt2\), we have \(\sum W\le3\alpha\).
+
+Write \(H_A=2I-WW^\top/2,\ H_F=2I-W^\top W/2\), \(Z=H_A^{-1}W/2\), \(\Lambda=H_A^{-1}\one\), and \(Y_0=Z^\top\one\). The positive loss \(\Delta_A=H_A^{-1}L_A y=q_A^0-q_A\) satisfies \(\sum\Delta_A\le Q_A^0+1-1/\alpha\), while \(q_F-q_F^0=W^\top\Delta_A/2\). In particular the cap residuals on the two exterior types are bounded by
+\[
+ R_A=\alpha(1+Q_A^0)-1,\qquad
+ R_D=\min\left\{2\alpha-1,\ \alpha\left(1+Q_F^0+
+ \tfrac12\max_i\sum_jW_{ij}(Q_A^0+1-1/\alpha)\right)-1\right\}.
+\]
+For the second bound we may additionally replace the upper bound on \(Q_F\) by its minimum with one.
+
+\section*{Strict cross signs in the repaired Schur matrix}
+\paragraph{Two \(D\) columns.}
+For any genuine \(D\) column \(v\), put \(s=\sqrt2\). Eliminating either shore of the bipartite path shows \(s q_S-Rv\ge0\). To see this, the reduced inverse is nonnegative, and the reduced right side at a supported endpoint is at least \(s(1-\alpha)-\alpha=0\). At an interior site, two unsupported neighbors contribute at most \(2\alpha\) to the reduced load after division by \(s\); the two supported neighbors contribute at most \(\alpha[2-(2-2\alpha)/s]=2-2\alpha\), using the sum of coefficients on either supported bank, at least \(2-2\alpha\). The load is divided by two. Now \(w=sq_S-Rv\ge0\); summing the \(F,C\) rows of \(Pw=s\one-v\) gives \(\sum_{F,C}w\le2s-1\). For another genuine \(D\) column \(v_j\), \(v_j^\top Rv\ge s r_j+\alpha^2\), because \(s-\alpha(2s-1)=\alpha^2\). The correction subtracts from the pairing of two genuine \(D\) columns at most \(s(r_i+r_j)\), using \(Rv_i\le s q_S\); its second-order term is nonnegative. Thus the adjusted pairing is strictly positive, by \(\alpha^2>s(2\alpha-1)\).
+
+\paragraph{One \(B\) and one \(D\), when \(h_A=0\).}
+In the base let \(u=u_0-f\) be the adjusted \(B\) column, \(u_0\) genuine on \(A,C\) and \(f\ge0\) on \(F\). The adjusted \(D\) column \(v\) has only genuine base entries. The appended coordinates of the adjusted columns are \(-b_u,-b_v\le0\). Define \(\phi_u=L^\top Gu+b_u\ge0\) and \(\phi_v=L^\top Gv+b_v\). For each live column \(L_j\),
+\[
+ L_j^\top Gv+\alpha(1-(q^0)^\top L_j)
+ \ge 2\alpha(1-\alpha)-\alpha^2\sum\Lambda>0.
+\]
+Indeed the mixed block of \(G\) is \(-Z\), \(q_A^0+Z\one=\Lambda\), and the genuine \(v_C\) sum is at least \(2-2\alpha\); then \(\sum\Lambda\le2/(2-3\alpha^2/2)\) from the row-sum bound on \(WW^\top/2\). As \(S_0y=\one-L^\top q^0\), we get \(S_0^{-1}\phi_v\ge-\alpha y\). The full pairing is therefore at least
+\[
+ u^\top Gv-\alpha\phi_u^\top y
+ =u^\top Gv+\alpha(1-(q^0)^\top u).
+\]
+For \(u_0\) alone this is at least \(\alpha-\alpha^2\sum\Lambda-\alpha R_D\): expand on \(A,C\), use \(q_A^0+Z\one=\Lambda\) and \(\sum_C(\alpha-v_C)/2\le R_D\), because calibration, the nonpositive synthetic entries and \(q_C\le\one/2\) imply \(1\le\alpha Q_F+\sum_C v_C/2\). The change from \(-f\) is bounded below by \(-\alpha f^\top Y_0\), since \((Gv)_F-\alpha q_F^0\le \alpha Y_0\). Calibration yields \(f^\top q_F\le R_A\) and \(q_F\ge q_F^0\), so the result is strictly positive by the first checker inequality
+\begin{equation}
+ \alpha-\alpha^2\sum\Lambda-\alpha R_D-\alpha R_A\max_j (Y_0)_j/(q^0_F)_j>0.
+\label{eq:F}
+\end{equation}
+
+\paragraph{One \(B\) and one \(D\), when \(h_A\ne0\).}
+An omitted \(A\) site of \(x\) forces every \(B\) and \(F\) site live in \(x\): each would otherwise be a degree-four omission with a missing neighbor. Hence \(h_B=h_F=0\). The adjusted \(B\) column \(u\) is pure on \(A,C\), and the adjusted \(D\) column \(v\) has genuine entries on \(F,C\) and a nonpositive part on \(A\). If \(k=S_0^{-1}L^\top Gu\ge0\) and \(z=Ru\), then
+\[
+ z_A=H_A^{-1}(u_A+L_Ak),\qquad z_C=(u_C+L_Ck)/2,\qquad z_F\le0,\quad z_{B_0}=-k.
+\]
+Calibration gives \(\sum z=1\). Thus \(\sum_{F,C}z=1-\sum_A z+\sum k\). Departures from the cap on \(C\) and the negative part on \(A\), weighted by \(q\), have total at most \(R_D\); departures on \(F\) only help. Since \(z_A\le\alpha(1+\sum k)\Lambda\) and \(z_C\le\alpha(1+\sum k)\one/2\), the pairing is at least \(\alpha(1+\sum k)\) times the second checker inequality:
+\begin{equation}
+ 1-\alpha\sum\Lambda-R_D\max\left\{ \max_i\Lambda_i/q_{A,i},\ \max_j1/(2q_{C,j})\right\}>0 .
+\label{eq:A}
+\end{equation}
+
+\section*{Replay and conclusion}
+For \eqref{eq:F}--\eqref{eq:A}, the exact replay bisects the four entries of \(W\) at rational midpoints, with \(\alpha\) bracketed by \(585786/10^6\) and \(585787/10^6\). The gauged inverse block sums are monotone in each entry, giving endpoint enclosures. It bounds \(q_A\) below by its degree-four pressure bound and by the exact row estimate
+\[
+ \bigl(2-\alpha^2-\tfrac12\textstyle\sum_j W_{ij}^2\bigr) q_{A,i}
+ \ge1-\alpha-\tfrac12\textstyle\sum_j W_{ij};
+\]
+each of its two live \(B\) contacts contributes at most \(\alpha(1-\alpha q_{A,i})/2\), and each \(F\) contact at most \(W_{ij}(1-W_{ij}q_{A,i})/2\). The analogous degree-two estimate bounds \(q_C\) below by \((1-\alpha)/(2-\alpha^2)\). The first test terminates with 693 positive boxes and one infeasible box, at maximum positive depth 12, with lower bound greater than \(1/400000\). The second terminates with 6,797 positive boxes and 20 infeasible boxes, at depth 20, with lower bound greater than \(1/160000\). Each infeasible box violates a necessary pressure or weight bound.
+
+The repaired exterior Schur matrix is a \(Z\)-matrix with all off-diagonal entries strictly negative, by the pair bounds above and entrywise nonnegativity of \(N\). Subtracting the two calibrated equations and eliminating \(P\) gives a Schur null vector \(x_E\ge0\), nonzero since \(\gamma>0\). Strict off-diagonals make it positive. A diagonal congruence using this vector is a weighted Laplacian, hence the Schur matrix and \(M'\) are PSD. Finally \(M'q=\one\), so \(M'-\lambda\one\one^\top\) kills \(q\) and is PSD by centering onto the total-zero space. Adding \(N\ge0\) proves the claimed comparison.
+\begin{thebibliography}{9}\small
+\bibitem{DH} P.\,J.\,C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v65} All singleton-residual deletions for the eleven-site E10 radial link, Dots Maths v65. \href{https://github.com/isobed18/dots-maths/tree/ae77949c5673d85db810e0a629bc7a25ba1e9e24/papers/pentagon-sdp/2026-12-21-v65}{Preprint}.
+\bibitem{v66} The three-site omission in the eleven-site E10 radial link, Dots Maths v66. \href{https://github.com/isobed18/dots-maths/tree/ae77949c5673d85db810e0a629bc7a25ba1e9e24/papers/pentagon-sdp/2026-12-21-v66}{Preprint}.
+\bibitem{v69} A three-plus-one omission in the eleven-site E10 radial link, Dots Maths v69. \href{https://github.com/isobed18/dots-maths/tree/ae77949c5673d85db810e0a629bc7a25ba1e9e24/papers/pentagon-sdp/2026-12-21-v69}{Preprint}.
+\end{thebibliography}
+\end{document}
