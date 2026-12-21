@@ -1,0 +1,105 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{A sharp raw-core bound and singleton-residual comparison in E13}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+For the independently weighted eleven-site radial link E13, we determine the smallest possible eigenvalue of the unshifted eight-site core obtained by omitting two sites of \(A\) and one of \(C\). We also prove ordinary Gram comparison at the original capacity whenever a minimizing law has exactly these omissions and at most one omission has positive residual. The other residual patterns and the full E13 box are not covered.
+\end{abstract}
+
+\section{Setup and a sharp lower bound}
+Use cyclic classes \(A=\{0,9,10\}, B=\{1,5,6\}, C=\{2,8\}, D=\{3\}, F=\{4,7\}\), with every pair of neighboring classes completely linked. Each link coefficient is independently in \([0,\alpha]\), where \(\alpha=2-\sqrt2\). All other entries of the symmetric coefficient matrix \(U\) are zero, and \(M=2I+U\). Define \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\), with \(\Delta\) the probability simplex, and \(K=M-\lambda\one\one^{\mathsf T}\). Ordinary Gram comparison at the original capacity \(2-\lambda\) is equivalent to \(K\in\SPN\), i.e., \(K\) is the sum of a positive semidefinite matrix and an entrywise nonnegative matrix, as in \cite{v40}. A normalized minimizing law is a nonnegative vector \(q\) of sum \(1/\lambda\), with \(Mq=\one+g_q\), \(g_q=Kq\ge0\), and \(q_i g_q(i)=0\); these contact conditions follow from copositivity and the zero condition \cite{dh}. Label the omitted sites \(I_0=\{0,9,2\}\), with surviving sites \(S\) and \(R=M[S]\). The surviving class sizes are \((1,3,1,1,2)\).
+\begin{theorem}
+Across the indicated physical box,
+\[
+\min_U\lambda_{\min}(R)=2-(2-\sqrt2)\sqrt{5+\sqrt7}>0.379 .
+\]
+It is attained by saturating the links of the path of classes obtained by deleting the \(C\)--\(D\) links, and setting those deleted coefficients to zero.
+\end{theorem}
+\begin{proof}
+For any real unit vector on \(S\), minimizing its raw quadratic over the box sets all opposite-sign link coefficients to \(\alpha\) and all same-sign link coefficients to zero (ties at zero do not matter). It remains to maximize the sum of products of magnitudes across opposite-sign links. Fix all magnitudes and signs outside one class and fix the norm of the magnitudes within it. Writing \(c_\pm\ge0\) for the two opposite-sign neighbor sums, the maximum within that class for \(k_+,k_-\) sites of each sign is its norm times \(\sqrt{k_+c_+^2+k_-c_-^2}\) by Cauchy--Schwarz. All sites can be assigned the sign with larger \(c_\pm\) without loss by replacing their magnitudes. Iterating over all classes does not undo any previous class's homogeneous sign and never decreases the objective.
+
+Hence only cuts of the five-cycle of classes need be considered. A two-edge cut extends to a four-edge cut (choose any four containing these two, then label signs cyclically); the empty cut is dominated as well. Each four-edge cut is a weighted path on the five classes. The nonzero spectrum of its expanded adjacency matrix is that of the symmetric path with weights \(\sqrt{n_i n_j}\), because the expanded matrix vanishes on the within-class zero-sum subspace. With four successive squared weights \(u,v,w,z\), its characteristic polynomial is \(t(t^4-st^2+p)\), where \(s=u+v+w+z\), \(p=uw+uz+vz\), by the tridiagonal determinant recurrence. Starting with the removed \(A\)--\(B\) link and proceeding cyclically, the pairs \((s,p)\) are
+\[
+ (8,14),\ (8,11),\ (10,18),\ (9,11),\ (9,15).
+\]
+The third pair has the strictly largest positive root \(\sqrt{5+\sqrt7}\). For every other pair, \(5+\sqrt7>s/2\) and \((5+\sqrt7)^2-s(5+\sqrt7)+p>0\). The magnitude-maximizing eigenvector on the winning path can be alternated across its bipartition to attain the negative of this eigenvalue. Finally, \(\alpha<0.586\) and \(\sqrt{5+\sqrt7}<2.766\) give the stated strict rational floor.
+\end{proof}
+
+\section{Singleton residuals in the triple-omission support}
+\begin{theorem}
+If a normalized minimizing law omits exactly \(\{0,9,2\}\) and \(g_q\) is supported on at most one site, then \(K\in\SPN\). The result does not require terminality or a minimal trimming assumption.
+\end{theorem}
+\begin{proof}
+\emph{Delete the charged site (or site 2 if all residuals vanish).} The remaining three-class base and two live appends are identical whichever omission is deleted. We first treat a residual at site 2. The two exact omitted \(A\) columns \(u,v\) lead into \(B\cup F\) only. Each entry of \(q\) is at most \(1/2\) because \(Mq=\one\) on filled sites and link coefficients are nonnegative. Exact contact gives \(u^{\mathsf T}q_S=v^{\mathsf T}q_S=1\), hence \(\sum u,\sum v\ge2\). We show \(u^{\mathsf T}R^{-1}v>9/40\) using the convenient rational outward cap \(a=293/500\).
+
+First use the raw core on \(B,C_8,F\). Writing \(c\) for the three \(B\)--\(C_8\) coefficients, the \(B\)-inverse block is \(I/2+cc^{\mathsf T}/[2(4-\|c\|^2)]\), and the \(F\)-block is \(I/2\), with no cross terms. Put
+\[
+ d=4-3a^2,\qquad H=a^2/d,\qquad
+ \rho=(2-a^2-2a^2/d)^{-1},\qquad (t,p,z)=(5a-2,3a,2a).
+\]
+Append \(D\). Its original column meets only \(C_8,F\) in this core. The inverse-applied column \(h\) lies in \([-H,0]\) on each \(B\) coordinate and in \([0,a/2]\) on each \(F\) coordinate. Its reciprocal Schur pivot is at most \(\rho\): the \(C_8\)-inverse diagonal is \(2/(4-\|c\|^2)\) and the two \(F\) entries contribute at most \(a^2\). The inverse bilinear form gains a rank-one term with reciprocal pivot times \((u^{\mathsf T}h)(v^{\mathsf T}h)\). The total deficit from \(a\) across the five coefficients of each of \(u,v\) is at most \(t\). Consequently their direct inner product is at least \(5a^2-2at\), and \(|(u-v)^{\mathsf T}h|\le t(H+a/2)\) by the deficit bounds. By \(rs\ge-(r-s)^2/4\) the inverse pairing is at least
+\[
+ L=(5a^2-2at)/2-\rho t^2(H+a/2)^2/4 .
+\]
+
+Finally append the single surviving \(A\) site. Its raw column \(w\) also meets only \(B\cup F\), with column masses at most \(p,z\), respectively. Let \(T\) denote the core before this last step. The inverse formula above gives
+\begin{align*}
+ w^{\mathsf T}T^{-1}w&\le M_0=a(p+z)/2+a^2p^2/(2d)
+                  +\rho\max\{(Hp)^2,(az/2)^2\},\\
+ u^{\mathsf T}T^{-1}w&\in[-V,W],\\
+ W&=a(p+z)/2+3a^3p/(2d)+\rho\max\{3aH^2p,a^3z/2\},\
+ V&=\rho\max\{a^2Hp,3a^2Hz/2\}.
+\end{align*}
+The same bounds hold with \(v\). Indeed the inverse correction supported on \(B\times B\) is nonnegative with entries at most \(a^2/(2d)\), and the rank-one factor on \(w\) is in \([-Hp,az/2]\); those on \(u,v\) lie in \([-3aH,a^2]\). The \(A\) pivot is at least \(2-M_0>22/25\). The last rank-one update now gives \(u^{\mathsf T}R^{-1}v\ge L-WV/(2-M_0)>9/40\). These are scalar rational inequalities, checked in the accompanying arithmetic.
+
+\emph{An \(A\) omission is charged.}
+By symmetry delete site 0. Now \(u\) is the exact column from site 9 to \(B\cup F\); \(v\) is the exact column from site 2 to \(B\cup D\). The core \(R\) is the same. Set \(s=\sum_f U_{Df}\) and \(j=\sum_f U_{Df}u_f\) on \(F\), with \(j\le as\). The reciprocal \(D\) pivot is at most \(r(s)=(2-as/2-2a^2/d)^{-1}\), since \(\sum_f U_{Df}^2\le as\). Exact contacts at \(D\) and \(F\), and \(q_{A_{10}}\le1/2\), imply
+\[
+ q_D\le Q(s)=\frac{1-(1-a/2)s/2}{2-as/2}.
+\]
+Indeed \(q_f=(1-U_{Df}q_D-U_{A_{10}f}q_{A_{10}})/2\); the ensuing lower bound on \(\sum_fU_{Df}q_f\) in the \(D\)-row yields the inequality. Exact exterior contacts also give
+\[
+ \sum_B u_b\ge 2-2a+q_D j,\qquad
+ \sum_B v_b\ge 2-2q_Dv_D .
+\]
+In the base inverse, the direct \(B\)-overlap is therefore at least \(a[4-5a+q_D(j-2v_D)]/2\). The append at \(D\) contributes \(-r_{\rm act}(u^{\mathsf T}h)(v_D-v_B^{\mathsf T}h_B)\) to the pairing, with actual reciprocal pivot \(r_{\rm act}\le r(s)\), \(u^{\mathsf T}h\le j/2\), and \(0\le v_D-v_B^{\mathsf T}h_B\le B_v:=a+3aH\). Thus the negative contribution is bounded in magnitude by \(r(s)jB_v/2\) whenever it is negative. In the resulting lower bound first increase \(v_D\) to \(a\), then \(q_D\) to \(Q(s)\) (as \(j\le as<2a\)), then \(j\) to \(as\) (as \(aQ(s)\le a/2<r(s)B_v\)). This gives
+\[
+ u^{\mathsf T}T^{-1}v
+ \ \ge\ \frac{a}{2}\{4-5a+Q(s)a(s-2)\}
+          -\frac{r(s)B_v as}{2}
+ \ >\ \frac{143}{2000}.
+\]
+For the final rational inequality split \([0,2a]\) into 64 equal intervals, using the left endpoint in \(Q(s)(s-2)\) and the right endpoint in \(r(s)s\). Both functions are increasing: \(Q\) is positive decreasing and \(s-2\) is negative increasing.
+
+For the last \(A\)-append write \(p=\sum_B w_b, z=\sum_F w_f\), now varying over \([0,3a]\times[0,2a]\). The preceding formulas for \(M_0,W,V\) hold at these exact \(p,z\). Since \(v_b\ge 2-3a=\delta\) (its total \(B\) mass is at least \(2-a\)), the other pairing obeys
+\begin{align*}
+ v^{\mathsf T}T^{-1}w &\in[-V_1,W_1],\\
+ V_1&=\max\{0,\rho B_vaz/2-\delta p/2\},\\
+ W_1&=ap/2+3a^3p/(2d)+\rho B_vHp .
+\end{align*}
+Here the additional \(D\)-pivot term is \(-r_{\rm act}(w^{\mathsf T}h)(v_D-v_B^{\mathsf T}h_B)\), and the direct \(B\)-term is at least \(\delta p/2\). On a \(64\times64\) grid of equal rectangles, use the upper endpoints in \(M_0,W,V,W_1\) and in the positive term of \(V_1\), and the lower \(p\) endpoint in the negative term of \(V_1\). The accompanying exact checks give an upper bound less than \(59/1000\) for \(\max\{WV_1,W_1V\}/(2-M_0)\). The full inverse pairing is therefore strictly greater than \(1/80\).
+
+\emph{Finish at the original capacity.}
+The raw Schur complement on the two remaining omitted sites has negative off-diagonal, since the original two sites are nonadjacent. For a nonnegative two-vector, take its unconstrained minimizing lift through \(R\). If its raw energy were negative, its shifted energy would be negative too. On the deleted matrix \(q\) is a kernel vector and is strictly positive on \(S\); translating the lift by a sufficiently large multiple of \(q\) makes it nonnegative without changing shifted energy. This contradicts copositivity. Thus the two-site raw Schur complement is copositive. Replacing an arbitrary two-vector by its entrywise absolute value cannot increase energy for a matrix with nonpositive off-diagonal, so the Schur complement is positive semidefinite. This gives raw positive semidefiniteness on the deletion. Center any vector along \(q\) to total zero to deduce shifted positive semidefiniteness on the deletion as well. The positive-semidefinite principal-deletion lemma \cite[Lemma~3.1]{sm} yields \(K\in\SPN\), with no change of capacity.
+\end{proof}
+
+\paragraph{Physical control.} Set the raw core to \(2I\), give each omitted \(A\) site conductance \(2/5\) to all of \(B\cup F\), and give the omitted \(C\) site conductance \(11/20\) to \(B\cup D\). All other conductances vanish. The law with entries \(1/2\) on \(S\) and zero elsewhere has mass four, and raw residual \(1/10\) at the omitted \(C\) only. Decrease its four incident conductances by \(1/20\). The resulting raw Schur complement on the three omissions is strictly diagonally dominant with positive diagonal. The repaired raw matrix solves the inverse-one equation with the displayed law; centering proves its shifted matrix is positive semidefinite at \(\lambda=1/4\). The original table adds an entrywise nonnegative matrix of zero energy on this law, so the original optimum is also \(1/4\). For a singleton \(A\) residual, instead assign \(1/2\) to the four \(C\) entries, and raise the five incident coefficients of one omitted \(A\) site from \(2/5\) to \(21/50\). Returning those five coefficients to \(2/5\) gives the same repaired table and certifies the analogous original capacity and residual.
+
+\paragraph{A conditional flow criterion with more charged sites.}
+This consequence applies to actual laws, without a singleton-residual hypothesis. Let \(q\) have the same omissions \(I_0\), and let \(x\) fill all of \(I_0\), omitting a set \(L\subseteq S\). Suppose there is a nonnegative transport \(t_{ij}\) on \(I_0\times L\), with row margins \(x_i g_q(i)\), column margins \(q_j g_x(j)\), and upper capacities \(x_iq_j U_{ij}\). Then ordinary Gram comparison holds at the original capacity. Indeed subtract \(N_{ij}=t_{ij}/(x_iq_j)\), symmetrically, only on these pairs. The corrected exterior columns stay nonnegative, on their genuine link supports, and are exact against \(q\). The repaired raw table has inverse-one equations for both laws and its core \(R\) is unchanged. The three raw exterior inverse pairings are positive by the estimates above, which use only the caps and exact contacts of the considered columns. In the mixed estimate the \(D,F,B\) contact equations on the support of \(q\) are also unchanged. The raw three-site Schur complement is therefore a symmetric matrix with nonpositive off-diagonal, and kills \(x_{I_0}>0\) by subtracting the two inverse-one equations and eliminating \(R\). Conjugating it by the diagonal of \(x_{I_0}\) gives a weighted Laplacian and proves positive semidefiniteness. Centering by \(q\) gives shifted positive semidefiniteness and the desired split. Infeasibility of this capped flow does not disprove comparison: a true repair may use nongenuine pairs or reduce link entries below zero in the repaired table.
+
+\begin{thebibliography}{9}\small
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} \textbf{437} (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive=SPN, \emph{Linear Algebra Appl.} \textbf{509} (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}; \href{https://arxiv.org/abs/1712.05115}{corrigendum}.
+\bibitem{v40} İ. B. Yorgancı, Exact repair tests for double-\(A\) terminal supports in E13, preprint, 21 December 2026. \href{https://github.com/isobed18/dots-maths/tree/894e546f6ccceb1cc4abb9488516a4e77b925b1a/papers/pentagon-sdp/2026-12-21-v40}{Version 40}.
+\end{thebibliography}
+\end{document}
