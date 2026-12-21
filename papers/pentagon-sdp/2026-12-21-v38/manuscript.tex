@@ -1,0 +1,97 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=17mm,bottom=17mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{The three-omission terminal case of E13}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We prove ordinary Gram comparison at the original capacity in the E13 terminal case omitting one \(A\) site and both \(C\) sites. The exact-\(A_0\) branch was previously resolved. For a charged omitted \(A_0\), the retained-edge witness argument and a signed Schur estimate reduce failure to a unique law omitting one \(B\) site and \(D\). A second marked edge yields a joint cover of 2,592 rational contact systems, all refuted by exact certificates. This closes one terminal orbit, not the full E13 box.
+\end{abstract}
+
+\section{Setup and initial marks}
+E13 is the weighted radial link with consecutive complete links in the cyclic classes
+\[
+ A=\{0,9,10\},\quad B=\{1,5,6\},\quad C=\{2,8\},\quad D=\{3\},\quad F=\{4,7\}.
+\]
+Let \(M=2I+U\), with independent link coefficients in \([0,2-\sqrt2]\), \(J=\one\one^{\mathsf T}\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) and \(K=M-\lambda J\), where \(\Delta\) is the probability simplex. A minimum trim minimizes the sum of genuine coefficients under entrywise decrease preserving copositivity at the fixed \(\lambda\). Ordinary Gram comparison at capacity \(2-\lambda\) follows if \(K\in\SPN\), the sum of a PSD and an entrywise nonnegative matrix. All coefficients below refer to a minimum trim, and \(\alpha=293/500\), \(\delta=2-3\alpha\).
+
+A normalized zero \(z\) has mass \(1/\lambda\), nonnegative residual \(g_z=Mz-\one\), and every positive site is exact (zero residual). Each mass is at most \(1/2\). An omitted degree-four site has all four neighbors positive and all four coefficients at least \(\delta\). We use the previously proved E13 sign wall and support rules \cite{v30,v35,v37}: distinct optimizing laws in a possible non-\(\SPN\) trim are strictly ordered by total \(B\) mass, with at least two strict \(B\) gains on every forward secant. The total \(A\) mass is nonincreasing, with at most one increasing \(A\) coordinate. A common omitted \(B\) yields all \(A\) nonincrease and all \(B\) nondecrease. An earlier law omitting \(D\) implies \(B\) pointwise nondecrease; a later law omitting \(D\) implies \(A\) pointwise nonincrease. No law omits both an \(A\) and a \(B\), or both a \(C\) and an \(F\).
+
+\begin{theorem}
+Suppose a minimum trim of E13 has a terminal normalized zero omitting exactly \(I=\{0,2,8\}\). Then it admits ordinary Gram comparison at the original capacity.
+\end{theorem}
+
+Write \(q\) for the terminal law and \(r=g_q\). If \(r_0=0\) and both \(C\) residuals are positive, apply \cite{v37}. If at most one omitted site has positive residual, the following standard deletion argument applies here. A true null gives the inertia criterion using the \(B\)-zero wall \cite{Zhou}. In the singleton case delete the one charged site. The principal's supported raw core on \(S=I^c\) is SPD; its raw two-site omitted Schur block has negative off-diagonal by the genuine pressure estimates of \cite{v37} since both columns are genuine and exact. Lift nonnegative outside coordinates by the minimizing core response and translate by the exact kernel \(q\) into the orthant. Copositivity then gives PSD of the Schur block by absolute values; centering by \(q\) gives shifted PSD. The one-deletion criterion gives \(\SPN\) \cite[Lemma~3.1]{SM}. Thus it remains to consider \(r_0>0\) and positive residual at \(C2\), with or without a positive \(C8\) residual after reflection.
+
+At \(A_0\) the three \(B\) contacts contribute at most \(3\alpha/2=.879\). Choose \(F4\) as the larger of the two actual products \(U_{0f}q_f\); that product exceeds \(.0605\), and \(U_{04}>.121\). A retained edge has a law exact at both endpoints and positive at at least one \cite[Corollary~25]{DH}. This produces an earlier witness \(x\). The mark fixes the \(F\) label before the quotient. The first signed bank has 476 outward charts, of which 462 are live after active-coordinate and reciprocity checks.
+
+We can choose this witness exact at both \(F\) sites. Indeed, a positive residual at \(F7\) forces that omitted site's four links, including \(A_0\)--\(F7\). Its witness \(y\) is distinct from \(q\) and \(x\). If exact at \(F4\), it witnesses the first mark as well: an omitted \(F4\) and \(A_0\) cannot occur in the same law. Otherwise it charges \(F4\). After matching the two marked laws under all relative relabelings, the latter branch leaves 216 outward charts. The replay checks that each has precisely the opposite singleton \(F\) omissions, both laws positive on \(A,C,D\), and a common omitted \(B\). This forces a contradiction by the following argument, also valid for zero cross pressure. Order the two laws by \(B\), let \(d\) be the \(D\) gain, \(L\) the total \(B\) gain, \(A^-\) the \(A\) loss, \(C^-\) the \(C\) loss, and \(u\) the earlier mass at the newly charged \(F\). Its row gives \(\alpha d>2u+\delta A^-\). Exact \(C,D\) and the two increasing \(B\) rows give \(C^-\le\alpha(L+d)\), \(2d\le\alpha C^-+\alpha u\), \(L\le\alpha(A^-+C^-)\). Therefore
+\[
+ d/L>95953/257547>171698/742453\ge d/L .
+\]
+This rules out the opposing branch.
+
+\section{Signed pressure and the reduction to one \texorpdfstring{\(D\)}{D}-zero law}
+For a law \(x\) positive on \(I\), with \(h=g_x\) supported in \(B\cup D\), put \(S_C=\sum_C x_i r_i\), \(H_D=q_D h_D\). A repair transports amounts \(T_{ij}=x_i q_j N_{ij}\), from the row supplies \(x_i r_i\) on \(I\) to the demands \(q_jh_j\) on the support of \(h\). Reciprocity equates totals, and exact transportation makes \(q,x\) kernels of \(K-N\). Each repaired \(C\) column remains genuine if sent only to \(B,D\), because four capped slots at pressure one force every coefficient \(\ge\delta\).
+
+If \(H_D\le S_C\), send all \(D\) demand from \(C\), and fill the \(A_0\) row from \(B\). If its three real caps \(x_0 q_b U_{0b}\) do not suffice after limiting to the individual demands, there is a unique overloaded pivot: otherwise removing two overloaded contacts from the five slots of \(A_0\) would leave pressure greater than one on at most three slots. Use this one negative repaired \(A_0\)--\(B\) coefficient for the remaining shortfall. The signed pressure lemma in the appendix shows that the two crosses of this \(A_0\) column with repaired \(C\) columns have negative raw Schur sign. The \(C\)--\(C\) cross has the genuine pressure sign from \cite{v37}. The resulting raw Schur block annihilates the positive \(x_I\); after scaling it is a nonnegatively weighted Laplacian. Thus it is PSD and centering along \(q\) yields shifted PSD. This closes all \(B\)-only witnesses and every such witness with nonexcess \(D\) demand.
+
+We record the existence of an earlier law omitting an \(F\). Fix the retained \(C2\)--\(D\) mark (\(q\) charges \(C2\)). Its 310 live charts all have the witness positive on \(I\), with residual supported in \(B\cup F\); 178 are \(B\)-only and just excluded. In the other charts the law pays \(F\), and thus omits it. Also, no law preceding \(q\) can omit both \(A\) and \(D\). The exact two-law bank for that support, fixing the maximal \(A_0\)--\(F4\) product in \(q\), has 12 charts, all excluded by the integer certificates in the replay. The maximum-product condition is applied to \(q\), not asserted for that other law.
+
+A \(D\)-zero law cannot precede any \(F\)-omitting law. To prove this suppose it did precede \(y\), and let \(d=y_D>0\), \(p\) be total \(A\) gains and \(L\) total \(F\) losses. From exact contacts at the increasing \(A\) site (at most one), with \(B\) nondecreasing, \(2p\le\alpha L\). Every falling \(F\) has twice its loss at most \(\alpha(d+p)\) by comparison with its earlier exact row. Thus \(L\le\alpha(d+p)\), \(p\le\alpha^2d/(2-\alpha^2)\). At an omitted \(y_F\) the earlier mass would be at most \(\alpha/[2(2-\alpha^2)]<1/\alpha-3/2\), contrary to the earlier omitted \(D\) pressure. All \(D\)-zero laws consequently come after the \(F\)-omitting witness, and omit at most one \(B\). They fill \(C,F\) by the degree-four rule and all \(A\) by the preceding exclusion. Under the non-\(\SPN\) hypothesis, they therefore omit exactly \(\{b,D\}\), with both residuals positive (otherwise orientation at the sole remaining exact omission after deleting a charged site gives a PSD deletion). Two distinct \(D\)-zero laws must omit the same \(b\) by pointwise \(B\) order. Their cross is zero, so their equal-mass zero line can be extended forward until a new coordinate vanishes, contradicting the support just proved. There is at most one \(D\)-zero law.
+
+The first witness exact on \(F\), after the A-and-D exclusion, fills \(I\) and has residual in \(B\cup D\) by the first marked bank. We are left with the unique \(D\)-zero \(x\) omitting exactly \(\{b,D\}\), with \(H_D>S_C\). Send all \(C\) supply to \(D\) and all \(B\) demand to \(A_0\). The remaining \(A_0\) supply goes to the synthetic \(D\) slot. That signed column closes by the appendix if \(u_b=U_{0b}-h_b/x_0\le1/30\); therefore assume \(u_b>1/30\).
+
+\section{The final marked contact systems}
+The genuine \(A_0\)--\(b\) edge is retained since \(u_b>1/30\). Its witness \(t\) is distinct from \(q,x\) (inexact at \(A_0,b\), respectively) and hence has positive \(D\) mass by uniqueness. Its 264 live charts all fill \(I\) with residual in \(B\cup F\); 106 \(B\)-only charts are excluded by the signed pressure lemma. The others pay \(F\), so \(t\) precedes \(x\). Relabel the chosen \(b\) as B1 before generating either chart. Expanding all relative images of the second mark leaves 12 first profiles, 416 relative second profiles, and finally 2,592 joint contact boxes after intersection and signed constraints. Distinct marked witnesses need not be forced when one law can witness two edges.
+
+Use contact products with outward McCormick bounds, all exact rows, capacity trial inequalities and reciprocity as in \cite{v37}. The excess inequality \(q_Dh_D>\sum_C x_c r_c\) and positive corrected edge inequality are relaxed outwards and included. Two more necessary rows use actual secant orientation. Since \(x_D=0,t_D>0\), all \(A\) masses weakly decrease from \(t\) to \(x\), the other two \(B\) masses increase, and the \(C\) rows are exact. Thus
+\[
+ h_b\le-2t_b+\sum_{c\in C}U_{bc}(x_c-t_c)
+ \le -(2-\alpha^2)t_b+\alpha^2 t_D .
+\]
+For the second inequality put \(a=t^{\mathsf T}Kx\), \(b'=x^{\mathsf T}Kq\), \(c=t^{\mathsf T}Kq\). If \(s,u>0\) are the successive \(B\) gains, the total-zero, \(B\)-zero secant \((x-t)/s-(q-x)/u\) and the wall imply \(c-a-b'\ge (u/s)a+(s/u)b'\ge0\). Both steps allow equality. For all 2,592 boxes the reproducibility package gives nonnegative integer multipliers of outward affine rows, with strictly positive infeasibility margin \(\sum_i\min(0,(w^{\mathsf T}A)_i)-w^{\mathsf T}d\) on \(0\le\eta\le1\). No solver is needed for the replay. This contradiction completes the terminal orbit.
+
+\appendix
+\section{Signed pressure estimates}
+Use the raw core \(P=M[I^c]\), bipartite between \(L=A'\cup D\), \(R=B\cup F\), where \(A'=A\setminus\{0\}\). Its rectangular block is \(V\), and \(2I-VV^{\mathsf T}/2\) has an entrywise nonnegative inverse by the cap estimate in \cite{v37}. Let \(u\) be the repaired \(A_0\) column and \(v\) a genuine repaired \(C\) column. Both have pressure one at \(q_{I^c}\). We need \(u^{\mathsf T}P^{-1}v>0\); the genuine case is in \cite{v37}.
+
+For a single negative \(B\) pivot \(u_b=-\beta\), with no synthetic \(D\) slot, linearity reduces to the nontrivial vertex with the other four slots at \(\alpha\): a zero among those four cannot satisfy pressure, and all other vertices lie on \(\beta=0\). Write \(s=\sum_F U_{Df}\), \(T=4\alpha-2\), \(k=1/\alpha-3/2\), \(p=q_b\), \(\ell=(1-\alpha)/(2-\alpha^2)\). The \(B\) row and two \(A'\) rows give \(p\in[\ell,1/2]\): for each incident \(w\le\alpha\), \(wq_{a'}\le w(1-wp)/2\le\alpha(1-\alpha p)/2\). The exact \(D,F\) rows give \(q_D\ge(1-s/2)/(2-s^2/4)\). Exact pressure at \(u\) gives
+\[
+ 2\beta p+\alpha s q_D\le T,\qquad q_f\ge k\quad(f\in F).
+\]
+For \(z=P^{-1}u\), eliminate \(R\) and compare \(z_L\) with \(\alpha q_L\). Their right-side difference is \(-\alpha\one+(\alpha+\beta)V_b/2\le0\) since \(\beta\le T/(2\ell)<2-\alpha\). Thus \(z_{R\setminus b}\ge0\) and \(z_D\le0\). Let \(L_-\) and \(L_+\) sum the negative magnitudes and positive parts on \(A'\). The two \(A'\) rows and the \(b\) row give \(L_+\le\alpha\beta/(2-\alpha^2)\). The \(D,F\) rows give \(\sum_F z\le\alpha(1+L_-)/(1-\alpha s/4)\), and \(\max(0,z_B)\le\alpha(1+L_-)/2\). The four deficits of \(v\) total at most \(T-\delta(1-2p)-\delta ks\), by exact pressure and the lower bound on \(q_F\). Using \(\sum z=1\) yields \(u^{\mathsf T}P^{-1}v\ge\alpha G(s,p)>0\), where
+\[
+ G=1-T/2+\delta(1-2p)/2+\delta ks/2-
+ \frac{\alpha}{1-\alpha s/4}
+ -\frac{\alpha[T-\alpha s(1-s/2)/(2-s^2/4)]}{2p(2-\alpha^2)}.
+\]
+Indeed the omitted factor \(1+L_-\) multiplies a positive coefficient, bounded below by \(1-T/2-\alpha/(1-\alpha^2/2)\). The function is separately concave on \([0,2\alpha]\times[\ell,1/2]\): differentiate \(s(1-s/2)/(2-s^2/4)\) twice, and use \(s(1-s/2)/(2-s^2/4)\le\alpha\) for the \(p\) dependence. All four exact corners are positive.
+
+For a synthetic \(D\) slot \(u_D=-\gamma\), first take all genuine slots nonnegative and \(0\le u_b\le\eta\), where \(\eta=0\) or \(1/30\). Pressure gives \(q_f\ge k_\eta=(1-\eta/2)/\alpha-3/2\) and \((2\gamma+\alpha s)q_D\le T+\eta\). Using the preceding lower bound on \(q_D\) gives
+\[
+ \gamma\le\Gamma_\eta(s)=(T+\eta)((s+2)/4+1/(2-s))-\alpha s/2 .
+\]
+This convex function is bounded by its two endpoint maximum, \(\bar\gamma\). The bipartite inverse signs give \(z_R\ge0,z_L\le0\). The \(D,F\) equations imply \(\sum_F z\le[\alpha(1+L_-)+s\bar\gamma/4]/(1-\alpha s/4)\); the \(C\) deficit loses at least \(\delta k_\eta s\) from \(T\). Therefore a lower bound for \(u^{\mathsf T}P^{-1}v/\alpha\) is the concave function
+\[
+ 1-T/2+\delta k_\eta s/2-\frac{\alpha}{1-\alpha s/4}
+ -\frac{\bar\gamma s}{4-\alpha s},
+\]
+whose endpoints are strictly positive. If both \(u_b,u_D\le0\), fix the other four capped coefficients and split the exact pressure line between its two extreme points, one with \(u_b=0\), the other with \(u_D=0\). The already proved signs apply at both. All constants are verified by rational arithmetic in the replay.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} Dickinson and Hildebrand, \emph{Considering copositivity locally}, \href{https://optimization-online.org/wp-content/uploads/2014/04/4315.pdf}{author preprint}.
+\bibitem{SM} Shaked-Monderer, \emph{SPN graphs: when copositive equals SPN}, \href{https://arxiv.org/abs/1604.02172v3}{author preprint}.
+\bibitem{Zhou} Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, \S5.1 Lemma 5.4, \href{https://arxiv.org/html/2611.38525v3\#S5.SS1}{author preprint}. Only the copositive inertia criterion is used.
+\bibitem{v30} Yorgancı, \emph{The sharp interclass tangent threshold for the eleven-site E13 radial link}, \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{preprint}.
+\bibitem{v35} Yorgancı, \emph{Two optimizing laws in the double-C terminal problem for E13}, \href{https://github.com/isobed18/dots-maths/tree/f217e5ec3436984598c4decc7c0113a5347b2a80/papers/pentagon-sdp/2026-12-20-v35}{preprint}.
+\bibitem{v37} Yorgancı, \emph{The exact-A0 branch of the three-omission problem in E13}, \href{https://github.com/isobed18/dots-maths/tree/8fecf4e80e76b91c8e4ec1ac6c0981bdcbebb483/papers/pentagon-sdp/2026-12-21-v37}{preprint and replay}.
+\end{thebibliography}
+\end{document}
