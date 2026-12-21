@@ -1,0 +1,82 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{Matching-shaped repairs in the triple-A terminal case of E13}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the eleven-site E13 radial cone, let a minimizing law omit exactly the three \(A\) sites. We prove ordinary Gram comparison at the original capacity if a companion has nonempty residual supported on \(B\cup F\), or if a companion omits exactly \(B\cup D\) and may charge \(D\). A two-kernel correction makes the negative genuine entries a matching; in the second case a coupled budget controls the synthetic \(A\)--\(D\) correction. We also exclude earlier \(C\)-omitting laws in the minimum-trim setting. Other \(D\)-paying configurations remain open.
+\end{abstract}
+\paragraph{Setup.}
+The consecutive classes of the symmetric weighted pentagon link are \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), \(F=\{4,7\}\). The zero-diagonal table \(U\) is supported on genuine links between consecutive classes with weights in \([0,2-\sqrt2]\). Put \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) over the probability simplex, and \(K=M-\lambda\one\one^{\mathsf T}\). Ordinary comparison at the original capacity is equivalent to \(K\in\SPN\), a sum of a positive semidefinite and an entrywise nonnegative matrix \cite{v31}. An optimizing law \(w\) is a nonnegative zero of \(K\) normalized to mass \(1/\lambda\). Its residual \(g_w=Mw-\one\ge0\) vanishes at live sites, and every site mass is at most \(1/2\). A site is exact if its residual is zero and charged otherwise. Write \(q1537\) for the omission mask \(2^0+2^9+2^{10}\).
+\begin{theorem}\label{main}
+Let \(q\) omit exactly \(A\). Ordinary comparison at the original capacity holds if an actual companion \(x\) satisfies either condition:
+\begin{enumerate}
+\item \(g_x\) is nonzero and supported on \(B\cup F\).
+\item \(x\) omits exactly \(B\cup D\).
+\end{enumerate}
+No order or minimum-trim condition is needed.
+\end{theorem}
+
+\section*{Two kernels and a matching of negative entries}
+Use the rational upper cap \(a=293/500\) and write \(\delta=2-3a\). With \(r=g_q\), \(h=g_x\), and \(\gamma=q^{\mathsf T}h=x^{\mathsf T}r\), set \(N=(rh^{\mathsf T}+hr^{\mathsf T})/\gamma\) if \(h\ne0\). Then \(\gamma>0\), since \(q\) fills every possible charged site of \(x\) in either condition. In the second condition if \(h=0\), then \(r=0\) by reciprocity and \(x\) filling \(A\), and set \(N=0\). In all cases \(N\ge0\), \(Nq=r\), \(Nx=h\), and \(M'=M-N\) satisfies \(M'q=M'x=\one\).
+
+In the first condition \(N\) affects only genuine \(A\)--\(B/F\) links. Any edited \(F\) site is omitted by \(x\), and no one of its four repaired coefficients can be nonpositive: three remaining genuine terms contribute at most \(3a/2<1\). In both conditions, each repaired omitted \(A\) row at \(q\) and each edited \(B\) row at \(x\) has five genuine slots. Two negative slots would leave at most three positive genuine terms. In the second condition the synthetic \(A\)--\(D\) term in a repaired \(A\) row is nonpositive and cannot help. Thus negative genuine slots form a matching in \(A\times B\), of size at most three.
+
+For each \(b\in B\), exactness at \(q_b\) and omission of \(A\) give \(1-2q_b=\sum_{c\in C}U_{bc}q_c\). Exactness of the \(C\) rows gives \(q_c\le(1-U_{bc}q_b)/2\). The function \(u-q_bu^2\) is increasing on \([0,a]\); hence \(1-2q_b\le a-a^2q_b\) and \(q_b\ge103500/414151\). A genuine repaired slot \(U'_{ib}=-n<0\) has \(nq_b\le2a-1\) by the repaired \(q_i=0\) row, so \(n\le17808493/25875000<.689\). The four other genuine coefficients of its \(A\) row have floors \(\delta+2nq_b\ge\delta+.499n\). The other four genuine coefficients of its \(B\) column have floors \(\delta+2nx_i\ge\delta\). Both statements follow by removing one coefficient from the exact row and bounding the three remaining positive terms by \(3a/2\).
+
+\section*{Certifying the centered section}
+Let \(W=\{z:\sum z_i=\sum_{b\in B}z_b=0\}\). On each sign orthant choose \(a\) on crossing genuine slots to lower energy, even if an actual repaired value is negative there. On same-sign genuine slots keep the negative value, use the stated lower bounds in a signed row or column (the row bound if both apply), and zero elsewhere. Within-bank permutations allow any fixed matching of a given size. In the first condition the lower forms are affine in the depths, so evaluate both endpoints \(0,.689\) for each. The exact standard-library checker verifies \(15{,}360=1024(1+2+4+8)\) strictly positive forms on \(W\), with least physical pivot \(4046716351564/129718656137891\).
+
+For the second condition let \(d_i=N_{iD}\), \(t=\sum_{i\in A}d_i\). As \(x\) omits \(B,D\), we have \(x_c=1/2\) on \(C\) and \(x_i\ge(1-a)/2\) on \(A\). The signed \(B\)-column floor improves to \(\delta+.414n\), and the exact repaired \(D\) row gives floor \(\delta+.414t\) on every genuine \(D\) edge. Put \(s=\sum_{f\in F}x_f\). The exact \(A\) rows give \(x_i\ge(1-as)/2\), and the original and repaired \(D\) rows give
+\[
+ (1-as)t/2\le h_D\le a(1+s)-1,\qquad
+ s\ge \frac{2(1-a)+t}{a(2+t)}.
+\]
+Summing the exact \(F\) rows at \(x\) bounds \(\sum_{A,F}U_{if}\le4(1-s)/(1-as)\). Substitution yields the affine cap \(H_0-H_1t\), with \(H_0=2(4a-2)/a^2<2.003518\) and \(H_1=2(1-a)/a^2\). On the other hand the exact \(q_A\) repaired rows need total \(A\)--\(F\) coefficient at least \(\delta\) per row, since three \(B\) terms contribute at most \(3a/2\) and synthetic \(D\) terms are nonpositive. A signed row improves that minimum to \(2(\delta+.499n_i)\). Thus for a matching of size \(k\) the coupled bound is
+\[
+ H_1t+.998\sum_i n_i\le H_0-(3+k)\delta.
+\]
+
+For each depth split at .500 and bound \(t\) using the lower ends of the depth intervals, rounding \(t\)'s upper end outward to .001. Negative upper bounds discard the interval collection. At fixed \(t\) the split of synthetic \(D\) debt lies in a simplex, so test assignments to one site; retain the negative value on same-sign synthetic slots and drop it on crossing slots. With a fixed sign, each lower matrix is affine on the depth box and the \(t\) interval. By simultaneous class permutations, sort the depth intervals on the matching and test each signed \(A\) site and at most one unsigned \(A\) site as a synthetic destination. Of \(165{,}888\) lower corner evaluations, only seven require retaining the uniform \(A\)--\(F\) cap \(2.003518\). All six \(A\)--\(F\) slots are crossing in those seven cuts. The capped box has 102 vertices (all but at most one coordinate at endpoints); \(714\) exact forms certify all seven corners. In interpolation the actual crossing \(A\)--\(F\) coefficients stay fixed and obey the same uniform cap at every artificial corner, so successful uncapped lower forms and the seven capped tests can be used together. The checker certifies strict positivity on \(W\) in both conditions.
+
+The distinct kernels \(q,x\) of \(K-N\) have equal total mass but different \(B\) totals: equality would give a nonzero kernel \(q-x\) of \(M'\) on \(W\). Subtracting their span centers every vector onto \(W\) with unchanged shifted energy. The capacity term vanishes there; hence \(K-N\succeq0\). This proves Theorem~\ref{main}.
+
+\section*{Earlier C omissions in a minimum trim}
+\begin{theorem}\label{C}
+For a putative non-SPN minimum trim, let \(q\) omit exactly \(A\). An earlier law \(x\) cannot omit a \(C\) site.
+\end{theorem}
+\begin{proof}
+Use the order and sign consequences of \cite{v38,v39}, and \(\alpha=2-\sqrt2\) for the following cancellation. Write changes from \(x\) to \(q\): let \(A_*=\sum_Ax_i\), \(d=x_D-q_D\), \(L=\sum_B(q_b-x_b)\), and \(F_*=\sum_F(q_f-x_f)\). If \(x\) omits both \(C\), the degree-four rule makes \(B,D\) live and the mixed-omission rule makes \(F\) live. Put \(C_*=\sum_Cq_c\). There is at most one \(B\) loss \(p\); the exact earlier row gives \(2p\le\alpha C_*\) because \(A\) is nonincreasing. If \(d\le0\), the omitted \(C\) rows instead give \(C_*\le\alpha p\), impossible. Thus \(d>0\) and exact \(F\) rows give \(F_*\ge0\). With \(\delta_\alpha=2-3\alpha\) we have
+\[
+ F_*\le\alpha(A_*+d),\quad 2d\le\alpha(C_*+F_*),\quad
+ L=A_*+d-C_*-F_*,
+ \quad C_*\le \alpha d-\delta_\alpha L+(\alpha-\delta_\alpha)p.
+\]
+For the last bound use the four-contact floor and sum both omitted \(C\) rows. These are the comparison inequalities in \cite{v39}; allowing extra \(A\) omissions in \(x\) does not change them because \(q_A=0\). Put \(u=\alpha^2/(2-\alpha^2)\), \(v=\alpha/(2-\alpha^2)\). Then \(d\le uA_*+vC_*\), and substituting in the last bound using \(\alpha^2-4\alpha+2=0\) yields \(2\delta_\alpha C_*\le0\), a contradiction.
+
+If only one \(C\) site is omitted, \(B,D,F\) again fill. A non-SPN law cannot have just one omission by \cite[Lemma~3.2]{SM}. Thus at least one \(A\) omission is shared with \(q\), so \(B\) is pointwise nondecreasing. If the other \(C\) mass does not rise, the one-\(C\) version of the same cancellation applies: take \(C_*=q_c>0\) at the newly filled omitted site, \(p=0\), and use total \(C\) gain at most \(C_*\) in the mass and \(D\) bounds. The newly filled row gives \(2C_*\le\alpha d-\delta_\alpha L\), which gives \(d>0\) and implies the weaker fourth bound above.
+
+It remains to consider a rise in the other \(C\) mass, so \(C_*\) now denotes the positive total \(C\) gain. The omitted \(C\) row still forces \(d>0\); all \(F\) gains are nonnegative. As before \(d\le uA_*+vC_*\) and \(L+F_*=A_*+d-C_*\). For every live \(A\) site of \(x\), subtracting its exact \(x\) row from the omitted \(q\) row gives \(2x_i+g_q(i)\le\alpha(L+F_*)\). If \(A_*=0\), the bound \(d\le vC_*\) contradicts \(d\ge C_*\) directly from \(L+F_*\ge0\). Otherwise there are at most two live \(A\) sites, and summing gives \(A_*\le\alpha(d-C_*)/(1-\alpha)\). In both situations \(d\le\max\{u\alpha/(1-\alpha),v\}d<d\), a contradiction. Both factors are less than \(2/5\), as verified already at the larger rational cap \(293/500\).
+\end{proof}
+
+\paragraph{Scope and reproducibility.}
+The supplements reproduce the exact sign tests and classify the marked, both-\(F\)-exact atlas. Of the live two- and three-charge reference rows (250 and 245), the \(B/F\) theorem covers 205 each, the new \(D\)-paying \(B\cup D\) comparison covers 16 each including four already known pure-\(D\) rows, and the \(C\) exclusion covers five and four. The other four pure-\(D\) rows per sector follow from the \(D\) deletion of \cite{v57}. Thus 20 and 16 marked outward rows remain outside these results, in \(A+D\) and other \(B+D\) supports. The atlas verifier also accounts for the singleton-reference sector, which uses an order-free reflection of \cite{v46}. No orbit or full-parent count changes.
+
+\begin{thebibliography}{9}\small
+\bibitem{SM} N. Shaked--Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\bibitem{v31} \emph{E13 support restriction}, Dots Maths release 31. \href{https://github.com/isobed18/dots-maths/tree/b22e8c81ed425c9d19da808554e099298e9f0e44/papers/pentagon-sdp/2026-12-20-v31}{Preprint}.
+\bibitem{v38} \emph{The three-omission terminal case of E13}, Dots Maths release 38. \href{https://github.com/isobed18/dots-maths/tree/4b35a706cafb0624ece160d62c44718445aec2be/papers/pentagon-sdp/2026-12-21-v38}{Preprint}.
+\bibitem{v39} \emph{Three witness exclusions for the weighted radial link E13}, Dots Maths release 39. \href{https://github.com/isobed18/dots-maths/tree/433fcc333df4318e9828b2ef81590de451bf05f8/papers/pentagon-sdp/2026-12-21-v39}{Preprint}.
+\bibitem{v46} \emph{Singleton-\(B\) deletion and balanced comparison in E13}, Dots Maths release 46. \href{https://github.com/isobed18/dots-maths/tree/b52495eaeef81484daa67df7705871d304875db2/papers/pentagon-sdp/2026-12-21-v46}{Preprint}.
+\bibitem{v57} \emph{The double-A terminal orbit of the eleven-site E13 cone}, Dots Maths release 57. \href{https://github.com/isobed18/dots-maths/tree/58930bfa654b566aa789d11987abca9c681961e7/papers/pentagon-sdp/2026-12-21-v57}{Preprint}.
+\end{thebibliography}
+\end{document}
