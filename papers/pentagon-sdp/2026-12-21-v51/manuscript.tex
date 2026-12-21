@@ -1,0 +1,98 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{The three-charged-residual branch of the q521 terminal comparison}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We close the branch of the eleven-site radial E13 comparison in which all three sites omitted by the q521 terminal law have positive residual. The remaining companions fill both \(F\) sites. If the companion omits all of \(B\), signed columns have a strict diameter bound on the unchanged core. Otherwise retained witnesses and an exact-\(B\) exclusion rule out the companion. The same diameter comparison also closes all four outstanding all-\(B\)-omitted profiles in the other \(D\)-charged branch. Ordinary comparison is at the original capacity; the full q521 orbit remains open.
+\end{abstract}
+
+\section{Setup and scope}
+Use cyclic classes \(A=\{0,9,10\}, B=\{1,5,6\}, C=\{2,8\},D=\{3\},F=\{4,7\}\).
+The symmetric table \(U\) has independent weights in \([0,2-\sqrt2]\) on genuine links between consecutive classes and zero elsewhere. Set \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) on the probability simplex, and \(K=M-\lambda\one\one^{\mathsf T}\). A law \(x\) is a nonnegative zero of \(K\), of mass \(1/\lambda\); the residual \(g_x=Kx=Mx-\one\) is nonnegative and vanishes at each filled site. Every mass is at most \(1/2\). Exactness means zero residual, and ordinary original-capacity comparison means \(K\in\SPN\) (a sum of a PSD and an entrywise nonnegative matrix) \cite{v46}.
+
+We work at a minimum trim preserving copositivity at fixed \(\lambda\). Every retained genuine link admits an exact witness positive at at least one endpoint by \cite[Corollary~25]{DH}. Laws are ordered by total \(B\)-mass as in \cite{v45}. The terminal \(q\) omits precisely \(\{0,9,3\}\) (omission mask 521); residual mask 521 means all three are charged. The strongest marked companion \(x\) provided by \cite{v45} fills \(A,C,D\), is exact at both \(F\) sites, and charges only \(B\). All singleton \(B\) companions and the relevant cases with one or both \(F\) omitted have already been handled by \cite{v46,v48,v50}. Thus for this terminal mask it remains to address the nine all-\(F\)-live marked profiles. We retain the labels and weak sign patterns of the marked catalogue of \cite{v46}, rather than identifying independently quotient-labeled laws.
+
+\begin{theorem}
+If a terminal law of a minimum E13 trim omits precisely \(\{0,9,3\}\) and has all three of these residuals positive, ordinary Gram comparison holds at the original capacity. In addition, the four remaining marked profiles with \(x\) omitting all \(B\) and terminal residual mask 9 admit that comparison.
+\end{theorem}
+
+\section{A signed diameter test when all B sites are omitted}
+Suppose the marked \(x\) omits all of \(B\), and \(q\) fills it. Put \(h=g_x,r=g_q,\gamma=q^{\mathsf T}h=x^{\mathsf T}r\). Using \(N=(rh^{\mathsf T}+hr^{\mathsf T})/\gamma\) gives \(M'=M-N\) with \(M'x=M'q=\one\). Only \(A0,A9,D\) to \(B\) may be edited. In particular diagonal entries and the core \(P=M[V\setminus B]\) are unchanged. Let \(v_b\) be the edited column from \(b\) into the core. A column is unchanged when \(h_b=0\).
+
+Use \(a=293/500\). The exact contact boxes for the eight profiles in question give
+\[
+ x_0,x_9\ge .21,\quad r_D<.30q_b,\quad
+ r_i-U_{ib}q_b<.15q_b\quad (i\in\{0,9\}\cap\operatorname{supp}r)
+\]
+for every paid \(b\); none is required at an unpaid \(b\). The lower bounds on masses are already in the marked intervals. The other inequalities follow from the 50 exact integer combinations for the weak adverse inequalities, including the actual strongest \(F\) mark and the four-neighbor \(D\) contacts. Since \(N_{ib}\le r_i/q_b\) for a paid \(b\), each corrected column has entries between \(-.15\) and \(a\) on \(A0,A9\), in \([0,a]\) on \(A10,C2,C8\), in \([-.30,0]\) on \(D\), and zero on \(F\). Both edited and unedited columns satisfy \(v_b^{\mathsf T}x_{V\setminus B}=1\). With the half-mass bound and the two lower mass bounds on \(A\), this implies
+\[
+ \tfrac12\sum_{i\in A\cup C:\,(v_b)_i\ge0}(v_b)_i
+   +.21\sum_{i\in\{0,9\}:\,(v_b)_i<0}(v_b)_i\ \ge1 .
+\]
+Indeed the \(D\) term is nonpositive, and the remaining displayed left side bounds the pressure above. The resulting outer set is a union of four clipped boxes according to the two \(A\) signs, with 72 distinct vertices.
+
+The core is bipartite on \(A,D\) versus \(C,F\). Sign-conjugating it makes it \(2I-W\) with \(W\ge0\). The all-cap \(2I-W_a\) is positive definite by exact elimination; hence \(\|W\|\le\|W_a\|<2\), and the Neumann series gives entrywise bounds \(0\le(2I-W)^{-1}\le(2I-W_a)^{-1}\). This makes the absolute all-cap inverse a valid upper envelope for a squared norm of a column difference. For a fixed actual \(P\), the squared norm with \(P^{-1}\) is convex, so vertex pairs of the clipped boxes suffice. The exact maximum of the envelope over all 2628 pairs, including repeats, is
+\[
+ \frac{170585756373634461}{76650203204000000}<3 .
+\]
+For an exterior vector \(t\) on the three \(B\) sites of sum zero, write \(p=\sum_{t_b>0}t_b\). The weighted column sum is \(p\) times the difference of two convex averages of the columns. The elementary estimate \(p^2\le (2/3)\|t\|^2\) follows from Cauchy--Schwarz on the positive and negative parts of a three-vector. Thus the exterior Schur complement \(2I-[v_b]^{\mathsf T}P^{-1}[v_b]\) is positive on the sum-zero section. The two raw equations imply it kills \(q_B>0\), because \(x_B=0\); subtracting a multiple of this kernel centers any exterior vector. Therefore \(M'\succeq0\). Center along \(x\) to show \(M'-\lambda\one\one^{\mathsf T}\succeq0\), proving the original-capacity split.
+
+This calculation covers IDs \(96,97,102,103,108,109,114,115\), with no residual ratio assumption. It includes cases with a zero \(B\) residual; in those cases its column is unchanged. The 50 checked caps use 5,851 positive integer weights, with minimum gap \(99972635686939\). Caps and geometry are independently checked.
+
+\section{An exact B-site exclusion and the retained-edge completion}
+\begin{lemma}\label{b}
+Let \(x\prec y\) be laws in the E13 order, both exact on \(A,C,F\), with \(x_D=d>0\) and \(y_D=y_b=0\) for a \(B\) site \(b\). Suppose \(x\) is exact at \(b\) and omits both other \(B\) sites. This configuration is impossible.
+\end{lemma}
+\begin{proof}
+Take \(p=x_b\), \(z=p/d\), \(L=\sum_{j\in B\setminus\{b\}}y_j\), and \(S=\sum_F(y-x)\). The E13 order with later \(D\) omitted makes \(x_A-y_A\ge0\) componentwise \cite{v45}, and exact \(F\) pressure then gives \(y_F-x_F\ge0\). Exact \(A,F\) pressure gives, on summing those rows,
+\[
+ S\le a\bigl(\sum_A(x-y)+d\bigr),\qquad
+ \sum_A(x-y)\le (3a/2)(L+S).
+\]
+Let \(m=3a^2/2\). From the exact \(C\)-row differences, each \(C\) gain is at most \(a(d+p)/2\). The \(D\) residual difference gives
+\(2d\le aS+a^2(d+p)\), so \(S/d\ge 2/a-a-az\).
+Eliminating \(S\) yields \(L/d\ge L_0-\ell z\), where
+\[
+ L_0=\frac{(1-m)(2/a-a)-a}{m},\qquad
+ \ell=\frac{(1-m)a}{m}.
+\]
+Use the exact \(b\) pressure at \(x\) and nonnegative residual at the omitted \(b\) of \(y\), and substitute the exact \(A,C\) differences. Denote the genuine columns into \(A\cup C\) from \(B\) by \(u_j\). This gives
+\[
+ 0\le g_y(b)
+ \le a^2d-cp-\tfrac12\sum_{j\ne b} y_j\,u_b^{\mathsf T}u_j,\qquad
+ c=2-5a^2/2 .
+\]
+The omitted-column equations give \(\sum u_b\ge2-4p\) and \(\sum u_j\ge2\) for \(j\ne b\), since every \(x\)-mass is at most \(1/2\). The cap-deficit product then gives \(u_b^{\mathsf T}u_j/2\ge\beta-2ap\) with \(\beta=(4a-5a^2)/2\). All the original overlaps are nonnegative, so \(0\le z\le Z=a^2/c\). On this interval \(\beta-az>0,\ L_0-\ell z>0\), by the exact endpoint check. As \(d\le1/2\), the previous bounds imply
+\[
+ a^2\ge cz+(\beta-az)(L_0-\ell z).
+\]
+The right side minus \(a^2\) is the quadratic
+\((\beta L_0-a^2)+(c-\beta\ell-aL_0)z+a\ell z^2\), with all three coefficients strictly positive at \(a=293/500\). This is impossible.
+\end{proof}
+
+For the remaining all-\(F\)-live profiles with terminal mask 521, every retained link from a charged \(A\) site to a paid \(B\) site has a witness \(y\ne q,x\). The relative all-paid join on the seven IDs \(8,12,16,20,24,97,109\) has 2240 boxes, all directed \(x\prec y\prec q\). (The last two profiles also pass the diameter test.) There are 1800 double-\(F\) cases and 260 single-\(F\)-plus-\(B\) cases; both are excluded by the corresponding order-free companion bounds of \cite{v35}. The archive checks the hypotheses on each box: nonzero \(x_F\) and at least two \(x\) omissions in \(B\); for single-\(F\), the omitted \(F\) of \(y\) was filled by \(x\), the other \(F\) has weakly increased, any live \(B\) of \(x\) remains live and both \(D\)--\(F\) edges are at least .242. The last bound also follows directly from \(q\)'s omitted \(D\) contact.
+
+The other 180 boxes have a \(D\)-zero witness \(y\) with \(B\)-side omission \(b\), and both omitted sites charged. The opposite \(D\)-zero law is unique by \cite{v45}. If \(x\) pays \(b\), both \(A0,A9\) links to \(b\) must vanish, since a retained witness would have to be that same \(y\), exact at \(b\). This leaves at most three capped terms in \(y\)'s omitted \(b\) contact, which cannot reach one. Thus \(x\) is exact at \(b\), and omits both other \(B\) sites. Lemma~\ref{b} gives the contradiction. This closes the five profiles not already covered by the diameter argument and finishes the theorem.
+
+\paragraph{Ledger and reproducibility.}
+The eight diameter profiles and the seven retained-edge profiles overlap at two IDs. Together they add thirteen exclusions beyond \cite{v50}, completing the three-charged-residual branch and leaving thirteen profiles, all of terminal residual mask 9. The solver-free archive verifies the contact caps, 72-vertex diameter, scalar contradiction and 2240 join dispositions; optional Node.js regenerates the relative join byte for byte. This is not the entire q521 orbit or full E13, and no path-strengthened claim is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} \textbf{437} (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v35} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/f217e5ec3436984598c4decc7c0113a5347b2a80/papers/pentagon-sdp/2026-12-20-v35}{Two optimizing laws in the double-C terminal problem for E13}, 2026; F companion bounds in the replay.
+\bibitem{v45} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/98499dd60ded3efadf4d5a5524e5e0348487c63e/papers/pentagon-sdp/2026-12-21-v45}{A single residual class for an eleven-site Gram repair}, 2026.
+\bibitem{v46} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/69fccf23285049d4cab147002fc51fa5bd1bc2e7/papers/pentagon-sdp/2026-12-21-v46}{Singleton deletion and balanced residuals in eleven-site Gram comparison}, 2026.
+\bibitem{v48} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/dac57e6fdd34d5c3c4bcb34b66e54a6dde375412/papers/pentagon-sdp/2026-12-21-v48}{The double-F companion slice of E13 at the original Gram capacity}, 2026.
+\bibitem{v50} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/654b157433e35a7740bcb07e7ccf9c3124c071de/papers/pentagon-sdp/2026-12-21-v50}{Dominant-residual deletion in the E13 companion problem}, 2026.
+\end{thebibliography}
+\end{document}

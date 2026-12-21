@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 51](2026-12-21-v51/README.md): completes the all-three-charged residual branch of q521 and resolves the remaining O98 profiles. Thirteen profiles remain, all in residual mask 9.
 - [21 December 2026, release 50](2026-12-21-v50/README.md): eighteen new marked comparisons, completing the one-live-F slice for terminal residual mask 521. Full q521 remains open.
 - [21 December 2026, release 49](2026-12-21-v49/README.md): exact-D double-charge branch of q521; adds 22 distinct profile exclusions, not a full terminal-orbit closure.
 - [21 December 2026, release 48](2026-12-21-v48/README.md): completes the 36-profile double-F q521 companion slice at original capacity, with 18 new O178 comparisons; not a full terminal closure.
