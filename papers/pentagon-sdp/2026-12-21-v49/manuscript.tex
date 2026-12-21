@@ -1,0 +1,114 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{The exact-\(D\) branch of the q521 terminal comparison}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We close the terminal comparison branch for the eleven-site radial link E13 in which the terminal law omits \(A0,A9,D\), charges both \(A\) sites, and is exact at \(D\). A single signed transport slot handles most marked companions. For the unresolved profiles, retained edges force a third law, and a two-sector secant inequality gives strict contact contradictions. The result is for ordinary Gram comparison at the original capacity; the \(D\)-charged branches and the full q521 orbit remain open.
+\end{abstract}
+
+\section{Setup}
+The cyclic classes are \(A=\{0,9,10\},B=\{1,5,6\},C=\{2,8\},D=\{3\},F=\{4,7\}\). The symmetric link table \(U\) has independent coefficients in \([0,2-\sqrt2]\) between consecutive classes and zero elsewhere. Write \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) on the probability simplex, and \(K=M-\lambda\one\one^{\mathsf T}\). A \emph{law} \(x\) is a zero of \(K\) in the orthant of mass \(1/\lambda\). Its residual \(g_x=Kx=Mx-\one\) is nonnegative, vanishes at filled sites, and each mass is at most \(1/2\). An exact site has zero residual. Ordinary comparison at capacity \(2-\lambda\) is the split \(K\in\SPN\) (a PSD matrix plus an entrywise nonnegative one) \cite{v46}.
+
+Work with a minimum downward trim preserving copositivity at this \(\lambda\); adding the removed nonnegative entries back preserves an \(\SPN\) split. Every retained link has a contact witness exact at both endpoints and positive at at least one, by the minimal trim and \cite[Corollary~25]{DH}. We use the E13 directed order from \cite{v30,v45}, in particular strict increase in total \(B\)-mass and the strict \(B\)-zero tangent wall. A terminal law is maximal in this order.
+
+\begin{theorem}
+If a terminal law \(q\) of such an E13 trim omits precisely \(\{0,9,3\}\), satisfies \(g_q(0),g_q(9)>0\), and \(g_q(3)=0\), then the input admits ordinary Gram comparison at the original capacity.
+\end{theorem}
+
+Assume otherwise. The strongest marked-witness theorem \cite{v45} provides a law \(x\) filling \(A,C,D\), exact at both \(F\) sites, with nonzero residual supported on \(B\). Relabel the chosen charged \(A\) site as 0 and its strongest actual \(F\) endpoint as 4. The singleton-\(B\) case is covered by \cite{v46}. In the marked outward catalogue the residual mask of \(q\) is 513, whereas its \emph{omission} mask is 521. There are 48 multi-residual marked profiles for this exact-\(D\) branch.
+
+\section{One signed transport slot}
+Let \(I=\{0,9\}\), \(J=\{b:g_x(b)>0\}\), \(R_i=x_i g_q(i)\) and \(C_b=q_bg_x(b)\). These margins have the same total by symmetry. A nonnegative table \(t\) with these margins gives the symmetric decrement \(N_{ib}=t_{ib}/(x_iq_b)\) on \(I\times J\), and restores both raw equations \((M-N)x=(M-N)q=\one\). The natural capacities are \(c_{ib}=x_iq_bU_{ib}\). Each full row and each full column has sufficient natural capacity: outside the designated opposite set at most three link terms remain, contributing at most \(3a/2<1\), with \(a=293/500\).
+
+For two rows the flow cut criterion \cite{Gale} reduces to \(\sum_{b\in S}(C_b-c_{ib})\le R_{i'}\) for either row \(i\), its opposite \(i'\), and all subsets \(S\) of \(J\). One can see this directly by assigning the first row at \(b\) an interval from \((C_b-c_{i'b})_+\) to \(\min(C_b,c_{ib})\). All subsets of size at least two are strictly safe for the natural capacities:
+\[
+ \sum_{b\in S}(C_b-c_{ib})-R_{i'}
+ =x_i\Bigl(\sum_{j\notin S}U_{ij}q_j-1\Bigr)-\sum_{b\notin S}C_b
+ \le -(1-3a/2)x_i ,
+\]
+where the last \(C_b\)-sum is over \(J\setminus S\). Thus a row cannot have two failing singleton cuts. Opposite rows cannot fail on different columns, since the two column totals would exceed \(R_0+R_9\); if they fail on the same column, that column's available total capacity already contradicts both failures. Expand the capacity only at a failing slot by \(\tau x_iq_b\), \(\tau=.078\). No other cut gets worse. If even this expanded singleton cut does not fail, a flow exists and at most one corrected slot is negative, of magnitude at most \(\tau\).
+
+\paragraph{Why this sign allowance is sufficient.}
+Eliminate the raw core \(P=M[V\setminus I]\). It is unchanged by \(N\). Both exterior \(A\) columns, \(u,v\), have exact pressure one against \(q\), including when \(q_D=0\). They are supported on \(B,F\), capped above by \(a\), and at most one can have a negative part, of mass at most \(\tau\). Their positive parts have five-coordinate sum at least two by the half-mass bound. We use the following exact inverse cross estimate, with the raw Schur criterion of \cite{v40}.
+
+Start with the \(B\)--\(C\) block and isolated \(F\), then append \(D\), and finally \(A10\). Put
+\[
+ d=4-6a^2,\quad H=2a^2/d,\quad \rho=(2-a^2-4a^2/d)^{-1},\quad t_*=5a-2 .
+\]
+The first block is positive definite by the \(B\)--\(C\) norm bound \(\sqrt6a<2\). Its inverse on \(B\) differs from \(I/2\) by a nonnegative matrix bounded entrywise by \(a^2/d\): expand the inverse of \(2I-X X^{\mathsf T}/2\), where \(X=U_{BC}\), and dominate each term by the all-cap matrix. The \(D\) inverse pivot is at most \(\rho\); the response is in \([-H,0]\) on \(B\) and \([0,a/2]\) on \(F\). Call the core including \(D\) but not \(A10\) \(P_1\). The half dot product of the two positive parts is at least \((5a^2-2at_*)/2\). Their \(D\)-responses differ by at most \(t_*(H+a/2)\), so their product can lose at most the square of this difference divided by four. A unit negative coordinate contributes at worst an additional loss bounded by
+\[
+ M_*=\max\{a/2+3a^3/d+3a\rho H^2,\ a/2+2a\rho(a/2)^2\}.
+\]
+Thus \(u^{\mathsf T}P_1^{-1}v\ge
+b_*=(5a^2-2at_*)/2-\rho t_*^2(H+a/2)^2/4-\tau M_*\).
+
+Let \(w\) be the last column (\(A10\)) and \(p=\sum_Bw,\ z=\sum_Fw\).
+For a positive part as above its inverse response against \(w\) lies between
+\[
+ L=\tfrac a2(p+z-t_*)_+-\rho\max\{a^2Hp,3a^2Hz/2\},\qquad
+ Q=\tfrac a2(p+z)+3a^3p/d+\rho\max\{3aH^2p,a^3z/2\}.
+\]
+The direct lower bound uses \(w_i\le a\) and the positive part's total deficit at most \(t_*\); the upper bound and the \(D\) bounds follow by the entry caps above. Positive and negative unit-coordinate response magnitudes against \(w\) are bounded respectively by
+\[
+ P_+=\max\{a/2+a^2p/d+\rho H^2p,\ a/2+\rho(a/2)^2z\},
+ \qquad P_-=\rho H(a/2)\max(p,z).
+\]
+Finally \(w^{\mathsf T}P_1^{-1}w\le Z=a(p+z)/2+a^2p^2/d+
+\rho\max\{(Hp)^2,(az/2)^2\}\). The rank-one Schur update can lose at most
+\[
+ \frac{\max\{(Q+\tau P_-)(-L)_+,\ Q(-L+\tau P_+)_+\}}{2-Z}.
+\]
+The replay divides each of \(p\in[0,3a]\) and \(z\in[0,2a]\) into 128 closed intervals, using outward endpoints in these expressions. It verifies \(2-Z>0\) and \(b_*\) minus the upper loss \(>.0071\) in every box. This proves \(P\succ0\) and \(u^{\mathsf T}P^{-1}v>0\), allowing one signed column. The raw two-site Schur complement annihilates \(x_I>0\), since \((M-N)(x-q)=0\) and \(q_I=0\). Its off-diagonal is negative, hence it is PSD. Centering along the restored law after subtracting the capacity shift proves the desired split.
+
+\paragraph{Exact contact exclusion of the unsafe cuts.}
+Consequently an obstruction requires an unsafe expanded singleton. For the selected \(i,b\), the adverse cut is
+\[
+ C_b-(U_{ib}+\tau)x_iq_b\ \ge R_{i'} .
+\]
+Using the equal totals, this is also \(R_i-(U_{ib}+\tau)x_iq_b\ge\sum_{b'\ne b}C_{b'}\). The arithmetic packet uses both factorizations and exact contact at \(D,C,F\) for both laws. For example eliminating their rows in a signed normalized secant \(s\) gives
+\[
+ (4-\|U_{D,*}\|^2)s_D+
+ \sum_{i\in A}(U_{DF}U_{FA})_i s_i+
+ \sum_{b\in B}(U_{DC}U_{CB})_b s_b=0 .
+\]
+It is obtained by substituting the exact \(C,F\) differences into the exact \(D\) difference. All product inequalities are outer envelope rows. Nonnegative integer combinations exclude 174 of 216 unsafe flags (15,216 weights, least gap \(986218601314062\)), ruling out 38 profiles entirely. Two further profiles lie in the already solved double-\(F\) slice \cite{v48}.
+
+\section{Retained witnesses and the final secant}
+Eight profiles remain. Any retained link from a charged \(i\in I\) to a paid \(b\in J\) has a witness \(y\) distinct from \(q,x\), since neither is exact at both endpoints. Such a link exists: every omitted \(A\) row requires at least four live retained contributions, and at most three lie outside \(J\). The all-paid marked join, restoring the 48 symmetries of the unmarked second-law catalogue before imposing the retained edge, has 2448 outward rows. In all of them \(x\) precedes \(y\), which precedes \(q\). Of these, 1936 have \(y\) omitting both \(F\) and 268 have \(y\) omitting one \(F\) and one \(B\). The two order-free companion bounds in \cite{v35} exclude these sets. Their hypotheses are checked in the replay: \(x\) omits at least two \(B\), has nonzero \(F\) mass, and for a single omitted \(f\) of \(y\), \(x_f>0\), the other \(F\) mass weakly increases and any live \(B\) of \(x\) is live in \(y\). Both \(D\)--\(F\) edges are at least .242 because \(q\) omits \(D\) and requires four capped contacts there.
+
+Every other retained witness omits precisely \(D,b_y\) for one \(B\) site \(b_y\) and charges both. Such a \(D\)-zero witness is unique by the opposite-shore uniqueness of \cite{v45}. If \(b_y\in J\), both links from the charged \(A\) sites to \(b_y\) must vanish, since either retained link would have an exact witness at \(b_y\), which would have to be this very \(y\). Thus \(b_y\) would have at most three contacts to support its omitted row, a contradiction. Therefore \(b_y\notin J\). It follows that \(|J|=2\), and \(x\) is exact at the remaining \(B\) site. If \(x\) omits an \(F\) site, \cite[Lemma~1]{v45} excludes its exact contact at \(b_y\) before the \(D\)-zero law. This leaves just three marked starting profiles, all with both \(F\) filled.
+
+For each use a strongest paid \(B\) link at \(A0\). Its \(q\)-product satisfies \(|J|U_{0b}q_b\ge .121+g_q(0)\), by bounding the three off-paid contributions. The directed join with this actual strongest mark leaves six eligible boxes per starting profile. Put
+\[
+ A_*=x^{\mathsf T}Ky,\qquad B_*=y^{\mathsf T}Kq,\qquad C_*=x^{\mathsf T}Kq .
+\]
+The secants \(p=y-x,\ s=q-y\) are on the mass-zero tangent, both have strictly positive total \(B\) increment, and their \(K\)-energies are \(-2A_*\) and \(-2B_*\). The strict \(B\)-zero wall implies negative index at most one on that tangent. Thus
+\((p^{\mathsf T}Ks)^2\ge4A_*B_*\). A positive cross term is impossible: subtracting positive multiples of the two secants with equal \(B\) increments would have negative energy at zero \(B\) increment. This also handles a zero diagonal by continuity or by the same subtraction. Hence
+\[
+ C_*\ge A_*+B_*+2\sqrt{A_*B_*}\ge A_*+B_*+2\min(A_*,B_*).
+\]
+The final outer check encodes the two possible orders of \(A_*,B_*\) and the four unsafe singleton flags in each of the 18 boxes. All 144 combinations contradict necessary scaled contact rows by exact integer certificates, using 21,282 positive weights with least gap \(547872507663633\). This finishes the branch.
+
+\paragraph{Coverage and replay.}
+The detached package verifies the 48-profile partition, both joined catalogues and inherited scalar guards, including all final sector checks without an optimizer. This release adds 22 profile exclusions beyond the published 66 remaining in \cite{v48}; 44 remain in the two \(D\)-charged residual masks. These counts are for marked profiles, not realizable counterexamples. Neither full q521, the separate double-\(A\) omission orbit q513, nor full E13 is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, \emph{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{Gale} D. Gale, \emph{A theorem on flows in networks}, Pac. J. Math. 7 (1957), 1073--1082. \href{https://doi.org/10.2140/pjm.1957.7.1073}{DOI}.
+\bibitem{v30} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{The sharp interclass tangent threshold for the eleven-site E13 radial link}, 2026.
+\bibitem{v35} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/dac57e6fdd34d5c3c4bcb34b66e54a6dde375412/papers/pentagon-sdp/2026-12-20-v35}{Two optimizing laws in the double-C terminal problem for E13}, 2026; companion bounds in the replay.
+\bibitem{v40} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/894e546f6ccceb1cc4abb9488516a4e77b925b1a/papers/pentagon-sdp/2026-12-21-v40}{Exact repair tests for double-A terminal supports in E13}, 2026.
+\bibitem{v45} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/98499dd60ded3efadf4d5a5524e5e0348487c63e/papers/pentagon-sdp/2026-12-21-v45}{A single residual class for an eleven-site Gram repair}, 2026.
+\bibitem{v46} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/69fccf23285049d4cab147002fc51fa5bd1bc2e7/papers/pentagon-sdp/2026-12-21-v46}{Singleton deletion and balanced residuals in eleven-site Gram comparison}, 2026.
+\bibitem{v48} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/dac57e6fdd34d5c3c4bcb34b66e54a6dde375412/papers/pentagon-sdp/2026-12-21-v48}{The double-F companion slice of E13 at the original Gram capacity}, 2026.
+\end{thebibliography}
+\end{document}

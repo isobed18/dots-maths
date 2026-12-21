@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 49](2026-12-21-v49/README.md): exact-D double-charge branch of q521; adds 22 distinct profile exclusions, not a full terminal-orbit closure.
 - [21 December 2026, release 48](2026-12-21-v48/README.md): completes the 36-profile double-F q521 companion slice at original capacity, with 18 new O178 comparisons; not a full terminal closure.
 - [21 December 2026, release 47](2026-12-21-v47/README.md): pressure-centered criteria for two and three positive B residuals; 60 of 144 multi-residual q521 profiles excluded by exact contact rows.
 - [21 December 2026, release 46](2026-12-21-v46/README.md): singleton-B deletion and a three-positive-residual comparison criterion at original capacity; excludes 108 q521 profiles without resolving the full orbit.
