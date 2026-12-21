@@ -1,0 +1,78 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{Dominant-residual deletion in the E13 companion problem}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We establish ordinary Gram comparison at the original capacity on twenty-one marked E13 companion profiles with two positive \(B\) residuals. Nine follow from a sign-restricted wall with no balance assumption, four need a deletion adapted to large imbalance, and eight close by retained-edge witnesses. This completes the one-live-\(F\) slice for the all-three-charged terminal mask. Eighteen profiles are new after the exact-\(D\) branch, leaving 26 of the original 144 multi-residual profiles. The complete q521 terminal orbit is still open.
+\end{abstract}
+
+\section{The two repair sections}
+Use the cyclic E13 classes \(A=\{0,9,10\},B=\{1,5,6\},C=\{2,8\},D=\{3\},F=\{4,7\}\) and independent genuine weights \(U\in[0,2-\sqrt2]\) between consecutive classes. On the probability simplex let \(M=2I+U\), \(\lambda=\min p^{\mathsf T}Mp\), and \(K=M-\lambda\one\one^{\mathsf T}\). A law is a nonnegative zero of \(K\) of mass \(1/\lambda\). Its residual \(g_x=Kx\) is nonnegative and vanishes at positive sites. We use the strongest marked companion of \cite{v45,v46} for the q521 terminal law \(q\) omitting \(\{0,9,3\}\). The marked catalogue from \cite{v46} bounds both laws and all weights and records their relative sign mask. Mask integers encode sets by powers of two; a bit set in a weak sign mask denotes a nonnegative coordinate of the oriented secant.
+
+\begin{theorem}
+In the marked multi-residual bank of \cite{v46}, ordinary comparison holds at the original capacity for the following profiles:
+\begin{itemize}
+\item IDs \(4,5,6\) (omission mask 34 of \(x\)) and \(48,50,52,295,300,305\) (omission mask 50 or 162, relative sign 178);
+\item IDs \(56,60,315,325\) (omission mask 50 or 162, relative sign 182 and terminal residual mask 9 or 521);
+\item IDs \(64,72,80,88,335,355,375,395\) (the other one-live-\(F\) profiles with terminal residual mask 521 left after the direct contact exclusions).
+\end{itemize}
+There is no upper bound required on the actual residual ratio.
+\end{theorem}
+
+In every selected profile \(h=g_x\) charges exactly sites \(1,5\); the terminal residual \(r=g_q\) is supported away from them. Put \(\gamma=q^{\mathsf T}h=x^{\mathsf T}r>0\) and \(N=(rh^{\mathsf T}+hr^{\mathsf T})/\gamma\). This nonnegative correction gives \(K-N\) both kernels. One can subtract a multiple of \(q\) to reach \(h^{\mathsf T}z=0\), then a multiple of \(x\) to reach total zero. On this section both the rank-one capacity shift and the correction have zero energy.
+
+If the two positive-residual coordinates of \(z\) vanish, the energy of \(K\) is unchanged on adding \(x\), because \(Kx=h\) and \(h^{\mathsf T}z=0\). There is at most one exact omitted coordinate of \(x\) outside \(\{1,5\}\). Orient that coordinate nonnegative if present and translate along \(x\) into the orthant. Copositivity then rules out a negative direction. Otherwise the two paid coordinates have opposite signs; up to reversal there are 512 such sign charts. On each chart the outward comparison puts crossing edges at their upper box endpoints and same-sign edges at their lower endpoints, lowering the quadratic form on that orthant.
+
+\section{Unrestricted and balanced walls}
+The six sign-178 profiles have all 512 outward tangent forms positive definite. For the omission-34 group, two forms per profile are not positive definite; each is nonsingular of negative index one. If such a form is \(H\) and \(n\) is the paid covector, \(n^{\mathsf T}H^{-1}n<0\) suffices for positive definiteness on its wall: \(H^{-1}n\) is the transverse negative line and inertia passes to the orthogonal complement. On the \(B1,B5\) coordinates the normalized covector ranges over the interval from \((1,0)\) to \((0,1)\). For each adverse form all three bilinear endpoint values are strictly negative, with largest value \(-9797553299123539/74927517544933716000\) at integer scale \(10^6\). This proves the nine comparisons without a ratio restriction.
+
+For the sign-182 profiles the same test has six adverse forms per profile and succeeds on the smaller covector interval with endpoints \((1/6,5/6)\) and \((5/6,1/6)\). The maximum pairing is \[-\frac{1915755174536087384365295050691}{18262497931881633212995916009952111000}\] at the same scale. Thus it proves the desired assertion when \(\max h_b/\min h_b\le5\), including equality. The check also verifies this bounded-ratio wall on the two sign-182 profiles in the already solved exact-\(D\) branch \cite{v49}; those are not extra unconditional claims here.
+
+\section{Deletion at high imbalance}
+Let \(b_d,b_w\) denote the dominant and weak \(B\) residuals. Suppose \(h_{b_d}\ge5h_{b_w}\). Instead of imposing \(h^{\mathsf T}z=0\), eliminate \(z_{b_d}\) using the true kernel \(q\), which fills \(b_d\). Then center along \(x\) to total zero without changing that zero coordinate. It now suffices to prove that the raw signed deletion \(M-N\) has nonnegative energy on this tangent section.
+
+In terminal mask 9 the only corrections in the weak column are at \(A0,D\); in mask 521 they are at \(A0,A9,D\). The exact contact rows imply the necessary strict bounds
+\[
+ r_i<.48\,q_{b_d}\quad(i\in\{0,9\}\cap\operatorname{supp}r),\qquad
+ r_D<.45\,q_{b_d}
+\]
+on these four charts. The adverse cases for these inequalities, for each possible choice of \(b_d\), are refuted by exact integer combinations. Consequently \(N_{ib_w}=r_i h_{b_w}/\gamma\) is at most \(.096\) at each affected genuine \(A\)--\(B\) slot and at most \(.090\) at the synthetic \(D\)--\(B\) slot. For an opposite-sign pair use the unedited upper endpoint, since a decrement only improves the raw energy there; for same-sign use the lower endpoint minus the correction cap. The synthetic entry is bounded from above by zero for opposite signs and below by \(-.090\) for the same sign. This gives 512 signed outward deletion forms per choice of \(b_d\). There are just two adverse masks in each deletion, \(240,248\) if \(b_d=1\) and \(210,218\) if \(b_d=5\) with site 10 fixed weakly negative.
+
+At an adverse form, let \(\delta_e\) be the actual improvement of a retained genuine coefficient from its adverse endpoint (decrease for opposite signs and increase for same-sign). For each usable axis choose a positive integer \(s_e\) such that the same tangent form with improvement \(s_e\) just on that axis is positive definite. The replay verifies the positive endpoint exactly; a binary search merely chooses an endpoint. If \(\sum_e\delta_e/s_e\ge1\), a convex combination of these single-axis forms has every improvement at most the actual one: its weights can be chosen as \((\delta_e/s_e)/\sum_f(\delta_f/s_f)\). It is positive definite on the whole tangent, and the actual energy on the prescribed orthant is no smaller. Thus an obstructing direction must satisfy the weak linear necessary inequality
+\[
+ \sum_e \lfloor 10^9/s_e\rfloor\,\delta_e\le10^9 .
+\]
+Together with the contact rows and the high-ratio condition this refutes every adverse cut by exact integer combination. The signed raw deletion then passes, and using the two kernels proves \(K-N\succeq0\) unchanged at the original capacity.
+
+For terminal mask 9 the replay checks 8 cap flags and 8 adverse cut flags (1,737 positive integer weights). For mask 521 it checks 12 cap flags and 8 adverse cut flags (2,106 weights). All rational contradiction gaps are strict.
+
+
+\section{Completing the one-live-F slice for terminal mask 521}
+Suppose there were a non-SPN minimum trim in one of the eight remaining one-live-\(F\) profiles of this terminal mask. Each retained genuine link from a charged \(A\) site to an \(x\)-paid \(B\) site has a witness distinct from \(x,q\), exact at both endpoints \cite[Corollary~25]{DH}. Such links exist, since the omitted \(A\) contact has at most three contributions outside the paid set, each at most \(a/2\). The exact relative all-paid join regenerates 2072 outward boxes. It fixes actual link labels before reopening the second witness catalogue under simultaneous symmetries. In all rows \(x\) precedes \(y\), and \(y\) precedes \(q\).
+
+The 1752 boxes with \(y\) omitting both \(F\) sites contradict the order-free F-pair bound of \cite{v35}. The 120 boxes where \(y\) omits one \(F\) and one \(B\) site contradict its single-F variant. The required hypotheses are checked: \(x\) fills the omitted \(F\) site of \(y\), the other \(F\) mass weakly increases, \(y\) omits a \(B\) site already omitted by \(x\) and fills any live \(B\) of \(x\), and both \(D\)--\(F\) edges are at least .242. The last bound follows from the four-neighbor \(D\) contact of the terminal law, which omits \(D\) and has nonnegative residual there.
+
+All 200 other boxes have \(y\) omitting \(D\) and one \(B\) site, both charged. Thus every such retained edge must have the same witness \(y\), by the opposite \(D\)-zero law uniqueness of \cite{v45}, which does not require terminal exactness at \(D\). If \(y\) charges one of the two sites paid by \(x\), both charged-\(A\) links to that site must vanish: their retained witness would have to be exact there. This would leave at most three capped contributors to the omitted \(B\) row of \(y\). Therefore \(y\) charges the remaining \(B6\), which is exact in \(x\). Since \(x\) omits an \(F\) site and precedes \(y\), the exact-\(B\) exclusion of \cite[Lemma~1]{v45} gives a contradiction. Together with the first two parts, this finishes all twelve one-live-\(F\) profiles for terminal mask 521 still present after the direct contact exclusions.
+\paragraph{An exact high-ratio control.}
+The replay includes a rational Gram-comparable input with both laws at the same original capacity and \(17<h_5/h_1<18\), inside the marked box for ID 60. Its weights are strictly within the physical cap and the repaired raw matrix has the verified kernel \(q-x\) and a positive principal deletion. This illustrates why the bounded-ratio wall alone does not cover all physical laws in the marked box. It is not a comparison counterexample, and it is not asserted to be a minimum trim.
+
+\paragraph{Scope and reproducibility.}
+Three of the nine unrestricted profiles are already in \cite{v49}; the remaining six, the four complete high/low splits, and the eight retained-edge exclusions add eighteen disjoint profiles. There are 26 marked multi-residual profiles left: 17 for terminal residual mask 9 and 9 for terminal residual mask 521. These are not realizability counts. There is no full q521, full E13, or path-strengthened conclusion. The detached replay checks the outward walls, all 36 exact high-ratio cap and cut decisions, the 2072 witness dispositions, and the rational control without an optimizer. The optional Node.js regeneration compares the joined box archive byte for byte.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, \emph{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v35} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/f217e5ec3436984598c4decc7c0113a5347b2a80/papers/pentagon-sdp/2026-12-20-v35}{Two optimizing laws in the double-C terminal problem for E13}, 2026; F-pair and single-F replay lemmas.
+\bibitem{v45} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/98499dd60ded3efadf4d5a5524e5e0348487c63e/papers/pentagon-sdp/2026-12-21-v45}{A single residual class for an eleven-site Gram repair}, 2026.
+\bibitem{v46} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/69fccf23285049d4cab147002fc51fa5bd1bc2e7/papers/pentagon-sdp/2026-12-21-v46}{Singleton deletion and balanced residuals in eleven-site Gram comparison}, 2026.
+\bibitem{v49} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/73cd7c7d13f6783af3ac6fc7b2d7f3ecd17843dd/papers/pentagon-sdp/2026-12-21-v49}{The exact-D branch of the q521 terminal comparison}, 2026.
+\end{thebibliography}
+\end{document}

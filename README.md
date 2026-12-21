@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [E13 dominant-residual deletion](papers/pentagon-sdp/2026-12-21-v50/README.md) | 18 new profiles; one-live-F companion slice complete for terminal residual mask 521; 26 multi-residual profiles remain. |
 | 21 December 2026 | [E13 exact-D branch of q521](papers/pentagon-sdp/2026-12-21-v49/README.md) | Both A residuals positive and D exact: 22 new profiles closed, leaving 44 in the D-charged branches. |
 | 21 December 2026 | [E13 double-F companion slice](papers/pentagon-sdp/2026-12-21-v48/README.md) | Completes all 36 both-F-omitted multi-residual q521 companion profiles, 18 new; full q521 remains open. |
 | 21 December 2026 | [E13 pressure-centered repair](papers/pentagon-sdp/2026-12-21-v47/README.md) | Two- and three-residual balance criteria and 60 exact q521 companion exclusions; full q521 remains open. |
