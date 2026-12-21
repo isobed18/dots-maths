@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [Protected rows beyond negative type](papers/pentagon-sdp/2026-12-21-v71/README.md) | Support-independent ordinary comparison at original capacity under a protected-row condition, with a negative-tangent example whose unique law omits two B sites. |
 | 21 December 2026 | [Paired E10 omissions](papers/pentagon-sdp/2026-12-21-v70/README.md) | Full ordinary comparison at original capacity for two omitted B sites and both D or both F sites, for all residuals. |
 | 21 December 2026 | [A three-plus-one E10 omission](papers/pentagon-sdp/2026-12-21-v69/README.md) | Full ordinary comparison at original capacity for B with one omitted D or F site, for all residuals. |
 | 21 December 2026 | [The E10 C∪F omission](papers/pentagon-sdp/2026-12-21-v68/README.md) | Full ordinary comparison at original capacity for the reflected C∪F / A∪D omission orbit and all residuals. |

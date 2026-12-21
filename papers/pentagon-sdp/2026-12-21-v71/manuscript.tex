@@ -1,0 +1,65 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Protected rows give Gram comparison beyond negative type in E10}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a directly checkable region of ordinary Gram comparison at original capacity for the eleven-site E10 radial link, with no assumption on the support of a minimizing law. Keeping one or both shared rows fixed during trimming makes the reduced objective submodular. Its greatest minimizer lifts to a law with at most one nonzero residual. A strictly physical rational example has a negative tangent, so the region is not limited to conditional negative type.
+\end{abstract}
+
+\paragraph{Setting.}
+Take consecutive classes \(A=\{0,9\},B=\{1,5,6\},C=\{2,8\},D=\{3,10\},F=\{4,7\}\), with complete links between adjacent classes of this pentagon. The raw table \(M=2I+U\) has independent coefficients \(0\le U_{ij}\le\alpha=2-\sqrt2\) on links and zero on off-diagonal nonlinks. The radial distance table is \(d=2\one\one^\top-M\). Put \(\lambda=\min_{p\in\Delta}p^\top Mp\) over the simplex. Ordinary Gram comparison at the original capacity \(2-\lambda\) amounts to \(M-\lambda\one\one^\top\) being the sum of a PSD and an entrywise nonnegative matrix \cite{v63}. We normalize minimizing laws to total \(1/\lambda\), so their residual is \(Mq-\one\ge0\), supported outside their live sites and all masses are at most \(1/2\).
+
+\begin{theorem}
+Write \(Y=B\cup D\), \(W=U[A,F]\), and \(Z(W)=(2I-WW^\top/2)^{-1}W/2\). Choose a nonempty set \(C_*\subseteq C\) of protected rows. Suppose each site in \(A\cup F\cup C_*\) has total incident weight strictly less than two, and for every \(b\in B,d\in D\),
+\begin{equation}
+ \tfrac12\sum_{i\in C_*} U_{ib}U_{id}
+ \ \ge\ U[A,b]^\top Z(W)\,U[F,d].
+ \label{eq:floor}
+\end{equation}
+Then the table has ordinary Gram comparison at original capacity.
+\end{theorem}
+
+\section*{A submodular reduced objective}
+Trim the genuine coefficients downward at fixed \(\lambda\), keeping the protected links from \(C_*\) into \(Y\) fixed. Such a minimum trim exists by compactness. The incident sums can only decrease, and \eqref{eq:floor} persists because \(Z(W)\) is entrywise nondecreasing in \(W\) by its nonnegative Neumann series. Proving the comparison for the trim proves it for the initial table.
+
+The normalized minimizing laws are exactly the global minima over \(q\ge0\) of \(\Phi(q)=\tfrac12q^\top Mq-\one^\top q\). Indeed on a simplex ray the minimum is \(-1/(2p^\top Mp)\), reached at total \(1/(p^\top Mp)\). The diagonal of \(M\) and the nonnegative links imply each live coordinate of a normalized minimizing law is at most \(1/2\). We can therefore minimize over \(y=q_Y\in[0,1/2]^5\) after exact elimination of the other coordinates.
+
+The \(A,F\) block \(P\) has diagonal blocks \(2I\) and off-diagonal blocks \(W,W^\top\). The row-sum assumptions give \(\|W\|_2<2\), so \(P\) is positive definite. Its inverse has nonnegative same-side blocks and off-diagonal block \(-Z\), where \(Z=(2I-WW^\top/2)^{-1}W/2\ge0\). For any \(y\) in the box, the unconstrained optimizer on \(A,F\) is strictly positive: in each side's Schur equation the reduced right-hand side is bounded coordinatewise below by one minus half that site's full incident coefficient sum. The latter sum is strictly less than two by hypothesis. The inverse of each reduced block is nonnegative with positive diagonal. For \(i\in C\), let \(v_i=U[i,Y]\); its optimal mass is \((1-v_i^\top y)_+/2\). In particular, every protected row is strictly live for the entire box.
+
+The reduced objective consists of an additive quadratic on individual \(Y\) coordinates, linear terms, and the contributions from elimination. The \(A,F\) block yields a nonpositive off-diagonal Hessian entry for same-class \(Y\) coordinates, and for opposite classes the entry is \(U[A,b]^\top Z(W)U[F,d]\). Each \(C\) row contributes \(-\tfrac14(1-v_i^\top y)_+^2\), with nonpositive mixed derivatives where twice differentiable and a continuous first derivative on the activation wall. The protected rows are always active and contribute an opposite-class entry of at most \(-\tfrac12\sum_{i\in C_*}U_{ib}U_{id}\). By \eqref{eq:floor}, the full reduced objective has decreasing differences, hence is submodular on the coordinatewise box.
+
+\section*{Greatest reduced minimizer and a negative tangent}
+The minimizers of a submodular function on a box are closed under coordinatewise minimum and maximum \cite{Topkis}. Here they are also compact, so taking the coordinatewise maximum of a finite list of coordinate-maximizing minimizers gives a greatest minimizer. Lift that choice of \(y\) by the exact eliminations. All live coordinates are exact. If a \(Y\) coordinate is absent at the greatest minimizer, it is absent at every minimizing law. If it has positive residual, some incident retained coefficient must be above its trim floor: if every adjustable incident coefficient were zero, its pressure from the protected links alone would be at most \(\alpha<1\). A sufficiently small decrease would stay in the trim box, so minimality makes this edge irreducible at the retained capacity. The retained-edge criterion \cite[Corollary 25]{DH} produces a minimizing law exact at the absent coordinate. The reduced derivative at that coordinate equals the original residual, and by decreasing differences it cannot increase when the other coordinates increase towards the greatest minimizer. Thus its residual at the greatest minimizer is zero, a contradiction. Every \(Y\) coordinate is exact; the only possible nonzero residual is at the single unprotected \(C\) site, if there is one. The zero- and singleton-residual comparisons for E10 \cite{v65,v66} apply.
+
+An explicit sufficient region is \(w=\sum W_{ij}\le6/25\), together with the protected row-sum bounds. In this range \(A,F\) automatically meet the row-sum hypothesis. Since \(\|WW^\top\|_\infty\le\alpha w\), the right hand side of \eqref{eq:floor} is at most \(\alpha^2w/[2(2-\alpha w/2)]\). Hence two protected rows with all their weights at least \(3/20\), or one with all its weights at least \(11/50\), suffice.
+
+For an example, the following rows give weights in units of \(1/1000\). Take each \(A\) row into \(B=(1,5,6)\) equal to \((585,585,530)\), the \(C_2\) row into \((1,5,6,3,10)\) equal to \((585,585,525,151,151)\), the \(C_8\) row constant 585, and the blocks \(D\) by \(F\) and \(A\) by \(F\) in the listed class order equal to
+\[
+ \begin{pmatrix}585&20\\585&585\end{pmatrix},
+ \qquad
+ \begin{pmatrix}1&236\\1&1\end{pmatrix}.
+\]
+All 24 weights are strictly physical and positive. The protected row \(C_2\) has sum \(1.997\) and each opposite-type product contributes at least \(.525\cdot.151/2\), strictly exceeding the bound above at \(w=.239\). The unprotected row has sum \(2.925\). In site order the tangent
+\[
+ z=10^{-3}(-351,419,-345,73,-25,419,400,38,-345,-346,63)
+\]
+has sum zero and \(z^\top Mz=-15646651/500000000\). The checker also enumerates the 64 possible minimizing supports after forcing the sites of \(A,F,C_2\) live by elimination. All systems are nonsingular; of three feasible stationary laws, the unique minimizing one omits \(\{1,5\}\), with both omitted sites charged. This omission was not settled by the previously published complete omission orbits. Thus the table and a neighborhood satisfy the new comparison while failing conditional negative type. The theorem does not require any omission assumption and does not cover the entire E10 physical box.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P.\,J.\,C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{Topkis} D.\,M. Topkis, Minimizing a submodular function on a lattice, \emph{Operations Research} 26 (1978), 305--321. \href{https://doi.org/10.1287/opre.26.2.305}{DOI}.
+\bibitem{v63} Three sharp negative-type bounds for the eleven-site E10 radial link, Dots Maths v63. \href{https://github.com/isobed18/dots-maths/tree/df39f0085be7443c6f19d4b6c5dcead18756af63/papers/pentagon-sdp/2026-12-21-v63}{Preprint}.
+\bibitem{v65} All singleton-residual deletions for the eleven-site E10 radial link, Dots Maths v65. \href{https://github.com/isobed18/dots-maths/tree/df39f0085be7443c6f19d4b6c5dcead18756af63/papers/pentagon-sdp/2026-12-21-v65}{Preprint}.
+\bibitem{v66} The three-site omission in the eleven-site E10 radial link, Dots Maths v66. \href{https://github.com/isobed18/dots-maths/tree/df39f0085be7443c6f19d4b6c5dcead18756af63/papers/pentagon-sdp/2026-12-21-v66}{Preprint}.
+\end{thebibliography}
+\end{document}
