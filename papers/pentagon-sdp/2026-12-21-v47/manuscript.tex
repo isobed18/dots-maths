@@ -1,0 +1,84 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{Pressure-centered repair for eleven-site\\Gram comparison}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+For the eleven-site radial link E13, actual minimizing-law contacts allow a Schur comparison on a smaller core. We prove a two-law repair when exactly two residuals in \(B\) are positive and their ratio is at most \(13/10\), or when all three are positive and their largest-to-smallest ratio is at most \(3\). The conclusion is ordinary Gram comparison at the original capacity. Separately, exact contact certificates eliminate 60 of the 144 multi-residual outward profiles in the q521 terminal problem. The full orbit remains open.
+\end{abstract}
+
+\section{Setup and pressure centering}
+Use the cyclic classes \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), \(F=\{4,7\}\). The symmetric matrix \(U\) has independent weights in \([0,2-\sqrt2]\) on links between consecutive classes and zero elsewhere. Let
+\[
+ M=2I+U,\qquad\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp,\qquad
+ K=M-\lambda\one\one^{\mathsf T}.
+\]
+A law \(x\) is a nonnegative zero of \(K\) of mass \(m_x=1/\lambda\). Its residual \(g_x=Mx-\one\) is nonnegative and vanishes on its support; each entry of \(x\) is at most \(1/2\). Ordinary Gram comparison at capacity \(2-\lambda\) is equivalent to \(K\in\SPN\), the sum of the PSD and entrywise nonnegative cones \cite{v31,v46}. We use PSD to mean positive semidefinite.
+
+\begin{theorem}\label{t}
+Let \(q,x\) be laws for the same E13 table. Suppose \(r=g_q\) vanishes on \(B\), \(h=g_x\) is supported on \(B\), and \(q^{\mathsf T}h>0\). Then \(K\in\SPN\) in either of the following cases:
+\begin{enumerate}
+\item exactly two entries of \(h\) are positive and their larger-to-smaller ratio is at most \(13/10\);
+\item all three entries on \(B\) are positive and their largest-to-smallest ratio is at most \(3\).
+\end{enumerate}
+Both are at the original capacity, with no order or minimal-trim hypothesis.
+\end{theorem}
+
+Put \(\gamma=q^{\mathsf T}h=x^{\mathsf T}r\) and \(N=(rh^{\mathsf T}+hr^{\mathsf T})/\gamma\). The correction \(N\) is nonnegative; by residual complementarity, \(K-N\) kills \(q,x\). Subtracting multiples of \(q,x\) in that order moves any vector into the section \(h^{\mathsf T}v=\one^{\mathsf T}v=0\), preserving repaired energy. There both the shift and the correction have zero quadratic energy.
+
+Write \(P=\operatorname{supp}(h)\), \(R=P^c\), \(w=v_P\), and \(v_R=z-(\one^{\mathsf T}w)x_R/m_x\), so \(\one^{\mathsf T}z=0\). Let \(V\) be the block of genuine columns from \(P\) into \(R\). The paid sites have zero \(x\)-mass and are nonneighbors, while \(M_Rx_R=\one\) and \(V^{\mathsf T}x_R=\one+h_P\). Expansion on the section gives
+\[
+ v^{\mathsf T}Mv=z^{\mathsf T}M_Rz+2z^{\mathsf T}Vw+
+ w^{\mathsf T}\bigl(2I-\one\one^{\mathsf T}/m_x\bigr)w. \tag{1}
+\]
+Indeed the cross term with \(z\) cancels by its zero mass, and the cross term with \(w\) uses \(h_P^{\mathsf T}w=0\). The independent five sites \(A\cup C\) give \(m_x\ge5/2\) by a uniform trial. Each paid column is supported on these same five sites and, from its pressure \(1+h_b\) and the half-mass bound, has coefficient sum at least two. With rational outward cap \(a=293/500\), the column thus lies in \([0,a]^5\cap\{\sum u_i\ge2\}\). Its 26 vertices are the cap corners with sum at least two and the intersections of the sum plane with box edges.
+
+On the sign cone of \(z\), outward-replace only the raw core \(M_R\): set crossing links to \(a\), same-sign links to zero. This lowers (1), regardless of the paid columns. Denote its tangent form by \(T\) in a difference basis, and the covectors of the genuine columns by \(L\). Every such \(T\) is positive definite by exact elimination. After completing the square, the sufficient exterior form is
+\[
+ G=2I-\tfrac25\one\one^{\mathsf T}-L^{\mathsf T}T^{-1}L.
+\]
+For fixed \(w\), the subtracted quadratic is convex jointly in the columns. Thus it suffices to check all products of column vertices on the required wall, without asserting that those extreme columns are jointly realizable.
+
+\section{Exact checks for two and three positive residuals}
+For two positive entries, order the paid sites so \(w=s(1,-\rho)\), where \(1\le\rho\le13/10\). For each of the 256 core signs up to reversal and each ordered pair of column vertices, the Schur margin is a rational quadratic in \(\rho\). Its exact minimum is tested by endpoints and the vertex when it is convex and the vertex lies inside. All \(256\cdot26^2=173{,}056\) margins are strictly positive; the least is \(759545772143722613/15917351480600000\) at integer scale 500.
+
+For three positive entries, permute the twins and divide by the smallest entry, so the residual vector belongs to the triangle
+\[
+ (1,1,1),\qquad (1,1,3),\qquad (1,3,3).
+\]
+For each signed core and column triple, the determinant of \(G\) restricted in the basis \((-h_2,h_1,0),(-h_3,0,h_1)\) is \(h_1^2h^{\mathsf T}\operatorname{adj}(G)h\), by the cross-product identity. This requires no inverse of \(G\). The exact check evaluates all six bilinear pairs of triangle vertices under \(\operatorname{adj}(G)\); each is positive. The uniform contrast \((1,-1,0)\) is positive as well. Barycentric expansion keeps the determinant positive on the entire triangle, and continuity from the positive definite uniform restriction fixes the inertia along every segment. This proves positivity on the required wall and completes Theorem~\ref{t}.
+
+The three-entry check has \(128\cdot26^3=2{,}249{,}728\) Schur forms and \(13{,}498{,}368\) bilinear values. The minima for the uniform contrast (scale 500) and the normalized cofactor pairing (scale 500 squared) are respectively
+\(14532096431113/9664582000\) and \(158368130984815/149801021\). An independent check uses adjacent differences and the 36 sign orbits with \(D\) fixed weakly negative, reducing core signs by permutations within \(A,C,F\); it reproduces the same minima.
+
+\section{What the full outward wall can certify}
+The earlier method \cite{v46} substitutes the outward form on the \emph{full} signed tangent space, without using the pressure-based column restrictions. For comparison, for sorted positive \(h_1\le h_2\le h_3\) its PSD-wall test has the exact criterion \(\Phi(r,p)\le0\), where
+\[
+ r=\frac{h_3}{h_1+h_2},\quad p=\frac{h_2-h_1}{h_1+h_2},\qquad
+ \Phi(r,p)=-\frac{244544292403}{492958544074528}
+ +\frac{35929457209r+70214263597r^2}{123239636018632}
+ +\frac{p^2}{4000}.
+\]
+For the 30 indefinite mixed-\(B\) tangent forms \(H\), the normal covector \(\bar h\) has a PSD full wall exactly when \(\bar h^{\mathsf T}H^{-1}\bar h\le0\). This includes equality: in a Lorentz diagonal basis the condition is \(\|a_+\|\le |a_0|\) for the wall normal, and suffices by Cauchy--Schwarz. The inverse \(B\) blocks come in seven types with diagonals \((a_1,a_1,c_1)\) and off-diagonals \((b_1,e_1,e_1)\), with the lone sign last. For each type \(c_1>a_1,\ e_1>b_1,\ a_1-b_1=1/2000\) at scale 1000. Exchanging a smaller lone value with a larger one in the pair weakly raises the form, since for remaining value \(v_*\) the increase is \((u-w)[(c_1-a_1)(u+w)+2(e_1-b_1)v_*]\). After division by \((h_1+h_2)^2\), the type at mask 438 dominates the other six on \(1/2\le r\le1\), by exact quadratic comparisons, and equals \(\Phi\). It is already positive and increasing for \(r\ge1\). Same-sign \(B\) coordinates on the wall all vanish and the known \(B\)-zero bound applies. Failure of this enlarged full-wall test is not failure on the sign cone or of any physical Gram comparison.
+
+\section{Marked terminal application}
+Under the q521 reduction \cite{v45}, a putative non-SPN minimum trim with terminal omission pattern \(\{0,9,3\}\) has a strongest marked companion of the type considered in \cite{v46}. After single \(B\) residuals are excluded there are 144 multi-residual outward profiles, 48 for each of the terminal charge masks 9, 513 and 521. We exclude 20 profiles in each mask: respectively 2, 6, 6 and 6 for the companion omission masks 98, 114, 226 and 242. In particular all 18 profiles where the companion omits all of \(B\) and \(F\) are absent.
+
+For each marked box, retain the bounds on the link weights and on the two laws. Impose equality of the law masses, exact or lower-bounded pressure as appropriate, and the four bilinear envelope inequalities for each link times each law coordinate, also for their differences. The difference intervals honor the marked weak signs. These are necessary conditions, with all scaled divisions rounded outward. A nonnegative integer combination of these linear inequalities yields \(c^{\mathsf T}y\le b\) with \(\sum_j\min(0,c_j)>b\), contradicting the coarse bounds \(0\le y_j\le1\) for every variable. The 60 exact certificate gaps are positive; they use 5,592 integer weights, with least scaled gap \(317916248039105\). No feasibility or realizability is asserted for the remaining 84 profiles; no balance-dependent exclusions are counted a second time.
+
+The detached standard-library replay includes the two pressure walls, the full outward-wall test and the marked integer combinations. The underlying outward catalogue is regenerated in the earlier package \cite{v46}; its exact bytes are pinned in this replay. The full q521 orbit and full E13 box remain open. No path strengthening is claimed.
+
+\begin{thebibliography}{9}\small
+\bibitem{v31} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/b22e8c81ed425c9d19da808554e099298e9f0e44/papers/pentagon-sdp/2026-12-20-v31}{E13 singleton-support restriction and exact local replay}, 2026.
+\bibitem{v45} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/98499dd60ded3efadf4d5a5524e5e0348487c63e/papers/pentagon-sdp/2026-12-21-v45}{A single residual class for an eleven-site Gram repair}, 2026.
+\bibitem{v46} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/69fccf23285049d4cab147002fc51fa5bd1bc2e7/papers/pentagon-sdp/2026-12-21-v46}{Singleton deletion and balanced residuals in eleven-site Gram comparison}, 2026.
+\end{thebibliography}
+\end{document}
