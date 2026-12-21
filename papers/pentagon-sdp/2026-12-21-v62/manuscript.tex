@@ -1,0 +1,144 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{Ordinary Gram comparison throughout the E13 radial box}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for every independently weighted E13 radial table. The final terminal orbit \(q1545\) omits all three \(A\) sites and the singleton \(D\). Retained-edge witnesses reduce mixed residuals to a companion charging only \(B\). Although the two-law correction can produce negative synthetic \(D\)--\(B\) coefficients, a physical contact bound and centering on the zero-\(A\)-mass section give a strict exact certificate. We also settle the singleton residuals. An exhaustive orientation and support cover then assembles the terminal results into a full-box theorem.
+\end{abstract}
+
+\paragraph{Setting.}
+The cyclic classes are \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), and \(F=\{4,7\}\). The symmetric zero-diagonal table \(U\) has weights in \([0,\alpha]\), \(\alpha=2-\sqrt2\), only on consecutive-class links. Put \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^\top Mp\) on the probability simplex, \(J=\mathbf1\mathbf1^\top\), and \(K=M-\lambda J\). Ordinary comparison at the original capacity is equivalent to \(K\in\SPN\), the sum of the positive semidefinite and entrywise nonnegative cones \cite{v31}. If necessary take a minimum downward trim preserving copositivity at this \(\lambda\); a split of the trim also splits the input. A law \(w\) is a nonnegative zero of \(K\) normalized to mass \(1/\lambda\). Its residual \(g_w=Mw-\mathbf1\) is nonnegative, zero on the support, and \(w_i\le1/2\). A site is exact if its residual is zero, and charged otherwise.
+
+Throughout the exact tests \(a=293/500>\alpha\) and \(\delta=2-3a\). In a putative non-\(\SPN\) trim, use the strict total-\(B\) order and support rules of \cite{v31,v38,v39,v45}. An omitted degree-four site forces all its neighbors live and all its links at least \(\delta\); no law omits both \(A\) and \(B\). Each forward difference has two strict \(B\) gains, and a \(D\)-omitter cannot precede an \(F\)-omitter. Reflection interchanges \(A,B\) and \(C,F\) and reverses the order. Let \(q\) be the terminal law and suppose its omission set is \(A\cup\{D\}\).
+
+\begin{theorem}\label{main}
+The terminal orbit \(q1545\) has ordinary Gram comparison at original capacity.
+\end{theorem}
+
+\begin{lemma}\label{noa}
+Every law distinct from \(q\) fills \(A,C\).
+\end{lemma}
+\begin{proof}
+Reflection of the order rule forbidding an earlier \(D\)-omitter and later \(F\)-omitter precludes an earlier \(C\)-omitter before \(q\). If an earlier \(x\) omits an \(A\), it fills \(B\) by the mixed-omission rule and fills \(F\) by the degree-four rule at \(F\). Thus \(\operatorname{supp}q\subseteq\operatorname{supp}x\), and \(q^\top Kx=0\). Extend the equal-mass zero line \(x+s(x-q)\) to a first new omission, which occurs at finite \(s>0\) for distinct equal-mass vectors. All \(A,D\) coordinates are nondecreasing there, because the corresponding entries of \(q\) are zero; the existing \(A\) omission rules out new \(B,F\) omissions. The line remains earlier than \(q\) because its total \(B\) mass decreases, so a new \(C\) omission is also impossible.
+\end{proof}
+
+\begin{lemma}\label{witness}
+In a non-\(\SPN\) trim, if \(q\) charges \(D\), or if \(q\) charges two or more \(A\) sites, there is an earlier law \(x\) with nonzero residual supported on \(B\).
+\end{lemma}
+\begin{proof}
+A retained edge has a law exact at both endpoints and live at at least one \cite[Corollary~25]{DH}. The strongest \(F\)-contact from a charged \(A\), or from charged \(D\), is retained: the non-\(F\) terms alone are at most \(3a/2\), or \(a\), respectively. A witness can be taken exact at both \(F\) sites by the opposite-\(F\) switch of \cite{v39,v45}. If the first witness charges the other \(F\), its omitted degree-four row retains the edge from that \(F\) to the marked endpoint. A witness for that edge is distinct and must fill the first \(F\) by the opposite-omission exclusion. This witnesses the original edge since an omitted \(F\) forces both \(D\) and all \(A\) live.
+
+For charged \(D\), this witness is distinct from \(q\), exact at \(D,F\), and fills \(A,C\) by Lemma~\ref{noa}; hence it has the required residual. It need not be \(D\)-live. The residual cannot vanish by the global-null argument of \cite{v45}.
+
+For \(D\) exact and at least two charged \(A\) sites, take a strongest \(A\)--\(F\) witness. It too fills \(A,C\), and is exact at \(F\), so only \(B,D\) may be charged. If \(D\) is charged, the witness is \(D\)-omitting and has a charged \(b\in B\): the pure-\(D\) and global-null cases give \(\SPN\) by the deleted bipartite face argument of \cite{v45}. It is the unique \(B\)-side \(D\)-omitting law \(y\), using the deleted-face chain of \cite{v45}, whose uniqueness is local on that face. Some link from a charged \(A\) of \(q\) to \(b\) is retained, since with two or more such links absent, the omitted \(b\) row of \(y\) has at most three contributing terms. On this link an exact witness \(x\) differs from \(q,y\). If later than \(y\), it fills \(F\) by the order rule \cite{v38}. If earlier, two strict \(B\) gains preclude two \(B\) omissions at \(y\); if \(y\) omits just \(b,D\), the exact-\(b\) lemma of \cite{v45} again forces \(x\) to fill \(F\). The witness fills \(A,C\) by Lemma~\ref{noa}. It cannot charge \(D\): if so it is \(D\)-omitting and either has a charged \(B\), violating uniqueness, or is pure-\(D\). Only \(B\) is therefore charged, and a null residual is excluded as before.
+\end{proof}
+
+\begin{lemma}\label{repair}
+If an earlier law \(x\) as in Lemma~\ref{witness} exists, then \(K\in\SPN\).
+\end{lemma}
+\begin{proof}
+Write \(r=g_q,\ h=g_x,\ \gamma=q^\top h=x^\top r>0\). The nonnegative correction
+\[
+ N=(rh^\top+hr^\top)/\gamma
+\]
+restores both kernels of \(K-N\). Since \(q_A=0\) and \(x\) fills \(A\), their span centers any vector to the total-zero, \(A\)-sum-zero section without changing repaired energy. On this section the shift term vanishes. Let \(U'=U-N\) denote the repaired off-diagonal table.
+
+Here \(q_f=1/2\) for both \(F\) sites. The \(B,C\) equations give
+\(q_b\ge m=(1-a)/(2-a^2)\): each product \(U_{bc}q_c\le a(1-aq_b)/2\), by the exact \(C\) equation and monotonicity in \(U_{bc}\) for \(q_b\le1/2\).
+Negative \(A\)--\(B\) entries form a matching by the repaired \(A\) contacts of \(q\) and repaired occupied-or-exact \(B\) contacts of \(x\). Two nonpositive genuine slots in any such row or column leave at most three positive terms; other corrections there are nonpositive. An \(A\)--\(B\) negative depth \(n\) is at most \((2a-1)/m<.689\), and the other genuine entries of that row have floor \(\delta+2mn\); the other genuine entries in its column have floor \(\delta\). These follow by leaving at most four, or respectively three, other capped positive terms in the exact row. Entries in unmatched rows and columns retain the nonnegative lower bound.
+
+The only altered nongenuine entries are negative \(D\)--\(B\) slots. Put \(\tau=\sum_b N_{Db}\), \(u=\min_B q_b\), \(P=\sum_{b,c}U_{bc}q_b\) and \(V=\sum_c U_{bc}\) at a minimizing \(b\). From the exact \(B,C\) equations,
+\[
+ 1-2u\le V/2-uV^2/4,\qquad
+ u\ge \frac{1-V/2}{2-V^2/4}\ge\frac{\alpha}{V+2\alpha}.
+\]
+The last comparison has numerator \(V[1-\alpha-(2-\alpha)V/4]\ge0\), since \(V\le2\alpha\) and \(\alpha^2-4\alpha+2=0\). Thus \(P\ge uV\ge\alpha(1-2u)\). Also \(\sum_C q_c=1-P/2\), and the original \(D\) pressure gives
+\[
+ u\tau\le r_D\le2\alpha-1-\alpha P/2\le\alpha^2u .
+\]
+Hence \(\tau<.344\). Each genuine \(D\) slot has floor \(\delta+2m\tau\) by its repaired row and the three other terms; \(2m>.499\). Finally \(D\)-omission pressure implies \(S_C=\sum_Cq_c\ge1/a-1\). Each \(q_b\ge(1-aS_C)/2\), so the unchanged \(B\)--\(C\) coefficients satisfy
+\[
+ \sum_{b,c} U_{bc}\le \frac{4(1-S_C)}{1-aS_C}
+ \le \frac{4(2a-1)}{a^2}<2.003518.
+\]
+
+For each sign mask, lower the form on that orthant by putting genuine crossing coefficients at \(a\), and genuine same-sign coefficients at their stated floors, with \(.499\) in place of \(2m\). Use the exact negative \(A\)--\(B\) depths on same-sign matched slots; use the synthetic negative depths on same-sign \(D\)--\(B\) slots and zero on crossing synthetic slots. All these bounds are affine in the matching depths and the synthetic row. At fixed matching (permuted to the first \(k\) rows and columns with corresponding matches), the product of the interval box for its depths and the synthetic simplex has the corners tested in the supplement. Keep the floor for each original matched row and column even at a corner whose depth is zero. Over all \(61{,}440\) sign and depth corners, \(19\) uncut forms are not strictly positive on the prescribed section. For each of those, replace the crossing \(B\)--\(C\) coefficients by the vertices of the six-entry cube cut by the displayed sum bound. Same-sign coefficients retain their floors. There are \(102\) vertices, giving \(1{,}938\) positive exact patched forms. The checker uses the difference basis in \(A\) and its complement and integer fraction-free elimination. Fix the actual six coefficients while interpolating depth corners: each unpatched crossing endpoint dominates the chosen coefficient on its sign orthant, and each patched corner permits the fixed vector by the cube cap. Convexity proves positivity on the section, and the two-kernel centering yields \(K-N\succeq0\).
+\end{proof}
+
+\begin{lemma}\label{single}
+If \(q\) has at most one charged site, comparison holds.
+\end{lemma}
+\begin{proof}
+The exact global null case follows from \cite{v45}. If only \(D\) is charged, delete \(D\). The raw supported core on \(B,C,F\) is the \(B\)--\(C\) bipartite block plus isolated \(2I_F\). It is positive definite since the rectangular block has norm at most \(\sqrt6\,a<2\), and the \(B\times B\) inverse block is entrywise nonnegative by the Neumann series. The exterior \(A\) columns lie on \(B,F\), so the raw Schur complement has nonpositive off-diagonals. It is copositive: lift a nonnegative exterior vector to the raw minimizing core coordinates and translate by a large multiple of \(q\). The shifted energy is unchanged, since \(q\) is a true kernel on the deletion. Copositivity of the shifted form and domination by the raw form give the assertion. Taking absolute values makes a symmetric copositive \(Z\)-matrix positive semidefinite; shifting via centering along \(q\) gives \(K[-D]\succeq0\).
+
+If only an \(A\) is charged, relabel it as \(0\) and delete it. Again \(q\) is an exact kernel there. Center on total zero along \(q\), and orient any direction to have \(A_{10}\le0\); if all the exact exterior coordinates \(\{9,10,D\}\) have a common weak sign, orient them nonnegative and translate along \(q\) to apply copositivity. For the other signs, the outward form on total zero sets crossing genuine coefficients to \(a\), same-sign genuine \(D\) coefficients to \(\delta\), and the rest to zero. With site 10 fixed weakly negative this gives \(512\) masks; the ten adverse masks are \(98,106,114,122,226,234,242,246,250,498\), and only \(106,122,234,250\) can split the exact exterior. All six \(B\)--\(C\) entries cross on these four signs, and the same sum cap \(2.003518\) applies using \(q_D=0\). Its \(102\) clipped vertices yield strictly positive forms for each mask. See the exact supplement for all pivots. This proves \(K[-0]\succeq0\). In either singleton case apply the codimension-one principal-deletion criterion \cite[Lemma~3.1]{SM}.
+\end{proof}
+Theorem~\ref{main} now follows from Lemmas~\ref{witness}--\ref{single}: a nonsingleton residual either charges \(D\) or charges at least two sites in \(A\).
+
+
+\section*{From terminal supports to the full box}
+
+\begin{theorem}\label{full}
+For every independent physical assignment \(0\le U_{ij}\le2-\sqrt2\) on E13, put \(d=2J-M\) and \(\mathcal C=\max_{p\in\Delta}p^\top dp=2-\lambda\). There exists a unit-diagonal \(R\succeq0\) with
+\[
+ \mathcal C(1-R_{ij})\ge d_{ij}\qquad\text{for all }i,j .
+\]
+The enlarged table has capacity \(\mathcal C\).
+\end{theorem}
+
+\begin{proof}
+Assume a non-\(\SPN\) minimum trim. Its normalized zero set is compact and nonempty, so there is a terminal \(q\) of maximal total \(B\) mass. A global-null law would split \(K\): all outward forms are strictly positive on the total-zero, \(B\)-sum-zero section (checked in the orientation replay below), giving at most one negative direction on total zero, and a true kernel of nonzero total extends this inertia bound to the full form. Apply the one-negative-eigenvalue criterion \cite[Lemma~5.4]{Zhou}. Thus \(q\) has a charged site. Its pressure forces a retained incident edge; by \cite[Corollary~25]{DH} that edge has a distinct exact witness \(x\), necessarily earlier. Supports with at most one omission are impossible: on the positive support a kernel lets any proposed negative vector translate to the orthant, so the principal form on that support is PSD; the full PSD or principal-deletion criterion \cite[Lemma~3.1]{SM} applies.
+
+For clarity, the exhaustiveness step uses only necessary conditions, not a claim that any candidate occurs. For \(z=q-x\), \(\mathbf1^\top z=0\) and \(z^\top Mz=-2x^\top Kq\le0\). Lower the energy on its sign orthant by taking physical links at the rational outward cap on crossing pairs and at zero otherwise. Of the \(1{,}024\) sign masks modulo sign complement, 90 fail strict positivity on total zero. Each associated outward form is positive definite on the sections with \(B\), \(A\), \(A\cup C\), or \(A\cup C\cup D\) mass zero as well as total zero. On the affine section of \(B\) mass one the outward form is strictly convex; its exact minimizer has negative mass on the latter three banks. The segment from that minimizer to an actual centered nonpositive direction stays nonpositive, so it cannot cross any strict wall. The same checks with individual-coordinate walls force any coordinate whose zero section is positive definite to agree in sign with the minimizer. This orients 90 admissible masks by positive \(B\) mass, including the two strict bank signs used in this cover. Coordinates common to both omission sets may be assigned the negative mask label.
+
+Every omitted row needs at least four live neighbors. Enumerate the \(93\) degree-legal labeled omission sets of size at least two. Positive \(z_B\)-total excludes a terminal omitting all \(B\), and negative \(z_A\)-total excludes a predecessor omitting all \(A\). Quotient terminal supports only by the \(144\) order-preserving automorphisms (not the reflections reversing the order). For each of \(26\) terminal representatives, enforce the signs at the two support differences; project out common zeros and insert the degree-four contact floors before testing the outward total-zero form. The accompanying exact cover checker leaves no predecessor for \(34,42,50,146,178\). The other \(21\) cases, indexed by the sum of \(2^i\) over omitted labels \(i\), are settled as follows.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+Terminal masks & Complete proof \\ \hline
+\(3,11,20,148,276,404\) & Mixed-omission contact bounds in \cite{v30}\\
+\(10,18\)& q10 supplement and q18 argument below\\
+\(144,5,9,260,261\)& respectively \cite{v32,v33,v34,v36,v38}\\
+\(517,521,773,513\)& respectively \cite{v43,v52,v55,v57}\\
+\(1537,1541,1797,1545\)& respectively \cite{v59,v60,v61} and Theorem~\ref{main}
+\end{tabular}
+\end{center}
+For \(q18\) (omissions \(B_1,F_4\)), both omitted sites must charge, otherwise the orientation-and-translation deletion of Lemma~\ref{single} with one exterior omission works. The cover checker leaves only \(33\) support/orthant rows, all with mask \(232\). The secant is nonpositive on the five neighbors of \(B_1\) and at \(B_1\) itself. Thus any earlier law has residual at \(B_1\) at least the positive terminal residual there. The retained \(B_1\)--\(C\) edge supplied by the omitted pressure would have an earlier exact witness, a contradiction. For \(q10\), the accompanying \texttt{q10-proof.md} proves the corresponding retained \(B_1\)--\(C\) exclusion using the two exact \(C\) rows, with the arithmetic and sign census in \texttt{check-q10.py}.
+
+Therefore \(K=P+N\) with \(P\succeq0\) and \(N\ge0\) for the trim, and also for the original table by adding back its nonnegative slack. Move \(\operatorname{diag}(N)\) into \(P\), giving \(P'\succeq0\), \(N'\ge0\) with zero diagonal. Then \(R=P'/\mathcal C\) has diagonal one, and \(\mathcal C(J-R)=d+N'\ge d\). Its capacity is at least \(\mathcal C\) by domination and at most \(\mathcal C\) by positive semidefiniteness.
+\end{proof}
+\paragraph{Scope.}
+This proves original-capacity ordinary comparison for the full physical E13 box and its spanning sublinks, represented by zero weights on added links. It yields 57 certified boxes among the 61 maximal triangle-free eleven-site parents in the existing catalogue \cite{catalogue}. It does not strengthen the comparison by imposing path inequalities, or cover arbitrary eleven-site metrics.
+
+\begin{thebibliography}{99}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{SM} N. Shaked--Monderer, SPN graphs: when copositive equals SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\bibitem{v31} E13 support restriction, Dots Maths v31. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-20-v31/manuscript.pdf}{Preprint}.
+\bibitem{v38} The three-omission terminal case of E13, Dots Maths v38. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-21-v38/manuscript.pdf}{Preprint}.
+\bibitem{v39} Three witness exclusions for the weighted radial link E13, Dots Maths v39. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-21-v39/manuscript.pdf}{Preprint}.
+\bibitem{v45} A single residual class for an eleven-site Gram repair, Dots Maths v45. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-21-v45/manuscript.pdf}{Preprint}.
+\bibitem{Zhou} H. Zhou, arXiv:2611.38525v3, \href{https://arxiv.org/html/2611.38525v3#S5.SS1}{Lemma 5.4 (copositive inertia criterion)}.
+\bibitem{catalogue} House of Graphs, \href{https://houseofgraphs.org/MTF}{Catalogue of maximal triangle-free graphs}.
+\bibitem{v30} The sharp interclass tangent threshold for E13, Dots Maths v30. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-20-v30/manuscript.pdf}{Preprint}.
+\bibitem{v32} The double-F terminal orbit, Dots Maths v32. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-20-v32/manuscript.pdf}{Preprint}.
+\bibitem{v33} The A--C terminal orbit, Dots Maths v33. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-20-v33/manuscript.pdf}{Preprint}.
+\bibitem{v34} The A--D terminal orbit, Dots Maths v34. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-20-v34/manuscript.pdf}{Preprint}.
+\bibitem{v36} The double-C terminal comparison, Dots Maths v36. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-20-v36/manuscript.pdf}{Preprint}.
+\bibitem{v43} The two-A, one-C terminal support, Dots Maths v43. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-21-v43/manuscript.pdf}{Preprint}.
+\bibitem{v52} The complete q521 terminal comparison, Dots Maths v52. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-21-v52/manuscript.pdf}{Preprint}.
+\bibitem{v55} The full four-omission terminal comparison, Dots Maths v55. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-21-v55/manuscript.pdf}{Preprint}.
+\bibitem{v57} The double-A terminal orbit, Dots Maths v57. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-21-v57/manuscript.pdf}{Preprint}.
+\bibitem{v59} The triple-A terminal orbit, Dots Maths v59. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-21-v59/manuscript.pdf}{Preprint}.
+\bibitem{v60} The triple-A, one-C terminal orbit, Dots Maths v60. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-21-v60/manuscript.pdf}{Preprint}.
+\bibitem{v61} The triple-A, double-C terminal orbit, Dots Maths v61. \href{https://github.com/isobed18/dots-maths/blob/0c7a61ec0db06056a7add51a481b7982b91874f4/papers/pentagon-sdp/2026-12-21-v61/manuscript.pdf}{Preprint}.
+\end{thebibliography}
+\end{document}

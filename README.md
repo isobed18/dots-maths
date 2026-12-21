@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [Full eleven-site E13 radial box](papers/pentagon-sdp/2026-12-21-v62/README.md) | Ordinary Gram comparison throughout the independent physical box at original capacity; all 21 terminal representatives covered, raising the eleven-site parent cover to 57/61. |
 | 21 December 2026 | [E13 full q1797 terminal comparison](papers/pentagon-sdp/2026-12-21-v61/README.md) | Closes the triple-A, double-C terminal orbit at original capacity; 20/21 E13 terminal orbits, 56/61 full eleven-site parents. |
 | 21 December 2026 | [E13 full q1541 terminal comparison](papers/pentagon-sdp/2026-12-21-v60/README.md) | Closes the triple-A, one-C terminal orbit at original capacity; 19/21 E13 terminal orbits, 56/61 full eleven-site parents. |
 | 21 December 2026 | [E13 full q1537 terminal comparison](papers/pentagon-sdp/2026-12-21-v59/README.md) | Closes the triple-A terminal omission orbit at original capacity; 18/21 E13 terminal orbits, 56/61 full eleven-site parents. |
