@@ -1,0 +1,64 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Two paired omissions in the eleven-site E10 radial link}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for independently weighted E10 inputs having a minimizing law that omits two sites of the three-site class and both sites of a class at distance two. The proof reuses a seven-site core in reversed exterior multiplicities. A directed overlap estimate handles the new signs, with a solver-free directed-integer replay.
+\end{abstract}
+
+\paragraph{Setting.}
+Use the E10 cyclic classes \(A=\{0,9\}, B=\{1,5,6\}, C=\{2,8\}, D=\{3,10\}, F=\{4,7\}\), with complete links between consecutive classes. In \(M=2I+U\), each link coefficient is independently in \([0,\alpha]\), \(\alpha=2-\sqrt2\), and nonlinks have zero off-diagonal coefficient. Put \(\lambda=\min_{p\in\Delta}p^\top Mp\) and \(K=M-\lambda\one\one^\top\). Ordinary Gram comparison at original capacity is equivalent to \(K\) being PSD plus entrywise nonnegative \cite{v69}. Normalize all minimizing laws to total \(1/\lambda\). A minimizing law \(q\) has residual \(r=Kq\ge0\), exact live sites, and site masses at most \(1/2\). A missing degree-four site forces its four neighbors live by pressure.
+
+\begin{theorem}
+If some minimizing law omits exactly two sites of \(B\) and all sites of \(D\) or all sites of \(F\), then the E10 table has ordinary Gram comparison at original capacity.
+\end{theorem}
+
+\section*{Witnesses and the common face}
+Reflect to missing both \(D\) sites, and write \(b\) for the sole live \(B\) site of the reference law \(q\). Use a minimum trim preserving \(\lambda\) and \(q\). The live core \(S\) is the path \(F,A,\{b\},C\) with group sizes \(2,2,1,2\). Relabel this path as \(A',F',T',C'\) to match \cite{v69}. Among exterior coordinates we call its two \(A'\cup C'\)-supported columns type \(u\), and its two \(F'\cup C'\)-supported columns type \(v\). The core \(P=M[S]\) is SPD, \(R=P^{-1}\), and \(q_S=R\one\).
+
+Assume the trimmed problem is not already settled by the zero- or singleton-residual case of \cite{v69}. At each charged exterior site choose an exact companion \(x\) by the retained-edge criterion \cite[Corollary 25]{DH}. Suppose all chosen companions have zero cross-residual, so each omits all charged sites of \(q\), each companion residual \(h=Kx\) is supported in the exterior, and each companion has a live exterior site by strict convexity on \(S\). If any companion fills all of \(S\), the backward zero line \(x+\varepsilon(x-q)\) contradicts its exact mark, as in \cite{v69}. Thus each companion misses a core coordinate.
+
+If reference charges meet both original classes \(B,D\), every companion fills \(A,C,F\) by degree four and hence omits \(b\). They lie on the same common face, missing \(b\) and a fixed charged site of each of \(B,D\). The raw form is strictly convex there. Up to twins the three common omissions are \(\{1,3,5\}\). In each of the 128 core orthants modulo reversing all signs, raising crossing links to \(293/500\) and setting same-sign links to zero gives a lower quadratic form. Exact LDL pivots are positive in all cases, with minimum \(72227754005/67983300801\). Thus all companions coincide. The common companion is exact at every charged site of \(q\) and at a distinct live exterior site, leaving at most one residual charge, already settled.
+
+If only \(D\) is charged, a companion missing an \(A\) site must fill all \(B\) sites by degree four; then its exact \(D\) mark leaves at most one charge. Otherwise all companions fill \(A,C,F\) and miss \(b\). The common face omitting both \(D\) sites and \(b\) has cap norm \(\alpha(1+\sqrt5)<2\), as the same bipartite face in \cite{v69}. Strict convexity again identifies all companions, and their exact marks plus a live exterior site suffice. If only \(B\) is charged, a companion missing an \(F\) site fills both \(D\) sites, leaving at most one charge after the mark. Otherwise each fills \(A,C,F\) and omits \(b\); that companion itself omits all \(B\) and at most one \(D\), since it has a live exterior site. These two omission cases were settled in \cite{v69}. In all cases, under the non-SPN assumption a positive cross-residual witness must therefore exist.
+
+As in \cite{v69}, subtract the nonnegative correction \((rh^\top+hr^\top)/(q^\top h)\) and center along \(q,x\). For exterior columns collected in \(V=M[S,S^c]\), this reduces the proof to \(H(z)=2\|z\|^2-(Vz)^\top R(Vz)\ge0\) for \(r_{S^c}^\top z=0\).
+
+\section*{The reverse directed bound}
+Write \(\ell(u,v)=u^\top Rv\), \(\rho_y=q_S^\top y-1\), and \(s(y)=\max_i (Ry)_i/q_i\). For a type \(v\) column, gauging the bipartite core inverse shows \(Rv\ge0\) on the \(F',C'\) shore and \(Rv\le0\) on the other, so the maximum is on its four genuine slots \(J=F'\cup C'\). Let \(I=A'\cup C'\) be the type \(u\) slots. We certify
+\begin{equation}
+ \ell(u,v)\ge s(v)\rho_u.
+\label{eq:reverse}
+\end{equation}
+Indeed \(w=s(v)q_S-Rv\ge0\) and \(\ell(u,v)-s(v)\rho_u=s(v)-u^\top w\); the smallest value is attained by making \(u\) the full cap on \(I\).
+
+Here are the exact test and its enclosure. Use the outward cap \(a=2^{-46}\lceil(293/500)2^{46}\rceil\). For fixed core let \(r_I=a\sum_I q_i-1\), \(r_J=a\sum_J q_j-1\); both are nonnegative whenever columns with the required contacts exist. For each \(i\in J\) and \(j\in J\), put
+\[
+ d_{ij}=q_i\,a\sum_{k\in I}R_{kj}-r_I R_{ij}.
+\]
+The full-cap instance of \eqref{eq:reverse} follows if every \(\sum_{j\in J}d_{ij}v_j\ge0\). Since \(v_j\le a\) and \(\sum_J q_j(a-v_j)\le r_J\), a sufficient lower bound is
+\begin{equation}
+ a\sum_{j\in J} d_{ij}-r_J\max_{j\in J}\frac{\max(d_{ij},0)}{q_j}.
+\label{eq:certificate}
+\end{equation}
+The accompanying checker bisects the eight-variable cap cube along a longest coordinate. The gauged inverse is entrywise monotone in the eight coefficients by its nonnegative Neumann expansion, so the two corner inverses enclose it. Rounding every elementary operation outwards on the grid \(2^{-46}\mathbb Z\), the checker encloses \(R\one\) and intersects with \(0\le q_i\le1/2\), the exact core row equations, and the cap-pressure constraints on \(I,J\). It discards only empty enclosures. Otherwise interval substitution into \eqref{eq:certificate} gives the lower endpoint. The replay covers the full cube with 429,498 certified and 1,390 discarded boxes, maximum depth 36, and strict lower bound at least \(545605/2^{46}\) on every certified box. This proves \eqref{eq:reverse} without numerical tolerance.
+
+\section*{Exterior signs}
+One-sign vectors use the translation along \(q\) from \cite{v69}. For a mixed sign, split into the two sign groups, with nonnegative magnitudes. If neither contains both \(v\) columns, each contains at most two \(u\) and one \(v\); its raw Schur energy is nonnegative by the sign-cut lemma of \cite{v69}. Cross contributions between the two groups are nonnegative: \(u,u\) and \(u,v\) inverse pairings are nonnegative by \cite{v69}, and \(v,v\) pairings are nonnegative by the gauge.
+
+Otherwise take the group containing both \(v\)'s as \(L\), and the opposing group \(G\) consists only of type \(u\). Its raw energy is nonnegative by the same sign-cut lemma. Each type \(u\) column satisfies the stronger directed estimate \(\ell(u,u')\ge\sqrt2\rho_{u'}+17\sqrt2-24\): this is the \cite{v69} calculation \(\ell(u,u')=\sqrt2(1+\rho_{u'})-u'^\top(\sqrt2q_S-Ru)\), retaining the pressure term. For the type \(v\)'s use \eqref{eq:reverse}. Let \(s_L\) be the sum of these shifts (\(\sqrt2\) or \(s(v)\)) weighted by the magnitudes in \(L\). The residual-weighted masses in the two groups agree, say \(p\). Translating the raw lift of \(L\) by \(s_Lq\) gives a nonnegative vector, so \(H_L\ge\lambda p^2-2s_Lp\). The two directions from \(L\) into \(G\) give cross contribution at least \(2s_Lp\). Adding \(H_G\ge0\) proves the result. This settles the stated reflected orbit, not the full E10 link.
+
+\begin{thebibliography}{5}\small
+\bibitem{DH} P.\,J.\,C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v69} A three-plus-one omission in the eleven-site E10 radial link, Dots Maths v69. \href{https://github.com/isobed18/dots-maths/tree/ede18c1c53658b91b01ab6ccab5d9e3fd13c3ba3/papers/pentagon-sdp/2026-12-21-v69}{Preprint and replay}.
+\end{thebibliography}
+\end{document}
