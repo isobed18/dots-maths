@@ -1,0 +1,183 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{Two omitted pairs and a nonbipartite core in E32}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for independently
+weighted E32 tables admitting a minimizing law which omits two \(B\)
+sites and two \(F\) sites. The live core need not be bipartite.
+A sign cut gives a uniform positive core bound, and a single
+exterior hyperplane handles every residual pattern with two or more charges.
+\end{abstract}
+
+Use the cyclic blow-up classes \(A=\{0,9,10\},B=\{1,5,6\},C=\{2\},D=\{3\},
+F=\{4,7,8\}\). Write \(M=2I+U\), with independent symmetric links in
+\([0,2-\sqrt2]\) between consecutive classes, zero elsewhere.
+Set \(\lambda=\min_{p\in\Delta}p^\top Mp\), with \(\Delta\) the simplex, and
+\(K=M-\lambda\one\one^\top\). Ordinary comparison at original capacity
+means \(K\in\SPN\), the sum of the PSD and entrywise nonnegative cones
+\cite{v77}. A minimizing law is \(q=p/\lambda\) for minimizing \(p\);
+its residual \(r=Kq=Mq-\one\ge0\) obeys \(q^\top r=0\) and
+\(0\le q_i\le1/2\). We call a site charged if its residual is positive.
+
+\begin{theorem}
+If a minimizing law omits exactly two \(B\) sites and two \(F\) sites,
+then \(K\in\SPN\). No ordering or terminal hypothesis is imposed.
+\end{theorem}
+
+\paragraph{Core.}
+Let \(S\) be the seven live sites and \(E=S^c\), and write
+\(P=M[S]=2I+W\), \(V=M[S,E]\), \(R=P^{-1}\) when invertible.
+Set \(a=293/500\), \(\delta=2-3a\), \(\epsilon=122/125\).
+The eight-site competitor of \cite{v77} uses \(B,F,C,D\), with masses
+\(t=(1-3a/2)/(2+a-3a^2/2)\) on \(C,D\) and \((1-at)/2\) on each
+\(B,F\) site. At the cap its live pressures are one.
+Minimizing \(y^\top My/2-\one^\top y\) by rays and using this competitor
+gives \(Q=\sum q_i\ge3121000/1035453>1507/500\).
+Each core edge endpoint pair has mass at least \(Q-5/2\);
+summing the seven exact rows bounds the total undirected live weight
+by \((7-2Q)/(Q-5/2)<w=486/257<2\).
+
+In a real core test vector discard the nonnegative off-diagonal terms
+between coordinates of the same sign. The crossing rectangle has
+squared Frobenius norm at most the sum of all squares of the undirected
+live weights, at most \(3a^2+(w-3a)^2<(2-\epsilon)^2\) by filling
+the caps. This gives \(P\succ\epsilon I\), without assuming the live
+graph bipartite.
+
+\paragraph{Exterior energies.}
+An exterior column \(v\) is supported on \(A\cup C\) or \(A\cup D\),
+an independent set of four sites. From pressure \(q_S^\top v\ge1\)
+all four entries lie in \([\delta,a]\) and sum to at least two.
+In either support-first ordering write \(P=\left(\begin{smallmatrix}2I&T\\
+T^\top&L\end{smallmatrix}\right)\); the complementary block \(L\) has
+just one possible undirected off-diagonal edge, hence \(L\succeq(2-a)I\).
+From \(P\succeq\epsilon I\) follows
+\[
+ L-T^\top T/2\succeq \tfrac{\epsilon}{2}(L+(2-\epsilon)I)
+ \succeq \tfrac{\epsilon}{2}(4-a-\epsilon)I.
+\]
+Block inversion, \(\|v\|^2\le4a^2\), and \(\|T^\top v\|\le a w<2a\)
+give \(v^\top Rv\le 2a^2+(2a)^2/[2\epsilon(4-a-\epsilon)]<1\).
+The exterior itself is independent. Thus for any at most two exterior
+columns the inverse Gram block has trace less than two, and the raw
+matrix on the core and those sites is strictly positive definite.
+
+Distinct exterior columns have positive inverse pairings.
+For columns of the same type, block inversion gives
+\(v^\top Rv\ge\|v\|^2/2\ge1/2\), and polarization gives pairing at least
+\(1/2-2(a-\delta)^2/\epsilon>0\).
+For opposite types \(u,v\), one has
+\(u^\top v\ge2\delta(2-a)-3\delta^2\) from the three
+\(A\) products and both \(A\)-sums, and \(u^\top Wv\le a^3\)
+since only the \(C,D\) term can contribute. The identity
+\(R=I/2-W/4+WRW/4\) and
+\(\|R-I/(2\epsilon)\|\le1/(2\epsilon)\) give
+\[
+ u^\top Rv\ge
+ \delta(2-a)-3\delta^2/2-a^3/4-a^2/(2\epsilon)>0.
+\]
+Here \(Wu,Wv\) are nonnegative and each has norm at most \(aw<2a\),
+because the column support is independent, so each live edge
+contributes to its image at most once.
+
+If at most one exterior site is charged, delete it if present.
+The retained exterior \(V_0\) has exact pressures
+\(q_S^\top V_0=\one^\top\). Its raw exterior Schur complement is a
+copositive Z-matrix: for \(z\ge0\) lift to \((-RV_0z,z)\), whose total
+is zero; adding a multiple of the kernel law \(q\) makes the test
+nonnegative without changing its \(K\) energy. The off-diagonal
+signs follow from the positive pairings. Comparing with the absolute
+values of a test vector gives PSD. By centering with \(q\) the retained
+principal submatrix of \(K\) is also PSD; in the deletion case apply
+Shaked-Monderer's Lemma~3.1 \cite{sm}.
+
+\paragraph{Two or more charges.}
+Choose a minimum-total downward trim at the same \(\lambda\);
+it keeps \(q\) minimizing and it suffices to prove SPN there.
+Use the preceding case if fewer than two charges remain. Otherwise
+mark any genuine edge from a charged site. It is positive by the
+pressure floor. Since we cannot reduce it at fixed capacity, the
+irreducibility criterion of Dickinson--Hildebrand \cite[Corollary~25]{dh}
+gives a minimizing law \(x\) exact at both marked endpoints.
+Normalize it like \(q\); it is distinct since one marked endpoint was
+charged for \(q\). With \(h=Kx\), put \(\gamma=x^\top r=q^\top h\).
+If \(\gamma=0\), the law \(x\) lies on the core plus at most two
+uncharged exterior sites, contradicting strict convexity there.
+Also \(x_E\) has positive mass by strict convexity on \(S\).
+
+Define the nonnegative correction with blocks
+\[
+ N_{SS}=0,\qquad N_{SE}=h_S r_E^\top/\gamma,\qquad
+ N_{EE}=(h_E\one^\top+\one h_E^\top)/(\one^\top x_E),
+ \qquad N_{ES}=N_{SE}^\top .
+\]
+Complementarity gives \(Nq=r,Nx=h\). Shift an arbitrary test vector by
+\(x\) to make its exterior coordinates \(z\) sum to zero, then by \(q\)
+to make its total zero. Its \(K-N\) energy is unchanged and the
+\(EE\) correction has zero energy on this section. Completing the
+square in \(P\) reduces PSD to bounding
+\(\|(V-N_{SE})z\|^2\le2\epsilon\|z\|^2\).
+Genuine coefficients of the corrected columns remain in
+\([\delta,a]\) by their calibrated pressure one and nonpositive
+synthetic coefficients.
+
+The live \(B,F\) sites cannot disappear in \(x\): all four of each
+one's contact weights are in the core, so their total is less than two.
+The adjacent \(C,D\) sites cannot both disappear, as either would
+then have pressure at most \(3a/2<1\). All \(A\) entries are genuine.
+Thus synthetic entries can occur at only one row, either \(C\) for
+the two \(F\) columns or \(D\) for the two \(B\) columns.
+
+By reflection consider \(h_C>0\). Put \(b=U_{B_{\rm live},C},d=U_{CD}\).
+Omission in \(x\) implies \(b+d\ge2-2a\).
+The exact \(q_C\) row and
+\(q_{B_{\rm live}}\le(1-bq_C)/2\), \(q_D\le(1-dq_C)/2\) give
+\(q_C\ge[1-(b+d)/2]/[2-(b^2+d^2)/2]\).
+For an omitted \(F\) column its debit is at most
+\[
+ r_F/q_C \le (2a-1)\frac{2-(b^2+d^2)/2}{1-(b+d)/2}-ad/2
+ \le \beta:=\frac{(2a-1)(2-a^2)}{1-a}-a^2/2 .
+\]
+The ratio is increasing in \(b\), since the derivative numerator is at
+least \(1-a-a^2/4>0\). At \(b=a\), put \(s=1-(a+d)/2\le a\);
+the ratio is \(d+2-a+a(2-a)/s\), and the derivative of the displayed
+upper bound is at least \((a^2+3a-2)/(2a)>0\).
+Evaluate at \(d=a\) to obtain \(\beta\). When neither row is
+synthetic the same bounds apply with zero debit.
+
+On \(\one^\perp\), the squared functional norm of a four-entry row is
+its sum of squared deviations from the mean, bounded by the square
+of its range (use the center of that range as a candidate mean).
+The three \(A\) rows have range at most \(4a-2\), the clean row range
+at most \(a\), and the potentially synthetic row range at most
+\(a+\beta\). The summed squared norms thus leave the exact margin
+\[
+ 2\epsilon-\bigl(3(4a-2)^2+a^2+(a+\beta)^2\bigr)
+ =\frac{406776490735559}{10712250000000000}>0 .
+\]
+The rational inequalities used above are reproduced by the accompanying
+checker. This proves \(K-N\) PSD on every vector and gives ordinary
+comparison at the original capacity upon restoring trimmed weights.
+
+\begin{thebibliography}{9}
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand,
+Considering copositivity locally, \emph{J. Math. Anal. Appl.} (2016),
+\href{https://doi.org/10.1016/j.jmaa.2016.01.063}{doi:10.1016/j.jmaa.2016.01.063}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN,
+\emph{Linear Algebra Appl.} (2016),
+\href{https://arxiv.org/abs/1604.02172}{arXiv:1604.02172}.
+\bibitem{v77} OpenAI model (via Dots),
+\href{https://github.com/isobed18/dots-maths/tree/e65bac4e022d4559725be7c49ddd66523bc7f89d/papers/pentagon-sdp/2026-12-21-v77}{Whole-bank-plus-one Gram comparison in E32}, 2026.
+\end{thebibliography}
+\end{document}

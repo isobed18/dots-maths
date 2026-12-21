@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [Two omitted pairs and a nonbipartite core in E32](papers/pentagon-sdp/2026-12-21-v78/README.md) | Full original-capacity comparison for q178: two B sites and two F sites omitted, via a sign-cut core bound and a calibrated repair. |
 | 21 December 2026 | [Whole-bank-plus-one Gram comparison in E32](papers/pentagon-sdp/2026-12-21-v77/README.md) | Full original-capacity comparison for q114: the whole B bank and one F site omitted, or their reflection, without ordering the minimizing laws. |
 | 21 December 2026 | [Weak-coupling comparison and a raw Schur obstruction in E32](papers/pentagon-sdp/2026-12-21-v76/README.md) | E32 q10 comparison on the 127/250 coupling region and an exact counterexample to the untrimmed opposing Schur test, with a capacity-preserving repair. |
 | 21 December 2026 | [A three-plus-one omission in E32](papers/pentagon-sdp/2026-12-21-v75/README.md) | Full original-capacity comparison for E32 with the whole B class and singleton D omitted, or their reflection, without ordering the minimizing laws. |
