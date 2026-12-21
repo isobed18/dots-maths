@@ -1,0 +1,167 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{The triple-A terminal orbit of the eleven-site E13 cone}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for the triple-\(A\) terminal orbit \(q1537\) of the eleven-site radial link E13. A pressure bound excludes the shared exact-\(A\) witness. Retained-edge re-marking reduces every remaining obstruction to an opposite pair of optimizing laws on the deleted \(D\) face, with exactly one charged site apart from \(D\) on each side and no link between them. A strict pressure margin then makes the unique required correction nonnegative and gives a positive semidefinite remainder.
+\end{abstract}
+\paragraph{Setting.}
+The consecutive classes are \(A=\{0,9,10\},B=\{1,5,6\},C=\{2,8\},D=\{3\},F=\{4,7\}\).
+The symmetric zero-diagonal matrix \(U\) has coefficients in \([0,2-\sqrt 2]\) on links between consecutive classes and zero elsewhere.
+Let \(M=2I+U\), let \(\lambda\) be its minimum quadratic value on the probability simplex, and let \(K=M-\lambda \mathbf1\mathbf1^\top\).
+The original-capacity comparison is equivalent to \(K\in\SPN\), meaning a sum of a positive semidefinite and an entrywise nonnegative matrix \cite{v31}.
+A law \(w\) is a nonnegative zero normalized to total mass \(1/\lambda\), with residual \(g_w=Mw-\mathbf1\).
+Every mass is at most \(1/2\). A site is exact if its residual is zero and charged if the residual is positive.
+Use the minimum trim and strict law order of \cite{v31,v38}.
+A terminal law is the last law in increasing total \(B\)-mass.
+
+\begin{theorem}\label{main}
+In the E13 minimum-trim setting, a terminal law omitting exactly the three sites of \(A\) cannot occur in an obstruction to ordinary Gram comparison at original capacity.
+\end{theorem}
+The proof is completed below after the structural reduction and two pressure inequalities.
+
+\begin{theorem}\label{structure}
+Suppose a non-\(\SPN\) minimum trim has a terminal law \(q\) omitting all three sites of \(A\) and charging at least two of them.
+Then the two opposite \(D\)-omitting laws \(x,y\) both exist. The \(A\)-side law \(x\) omits exactly \(\{i,D\}\) and charges both, with \(i\) also charged by \(q\). The \(B\)-side law \(y\) omits \(D\) and one or two \(B\) sites, and charges only \(b\in B\) and \(D\). Moreover \(U_{ib}=0\).
+\end{theorem}
+\begin{proof}
+Use the both-\(F\)-exact strongest-contact selection of \cite{v39,v45}.
+For every charged \(j\in A\), its largest \(q_fU_{jf}\) over \(f\in F\) is positive: the other three terms supply at most \(3(2-\sqrt2)/2<1\).
+A retained edge has a witness exact at both endpoints and live at at least one \cite[Corollary 25]{DH}.
+If a strongest-edge witness charges the other \(F\) site, switch to that site's retained edge as in \cite{v45}; the opposite-\(F\) exclusion of \cite{v39} and the degree-four contact rule give a witness to the original edge exact at both \(F\) sites.
+
+The marked cover and comparisons of \cite{v58} apply to every such re-marking, with the chosen edge and the entire configuration relabeled together.
+For each of the two- and three-charge masks, any survivor is either \(A+D\), with omissions equal to the two charged sites, or \(B+D\), with one or two omitted \(B\) sites and at least one charged \(B\) site.
+All survivors omit and charge \(D\). In the two-charge mask the shared exact-\(A\) profile is impossible by Lemma~\ref{shared} below: the earlier law omits \(D\), giving pointwise nondecrease on \(B\) by the E13 order rules \cite{v38}. Hence the \(A+D\) survivor charges an \(A\) site charged by \(q\). The uniqueness on either side of the deleted face is local and does not require all laws to omit \(D\) \cite{v45}.
+
+An \(A+D\) survivor gives a distinct strongest witness at its charged \(A\) site: that site is charged by both this law and \(q\), so neither can be the witness. Uniqueness forces the other law to be of type \(B+D\).
+Conversely, for a \(B+D\) survivor \(y\) and a charged \(b\), some \(A_j\)--\(b\) with \(j\) charged by \(q\) is retained: the two \(C\) terms and at most one exact \(A\) term together supply at most \(3a/2<1\), where \(a=293/500\). Its witness differs from \(q,y\).
+It fills both \(F\) sites: if \(y\) omits two \(B\) sites, no distinct law can precede \(y\) by the two-strict-gains rule, and a later law cannot omit \(F\) after a \(D\)-omitter \cite{v38,v57}; if \(y\) omits only \(b,D\), a possible earlier \(F\)-omitter is prohibited by the exact-\(b\) lemma of \cite{v45}.
+It is therefore a valid strongest-edge witness at \(j\), and must be on the opposite side by the same uniqueness. In particular both laws exist.
+
+Now if a link \(i\)--\(b'\) is retained from the charged \(A\) site of \(x\) to any charged \(B\) site of \(y\), its witness is distinct from \(q,x,y\) by exactness at \(i,b'\).
+The same ordering and exact-\(b'\) argument fills both \(F\) sites. Re-mark at \(i\): either surviving side contradicts uniqueness. Hence every such link is absent.
+Two charged \(B\) sites would leave at most three genuine contacts in the omitted \(i\)-row of \(q\), supplying less than one. Thus \(b\) is unique and \(U_{ib}=0\).
+\end{proof}
+
+\begin{theorem}\label{scalar}
+Suppose actual laws \(q,x,y\) have the supports of Theorem~\ref{structure}, with \(q\) omitting \(A\), independently of terminality, order, or whether \(U_{ib}=0\).
+Then \(K\in\SPN\) if and only if
+\[
+  \Gamma=x_b g_q(i)-q_b g_x(i)\ge 0.
+\]
+\end{theorem}
+\begin{proof}
+Put \(r=g_q\), \(h=g_x\), \(k=g_y\). Reciprocity gives \(n=h_i/x_b=k_b/y_i\).
+Any nonnegative term \(N\) in an \(\SPN\) split must vanish on pairs jointly live in any of the three laws, since the two summands are nonnegative on the laws. Also \(Nq=r,Nx=h,Ny=k\), since the positive semidefinite term kills all three.
+The only possible edited pairs are \(A\)--\(D\) and \(i\)--omitted \(B\): those are the pairs not jointly live in any law. An extra omitted \(B\) site of \(y\) is exact and hence cannot carry an edit with \(i\), which is live in \(y\).
+Thus \(N_{ib}=n\),
+\[
+ N_{iD}=(r_i-nq_b)/q_D,\qquad N_{jD}=r_j/q_D\quad(j\in A\setminus\{i\}).
+\]
+In particular nonnegativity requires \(\Gamma\ge0\).
+
+Conversely take those entries and their transposes, zero elsewhere. Reciprocity at \(D\) gives \(Nx=h,Ny=k\), and \(Nq=r\) holds by construction.
+On the section with \(D=i=0\), \(K-N\) equals \(K\) and is positive semidefinite: \(x\) is a true kernel on this principal matrix and fills that section. A negative vector could be translated along \(x\) into the nonnegative orthant without energy change, contradicting copositivity.
+First subtract a multiple of the kernel \(q\) to set \(D=0\), then of \(y\) to set \(i=0\); the energy is unchanged. This proves positive semidefiniteness even for the signed formula. When \(\Gamma\ge0\), \(N\ge0\) as well.
+\end{proof}
+
+\begin{lemma}[Shared-site pressure]\label{shared}
+Let \(q\) omit all \(A\), and let \(x\) omit exactly \(\{i,D\}\), where \(i\in A\).
+Suppose every \(B\) mass is nondecreasing from \(x\) to \(q\).
+Then
+\[
+ g_q(i)-g_x(i)\ \ge\ 
+ \frac{4592172474147}{3144219625000000}\,q_D.
+\]
+In particular \(q\) cannot be exact at \(i\) when \(x\) charges it.
+\end{lemma}
+\begin{proof}
+Use \(a=293/500\) and \(\delta=2-3a\).
+Write \(Z=\sum_A x_j\), \(d=q_D>0\),
+\(C_* = \sum_C(x_c-q_c)\),
+\(p_b=q_b-x_b\ge0\), \(P=\sum_Bp_b\), and \(E=\sum_F(q_f-x_f)\).
+The exact \(B,C\) rows give
+\[
+ 0\le p_b\le L:=a(Z+C_*)/2,\qquad
+ P\le3L,\qquad 0\le C_*\le a(P+d).
+\]
+Indeed the \(C\) losses are individually nonnegative by the exact \(C\) rows; subtracting the exact \(B\) rows then gives the first bound.
+For each \(f\in F\), put \(e_f=q_f-x_f\). Its exact row gives
+\[
+ 2e_f=\sum_AU_{fj}x_j-U_{fD}d,\qquad
+ E\le aZ-\delta d.
+\]
+The last estimate uses the degree-four floor \(U_{fD}\ge\delta\) at the omitted \(D\) row of \(x\). This floor follows by bounding the other three terms by \(3a/2\) and the chosen site's mass by \(1/2\).
+The \(D\) row difference and \(e_f\ge-U_{fD}d/2\) imply
+\[
+ 0\le g_x(D)
+   =\sum_C U_{Dc}(x_c-q_c)-\sum_F U_{Df}e_f-2d
+   \le aC_*-(2-a^2)d .
+\]
+Consequently \(C_*\ge c_0d\), where \(c_0=(2-a^2)/a\).
+From \(P\le3L\) and \(C_*\le a(P+d)\) we obtain
+\(Z\ge z_0d\), where \(z_0=2(c_0/a-1)/(3a)-c_0\);
+the coefficient of \(C_*\) in this substitution is positive.
+Equal masses give \(P=Z+C_*-d-E\), so
+\[
+ P-L\ge [(1-3a/2)z_0+(1-a/2)c_0-1+\delta]d .
+\]
+The omitted \(q_i\) row has pressure at least one and its two \(F\) contacts contribute at most \(a\). Therefore its three \(B\) coefficients have sum at least \(2(1-a)=a+\delta\).
+Order the three gains as \(p_1\le p_2\le p_3\). Among coefficients bounded by \(a\) with that total, the smallest possible dot product occurs by allocating \(a\) and \(\delta\) to the smallest two gains. It is at least \(\delta(p_1+p_2)\ge\delta(P-L)\).
+The contribution from the two \(F\) gains to the omitted \(i\) row is at least \(-a^2d\).
+Subtracting the two \(i\)-rows now gives the bound, since
+\[
+ \delta[(1-3a/2)z_0+(1-a/2)c_0-1+\delta]-a^2
+ =\frac{4592172474147}{3144219625000000}>0.
+\]
+\end{proof}
+
+\begin{lemma}[Pressure at a missing link]\label{gamma}
+With the hypotheses of Lemma~\ref{shared}, let \(b\in B\) satisfy \(U_{ib}=0\). Then \(x_b g_q(i)-q_b g_x(i)>0\).
+\end{lemma}
+\begin{proof}
+Keep the notation of the previous proof, set \(T=Z+C_*\), \(r=g_q(i)\), \(h=g_x(i)\), and put \(R=2a-1\).
+There are just four possible terms at the omitted \(i\)-row of \(q\), so \(0\le r\le R\). For each of its four coefficients, bounding the other three terms by \(3a/2\) gives the lower bound \(f=\delta+2r\le a\).
+Write \(E^- = \sum_F \max(0,-e_f)\le ad\), by the exact \(F\) rows. Subtracting the omitted \(i\)-rows and using \(P+E=T-d\) gives
+\[
+ r-h\ge f(P-p_b+E)-(a-f)E^-\ge f L_* -a^2d,
+ \qquad L_*=(1-a/2)T-d+ad .
+\]
+The exact \(q\)-rows give \(q_b\ge q_*=(1-a)/(2-a^2)\): each \(q_c\le (1-U_{bc}q_b)/2\), and \(u-u^2q_b\) increases on \([0,a]\), so \(1-2q_b\le a-a^2q_b\).
+Using \(p_b\le aT/2\) therefore gives
+\[
+ \frac{x_b r-q_bh}{q_b}=(r-h)-\frac{rp_b}{q_b}
+ \ge (\delta+2r)L_* -a^2d -\frac{raT}{2q_*}.
+\]
+Divide by \(d\) and put \(t=T/d\). This is affine in \(r\in[0,R]\). At \(r=0,R\) its slopes in \(t\) are respectively \(85547/500000\) and \(5502175801/25875000000\), both positive. At \(t=c_0+z_0=109434000/25153757\) the endpoint values are \(236428020341/786054906250\) and \(2729447713/8048343750\), both positive. The previous bounds give \(t\ge c_0+z_0\); interpolation proves the strict inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+In a putative obstruction, a zero-residual law is impossible by the null-law argument of \cite{v45}. A singleton charge is covered by reflecting the order-free singleton deletion of \cite{v46}, which exchanges \(A,B\) and \(C,F\) and fixes \(D\). If there are two or three charges, Theorem~\ref{structure} gives the opposite pair and \(U_{ib}=0\). The \(A\)-side law \(x\) omits \(D\) and precedes terminal \(q\), giving pointwise nondecrease on \(B\) \cite{v38}. Lemma~\ref{gamma} proves \(\Gamma>0\), so Theorem~\ref{scalar} contradicts non-\(\SPN\).
+\end{proof}
+
+\paragraph{Scope and reproducibility.}
+The independent-entry physical box is unchanged, and the comparison here is ordinary, at original capacity. The included checker replays the marked partition against the v58 cover and the exact pressure constants. In the two-charge sector four shared-exact rows are excluded before the paired reduction; in both sectors the remaining marked rows reduce to the opposite pair and its sign test. The resulting E13 terminal count is 18 of 21; the complete eleven-site parent count remains 56 of 61.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v31} E13 support restriction, Dots Maths v31. \href{https://github.com/isobed18/dots-maths/blob/6d786ac647a8694de3b93047b7bab7da992311a3/papers/pentagon-sdp/2026-12-20-v31/manuscript.pdf}{Preprint}.
+\bibitem{v38} The three-omission terminal case of E13, Dots Maths v38. \href{https://github.com/isobed18/dots-maths/blob/6d786ac647a8694de3b93047b7bab7da992311a3/papers/pentagon-sdp/2026-12-21-v38/manuscript.pdf}{Preprint}.
+\bibitem{v39} Three witness exclusions for the weighted radial link E13, Dots Maths v39. \href{https://github.com/isobed18/dots-maths/blob/6d786ac647a8694de3b93047b7bab7da992311a3/papers/pentagon-sdp/2026-12-21-v39/manuscript.pdf}{Preprint}.
+\bibitem{v45} A single residual class for an eleven-site Gram repair, Dots Maths v45. \href{https://github.com/isobed18/dots-maths/blob/6d786ac647a8694de3b93047b7bab7da992311a3/papers/pentagon-sdp/2026-12-21-v45/manuscript.pdf}{Preprint}.
+\bibitem{v46} Singleton deletion and balanced residuals in eleven-site Gram comparison, Dots Maths v46. \href{https://github.com/isobed18/dots-maths/blob/6d786ac647a8694de3b93047b7bab7da992311a3/papers/pentagon-sdp/2026-12-21-v46/manuscript.pdf}{Preprint}.
+\bibitem{v57} The double-A terminal orbit of the eleven-site E13 cone, Dots Maths v57. \href{https://github.com/isobed18/dots-maths/blob/6d786ac647a8694de3b93047b7bab7da992311a3/papers/pentagon-sdp/2026-12-21-v57/manuscript.pdf}{Preprint}.
+\bibitem{v58} Matching-shaped repairs in the triple-A terminal case of E13, Dots Maths v58. \href{https://github.com/isobed18/dots-maths/blob/6d786ac647a8694de3b93047b7bab7da992311a3/papers/pentagon-sdp/2026-12-21-v58/manuscript.pdf}{Preprint}.
+\end{thebibliography}
+\end{document}

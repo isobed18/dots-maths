@@ -1,5 +1,6 @@
 # Pentagon cone SDP preprints
-- [21 December 2026, release 58](2026-12-21-v58/README.md): matching-shaped repairs for B/F-supported and B∪D-omitting companions, plus C-omission exclusion in triple-A q1537. Full q1537 is not closed.
+- [21 December 2026, release 59](2026-12-21-v59/README.md): full triple-A q1537 terminal comparison at original capacity. E13 stands at 18/21 terminal orbits; full parents stay 56/61.
+- [21 December 2026, release 58](2026-12-21-v58/README.md): matching-shaped repairs for B/F-supported and B∪D-omitting companions, plus C-omission exclusion in triple-A q1537. Full q1537 is subsequently closed in release 59.
 - [21 December 2026, release 57](2026-12-21-v57/README.md): full double-A q513 terminal comparison at original capacity, using an all-multi-B signed repair and retained-edge re-marking. E13 stands at 17/21 terminal orbits; full parents stay 56/61.
 - [21 December 2026, release 56](2026-12-21-v56/README.md): exact singleton-B deletion and signed two-row repair for two omission families at original capacity, including 41 additional marked q513 profiles. For the full q513 orbit, see release 57.
 - [21 December 2026, release 55](2026-12-21-v55/README.md): full four-omission q773 terminal comparison at original capacity; the double-C branch closes, bringing E13 to 16/21 terminal orbits. Full eleven-site parent coverage remains 56/61.
