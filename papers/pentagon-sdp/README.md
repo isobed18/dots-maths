@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 42](2026-12-21-v42/README.md): B-supported residual companions and a balanced B+D extension at original capacity; q517 remains open.
 - [21 December 2026, release 41](2026-12-21-v41/README.md): sharp eight-site raw core bound and all singleton-residual cases on the two-A, one-C omission support; q517 remains open.
 - [21 December 2026, release 40](2026-12-21-v40/README.md): exact convex and forced-sign repair tests in the double-A terminal setting; not a full q513 theorem.
 - [21 December 2026, release 39](2026-12-21-v39/README.md): three analytic E13 witness exclusions at the original ordinary capacity; the double-A terminal orbit remains open.

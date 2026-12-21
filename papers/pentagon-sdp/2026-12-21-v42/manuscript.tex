@@ -1,0 +1,103 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{Residual companion criteria for ordinary Gram comparison in E13}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+Consider the independently weighted eleven-site radial link E13. If one minimizing law omits two \(A\) sites and one \(C\) site, and a second minimizing law has a nonempty residual supported entirely on \(B\), we prove ordinary Gram comparison at the original capacity. The laws may share omissions, and any number of the three \(B\) residuals can be positive. The proof uses a rank-one nonnegative correction whose single-outlet components are tested on a common centered subspace. The same check gives a sufficient routing criterion when the companion also charges \(D\). The remaining E13 configurations are not covered.
+\end{abstract}
+
+\section{Statement and two-kernel reduction}
+Use cyclic classes \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\) and \(F=\{4,7\}\). Let the symmetric link matrix \(U\) have independent entries in \([0,2-\sqrt2]\) between neighboring classes and zeros elsewhere. Put
+\[
+ M=2I+U,\qquad
+ \lambda=\min_{p\in\Delta}p^{\mathsf T}Mp,\qquad
+ K=M-\lambda\one\one^{\mathsf T}
+\]
+on the probability simplex \(\Delta\). Ordinary Gram comparison at capacity \(2-\lambda\) is equivalent to \(K\in\SPN\), i.e., \(K=P+N\) with \(P\succeq0\) and \(N\ge0\) entrywise \cite{v41}. A normalized minimizing law \(w\) is a nonnegative zero of \(K\) of mass \(1/\lambda\). Its residual \(g_w=Kw=Mw-\one\) is nonnegative and satisfies \(w_i g_w(i)=0\) by the zero conditions for copositivity \cite{DH}.
+
+\begin{theorem}
+Suppose a normalized minimizing law \(q\) has omission set \(I_0=\{0,9,2\}\) and another normalized minimizing law \(x\) has \(g_x\ne0\) supported on \(B\). Then \(K\in\SPN\). The two supports need not be complementary or have disjoint omissions.
+\end{theorem}
+\begin{proof}
+Let \(S\) be the complement of \(I_0\) and put \(\gamma=q^{\mathsf T}g_x=x^{\mathsf T}g_q\). It is strictly positive, since \(q_b>0\) for every \(b\in B\). Define a symmetric nonnegative correction supported on \(I_0\times B\) and its transpose by
+\[
+ N_{ib}=\frac{g_q(i)g_x(b)}{\gamma}.
+\]
+Then \(Nq=g_q\), \(Nx=g_x\): the extra \(I_0\) entries of \(Nx\) are zero by \(x_b g_x(b)=0\). Thus \(P=K-N\) kills both \(q\) and \(x\). Moreover \(x_{I_0}\) has positive total mass by \(x^{\mathsf T}g_q>0\). From any real vector subtract a multiple of \(x\) to center its \(I_0\) coordinates, then subtract a multiple of \(q\) to center its \(S\) coordinates. Neither subtraction changes \(P\)-energy. We need only check the section
+\[
+ \sum_{i\in I_0}t_i=0,\qquad \sum_{j\in S}z_j=0 .
+\]
+On this section the shift by \(\lambda\one\one^{\mathsf T}\) vanishes.
+
+Express \(N\) as a convex combination of single-outlet corrections \(N^{(b)}\), with \(N^{(b)}_{ib}=g_q(i)/q_b\) and weights \(q_b g_x(b)/\gamma\). Each \(N^{(b)}\) restores the equations of \(q\), but it need not restore \(x\). The required section does not depend on \(b\); the rest of the proof shows that \(M-N^{(b)}\) is nonnegative on that section for every \(b\). Averaging gives the claim.
+
+\section{The exact single-outlet check}
+Set the rational outward cap to \(a=293/500\), which is larger than \(2-\sqrt2\). By symmetry take \(b=1\). Every \(q_j\le1/2\) by nonnegative original conductances and the active row equation. The only live neighbors of \(b\) are \(A_{10},C_8\), so \(q_b\ge(1-a)/2\).
+
+Every corrected exterior column has exact \(q\)-pressure one. The \(C_2\) column meets \(B\cup D\); away from \(b\) its remaining three entries contribute at most \(3a/2<1\) to pressure. Its corrected \(b\) entry is therefore nonnegative, and its four coefficients are in the cap box with sum at least 2. An \(A\) column meets \(B\cup F\). If nonnegative, its five coefficients also lie in the cap box with sum at least 2. If negative at \(b\), write that entry as \(-\eta\); elsewhere the four coefficients \(u_j\) remain genuine, with
+\[
+ \sum_j u_j\ge 2+2q_b\eta\ge 2+(1-a)\eta .
+\]
+In deficit coordinates \(d_j=a-u_j\), this gives the simplex
+\[
+ d_j\ge0,\quad \eta\ge0,\quad \sum_j d_j+(1-a)\eta\le4a-2 .
+\]
+Each deficit is automatically below \(a\), since \(4a-2<a\). Its base vertices already occur among the genuine vertices, and its sole signed vertex is \((-172/207,a,a,a,a)\) with the negative entry at \(b\).
+
+For a fixed sign of the eight core coordinates, replacing links on opposite-sign pairs by \(a\) and links on same-sign pairs by zero only decreases the quadratic at the chosen core vector. There are \(2^7=128\) sign choices modulo common reversal, including vectors with zero components. The expression for a fixed vector is affine in each corrected column. Hence its minimum is achieved at a product of vertices of the three column polytopes. The genuine vertices are cap-box vertices obeying the mass bound, together with intersections of the plane of mass 2 with box edges; the additional coordinate at such an intersection is \(2-3a=121/500\). This gives \(26+1=27\) vertices per \(A\) column and 5 for the \(C\) column. Permuting the two \(A\) columns preserves the section and suffices to take their unordered pairs with repetition.
+
+For clarity, the accompanying integer/rational checker uses the bases \(e_j-e_{10}\) on the zero-sum core and \((1,-1,0),(1,1,-2)\) on the exterior. If \(T\) is the core matrix on its basis and \(L\) the two-column cross matrix between the bases, the exterior block is \(\operatorname{diag}(4,12)\). For each of
+\[
+ 128\binom{28}{2}\cdot5=241{,}920
+\]
+choices the checker proves \(T\succ0\) and
+\[
+ \operatorname{diag}(4,12)-L^{\mathsf T}T^{-1}L\succ0 .
+\]
+All calculations use a common integer scale and exact arithmetic; the two positive pivots are checked by the principal minor and determinant, and no numerical solver is used. This proves nonnegative raw energy on the common centered section for every outlet component, and completes the original-capacity split.
+\end{proof}
+
+\section{A limited extension to a \(B+D\) residual}
+\begin{theorem}
+Keep the same law \(q\). Suppose a normalized minimizing law \(x\) has residual supported on \(B\cup D\), with at least one positive \(B\) residual and \(g_x(D)>0\). If
+\[
+ q_Dg_x(D)\le x_{C_2}g_q(C_2),
+\]
+then \(K\in\SPN\) at the original capacity.
+\end{theorem}
+\begin{proof}
+The inequality and \(q_D>0\) ensure \(x_{C_2}>0\). Set \(N^{(D)}_{C_2D}=g_x(D)/x_{C_2}\), symmetrically. It pays the entire residual on \(D\) for \(x\), while leaving a nonnegative remainder \(h=g_q-N^{(D)}q\) supported on \(I_0\). Here \(x_D=0\) by complementary slackness, so \(N^{(D)}x=g_x(D)e_D\). By symmetry and reciprocity
+\[
+ x^{\mathsf T}h=q^{\mathsf T}\bigl(g_x-g_x(D)e_D\bigr)=:\gamma_B>0 .
+\]
+Complete the correction by the rank-one routing on \(I_0\times B\) with \(h\) in place of \(g_q\) and denominator \(\gamma_B\). This restores both kernels. Decompose the \(B\) part into single-outlet matrices as before, keeping the \(C_2\)--\(D\) correction fixed in every component. Each component still gives exact \(q\)-pressure in every exterior column. Each \(A\) column is unchanged from the previously covered domain. The \(C_2\) column still has only its four genuine neighbors, with every coefficient at most \(a\), and no coefficient can be negative: the other three capped neighbors would supply at most \(3a/2<1\). The same exact section check therefore applies without more cases. Center after averaging to obtain the split.
+\end{proof}
+
+\paragraph{A physical example.}
+The hypothesis allows all three residuals on either side to be positive. Here is one exact instance. Give the following groups of links the indicated coefficients in a repaired raw table \(M'\), with other links zero and diagonal two:
+\[
+\begin{array}{c|ccccc}
+\text{links}&\{A_{10},C_8\}\!\times B&\{A_0,A_9\}\!\times F&C_2D&
+       \{A_0,A_9\}\!\times B&C_2\!\times B\\ \hline
+\text{value}&4/7&83/142&4/7&1475/4473&250/441
+\end{array}
+\]
+The original raw table adds \(1/100\) on \(I_0\times B\) and its transpose, and all its coefficients are physical. Let \(q\) have zero on \(I_0\), \(21/50\) on \(B\), \(7/50\) on \(A_{10},C_8\), and \(1/2\) on \(D\cup F\). Let \(x\) have zero on \(B\), \(71/225\) on \(\{A_0,A_9\}\cup F\), \(7/18\) on \(C_2,D\), and \(1/2\) on \(A_{10},C_8\). Directly \(M'q=M'x=\one\) and both masses equal \(76/25\). To verify they are minimizing laws, the repaired raw core is positive definite: its only link block is a complete \(2\)-by-\(3\) bipartite block with norm \((4/7)\sqrt6<2\). The within-\(B\) inverse of that core is nonnegative entrywise with positive diagonal. All three omitted columns share positive \(B\)-entries, and their other supports are just disjoint isolated \(F,D\) for mixed pairs (or common \(F\) for the two \(A\) columns). Hence their raw Schur complement has strictly negative off-diagonals. It kills \(x_{I_0}>0\) by subtracting the two inverse-one equations, so diagonal scaling by that vector gives a positive-semidefinite Laplacian. Centering along \(q\) makes the repaired shifted table positive semidefinite at \(\lambda=25/76\). The added nonnegative links have zero energy at both laws, and the original residuals are exactly \(63/5000\) on \(I_0\) for \(q\) and \(51/5000\) on \(B\) for \(x\).
+
+\paragraph{Scope.}
+The theorem does not assume a minimal trim or a terminal law, imposes no small-decrement bound, and applies whether one, two, or three \(B\) sites carry positive residual. The second theorem only covers the stated \(B+D\) balance; it does not classify companions with excess \(D\) demand. In particular it is not a complete q517 or E13 classification and gives no path-strengthened comparison.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} \textbf{437} (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v41} İ. B. Yorgancı, A sharp raw-core bound and singleton-residual comparison in E13, preprint, 21 December 2026. \href{https://github.com/isobed18/dots-maths/tree/9f0834acec9c4d253d0682429b7955882b645798/papers/pentagon-sdp/2026-12-21-v41}{Version 41}.
+\end{thebibliography}
+\end{document}
