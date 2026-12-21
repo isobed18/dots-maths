@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 69](2026-12-21-v69/README.md): full original-capacity ordinary comparison for E10 when B and one D or F site are omitted, using a sign-sector proof with an exact clipped cube.
 - [21 December 2026, release 68](2026-12-21-v68/README.md): full original-capacity ordinary comparison for the reflected E10 C∪F and A∪D omission support, using a contact-constrained two-by-three core.
 - [21 December 2026, release 67](2026-12-21-v67/README.md): full original-capacity ordinary comparison in the E10 A∪C omission sector, extending the partial companion result of release 66.
 - [21 December 2026, release 66](2026-12-21-v66/README.md): full original-capacity ordinary comparison in the E10 B-omission sector for all residuals, plus a criterion for the separate A∪C omission.

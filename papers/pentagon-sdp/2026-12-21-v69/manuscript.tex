@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{A three-plus-one omission in the eleven-site E10 radial link}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the independently weighted eleven-site E10 radial link, we prove ordinary Gram comparison at original capacity when a minimizing law omits the three-site class and one site in either class at distance two from it. A positive cross-residual witness reduces the comparison to a four-coordinate hyperplane. A copositive translation pays for the three-against-one sign, and 127 sign cuts plus 301 rational polytope vertices settle the signs that split the three-site class.
+\end{abstract}
+
+\paragraph{Setting.}
+The cyclic classes are \(A=\{0,9\}, B=\{1,5,6\}, C=\{2,8\}, D=\{3,10\}, F=\{4,7\}\), with complete links between consecutive classes. Write \(M=2I+U\), with \(U\) independently in \([0,\alpha]\) on the links and zero elsewhere, where \(\alpha=2-\sqrt2\). Put \(\lambda=\min_{p\in\Delta}p^\top Mp\), with \(\Delta\) the simplex, and \(K=M-\lambda\one\one^\top\). Ordinary Gram comparison at original capacity means \(K\in\SPN\), the sum of a PSD matrix and an entrywise nonnegative matrix \cite{v66}. Normalize each minimizing law to total \(1/\lambda\). Its residual \(Kq\) is nonnegative, vanishes on its support, and each positive coordinate of \(q\) is at most \(1/2\). An omitted degree-four site forces all four neighbors live: its pressure is at least one, whereas three neighbors contribute at most \(3\alpha/2<1\).
+
+\begin{theorem}
+If a minimizing law omits exactly \(B\cup\{d\}\) with \(d\in D\) or \(d\in F\), then the independently weighted E10 table has ordinary Gram comparison at original capacity.
+\end{theorem}
+
+\section*{A positive cross-residual witness}
+Reflect and permute within classes to take \(E=B\cup\{d_0\}\) with \(d_0\in D\), and write \(T\) for the other \(D\) site. Take a minimum downward trim at fixed \(\lambda\), which preserves the reference minimizer \(q\); SPN for the trim implies SPN for the input. The live core is \(S=A\cup F\cup\{T\}\cup C\), with raw block \(P=M[S]\). It is SPD: the absolute off-diagonal block is dominated by the cap on the path with class sizes \(2,2,1,2\), of norm \(\alpha\sqrt{4+2\sqrt2}<2\). Put \(R=P^{-1}\), so \(q_S=R\one\).
+
+Let \(r=Kq\). The known zero- and singleton-residual cases \cite{v65,v66} allow us to assume that at least two sites of \(E\) are charged. Choose, for each charged site \(i\), a positive retained edge there and a companion minimizing law \(x\) exact at \(i\), using the local retained-edge criterion \cite[Corollary 25]{DH}. If all these companions have zero cross-residual, then each omits every charged site of \(q\), has \(h=Kx\) supported in \(E\), and has at least one live site in \(E\) by strict convexity on \(S\). If such a companion fills \(d_0\), its mark is in \(B\); then at most two missing \(B\) sites give at most one charge in \(h\), and if all \(B\) sites are missing the average with \(q\) has exactly \(B\) omitted, covered by \cite{v66}.
+
+It remains that every companion omits \(d_0\) and the same (one fixed) charged \(B\) site. It fills \(A,C,F\) by degree four. If it fills \(T\), the line \(x+\varepsilon(x-q)\) stays nonnegative for small \(\varepsilon>0\) and has zero quadratic value for \(K\) by the zero cross-residual. Its residual at the mark is \(-\varepsilon r_i<0\), impossible. Thus all companions also omit \(T\). On the face omitting both \(D\) sites and a fixed \(B\) site, the raw form is strictly convex. The bipartite cap, with shores \((A,C)\) and \((B\setminus\{i_B\},F)\), has aggregate block \(\alpha\left(\begin{smallmatrix}2&2\\2&0\end{smallmatrix}\right)\) of norm \(\alpha(1+\sqrt5)<2\). Hence all companions coincide. In \(E\), the common companion is exact at every charged site of \(q\) and at a distinct live site. Therefore \(h\) has at most one charge, a case already settled. Consequently under a non-SPN assumption a companion exists with \(\gamma=q^\top h=x^\top r>0\).
+
+\section*{The residual-orthogonal form}
+Subtract the entrywise nonnegative matrix \(N=(rh^\top+hr^\top)/\gamma\) from \(K\). The remainder kills \(q,x\), and every vector can be centered along them onto \(\one^\perp\cap r^\perp\). On this section the quadratic corrections from \(N\) and \(\lambda\one\one^\top\) vanish. For an exterior vector \(z\) with \(r_E^\top z=0\), let \(V=M[S,E]\); the raw minimizing lift is \(-RVz\), and its sum is \(-q_S^\top Vz=-\one^\top z\). We therefore need just
+\begin{equation}
+H(z)=2\|z\|^2-z^\top V^\top RVz\ \ge0
+\qquad (r_E^\top z=0).
+\label{eq:H}
+\end{equation}
+For \(z\ge0\), its raw lift can be translated by a sufficiently large multiple of \(q\) into the nonnegative orthant. The \(K\)-energy is unchanged when \(r_E^\top z=0\); hence copositivity handles either one-sign case.
+
+Write \(\ell(u,v)=u^\top Rv\) for pairs of exterior columns and \(\rho_v=q_S^\top v-1\). Their four genuine entries are at least \(\delta=2-3\alpha\), since the other three entries contribute at most \(3\alpha/2\). For a \(B\) column \(u\) (or an average of them), we claim that \(w=\sqrt2q_S-Ru\) is entrywise nonnegative. Use the bipartition \((A,T)\mid(F,C)\) of \(P\) and eliminate the opposite shore in each case; the reduced inverses are entrywise nonnegative by the Neumann series. For \(A\) the reduced source of \(Pw=\sqrt2\one-u\) is at least \(\sqrt2(1-\alpha)-\alpha=0\). At \(T\), write \(L_C\) for the sum of the two \(T,C\) links and \(u_C\) for the \(C\) part of \(u\). The capped product lower bound \(\sum c_j u_{C,j}\ge\alpha(L_C+\one^\top u_C-2\alpha)\) gives a reduced source at least
+\[
+ \sqrt2(1-\alpha-L_C/2)+(\alpha/2)(L_C+\one^\top u_C-2\alpha).
+\]
+This is nonnegative: it decreases with \(L_C\le 2\alpha\), while \(\one^\top u_C\ge 2(1-\alpha)\) by pressure at \(u\). At \(F\) the reduced source is at least \(\sqrt2(1-3\alpha/2)>0\), and at \(C\) it is at least \(\sqrt2(1-\alpha/2)-\alpha>0\). This proves the claim.
+
+For the \(d_0\) column \(v\), sum the \(F,C\) rows of \(Pw\). They give \(v^\top w\le\alpha(2\sqrt2-\one^\top u_C/2)\le\sqrt2\), since \(\sqrt2(2\alpha-1)=\alpha(1-\alpha)\). Hence \(\ell(u,v)\ge\sqrt2\rho_v\ge0\). For another \(B\) column \(u'\), each \(A,C\) coordinate of \(w\) is at most \((\sqrt2-\delta)/2\), so \(\ell(u,u')\ge\sqrt2-2\alpha(\sqrt2-\delta)>0\). Finally \(\ell(v,v)<2\): gauge \(P\) to negative links and raise them all to the cap, which increases the nonnegative inverse entrywise. With \(a=293/500>\alpha\), eliminating \((A,T)\) in the normalized two-bank \((F,C)\) quotient gives
+\[
+ \ell(v,v)\le \frac{2a^2(4-2a^2)}{4-8a^2+2a^4}<2.
+\]
+
+\section*{The sign test}
+If all nonzero \(B\) coordinates have the same sign and \(d_0\) has the opposite sign, choose the \(B\) sign positive and normalize their total to one; write \(-t\) at \(d_0\). The \(B\) part has average column \(u\) and residual pressure \(p=t\rho_v\). Its raw lift has \(K\)-energy \(H(z_B)-\lambda p^2\). Translating by \(\sqrt2q\) is feasible by the bound on \(w\), and adds \(2\sqrt2p\) to that energy. Thus
+\[
+ H(z)\ge \lambda p^2-2\sqrt2p+2t\ell(u,v)+t^2(2-\ell(v,v))\ge0 .
+\]
+If \(B\) is split by sign, each sign group has at most two \(B\) sites and possibly \(d_0\). The mixed terms between opposite signs in \eqref{eq:H} are nonnegative by the pair bounds above, so it suffices to show nonnegative raw Schur energy in each single sign group. Collapse its at most two \(B\) sites to their sum, using \(2(b_1^2+b_2^2)\ge(b_1+b_2)^2\) and their weighted-average column. The raw form now has seven core coordinates and two signed-group magnitudes which may be taken nonnegative. Their exterior diagonals are one and two. The columns lie in \([2-3a,a]\) on their four links.
+
+For each of 128 core sign choices, use the upper cap for a negative edge product and the lower cap otherwise. This gives a lower raw quadratic form on that orthant. Exact rational LDL checks certify 127 such matrices positive definite. The only exception has all core signs negative except \(T\). In this orthant retain the eight actual core weights. If \(W\) is the \(A,F\) block and \(f,c\) are the live \(T\) links to \(F,C\), elimination of the \(F,C\) rows in \(Pq_S=\one\) gives
+\[
+ \one^\top f+\one^\top c-f^\top W^\top q_A
+ =2-q_T(4-\|f\|^2-\|c\|^2)\le2.
+\]
+In particular \(\one^\top f+\one^\top c-(a/2)\sum W\le2\). Intersect the eight-dimensional cap cube with this halfspace. Its vertices are feasible cube corners and strict intersections with cube edges, since at a vertex on the new plane at least seven box constraints must be active. At every one of the 301 vertices the affine raw matrix with capped exterior columns is positive definite. The same follows throughout by convexity. Across both checks the smallest LDL pivot is \(4244453204/67983300801\). The accompanying exact-arithmetic checker enumerates these domains without a numerical solver. This completes \eqref{eq:H} and the theorem.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P.\,J.\,C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v65} All singleton-residual deletions for the eleven-site E10 radial link, Dots Maths v65. \href{https://github.com/isobed18/dots-maths/tree/main/papers/pentagon-sdp/2026-12-21-v65}{Preprint and replay}.
+\bibitem{v66} The three-site omission in the eleven-site E10 radial link, Dots Maths v66. \href{https://github.com/isobed18/dots-maths/tree/main/papers/pentagon-sdp/2026-12-21-v66}{Preprint and replay}.
+\end{thebibliography}
+\end{document}
