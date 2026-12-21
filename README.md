@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [E13 double-F companion slice](papers/pentagon-sdp/2026-12-21-v48/README.md) | Completes all 36 both-F-omitted multi-residual q521 companion profiles, 18 new; full q521 remains open. |
 | 21 December 2026 | [E13 pressure-centered repair](papers/pentagon-sdp/2026-12-21-v47/README.md) | Two- and three-residual balance criteria and 60 exact q521 companion exclusions; full q521 remains open. |
 | 21 December 2026 | [E13 singleton-B deletion and balanced comparison](papers/pentagon-sdp/2026-12-21-v46/README.md) | Excludes 108 singleton-B companion profiles for q521 and proves a three-positive-residual balance test; full q521 remains open. |
 | 21 December 2026 | [E13 q521 singleton charges and witness reduction](papers/pentagon-sdp/2026-12-21-v45/README.md) | Closes all singleton charges and reduces mixed cases to an actual D-active, B-supported companion; full q521 remains open. |

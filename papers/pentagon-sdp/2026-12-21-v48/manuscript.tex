@@ -1,0 +1,103 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{The double-\(F\) companion slice of E13\\at the original Gram capacity}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We close the part of the eleven-site q521 terminal comparison in which the strongest marked mixed-charge companion omits both \(F\) sites. The repair restores two normalized laws via transport between their residual supports. After eliminating a live core the exterior Schur complement is a weighted Laplacian. One marked case needs negative-edge absorption rather than nonnegative pair weights. The full terminal orbit and full E13 box are not resolved.
+\end{abstract}
+
+\section{Scope and the transport reduction}
+The E13 cyclic classes are \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), \(F=\{4,7\}\). Let \(M=2I+U\), with \(U\) supported on links between consecutive classes and weights in \([0,2-\sqrt2]\). Let \(\lambda\) be the minimum of \(p^{\mathsf T}Mp\) over the probability simplex, and \(K=M-\lambda\one\one^{\mathsf T}\). A law \(x\) is a nonnegative zero of \(K\) of mass \(1/\lambda\); its residual is \(h=Mx-\one\) and each coordinate of \(x\) is at most \(1/2\). Ordinary comparison at capacity \(2-\lambda\) is equivalent to \(K\in\SPN\) \cite{v46}.
+
+\begin{theorem}\label{main}
+Consider the q521 strongest marked mixed-charge companion configuration of \cite{v45,v47}. If the companion \(x\) omits both \(F\) sites, ordinary comparison holds at the original capacity. This removes the entire double-\(F\) slice of the multi-residual marked bank, not the full q521 orbit.
+\end{theorem}
+The terminal law \(q\) omits precisely \(\{0,9,3\}\); the positive residual mask of \(r=Mq-\one\) is one of 9, 513 or 521. The chosen \(x\) fills \(A,C,D\), is exact at both \(F\) sites and charges at least two \(B\) sites and no other sites. Relabel the pair as in the marked bank, keeping both the charged \(A\) endpoint and its strongest actual \(F\) endpoint fixed. The marked outward census \cite{v46,v47} has 36 double-\(F\) profiles, six per terminal mask for each companion omission mask 242 (no live \(B\)) or 178 (one live \(B\)). The 18 mask-242 cases are already excluded by the base contact certificates \cite{v47}. It remains to prove comparison for the 18 mask-178 profiles.
+
+For \(i\) charged by \(q\) and \(b\) charged by \(x\), choose a nonnegative transport \(t_{ib}\) with row margins \(x_i r_i\) and column margins \(q_bh_b\). They have the same total by symmetry. Set \(N_{ib}=N_{bi}=t_{ib}/(x_iq_b)\), zero elsewhere. Both denominators are positive. With \(M'=M-N\), we have \(M'q=M'x=\one\). The transport may decrease a raw entry below zero; it is not a claim of a new physical link.
+
+Eliminate the raw support of \(x\). It consists of \(P_0=2I_A\) plus the \(C\)--\(D\) star of weights \(z=U_{CD}\), with possibly one additional live \(B\) column \(W\) of mass \(\beta\). Use
+\[
+ a=293/500,\ \rho_z=(2-\|z\|^2/2)^{-1},\ \rho=(2-a^2)^{-1},\
+ d_0=\rho_z(1-\one^{\mathsf T}z/2),\quad
+ s_*=2-a^2(5/2+\rho a^2)>0 .
+\]
+The live \(B\) pivot \(s=2-W^{\mathsf T}P_0^{-1}W\) is at least \(s_*\), by the star inverse, so the support matrix \(P\) is positive definite. Let \(R(u)=u^{\mathsf T}P_0^{-1}\one\), \(\ell(u,v)=u^{\mathsf T}P_0^{-1}v\) and \(T_u=\ell(u,W)\) when \(W\) is present. The exact contact of an omitted column \(u\) gives \(R(u)-1=\beta T_u\), and \(s\beta=1-R(W)\).
+
+Every exterior coordinate is filled by \(q\). The raw exterior off-diagonals are zero; the Schur off-diagonals are therefore minus the pairings in \(P^{-1}\). From \(M'(q-x)=0\) the exterior Schur block has kernel \(q_{\rm ext}>0\). Diagonal conjugation by that kernel gives a Laplacian with edge weights \(q_jq_k\) times the corresponding inverse pairings. If this Laplacian is PSD so is \(M'\). Centering along \(x\) then makes \(M'-\lambda\one\one^{\mathsf T}\) PSD, proving the split. In particular, nonnegative pairings suffice.
+
+\section{Bounds for the exterior pairings}
+Set \(c_u=z^{\mathsf T}u_C/2\). A corrected exterior \(B\) column has \(u_C\ge0\), \(u_i\le a\) on \(A,C\) and \(u_D=-\nu\le0\). A genuine exterior \(F\) column \(f\) is supported on \(A,D\). The star inverse gives
+\[
+ \ell(u,f)+a(1-R(u))
+ =a-\tfrac12\sum_A u_i(a-f_i)-\tfrac a2\sum_Cu_i+
+           (c_u+\nu)(a d_0-\rho_z f_D). \tag{1}
+\]
+Also the \(B\)--\(B\) base pairing is the half dot product on \(A,C\) plus the nonnegative product \(\rho_z(c_u+\nu_u)(c_v+\nu_v)\). Appending \(W\) adds \(T_uT_v/s\) to any pairing. In (1), using \(R(u)-1=\beta T_u\) makes the full \(B\)--\(F\) pairing at least the base bound for its right side plus \(T_uP_f(W)/s\), where \(P_f(W)=\ell(W,f)+a(1-R(W))\). From (1) for genuine \(W\),
+\[
+ 0<\eta:=2a-3a^2-\rho a^4\le P_f(W)\le a .
+\]
+Here \(\sum_A(a-f_i)\le4a-2\), since exact omitted \(f\) has total coefficients at least two, and \(\rho_z f_D-a d_0\le\rho a^2\). These inequalities do not require positive corrected entries on \(A\). The unchanged \(F\)--\(F\) pairing in all cases is at least
+\[
+ (3a^2-2a(4a-2))/2-\rho a^3(3a^2/2)/s_* >0;
+\]
+the last loss is from one appended live \(B\) column, whose responses to \(f\) lie between \(-\rho a^3\) and \(3a^2/2\).
+
+\paragraph{Terminal D exact (mask 513).}
+Use the rank-one transport on the two charged \(A\) rows, with \(\nu=0\). A corrected column has at most one negative \(A\) entry, since with two such entries the other three capped contributions cannot reach one. If slot \(i\) is negative its contribution is at least \(1-2a\). The live equations give \(2x_i+W_i\beta=1\) and \(2\beta+W_ix_i\le1\), so \(x_i\ge1/(2+a)\). Consequently \(T_u\ge-T_0=-a(2a-1)(2+a)/2\); the upper bound is \(2-s_*\).
+
+There is a uniform improvement in (1). The \(A\) deficit of \(f\) is at most \(4a-2-f_D(1-2x_D)\). If \(f_D\le a/2\) or \(\sum z_i\le a\), the last-term loss in (1) is at most \(\rho a^4/2\). Otherwise \(x_C\ge(1-a)/2\) entrywise from its two contacts, so \(f_D(1-2x_D)\ge a^2(1-a)/4\). Thus (1) is at least \(\eta+I\), \(I=\min(\rho a^4/2,a^3(1-a)/8)\). The full \(B\)--\(F\) pairing is at least \(\eta+I-aT_0/s_*>0\). For \(B\)--\(B\), each five-coordinate coefficient sum is at least \(2+2\beta T_u\ge2-T_0\). Expanding the nonnegative products of cap deficits gives the full pair bound \((4a-5a^2)/2-aT_0-T_0(2-s_*)/s_*>0\). These analytic guards are verified exactly and give the six required comparisons.
+
+\paragraph{One charged A site and charged D (mask 9).}
+Use the same rank-one transport, now on \(A0,D\), and let \(v=(N_{0b}-U_{0b})_+\), \(\nu=N_{Db}\). The exact chart bounds for each paid \(b\) are
+\[
+ r_D<.34q_b,\quad r_0-U_{0b}q_b<.24q_b,\quad
+ .208r_D+.161(r_0-U_{0b}q_b)<.0705q_b .
+\]
+They follow by strict integer certificates on the 36 adverse inequalities. Since \(N_{ib}\le r_i/q_b\), they imply \(\nu\le .34,\ v\le .24\), and \(\rho a^2\nu+a^2v/(2s_*)<\eta\): use the third bound when the signed \(A\) overrun is nonnegative and the first when it is negative. Then \(T_u\ge-av/2\) in (1), so every \(B\)--\(F\) pairing is positive. The four nonnegative \(A,C\) entries other than \(A0\) sum to at least \(2-a\) by exact pressure. The full \(B\)--\(B\) lower bound is
+\(2a-3a^2-a(.24)/2-[a(.24)/2](2-s_*+.34\rho a^2)/s_*>0\).
+This proves the six comparisons for mask 9.
+
+\section{All three terminal charges (mask 521)}
+Take capacities \(x_iq_b(U_{ib}+e)\) on the two charged \(A\) rows and \(k x_D q_b\) on \(D\), where \(k=2/5\). Use \(e=1/5\) except on chart 475, where \(e=7/20\). Transport exists if for every source subset \(S\) and outlet subset \(T\),
+\[
+ \sum_{i\in S}x_ir_i\le\sum_{b\in T}q_bh_b+
+                 \sum_{i\in S,\ b\notin T}\operatorname{cap}_{ib}.
+\]
+This is the usual flow cut condition \cite{Gale}. Empty source or full outlet cuts follow from the margins; the 126 other weak adverse flags (21 per chart) are excluded by exact certificate combinations. The four strongest flags on chart 475 cancel a common genuine product before the bilinear envelope is applied. Both caps hold simultaneously, so \(\nu\le k\) and every negative \(A\) entry has magnitude at most \(e\).
+
+A corrected column cannot have two negative \(A\) entries, by exact pressure and the half-mass bound after discarding the negative contributions. Thus \(T_u\ge-n=-ae/2\) and \(T_u\le 2-s_*+\rho a^2 k\). Let \(d_+\) be the chart upper bound on \(x_D\). Then the \(A\) deficit of \(f\) is at most \(3a-2+2ad_+\). Formula (1) gives a full \(B\)--\(F\) lower bound \(u_*-na/s_*\) with
+\[
+ u_*=a(1-a)-a(3a-2+2ad_+)/2-\rho a^4-\rho a^2k .
+\]
+If \(T_u\ge0\), it gives \(u_*\) itself. The \(B\)--\(B\) lower bound is \(v_*=(4a-5a^2-2an)/2-n(2-s_*+\rho a^2k)/s_*\), by the coefficient deficit product and the gluing loss. The scalar checks give \(v_*>0\) and \(u_*-na/s_*\ge0\) on the five regular charts.
+
+On chart 475 at least one paid column has \(T_u\ge0\). Indeed, the \(q_b\)-weighted corrected entries on each charged \(A\) row sum to at least \(1-3a/2\) over the two paid columns, by exact repaired \(q\) pressure; the other slots, star correction and live coefficients are nonnegative in the \(q_b\)-weighted sum of the two \(T_u\). Call the two columns good and bad accordingly. Set \(m=na/s_*-u_*>0\). The pairing lower bounds for good--\(F\), bad--\(F\) and good--bad are \(u_*,-m,v_*\), respectively. Here \(d_+=.320517,\ q_{\rm good}\ge L=.122957,\ q_{\rm bad}\le1/2,\ \sum_{f\in F}q_f\le1\). The exact guards are
+\[
+ Lu_*-m/2>0,\qquad v_*(Lu_*-m/2)>m u_* .
+\]
+From the good--bad edge reserve for each \(f\) the conductance
+\[
+ \frac{q_{\rm good}q_{\rm bad}q_f\,m u_*}{q_{\rm good}u_*-q_{\rm bad}m}.
+\]
+In series with the lower good--\(F\) conductance it has harmonic conductance \(q_{\rm bad}q_f m\), enough to absorb the possible negative edge by completing the square. The total reserve is below the good--bad lower conductance. The \(F\)--\(F\) edge is positive. The signed exterior Laplacian is therefore PSD also on chart 475. This proves the six cases and Theorem~\ref{main}.
+
+\paragraph{Scope and reproducibility.}
+The detached replay gives 36 cap decisions for mask 9 and 126 flow-cut decisions for mask 521. For mask 513 the guard is analytic. There are 18 new closures beyond \cite{v47}; the 36-profile double-\(F\) slice includes the 18 earlier base exclusions. The remaining 66 of the 144 original multi-residual profiles are counted before any later repair. No claim is made for the remaining \(F\)-live cases, a complete E13 box, or any path strengthening.
+
+\begin{thebibliography}{9}\small
+\bibitem{Gale} D. Gale, \emph{A theorem on flows in networks}, Pac. J. Math. 7 (1957), 1073--1082. \href{https://doi.org/10.2140/pjm.1957.7.1073}{DOI}.
+\bibitem{v45} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/98499dd60ded3efadf4d5a5524e5e0348487c63e/papers/pentagon-sdp/2026-12-21-v45}{A single residual class for an eleven-site Gram repair}, 2026.
+\bibitem{v46} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/69fccf23285049d4cab147002fc51fa5bd1bc2e7/papers/pentagon-sdp/2026-12-21-v46}{Singleton deletion and balanced residuals in eleven-site Gram comparison}, 2026.
+\bibitem{v47} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/302688d74ea161030c8c7ececcdeda2837c54e68/papers/pentagon-sdp/2026-12-21-v47}{Pressure-centered repair for eleven-site Gram comparison}, 2026.
+\end{thebibliography}
+\end{document}
