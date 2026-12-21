@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 79](2026-12-21-v79/README.md): full ordinary comparison at original capacity for every E32 minimizing support omitting all of B or F, including q98 proved by an incidence split and pressure-one interpolation.
 - [21 December 2026, release 78](2026-12-21-v78/README.md): full original-capacity ordinary comparison for E32 support q178 (two B and two F omissions), using a sign-cut bound on the nonbipartite live core.
 - [21 December 2026, release 77](2026-12-21-v77/README.md): full original-capacity ordinary comparison for the reflected whole-bank-plus-one E32 support q114, using two calibrated hyperplane sections.
 - [21 December 2026, release 76](2026-12-21-v76/README.md): ordinary comparison on the E32 q10 region with live A–F weight sum at most 127/250, and an exact physical table separating ordinary comparison from the raw opposing Schur test. Full q10 remains open.

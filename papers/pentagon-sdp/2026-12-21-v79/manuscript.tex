@@ -1,0 +1,182 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{Whole-bank omission in E32}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for the
+independently weighted E32 radial link whenever a minimizing law omits
+an entire outer bank, \(B\) or \(F\). The new case of an exactly omitted bank
+uses two different repairs, separated by the total incident weight of a
+live singleton. No ordering of minimizing laws is assumed.
+\end{abstract}
+
+The cyclic classes are \(A=\{0,9,10\}, B=\{1,5,6\}, C=\{2\}, D=\{3\}, F=\{4,7,8\}\).
+Let \(M=2I+U\), with independent symmetric weights in \([0,2-\sqrt2]\)
+between consecutive classes and zero elsewhere. For the probability
+simplex \(\Delta\) put \(\lambda=\min_{p\in\Delta}p^\top Mp\),
+\(K=M-\lambda\one\one^\top\). Ordinary comparison at original capacity
+means \(K\in\SPN\), the sum of the PSD and entrywise nonnegative cones
+\cite{v77}. A minimizing law is \(q=p/\lambda\) with \(p\) a minimizer;
+\(r=Kq=Mq-\one\ge0\), \(r_iq_i=0\), and \(q_i\le1/2\).
+A site is charged if its residual is positive.
+
+\begin{theorem}
+If a minimizing law vanishes on all of \(B\) or on all of \(F\),
+then \(K\in\SPN\).
+\end{theorem}
+
+\paragraph{The whole-bank reduction and core bounds.}
+Use reflection to take \(B\) omitted. Set \(a=293/500\) and
+\(\delta=2-3a\). The cap competitor on \(B,F,C,D\) of \cite{v77}
+gives mass \(Q=\sum q_i\ge3121000/1035453>1507/500\). Since
+\(q_i\le1/2\), at most four sites can be omitted. An extra omitted
+\(A\) site could get pressure at most \(3a/2<1\) from \(F\);
+an extra omitted \(C\) site could get at most \(a/2<1\) from \(D\).
+The additional \(D\) and \(F\) omissions are covered by \cite{v75,v77}.
+It remains to prove the case of exactly \(B\) omitted.
+
+Let \(S=B^c\), \(P=M[S]\), \(V=M[S,B]\), and use shores
+\(X=A\cup D\), \(Y=F\cup C\) in the live bipartite core.
+Writing \(\Delta_i=1/2-q_i\), \(\Delta_0=4-Q\), the sum of exact rows
+is \(w_S=2\Delta_0+\sum_i d_i\Delta_i\), where \(d_i\) is the live
+weighted degree and \(w_S\) is the total undirected live weight.
+Thus \(w_S\le(2+4a)\Delta_0<w=267699/62500\). The crossing
+rectangle \(T=U[X,Y]\) has \(\|T\|_2^2\le a w\), so
+\(P\succ\epsilon I\) with \(\epsilon=41/100\).
+For \(R=P^{-1}\), the two shore inverse blocks are entrywise
+nonnegative with row sums at most \(1/H_0\), \(H_0=2-aw/2\),
+and diagonal entries at least \(1/2\).
+Indeed \(TT^\top\one\le aw\one\), likewise on the other shore, and the
+respective Schur inverse expands into a geometric series.
+The cross-shore block is nonpositive.
+
+\paragraph{Genuine column bounds.}
+Each column of \(V\), supported on \(A\cup C\), has four genuine
+entries in \([\delta,a]\) and \(A\)-sum at least \(2-a\), by pressure
+at least one. These facts also hold for any pressure-one column
+on the same contacts with coefficients at most \(a\).
+Write such a column as \((b,c)\) on \(A,C\), and let \(e=U_{CD}\).
+Eliminating \(Y\) replaces it on \(X\) by
+\(b-(ec/2)e_D\), with \(e_D\) the \(D\) coordinate vector.
+For any two such columns the inverse pairing is at least
+\(\delta(2-a)/2-a^3(1/H_0-1/2)>0\):
+retain the \(A\)-diagonal gain and bound the two negative cross terms
+by the off-diagonal \(D\)-row sum. The remaining terms are nonnegative.
+Also every genuine column \(v\) obeys
+\[
+ v^\top Rv\le 3a^2/H_0+a^2(1/2+a^2/(4H_0))<2.
+\]
+Drop the nonpositive \(A,C\) cross term and use
+\(R_{CC}=1/2+e^2 R_{DD}/4\). Therefore the raw core plus one exterior
+site is positive definite.
+
+If there is at most one charge, delete that index if present.
+The remaining raw Schur block \(2I-V_0^\top RV_0\) is copositive:
+for exterior \(z\ge0\), the lift \((-RV_0z,z)\) has total zero by
+exact column pressures; adding enough of \(q\) makes it nonnegative
+without changing its centered energy. The Schur block has nonpositive
+off-diagonal entries, so is PSD by comparison with coordinatewise
+absolute values. Centering by the retained kernel law yields a PSD
+principal block of \(K\); when one site was deleted, use
+Shaked-Monderer's Lemma~3.1 \cite{sm}.
+
+\paragraph{Two-witness repair.}
+Choose a minimum-total downward trim preserving \(\lambda\);
+it keeps \(q\) minimizing, and restoring removed entries preserves SPN.
+Work in the trim and use the preceding argument if fewer than two
+charges remain. Otherwise mark a charged \(B\) site and its link to
+\(C\), which is positive by the genuine pressure floor. Minimum total
+weight makes this entry irreducible, so \cite[Corollary~25]{dh} gives
+a distinct minimizing law \(x\) exact at both marked endpoints.
+Put \(h=Kx\), \(\gamma=x^\top r=q^\top h\). If \(\gamma=0\), then
+\(x\) is supported on the core plus at most one unpaid site, impossible
+by strict raw convexity there. The core alone is also strictly convex,
+so \(x_B\) has positive total. For wall vector \(k\ge0\) with
+\(k^\top x_B>0\), let
+\[
+ N_{SS}=0,\qquad N_{SB}=h_Sr_B^\top/\gamma,\qquad
+ N_{BB}=(h_B k^\top+k h_B^\top)/(k^\top x_B),\qquad N_{BS}=N_{SB}^\top .
+\]
+Then \(N\ge0\), \(Nq=r\), \(Nx=h\). Shift a real test vector by
+\(x\) to put its exterior part \(z\) on \(k^\perp\), then by \(q\)
+to set its total to zero. Its \(K-N\) energy is unchanged and the
+exterior correction vanishes quadratically on the wall. Completing the
+square in \(P\) leaves the bound \(\|(V-N_{SB})z\|_R^2\le2\|z\|^2\),
+where \(\|y\|_R^2=y^\top Ry\).
+
+\paragraph{Small incident sum.}
+Let \(J=e+\sum_{f\in F} U_{Df}\). If \(J<2\), \(D\) cannot disappear
+in \(x\) by its pressure bound. A site \(f\in F\) cannot disappear either.
+Indeed all its four neighbors in \(A,D\) would have to be live, and
+its \(A\)-link sum \(s_f\) would be at least \(2-a\). With \(h_C=0\)
+from the mark, this would confine \(h_S\) to \(F\).
+For every genuine column \(v\), \((Rv)_f<0\):
+the cross-inverse formula after eliminating \(Y\) is minus half
+the pairing of the nonnegative \(f\)-column of \(T\) with
+\((2I-TT^\top/2)^{-1}(b-(ec/2)e_D)\).
+The positive \(A\) diagonal contributes at least \(\delta s_f/2\);
+the debit is at most \(a^3/(2H_0)\), strictly less.
+But \(q_S-x_S=RVx_B-Rh_S\), so its \(f\) coordinate is negative
+(the within-\(F\) inverse is nonnegative), contradicting \(x_f=0\).
+Now \(h_S\) is confined to \(A\). Every corrected column has exact
+pressure one, no synthetic entries and range \([\delta,a]\) on its
+four contacts. For \(k=\one\), the sum of the squared row norms on
+\(k^\perp\) is at most \((8/3)(a-\delta)^2<2\epsilon\),
+since a three-entry row has squared contrast at most
+\((2/3)(a-\delta)^2\). This implies the needed inverse norm bound.
+
+\paragraph{Large incident sum.}
+If \(J\ge2\), then \(e\ge\delta\), and the \(A,F\) weight sum is at most
+\(W_0=w-2\). Let \(H_A=2I-U[A,F]U[F,A]/2\), \(g=U[A,F]U[F,D]/2\).
+With \(H=2-aW_0/2\), \(H_A^{-1}\) is nonnegative with row sums at most
+\(1/H\), and the Schur scalar at \(D\) after eliminating \(Y,A\) is at least
+\(s_0=2-2a^2-3a^3W_0/(4H)>0\). Use
+\(\|g\|_1\le aW_0/2\), \(\|g\|_\infty\le3a^2/2\), and each of the four
+incident \(D\) weights at most \(a\).
+A virtual pressure-one column \(v=(b,c)\) on \(A,C\) then satisfies
+\[
+ v^\top Rv\le
+ \frac{3a^2}{H}+\frac{c^2}{2}+
+ \frac{\max\{ac/2,\ a^2 W_0/(2H)-\delta c/2\}^2}{s_0}.
+\]
+Indeed the last numerator bounds
+\(|g^\top H_A^{-1}b-ec/2|^2\) by block elimination.
+The displayed bound is convex in \(c\) on \([\delta,a]\)
+and both exact endpoint values are below one (the larger is
+approximately \(0.993106\)).
+
+Take \(k=r_B\). Let \(u\) be the common cap column and set
+\(L=q_S^\top u-1>0\); every \(r_i\le L\).
+Write \(v_i=(1-r_i/L)v_i^0+(r_i/L)u\) with virtual pressure-one
+\(v_i^0\le u\). For \(r_i<L\) solve directly; pressure then forces
+each genuine entry to be at least \(\delta\). For \(r_i=L\),
+\(v_i=u\) since all four live masses are positive, and choose any
+virtual pressure-one column. On \(r_B^\perp\), the common cap
+and \(N_{SB}\) cancel. The virtual pairings are positive by the
+earlier column bound. In the sum of the virtual columns with signed
+coefficients \((1-r_i/L)z_i\), the mixed-sign pairing can therefore
+only decrease the squared inverse norm. Each sign group has at
+most two nonzero terms: either both signs occur among three entries,
+or the one-signed \(z\) is supported on the at most one unpaid site.
+Cauchy--Schwarz within each group gives a squared norm at most
+\(2\|z\|^2\) by the strict virtual self bounds. This finishes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand,
+\emph{Considering copositivity locally}, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{doi:10.1016/j.jmaa.2016.01.063}.
+\bibitem{sm} N. Shaked-Monderer, \emph{SPN graphs: when copositive = SPN},
+\href{https://arxiv.org/abs/1604.02172}{arXiv:1604.02172}.
+\bibitem{v75} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/4a6a5cb9ed1d0d57a4f02fecec43edae0988526f/papers/pentagon-sdp/2026-12-21-v75}{A three-plus-one omission in the eleven-site E32 radial link}, 2026.
+\bibitem{v77} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/e65bac4e022d4559725be7c49ddd66523bc7f89d/papers/pentagon-sdp/2026-12-21-v77}{Whole-bank-plus-one Gram comparison in E32}, 2026.
+\end{thebibliography}
+\end{document}
