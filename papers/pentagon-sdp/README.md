@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 72](2026-12-21-v72/README.md): full original-capacity ordinary comparison for E10 when exactly two B sites are omitted, using three physical contact cuts, a sharp path equality, and a strict contrast bound.
 - [21 December 2026, release 71](2026-12-21-v71/README.md): protected-row ordinary comparison at original capacity independent of minimizing support, with a strictly physical q34 example outside conditional negative type.
 - [21 December 2026, release 70](2026-12-21-v70/README.md): full original-capacity ordinary comparison for E10 when two B sites and both D or both F sites are omitted, using a reverse directed overlap certificate.
 - [21 December 2026, release 69](2026-12-21-v69/README.md): full original-capacity ordinary comparison for E10 when B and one D or F site are omitted, using a sign-sector proof with an exact clipped cube.

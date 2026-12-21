@@ -1,0 +1,78 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The two-site omission in the three-site class of E10}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity throughout the independently weighted E10 sector with exactly two of the three \(B\) sites omitted by a minimizing law. Contact inequalities remove three adverse cube corners. Four additional outward test failures become semidefinite at the physical cap and are copies of an explicit six-class path. A separate strict contrast estimate settles the mixed pairing.
+\end{abstract}
+
+\paragraph{Setting.}
+The cyclic classes of E10 are \(A=\{0,9\}, B=\{1,5,6\}, C=\{2,8\}, D=\{3,10\}, F=\{4,7\}\), with all links between consecutive classes and none otherwise. Let \(M=2I+U\), where each link coefficient is independently in \([0,\alpha]\), \(\alpha=2-\sqrt2\); the radial distance table is \(d=2\one\one^\top-M\). With \(\lambda=\min_{p\in\Delta}p^\top Mp\) on the simplex, ordinary Gram comparison at original capacity is equivalent to \(K=M-\lambda\one\one^\top\) being PSD plus entrywise nonnegative \cite{v63,v69}. Normalize any minimizing law \(q\) to total \(1/\lambda\). Its residual \(r=Kq\ge0\) vanishes on its live sites and each live mass is at most \(1/2\).
+
+\begin{theorem}
+If some minimizing law omits exactly two of the three sites of \(B\), then the E10 table has ordinary Gram comparison at its original capacity, for all physical independent link weights.
+\end{theorem}
+
+\section*{Physical contact cuts}
+Use a minimum downward trim at fixed \(\lambda\), which preserves the reference law \(q\). Denote its live \(B\) site by \(b\), its two omitted sites by \(E\), and its live core block by \(P=M[E^c]\). The core consists of the path \(A,F,D,C\), with link blocks \(W,T,V\), and the live \(b\) column \(L\) into \(A,C\). For a block or column \(X\), write \(S_X\) for the sum of its entries, and write \(Q_X\) for total mass in class \(X\). Let \(t=q_b\) and \(m=(1-\alpha)/2\).
+
+Any omitted \(B\) row has pressure at least one, so \(Q_A+Q_C\ge 1/\alpha\). Summing the exact \(A,C\) rows shows that the sum of their incident loads from the interior path and from \(b\) is at most \(4-2/\alpha\). The exact \(F,D\) rows give \(q_{F,i}\ge m-\sum_j T_{ij}/4\) and \(q_{D,j}\ge m-\sum_iT_{ij}/4\), because each external neighbor has mass at most \(1/2\). The \(W\) column and \(V\) row sums are at most \(2\alpha\); hence
+\begin{equation}
+ m(S_W+S_V)-\alpha S_T\le4-2/\alpha.
+\label{eq:T}
+\end{equation}
+The corner at which \(T=0\) and all other core weights are \(\alpha\) violates this inequality by more than \(\alpha^2\), with excess over \(\alpha^2\) equal to \(17\sqrt2-24>0\). A change of one unit in normalized \(\ell^1\)-distance from that corner changes the left side by at most \(\alpha^2\).
+
+For the other cut, sum the \(D\) rows and bound their coefficient deficits from the cap using masses at most \(1/2\):
+\[
+ 2Q_D\le2-2\alpha(Q_F+Q_C)+(8\alpha-S_T-S_V)/2.
+\]
+Use \(Q_F\ge1-S_W/4-\alpha Q_D\), \(Q_C\ge1-\alpha Q_D-\alpha t\) from the \(F,C\) equations, and \(8\alpha^2-4<0\). This gives \(S_T+S_V-\alpha S_W-4\alpha^2t\le4\). The exact \(b\) row and the omitted pressure imply \(2t\le(4\alpha-S_L)/2\), so
+\begin{equation}
+ S_T+S_V-\alpha S_W+\alpha^2 S_L\le4+4\alpha^3.
+\label{eq:W}
+\end{equation}
+At the corner \(W=0\) and all other core weights capped, the violation exceeds \(\alpha\) by \(10-7\sqrt2>0\). Each unit of normalized \(\ell^1\)-distance changes the left side by at most \(\alpha\). Reflection also removes the unit neighborhood of the corner with \(V=0\).
+
+Thus feasible core points lie in the cap cube with its three open unit corner simplices removed (after normalizing side lengths to one). These corners have Hamming distance eight from one another; the unit-simplex cuts are disjoint, and each cut plane meets the cube edges only at existing neighbor vertices. This clipped cube is the convex hull of the surviving binary corners. We use these simpler cuts, not the full intersection of the contact halfspaces.
+
+\section*{Two exact bounds for the exterior columns}
+Let \(u,v\) be the omitted columns into the core. Each lies on the four \(A,C\) slots, with coefficients in \([0,\alpha]\) and sum at least two by the pressure condition and \(q_i\le1/2\). At a cap \(s\in[1/2,2/3)\), the local column polytope with sum at least two has five vertices: the full cap and the four with one coordinate \(2-3s\) and the others at the cap.
+
+Use the rational outward cap \(a=293/500\) for an exact test. The accompanying replay tests all 4,096 path corners, compressed into 270 twin/reflection orbits, with 16 live-\(b\) corners at each. The path is positive definite, and the smallest appended \(b\) pivot is \(4244453204/5483300801>0\). Therefore \(P\) is positive definite throughout the full cap cube, by convexity. Testing the five exterior vertices upon appending a single omitted column gives seven adverse outward forms, all at full live and exterior caps. Three are exactly the forbidden core corners of \eqref{eq:T} and \eqref{eq:W} and its reflection. The remaining four are copies of the six-class path of sizes \((1,2,2,2,2,1)\), as checked by its twin-class quotient. Its normalized adjacency quotient has a strictly positive eigenvector \((1,1+\sqrt2,2+\sqrt2,2+\sqrt2,1+\sqrt2,1)\) of eigenvalue \(2+\sqrt2\); this is the Perron eigenvalue. As the graph is bipartite, its smallest adjacency eigenvalue is the negative of this value. At cap \(\alpha\) the corresponding single-column raw forms are positive semidefinite since \(\alpha(2+\sqrt2)=2\).
+
+All other binary core and exterior-vertex forms that pass at \(a\) also pass at \(\alpha\): the form at cap \(1/2\) is diagonally dominant with diagonal two and at most four genuine neighbors, and the coefficients of the vertices are affine along the cap interpolation. Convexity on the product of the surviving physical core hull and exterior column polytope now gives
+\[
+ 2-u^\top P^{-1}u\ge0,\qquad 2-v^\top P^{-1}v\ge0.
+\]
+
+In a separate bound we may use the \emph{full} outward cube. The matrix-fractional expression \((u-v)^\top P^{-1}(u-v)\) is jointly convex in \(P,u,v\) (write it as the supremum of \(2(u-v)^\top y-y^\top Py\)). Its maximum is bounded by the same core vertices and the ten nontrivial pairs of outward exterior vertices. The exact replay gives maximum \(227438503015441/265278325250000<8/9\). Meanwhile \(Pq_{E^c}=\one\), so Cauchy--Schwarz in the \(P\)-form implies
+\[
+ (u+v)^\top P^{-1}(u+v)
+ \ge\frac{(q_{E^c}^\top(u+v))^2}{q_{E^c}^\top Pq_{E^c}}
+ \ge \frac4{\sum q_{E^c}}\ge\frac89.
+\]
+By polarization, \(u^\top P^{-1}v>0\).
+
+\section*{Comparison at original capacity}
+The zero- and singleton-residual cases are already covered \cite{v65,v66}; otherwise both omitted \(B\) sites are charged. At one such site take an exact witness law \(x\) by the retained-edge criterion \cite[Corollary 25]{DH}, and put \(h=Kx\) and \(\gamma=x^\top r=q^\top h\). If \(\gamma=0\), then \(x\) also omits both charged sites and lies in the same core. Strict convexity gives \(x=q\), contradicting exactness at the charged mark. Hence \(\gamma>0\).
+
+Subtract \((rh^\top+hr^\top)/\gamma\), which is nonnegative, and center along the two kernels \(q,x\) of the remainder, as in \cite{v69}. On the resulting total-zero, residual-orthogonal subspace, it suffices to bound the raw Schur form \(2\|z\|^2-z^\top [u\ v]^\top P^{-1}[u\ v]z\) on \(z\perp r_E\). Its diagonal entries are nonnegative by the single-column tests, and its off-diagonal is negative by the contrast bound. Nonzero residual-orthogonal \(z\) has opposite exterior signs, so its quadratic is nonnegative. The remainder is PSD, completing the comparison. The theorem settles this omission orbit, not the entire E10 link.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P.\,J.\,C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v63} Three sharp negative-type bounds for the eleven-site E10 radial link, Dots Maths v63. \href{https://github.com/isobed18/dots-maths/tree/92ddd36945e088d07946ef665b805bab0ce06ee8/papers/pentagon-sdp/2026-12-21-v63}{Preprint}.
+\bibitem{v65} All singleton-residual deletions for the eleven-site E10 radial link, Dots Maths v65. \href{https://github.com/isobed18/dots-maths/tree/92ddd36945e088d07946ef665b805bab0ce06ee8/papers/pentagon-sdp/2026-12-21-v65}{Preprint}.
+\bibitem{v66} The three-site omission in the eleven-site E10 radial link, Dots Maths v66. \href{https://github.com/isobed18/dots-maths/tree/92ddd36945e088d07946ef665b805bab0ce06ee8/papers/pentagon-sdp/2026-12-21-v66}{Preprint}.
+\bibitem{v69} A three-plus-one omission in the eleven-site E10 radial link, Dots Maths v69. \href{https://github.com/isobed18/dots-maths/tree/92ddd36945e088d07946ef665b805bab0ce06ee8/papers/pentagon-sdp/2026-12-21-v69}{Preprint}.
+\end{thebibliography}
+\end{document}
