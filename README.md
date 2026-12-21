@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [E13 q521 singleton charges and witness reduction](papers/pentagon-sdp/2026-12-21-v45/README.md) | Closes all singleton charges and reduces mixed cases to an actual D-active, B-supported companion; full q521 remains open. |
 | 21 December 2026 | [E13 two marked witness exclusions](papers/pentagon-sdp/2026-12-21-v44/README.md) | Excludes the two marked O520 first-witness profiles at original capacity; q513 and E13 remain open. |
 | 21 December 2026 | [E13 full q517 terminal comparison](papers/pentagon-sdp/2026-12-21-v43/README.md) | Completes the full two-A, one-C omission orbit at original capacity; 14/21 E13 terminal cases, full E13 open. |
 | 21 December 2026 | [E13 residual companion criteria](papers/pentagon-sdp/2026-12-21-v42/README.md) | B-supported companions and the B+D balance test for the two-A, one-C omission support; a scoped predecessor to the full q517 result in v43. |

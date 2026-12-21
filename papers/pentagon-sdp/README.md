@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 45](2026-12-21-v45/README.md): all singleton terminal charges for q521, a D-active B-residual witness reduction, and a balanced comparison criterion; the mixed-charge orbit remains open.
 - [21 December 2026, release 44](2026-12-21-v44/README.md): two marked O520 first-witness exclusions in the double-A setting at original capacity; q513 and E13 remain open.
 - [21 December 2026, release 43](2026-12-21-v43/README.md): full q517 terminal orbit at original capacity; 14/21 E13 terminal cases, full E13 open.
 - [21 December 2026, release 42](2026-12-21-v42/README.md): B-supported residual companions and a balanced B+D extension at original capacity; a scoped predecessor to the full q517 result in v43.

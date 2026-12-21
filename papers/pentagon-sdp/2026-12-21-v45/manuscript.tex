@@ -1,0 +1,153 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,booktabs}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{A single residual class for an eleven-site Gram repair}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+For the eleven-site pentagon link E13, consider a fixed-capacity non-SPN minimum trim whose terminal optimizing law omits two vertices in class \(A\) and the singleton \(D\). We show that at least one charged \(A\) site has an optimizing witness for its strongest actual \(A\)--\(F\) contact, with positive \(D\) mass and positive residuals only in \(B\). Thus all other marked companion types can be discarded without a relative support census. A rank-one repair also settles a quantified balanced-residual subclass. We also settle all singleton terminal charges, including the two twin \(A\) choices by exact one-law deletion tests. The remaining unbalanced \(B\)-supported companion problem is not resolved here.
+\end{abstract}
+
+\section{Setup and statement}
+The cyclic classes are \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3\}\), and \(F=\{4,7\}\). Let the symmetric table \(U\) have independently weighted genuine links between cyclic neighbors, in \([0,2-\sqrt2]\), and zeros elsewhere. Set
+\[
+ M=2I+U,\qquad \lambda=\min_{p\in\Delta}p^{\mathsf T}Mp,\qquad K=M-\lambda\one\one^{\mathsf T},
+\]
+where \(\Delta\) is the probability simplex. Ordinary Gram comparison at the original capacity \(2-\lambda\) is equivalent to \(K\) being the sum of a PSD matrix and an entrywise nonnegative one, denoted \(\SPN\) \cite{v31}. Take a minimum of the sum of genuine coefficients among downward trims preserving copositivity at this fixed \(\lambda\). An \(\SPN\) split of the trim gives one for the input by adding back nonnegative entries. In what follows \(M,U,K\) denote the trimmed tables.
+
+A law \(w\) means a nonnegative zero of \(K\) with mass \(1/\lambda\). Its residual \(g_w=Kw=Mw-\one\) is nonnegative and zero at every positive site, and \(w_i\le1/2\). An exact site has zero residual; a charged site has positive residual. On a retained edge a witness is a law exact at both endpoints and positive at at least one. All retained edges have a witness by the fixed-capacity trim and \cite[Corollary~25]{DH}. A degree-four omitted site forces its four neighbors positive and all four links retained: three products, each at most \(a/2\), cannot give pressure one, where \(a=293/500\) is a rational outward cap.
+
+We invoke the E13 order and support lemmas \cite{v30,v31,v38,v39}: distinct laws are ordered by total \(B\) mass, with at least two \(B\) increases and at most one \(A\) increase in each forward difference. There is no mixed \(A/B\) omission or mixed \(C/F\) omission. If the later law omits \(D\), \(A\) is pointwise nonincreasing. If the earlier law omits \(D\), \(B\) is pointwise nondecreasing. A law omitting \(D\) cannot precede any \(F\)-omitter (the signed pressure estimate in \cite{v38}). Reflection \(A\leftrightarrow B,C\leftrightarrow F\) reverses the order, since strict growth in the reflected \(B\) order would require two original \(A\) increases. Consequently when the terminal law omits \(D\), \emph{all} laws fill \(C\). The zero laws on the deleted \(D\) face form a chain with \(A,C\) nonincreasing and \(B,F\) nondecreasing: the submodular meet--join proof in \cite{v31} applies within that face whether or not there are \(D\)-active laws elsewhere.
+
+\begin{theorem}\label{main}
+Suppose the minimum trim is not \(\SPN\) and its terminal law \(q\) omits precisely \(\{0,9,3\}\). Then some charged \(i\in\{0,9\}\) has a witness \(x\) for a retained edge \(i\)--\(f\), where \(f\) is a maximizer of \(q_fU_{if}\) over \(F\). This witness fills \(A,C,D\), is exact at both \(F\) sites, and has nonempty positive residual support contained in \(B\). The assertion is existential in the charged \(A\) choice, not for an independently prescribed charge when both are positive.
+\end{theorem}
+
+\section{Elimination of the deleted-face witnesses}
+A global null law would give \(\SPN\): center along it to total zero, use the strict \(B\)-zero wall to bound the negative index by one, and apply the copositive inertia lemma \cite{v30,Zhou}. If a \(D\)-omitting law has residual supported only at \(D\), on deletion it is a true kernel. Center a hypothetical negative vector along that kernel to total zero. Replacing signs by opposite signed absolute values on the two raw shores \(A\cup C\) and \(B\cup F\) does not increase raw energy, and the shifted rank-one term can only lower it further. Choose the omitted shore nonnegative (there is only one, by the omission rules), and translate along the nonnegative kernel into the orthant. This contradicts copositivity. The deletion is PSD and gives \(\SPN\) by \cite[Lemma~3.1]{SM}. Thus in a putative obstruction \(q\) charges an \(A\) site; any \(D\)-omitting law with additional \(B\) omissions charges a \(B\) site.
+
+In fact there is at most one \(D\)-omitting law of each shore type. For two such laws on the \(A\) side, earlier \(u\) and later \(w\), the omissions of \(u\) are contained in those of \(w\) by the chain. Hence \(w^{\mathsf T}g_u=0\), and the equal-mass line through them consists of zeros wherever nonnegative. Extend backwards from \(u\) until a further coordinate first vanishes. It occurs in finite time since both distinct vectors have the same mass; it must be a \(B\) or \(F\) coordinate by the chain directions. An omitted \(A\) remains zero and neither new omission is allowed. For two laws of \(B\) type, extend forwards from the later law, with an omitted \(B\) fixed; the new zero would be in \(A\) or \(C\), also forbidden. Thus, besides \(q\), there is at most one \(D\)-omitting law \(y\), and it is of \(B\) type.
+
+A charged \(i\in\{0,9\}\) has a positive largest actual \(F\) product, because its three \(B\) products sum to at most \(3a/2<1\). There is a witness for that strongest edge exact at both \(F\) sites. To see this, if a witness charges the other \(F\) site, that site's degree-four rule retains the other edge at \(i\). Take its witness; the opposite-\(F\)-omission theorem of \cite{v39} forces it to fill the first \(F\) site. Thus the replacement witnesses the original edge, with both \(F\) sites exact. The same switching argument applies to retained \(D\)--\(F\) edges: a witness that omits an \(F\) must fill \(D\) and all \(A\), and the other \(D\)--\(F\) edge is then retained.
+
+Suppose no such strongest witness for any charged \(i\) is \(D\)-active. The unique earlier \(D\)-omitting law \(y\) then exists. Let \(b\) be any \(B\) site charged by \(y\). If \(U_{ib}>0\), a witness \(t\) for \(i\)--\(b\) differs from both \(D\)-omitting laws, because \(q\) charges \(i\) and \(y\) charges \(b\). Thus \(t_D>0\). It cannot omit an \(F\) site: such a law precedes \(y\) by the signed pressure estimate. If \(y\) omits two or more \(B\) sites, there cannot be two strict \(B\) gains from \(t\) to \(y\); if \(y\) omits just \(b\) and \(D\), exactness of \(t\) at \(b\) is excluded by Lemma~\ref{exactb} below. Therefore \(t\) fills both \(F\) sites and witnesses the strongest edge at \(i\), a contradiction. All links between charged \(A\) sites of \(q\) and charged \(B\) sites of \(y\) are absent. Each such charged row needs at least four of its five links, so there is only one charge on each shore; by relabeling let them be \(0\) and \(1\), with \(U_{01}=0\).
+
+If either law is exact at \(D\), use the local pair exclusion in \cite[Section~4]{v31}: reflect and reverse if needed so the \(A\)-omitter is exact at \(D\). With just one \(A\) omission, deleting the charged \(A\) gives a true kernel with only the exact \(D\) omission. Change the overall sign of any negative direction to make the exact omitted coordinate nonnegative and translate by the kernel to contradict copositivity. With two or three \(A\) omissions the six local contact boxes of \cite{v31} apply, using this pair only and not the hypothesis that all laws omit \(D\). In particular the earlier \(D\) residual in the local box is allowed to vanish.
+
+If both laws charge \(D\), take a retained \(D\)--\(F\) witness exact at both \(F\), by the switching argument. It has positive \(D\) mass, since neither \(q\) nor \(y\) is exact at \(D\). If it is exact at \(0\), it witnesses the strongest edge at \(0\): if that \(F\) is omitted, all \(A\) sites are positive. Otherwise it charges \(0\) and omits it. Its omissions must then be contained in \(\{0,9\}\), since \(A10\) is positive by the pointwise \(A\) order toward \(q\); \(B\) is filled by the mixed-omission rule, \(F\) by the degree-four rule and \(C\) by the reflected signed pressure estimate. For this law \(t\), reciprocity gives the contradiction \(q^{\mathsf T}g_t=t^{\mathsf T}g_q\ge t_Dg_q(D)>0\), although the left side vanishes. This completes the proof that a \(D\)-active strongest witness exact at both \(F\) exists.
+
+For any such witness \(x\), if it omits any \(A\), the same omission argument confines all its omissions to \(\{0,9\}\). Since the marked \(A\) is exact, deleting the at most one charged omitted site leaves a true kernel with at most one exact omission, and the sign-and-translate argument gives \(\SPN\); no charge was already ruled out. Thus \(x\) fills \(A\) as well as \(C,D\). It is exact at both \(F\) sites, so its nonzero residual is entirely in \(B\). This proves Theorem~\ref{main}.
+
+\section{A balanced-residual comparison criterion}
+Let \(q,x\) be distinct normalized laws, with \(r=g_q\) supported off \(B\), \(h=g_x\) supported on \(B\), and \(\gamma=q^{\mathsf T}h=x^{\mathsf T}r>0\). Center \(r\) by its mean on the eight positions outside \(B\) and \(h\) by its mean on \(B\), and denote the resulting padded vectors by \(\widetilde r,\widetilde h\).
+\begin{theorem}\label{balance}
+If \(\|\widetilde r\|_2\|\widetilde h\|_2\le(67/1000)\gamma\), then the table admits ordinary Gram comparison at the original capacity. In particular this holds if all three \(B\) residual entries of \(x\) are equal.
+\end{theorem}
+Indeed \(N=(rh^{\mathsf T}+hr^{\mathsf T})/\gamma\) is nonnegative and \(K-N\) kills both \(q\) and \(x\). Their total masses are equal and their \(B\) masses differ. Subtract a multiple of \(q\) and a multiple of \(x-q\) to center any vector \(z\) to total zero and \(B\) sum zero without changing its \((K-N)\) energy. On the resulting section the \(\lambda J\) term vanishes and
+\[
+ z^{\mathsf T}Nz=2(\widetilde r^{\mathsf T}z)(\widetilde h^{\mathsf T}z)/\gamma
+ \le \|\widetilde r\|_2\|\widetilde h\|_2\|z\|_2^2/\gamma
+\]
+by the two disjoint block supports. The raw wall satisfies \(z^{\mathsf T}Mz\ge(67/1000)\|z\|_2^2\). To check it, in each sign class set same-sign genuine coefficients to zero and opposite-sign coefficients to \(293/500\). After subtracting \((67/1000)I\), the integer forms (scaled by 1000) have diagonal 1933 and crossing weight 586. In each block use the differences to a fixed anchor as a basis of its zero-sum section. Exact fraction-free elimination checks positive definiteness on all 1024 sign classes modulo overall sign. The nonnegative decomposition now follows by the two-kernel centering.
+
+\section{Exact-contact lemma used above}
+\begin{lemma}\label{exactb}
+In a non-\(\SPN\) E13 minimum trim, an earlier law \(t\) omitting an \(F\) site cannot be exact at \(b\in B\) when a later law \(y\) omits exactly \(\{b,D\}\).
+\end{lemma}
+Let \(f\) be the omitted \(F\) site, \(f'\) the other, \(p=t_b\), \(d=t_D\), \(v=t_{f'}\), and \(e=y_F-t_F\). Then \(d>0\); the two other \(B\) masses increase, and \(A\) decreases pointwise by the later \(D\)-zero order. Thus \(e\ge0\) by comparing the \(F\) contacts. Write \(L=y_{B\setminus\{b\}}-t_{B\setminus\{b\}}\ge0\), \(u=U_{b,A}\), \(u_C=U_{b,C}\), \(v_C=U_{D,C}\). Both laws fill \(A,C\) (for \(t\) use its \(F\) omission). Eliminate their exact row differences in the \(b\) row, to get
+\[
+ g_y(b)+\left(2-\tfrac12(\|u\|_2^2+\|u_C\|_2^2)\right)p
+ +\tfrac12(u^{\mathsf T}U_{A,B\setminus\{b\}}+
+ u_C^{\mathsf T}U_{C,B\setminus\{b\}})L
+ +\tfrac12u^{\mathsf T}U_{A,F}e=\tfrac12u_C^{\mathsf T}v_C d .
+\]
+In the \(D\) row the \(C\)-mass gains total at most \(a(p+d)\) by the exact \(C\) rows. Thus \(a\sum e\ge(2-a^2)d-a^2p\) even when \(y\) charges \(D\). Set \(c=2-5a^2/2\), \(k=2/a-a\), \(z=p/d\), \(Z=a^2/c\), and \(S=\sum e\). The preceding formulas imply \(0\le z\le Z\), \((k-az)d\le S\le1-v\), and
+\[
+ cz+\frac{u^{\mathsf T}U_{A,F}e}{2d}\le a^2.
+\]
+
+The omitted \(f\) row gives \(d\ge d_0=1/a-3/2\) and each entry of \(w_f=U_{A,f}\) is at least \(2-2a(1+d)\). Multiplying the earlier exact \(A\) rows by \(w_f\) and summing gives \(v w_f^{\mathsf T}w_{f'}\le2a(d-d_0)\): use \(w_f^{\mathsf T}t_A\ge1-ad\) and \(\sum w_f\le3a\). The other \(F\) row gives \(\sum w_{f'}\ge2-4v-2ad\). Thus on the five closed intervals with endpoints \(0,.07,.12,.30,.38,.5\) one has respectively \(d\ge d_0,.251,.269,.241,d_0\), by comparing the lower product with \(2a(d-d_0)\). The checker verifies the bounds by the concave quadratic minimum at the interval endpoints, evaluated at the claimed cutoff \(d_*\).
+
+The earlier exact \(b\) row gives \(\sum u\ge2-4p-2a\). Using \(xy\ge a(x+y-a)\) on the capped entries of the two \(F\) columns yields
+\[
+ u^{\mathsf T}U_{A,F}e\ge
+ a\big[(4-5a-(4z+2a)d)S-4v e_{f'}\big].
+\]
+The coefficient of \(S\) is positive by \(d\le1/(k-az)\) and the endpoint \(Z\) bound. Substitute the lower bound on \(S\), the upper bounds \((k-az)d\le1-v\), \(e_{f'}\le1/2-v\), and \(d\ge d_*\). Subtracting \(a^2\), the resulting lower bound is
+\[
+ a(4-5a)k/2-2a^2+
+ [c-2a-a^2(4-5a)/2]z+
+ 2av(z+a/2-1/(2d_*))+2av^2/d_* .
+\]
+This is strictly positive on each cell: check \(z=0,Z\) and minimize each resulting quadratic in \(v\) at its clamped vertex. The replay gives a minimum greater than \(1/200\), a contradiction. The argument uses only nonnegativity, not strict positivity, of \(g_y(D)\).
+
+\section{Singleton terminal charges}
+\begin{theorem}\label{singleton}
+If an actual minimizing law with omissions \(\{0,9,3\}\) has at most one charged site, ordinary Gram comparison holds at the original capacity. For a residual supported on a single \(A\) site, this conclusion does not require terminality or a minimum trim.
+\end{theorem}
+The full-null and \(D\)-only cases were proved above. For the remaining case suppose the residual vanishes except possibly at site 0. Deleting 0 leaves a true kernel \(q\). Center a hypothetical negative vector along \(q\) to total zero. If both omitted coordinates 9 and 3 have weakly the same sign (also if one is zero), orient them nonnegative and translate along \(q\), contradicting copositivity. It remains to consider sign masks with \(z_9>0>z_3\). The ordinary outward sign wall on the ten surviving coordinates leaves only masks \(1796,1812,1924,1940\), with set bits denoting nonnegative signs; swapping the two \(F\) labels exchanges 1812 and 1924.
+
+We now bound the allowed coefficients in those four forms using actual \(q\) contacts. Put
+\[
+ u=q_{10},\quad w=\sum_{f\in F}U_{10f},\quad
+ t_b=\sum_{c\in C}U_{bc},\quad T=\sum_b t_b,\quad p=\sum_b t_bq_b,\quad L=4-2/a .
+\]
+The exact \(C,F\) rows give \(\sum q_C=1-p/2\), \(\sum q_F=1-uw/2\), and \(q_f\ge(1-au)/2\). The exact \(D\) row then yields
+\[
+ p+uw+\frac{2}{a}\sum_{j\in C\cup F}(a-U_{Dj})q_j=L.
+\]
+If \(\min_{f\in F}U_{Df}\le d_*\), the last term is at least \((2/a)(a-d_*)(1-au)/2\). The exact 9 row and active \(B\) rows give
+\[
+ \sum q_B\ge 1/a-1+uw/2,\qquad
+ q_b\ge\ell=(1-a-au+ap/2)/2>0,\qquad
+ uU_{10b}\ge 1-a+ap/2-2q_b.
+\]
+In particular \(T\le p/\ell\). For a stronger bound when \(T\ge T_0>4a\), let \(s\) be the sum of the two smallest \(B\) masses. Since \(0\le t_b\le2a\), allocating \(T_0\) first to the smallest masses gives
+\[
+ p\ge (T_0-4a)\sum q_B+(6a-T_0)s,\qquad s\ge 2\ell.
+\]
+Multiplying the exact 10 row by \(u\) and bounding the smallest two \(B\) contributions from below gives
+\[
+ s(1-a+ap/2)-2\big[s^2-2\ell(s-\ell)\big]
+ \le u(1-2u)-uw(1-au)/2 .
+\]
+Here the bound on the sum of the two squared masses uses \((q_{b_1}-\ell)(q_{b_2}-\ell)\ge0\). Thus a fixed shelf for \(w\) and the optional upper bound on \(\min_F U_{Df}\) can rule out \(T\ge T_0\). For each shelf with \(T_0>4a\), the replay uses 120 closed subdivisions on each of \(u\in[0,1/2]\) and \(p\in[0,L]\). It contracts the upper \(p\) and the interval for \(s\) by the displayed inequalities. It bounds the concave left expression below by its two interval endpoints using the lower \(p,\ell\), (the left expression is nondecreasing in \(\ell\) while \(s\ge2\ell\)), and maximizes \(u(1-2u)\) on the closed cell while bounding the other term outward. For \(T_0<4a\), the bound \(p/\ell\) increases with \(p\); after substituting \(p\le L-u w_{\rm lo}\), the ratio is fractional linear in \(u\) and both endpoints suffice.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrcc@{}}\toprule
+\(1000w_{\rm lo}\)&\(1000w_{\rm hi}\)&\(1000T_0\)&\(1000\min_F U_{Df}\) lower&upper\\\midrule
+0&300&2850&350&none\\
+0&300&2820&242&350\\
+300&500&2700&242&none\\
+500&586&2680&350&none\\
+500&586&2550&242&350\\
+586&700&2650&400&none\\
+586&700&2550&242&400\\
+700&800&2470&242&none\\
+800&850&2130&242&none\\
+850&1172&2010&242&none\\\bottomrule
+\end{tabular}
+\end{center}
+
+In each shelf use its lower \(D\)--\(F\) bound on same-sign \(D\)--\(F\) entries and retain the variable crossing \(B\)--\(C\) and \(A10\)--\(F\) entries of the outward form. The latter coefficient groups can be increased within their caps to total \(T_0\) and \(w_{\rm hi}\) (entries on same-sign pairs of those groups are ignored in the outward form). This can only decrease the form on the chosen orthant. A cube intersected with a prescribed sum has vertices with all but at most one coefficient at the endpoints, since two interior coefficients could be varied oppositely. Testing all such pairs of vertices certifies positive definiteness on the full tangent space, hence on that orthant. The exact replay checks 1,980 such forms on the ten shelves, using three masks by symmetry. All are positive definite; the least normalized elimination pivot is \(96750202055374148949/19252081020568744937500\). This excludes a negative tangent of the shifted deletion and gives \(\SPN\) by \cite[Lemma~3.1]{SM}. The twin swap exchanges sites 0 and 9.
+\paragraph{Scope and reproducibility.}
+Theorem~\ref{main} is a reduction and Theorem~\ref{balance} is a sufficient comparison criterion. Neither closes this E13 terminal orbit, the full parent, or any path-strengthened comparison. Theorem~\ref{singleton} closes the singleton terminal charges but not the mixed-charge cases. The accompanying Python standard-library checks replay the scalar cells, the signed wall and the singleton deletion tests. The inherited six local pair boxes and all 986 exact decisions are replayable with release~31 \cite{v31}.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, \emph{Considering copositivity locally}, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{J. Math. Anal. Appl. 437 (2016), 1184--1195}.
+\bibitem{SM} N. Shaked-Monderer, \emph{SPN graphs: when copositive equals SPN}, \href{https://arxiv.org/abs/1604.02172v3}{author preprint}.
+\bibitem{Zhou} H. Zhou, \href{https://arxiv.org/html/2611.38525v3\#S5.SS1}{arXiv:2611.38525v3, Lemma 5.4}. Only the copositive inertia lemma is used.
+\bibitem{v30} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{The sharp interclass tangent threshold for the eleven-site E13 radial link}, 2026.
+\bibitem{v31} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/b22e8c81ed425c9d19da808554e099298e9f0e44/papers/pentagon-sdp/2026-12-20-v31}{E13 singleton-support restriction and exact local replay}, 2026.
+\bibitem{v38} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/4b35a706cafb0624ece160d62c44718445aec2be/papers/pentagon-sdp/2026-12-21-v38}{The three-omission terminal case of E13}, 2026.
+\bibitem{v39} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/433fcc333df4318e9828b2ef81590de451bf05f8/papers/pentagon-sdp/2026-12-21-v39}{Three witness exclusions for the weighted radial link E13}, 2026.
+\end{thebibliography}
+\end{document}
