@@ -1,0 +1,140 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{The triple-A, one-C terminal orbit of E13}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for the terminal orbit \(q1541\) of the eleven-site radial link E13. The omitted \(C\) row imposes a lower bound on the terminal \(D\) mass that is incompatible with an earlier \(D\)-omitting law on the \(A\) side. A physical-cap cancellation excludes earlier \(C\) omissions. Together with a signed matching repair and a principal deletion for a singleton \(C\) charge, these facts rule out every reference charge pattern, without a witness-chart enumeration.
+\end{abstract}
+
+\paragraph{Setting.}
+The consecutive classes are \(A=\{0,9,10\},B=\{1,5,6\},C=\{2,8\},D=\{3\},F=\{4,7\}\).
+The symmetric zero-diagonal matrix \(U\) has independent coefficients in \([0,\alpha]\), \(\alpha=2-\sqrt2\), on links between consecutive classes, zero elsewhere.
+Set \(M=2I+U\), let \(\lambda\) be its minimum quadratic value on the probability simplex, and put \(K=M-\lambda\mathbf1\mathbf1^\top\).
+Ordinary comparison at original capacity is equivalent to \(K\in\SPN\), the sum of the PSD and entrywise nonnegative cones \cite{v31}.
+A law \(w\) is a nonnegative zero of \(K\) normalized to total mass \(1/\lambda\); its residual \(g_w=Mw-\mathbf1\ge0\) vanishes on live sites, each of which has mass at most \(1/2\).
+A site is exact if its residual is zero, charged otherwise.
+
+In a putative obstruction take a minimum trim at fixed \(\lambda\) as in \cite{v31}.
+Use the strict total-\(B\) order and support rules of \cite{v38,v39,v43}: every forward difference has at least two strict \(B\) gains; an earlier \(D\)-omitter gives pointwise \(B\) nondecrease; shared omitted \(A\) also gives pointwise \(B\) nondecrease; no law omits both an \(A\) and a \(B\), or both a \(C\) and an \(F\). An omitted degree-four row forces every neighbor live and every incident coefficient at least \(2-3a\) at any cap \(a\ge\alpha\).
+Write \(c=C_2\), \(c'=C_8\), and let \(q\) be the last law in the strict order, omitting exactly \(A\cup\{c\}\).
+
+\begin{theorem}
+The terminal orbit \(q1541\) has ordinary Gram comparison at original capacity.
+\end{theorem}
+
+\begin{lemma}\label{c}
+No earlier law omits a \(C\) site, regardless of \(g_q(c)\).
+\end{lemma}
+\begin{proof}
+Opposite singleton \(C\) omissions are excluded by reflecting the opposite-\(F\) theorem of \cite{v39}. Each law fills, hence is exact at, the other law's omitted \(C\) site.
+
+Suppose an earlier law \(x\) omits both \(C\) sites. Use the physical cap \(\alpha\) and \(\delta_*=2-3\alpha\). Then \(x\) fills \(B,D,F\).
+Set \(G=q_{c'}>0\), \(d=x_D-q_D\), \(Z=\sum_A x_i\), \(L=\sum_B(q_b-x_b)\), and \(E=\sum_F(q_f-x_f)\).
+There is at most one \(B\) loss, of size \(p\), and its earlier exact row gives \(2p\le\alpha G\), since \(q_A=0\).
+The omitted \(c'\) row at \(x\) and exact \(c'\) row at \(q\) give
+\[
+ 2G\le \alpha d-\delta_*L+(\alpha-\delta_*)p
+\]
+when \(d\ge0\); if \(d\le0\), bounding only the positive gain supplied by the lost \(B\) mass yields \(2G\le\alpha p\), impossible.
+Since \(d>0\), exact \(F\) rows give \(0\le E\le\alpha(Z+d)\) and exact \(D\) gives \(2d\le\alpha(G+E)\).
+Equal total masses give \(L=Z+d-G-E\).
+Use the weaker \(G\le\alpha d-\delta_*L+(\alpha-\delta_*)p\) to get
+\[
+ \left[1-\delta_*-(\alpha-\delta_*)\alpha/2\right]G
+ \le [\alpha-\delta_*(1-\alpha)]d-\delta_*(1-\alpha)Z .
+\]
+Substitute \(d\le(\alpha^2 Z+\alpha G)/(2-\alpha^2)\).
+The \(Z\) coefficient cancels by \(\alpha^2-4\alpha+2=0\); the remaining inequality reads \(2\delta_*G\le0\), a contradiction.
+
+Finally, if \(x\) omits only the common \(c\) among \(C\), it fills \(B,D,F\), so \(q^\top Kx=0\).
+The normalized zero line \(x+s(x-q)\) for \(s\ge0\) reaches a first new zero in finite time (the distinct laws have equal total mass). It is earlier than \(q\). Old \(c\) stays omitted; no \(B,D,F\) can newly vanish by the degree-four and mixed-omission rules. No \(A\) can newly vanish because \(q_A=0\). Thus \(c'\) newly vanishes, the already excluded both-\(C\) case.
+\end{proof}
+
+\begin{lemma}\label{d}
+No earlier \(D\)-omitting law omits an \(A\) site.
+\end{lemma}
+\begin{proof}
+Use \(a=293/500\), \(\delta=2-3a\). Suppose \(x_D=0\) and \(x\) omits an \(A\) site. Then \(B,C,F\) are live at \(x\).
+Put \(d=q_D>0\), \(Z=\sum_A x_i\), \(P=\sum_B(q_b-x_b)\) and \(C_*=\sum_C(x_i-q_i)\).
+All pointwise \(B\) gains and \(C\) losses are nonnegative: at \(c\) this is immediate and at \(c'\) it follows by subtracting the exact rows.
+Subtracting the two \(C\) rows gives \(C_*\le a(P+d)\) (the omitted \(q_c\) residual is subtracted), and exact \(B\) gives \(P\le3a(Z+C_*)/2\).
+The \(F\) gains \(e_f=q_f-x_f\) satisfy \(2e_f=\sum_A U_{fi}x_i-U_{fD}d\). Hence the \(D\) row gives \((2-a^2)d\le aC_*\).
+Combining these inequalities gives
+\[
+ Z\ge z_0 d,\qquad z_0=\frac{2((2-a^2)/a^2-1)}{3a}-\frac{2-a^2}{a}
+ =\frac{19162550801}{12576878500}.
+\]
+
+For each \(i\in A\), the omitted row of \(q\) implies \(\sum_F U_{if}\ge\delta\); also \(U_{Df}\ge\delta\) because \(x_D=0\).
+Using these floors in the exact \(F\) differences, and using \(C_*\le a(P+d)\) in the \(D\) row, improves its bound to
+\[
+ (2-2a^2)d+g_x(D)+\delta^2 Z/2\le a^2P .
+\]
+The omitted \(A\) row of \(x\) gives \(\sum_B x_b+\sum_F x_f\ge1/a\), while exact \(F\) at \(x\) gives \(\sum_F x_f\le1-\delta Z/2\). Therefore \(P\le5/2-1/a-\delta Z/2\).
+Substitution and the omitted \(c\) contact at \(q\) give the incompatible bounds
+\[
+ d\le\frac{a^2(5/2-1/a)}{2-2a^2+(\delta^2+a^2\delta)z_0/2}
+ =\frac{285589468538750000}{1489449734371747143}<\frac1a-\frac32\le d.
+\]
+\end{proof}
+
+\begin{lemma}\label{matching}
+An actual companion \(x\) with nonzero residual supported on \(B\) gives \(K\in\SPN\).
+\end{lemma}
+\begin{proof}
+Put \(r=g_q,h=g_x,\gamma=q^\top h=x^\top r>0\), and subtract the symmetric nonnegative correction \((rh^\top+hr^\top)/\gamma\).
+The repaired raw matrix sends both laws to \(\mathbf1\); all edited slots are genuine. No edited \(c\)--\(B\) slot can be nonpositive because the repaired omitted \(c\) row would then have only three positive terms, supplying less than one.
+As in \cite{v58}, negative slots in \(A\)--\(B\) are a matching, since two negative slots in an exact edited omitted row with five possible terms are impossible.
+The single live \(C\) slot and its exact row give \(q_b\ge(1-a/2)/(2-a^2/2)>0.2495\).
+The negative depths are at most \((2a-1)/q_b<.689\), the other genuine slots in a signed \(A\) row have floor \(\delta+.499n\) at depth \(n\), and the other genuine slots in a signed \(B\) column have floor \(\delta\), by bounding three other terms by \(3a/2\).
+Thus the very same 15,360 exact lower forms of \cite{v58} certify strict positivity on the total-zero, \(B\)-total-zero section. The two restored kernels can center any vector onto that section; if their \(B\) totals were the same, their difference would contradict strict positivity. This proves the split.
+\end{proof}
+
+\begin{lemma}\label{single}
+At most one charged site at \(q\) gives comparison.
+\end{lemma}
+\begin{proof}
+The exact global null case follows from the inertia argument of \cite{v45}; a single charged \(A\) site follows by reflecting the order-free deletion of \cite{v46} (both reflected \(F\) sites are exact, even though one is omitted). For a single charge at \(c\), delete \(c\) and let \(R=M[B\cup\{c',D\}\cup F]\). Eliminate the diagonal \(B\cup F\) block \(2I\) in \(R\). The remaining two-by-two Schur matrix has diagonals at least \(2-3a^2/2,2-a^2\) and off-diagonal in \([0,a]\). Its determinant is at least \(D_0=(2-3a^2/2)(2-a^2)-a^2>0\), so \(R\succ0\).
+
+For any two exact omitted \(A\) columns \(u,v\) on \(B\cup F\), exact pressure gives \(\sum u,\sum v\ge2\). By the cap, \(u^\top v/2\ge a(4-5a)/2\).
+In the inverse pairing \(u^\top R^{-1}v\), the extra diagonal-block terms from the two-by-two inverse are nonnegative. Its off-diagonal inverse magnitude is at most \(a/D_0\); the dot products with the original core columns into \(B,F\) are bounded respectively by \(3a^2,2a^2\), before the factor \(1/2\) from eliminating \(2I\). Thus
+\[
+ u^\top R^{-1}v\ge a(4-5a)/2-3a^5/D_0>0 .
+\]
+The raw Schur complement on the three exact omitted \(A\) sites has nonpositive off-diagonal entries (there are no original links between them). It is copositive: for nonnegative exterior coordinates take the raw minimizing lift through \(R\) and translate by a large multiple of \(q\) into the orthant. The shifted form's energy is unchanged because \(q\) is a true kernel on the deletion, and raw energy is at least shifted energy. A copositive symmetric matrix with nonpositive off-diagonals is PSD by taking absolute values. Hence the raw deletion is PSD. Centering along \(q\) then gives shifted PSD on the deletion, and the principal-deletion lemma \cite[Lemma~3.1]{SM} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Suppose a non-\(\SPN\) trim remains. By Lemma~\ref{single}, \(q\) has at least two charges, including one at some \(i\in A\).
+No earlier \(D\)-live law \(w\) can be exact both at the two \(F\) sites and at a charged site of \(q\). Indeed it fills \(C\) by Lemma~\ref{c}. If it fills \(A\), its residual lies in \(B\); the nonzero case is Lemma~\ref{matching} and the null case is excluded. If it omits some \(A\), it fills \(B\) by the support rule and \(F\) because an omitted degree-four \(F\) site needs all \(A\) live. Thus \(g_w\) is supported on \(A\), and \(q^\top Kw=0\). If \(g_q(c)>0\) this contradicts reciprocity since \(w_c>0\). Otherwise, for the witnesses used below, it suffices to exclude \(w\) exact at a charged site \(j\) of \(q\): the support of \(w\) contains that of \(q\), so \(w+\varepsilon(w-q)\) is a normalized nonnegative zero for sufficiently small positive \(\varepsilon\). Its residual at \(j\) is \(-\varepsilon g_q(j)<0\), impossible.
+
+Select the strongest actual contact \(q_f U_{if}\) with \(f\in F\), positive since three \(B\) terms alone cannot reach one. A retained-edge witness exact at \(i\) and both \(F\) sites exists by \cite[Corollary~25]{DH} and the opposite-\(F\) switch \cite{v39,v45}. It differs from \(q\), hence is earlier; the previous argument makes it \(D\)-omitting. By Lemma~\ref{d} and the deleted-face rules of \cite{v45}, it is the unique \(B\)-side \(D\)-omitting law \(y\), with some charged \(b\in B\). (The pure-\(D\) and full-null cases are already excluded by the bipartite deletion argument there.)
+
+Every site charged by \(q\) is a neighbor of \(b\), because they lie in \(A\cup\{c\}\). If all links from these at least two sites were missing, the omitted \(b\) pressure at \(y\) would have at most three terms. Hence there is a retained edge \(j\)--\(b\) with \(j\) charged by \(q\). Its exact witness \(w\) differs from \(q,y\). It fills both \(F\) sites: if later than \(y\), by \cite{v38}; if earlier, either \(y\) omits at least two \(B\) sites, contradicting two strict \(B\) gains, or it omits just \(b,D\), and the exact-\(b\) lemma of \cite{v45} excludes any \(F\) omission. Therefore \(w\) is exact at both \(F\) sites and at charged \(j\); it cannot fill \(D\) by the preceding argument, nor omit it by \(B\)-side uniqueness and Lemma~\ref{d}. This is the final contradiction.
+\end{proof}
+
+\paragraph{Scope.}
+The proof closes the full E13 terminal orbit \(q1541\), not the full E13 parent. The E13 terminal count is 19 of 21; complete eleven-site parent coverage remains 56 of 61. The arithmetic supplement checks the new strict constants; no outward witness chart is used in the proof.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{SM} N. Shaked--Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\bibitem{v31} E13 support restriction, Dots Maths v31. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-20-v31/manuscript.pdf}{Preprint}.
+\bibitem{v38} The three-omission terminal case of E13, Dots Maths v38. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-21-v38/manuscript.pdf}{Preprint}.
+\bibitem{v39} Three witness exclusions for the weighted radial link E13, Dots Maths v39. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-21-v39/manuscript.pdf}{Preprint}.
+\bibitem{v43} The two-A, one-C terminal support in eleven-site Gram comparison, Dots Maths v43. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-21-v43/manuscript.pdf}{Preprint}.
+\bibitem{v45} A single residual class for an eleven-site Gram repair, Dots Maths v45. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-21-v45/manuscript.pdf}{Preprint}.
+\bibitem{v46} Singleton deletion and balanced residuals in eleven-site Gram comparison, Dots Maths v46. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-21-v46/manuscript.pdf}{Preprint}.
+\bibitem{v58} Matching-shaped repairs in the triple-A terminal case of E13, Dots Maths v58. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-21-v58/manuscript.pdf}{Preprint}.
+\end{thebibliography}
+\end{document}
