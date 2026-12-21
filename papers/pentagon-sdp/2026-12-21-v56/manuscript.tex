@@ -1,0 +1,86 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{B-supported repairs on two omitted-site families in E13}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+For the eleven-site E13 radial cone at its original capacity, an optimizing law that omits the entire \(B\) class and \(D\), with positive residual only at a single \(B\) site \(b\), forces the shifted matrix after deletion of \(b\) to be positive semidefinite. The omitted \(D\) row gives a quantitative bound on the total \(A\)--\(F\) weight. A sign-domain certificate uses this bound to handle the mixed signs on the remaining omitted coordinates. With a second law omitting two \(A\) sites, a sparse two-row transport gives comparison for arbitrary nonempty \(B\)-supported residuals when all of \(B,D\) are omitted or both \(F\) sites are omitted. In the marked \(q513\) branch this encompasses 24 outward \(B\cup D\) profiles and 39 both-\(F\)-omitted profiles, without closing \(q513\).
+\end{abstract}
+\paragraph{Setup.}
+The cyclic classes are \(A=\{0,9,10\}, B=\{1,5,6\}, C=\{2,8\}, D=\{3\}, F=\{4,7\}\). The symmetric table \(U\) is zero outside consecutive classes and on the diagonal; its link weights are in \([0,2-\sqrt2]\). Define
+\[
+ M=2I+U,\quad \lambda=\min_{p\in\Delta}p^{\mathsf T}Mp,\quad K=M-\lambda\one\one^{\mathsf T},
+\]
+where \(\Delta\) is the probability simplex. A law \(x\) is a nonnegative zero of \(K\) normalized to mass \(1/\lambda\). Its residual \(Mx-\one=Kx\) is nonnegative and zero on its support; hence each coordinate of \(x\) is at most \(1/2\). The ordinary comparison is equivalent to \(K\in\SPN\), the sum of a PSD and an entrywise nonnegative matrix, with this original value of \(\lambda\) \cite{v31}. An exact site has zero residual, including when its mass is zero.
+\begin{theorem}\label{main}
+Suppose a law \(x\) omits precisely \(B\cup D\), and its residual is supported on one site \(b\in B\). Then \(K[-b]\succeq0\), and the ordinary comparison holds at the original capacity. No ordering, minimum-trim or second-law hypothesis is required.
+\end{theorem}
+\begin{proof}
+Relabel within \(B\) so \(b=1\). Set \(a=293/500>2-\sqrt2\) and \(\delta=2-3a\). At the omitted exact site \(D\) the four neighbor terms contribute one, and any other three total at most \(3a/2\). Thus all four weights at \(D\) are at least \(\delta\). Both \(C\) coordinates equal \(1/2\), since all their possible neighbors lie in \(B\cup D\). Put \(T=\sum_{f\in F}x_f\). The exact \(D\) row yields \(1\le a(1+T)\), or \(T\ge t_0:=1/a-1\). Every \(A\) coordinate is at least \((1-aT)/2\) from its exact equation, as \(B\) is omitted. Summing the two exact \(F\) equations eliminates the omitted \(D\) coordinate and gives
+\[
+\frac{1-aT}{2}\sum_{i\in A,\ f\in F}U_{if}\ \le\ 2-2T.
+\]
+The ratio \(4(1-T)/(1-aT)\) decreases for \(t_0\le T\le1\), so
+\[
+ \sum_{i\in A,\ f\in F} U_{if}\le \frac{4(1-t_0)}{1-at_0}
+             =\frac{172000}{85849}<2.003518 .
+\]
+In particular this bound does not rely on the \(q513\) mark or a balance condition on another law.
+
+The restriction of \(x\) is a true kernel of \(K[-b]\). Subtract a multiple of it to center a proposed negative vector to total zero, without changing its shifted energy or its coordinates on the surviving omissions \(B\setminus\{b\}\) and \(D\). When these three coordinates have a common weak sign, orient the vector so they are nonnegative, then translate by a large multiple of \(x\) into the nonnegative orthant; this contradicts copositivity. In all remaining sign orthants it suffices to show that \(M[-b]\) has positive energy on the centered section.
+
+For a fixed sign orthant take genuine weights to their upper value \(a\) on crossing pairs and to zero on same-sign pairs, except that same-sign pairs incident to \(D\) use the lower value \(\delta\). In the \(A\)--\(F\) bank use zero on same-sign pairs; keep the crossing weights in the box \([0,a]\) with sum at most \(2.003518\). These operations lower the quadratic form on the given orthant while preserving a valid outer domain for the remaining weights. Each vertex of the capped box has all weights at endpoints, or one interior weight with the sum cap active. The quadratic form is affine in these weights, so it suffices to check the vertices. On the total-zero section use the difference basis \(e_i-e_{10}\) for surviving \(i\ne10\). The exact integer check, at scale \(10^6\), skips 128 common-sign orthants and tests 384 mixed orthants up to global reversal, with 5,664 vertex forms. Fraction-free symmetric elimination has strictly positive pivots in all tests, with minimum physical pivot
+\[
+2870446895034837242691/52725432131285000000000.
+\]
+This proves shifted PSD by centering. A PSD principal submatrix of order ten of the copositive eleven-site matrix gives \(K\in\SPN\) by \cite[Lemma~3.1]{SM}.
+\end{proof}
+
+\paragraph{A physical example.}
+Take uniform bank weights \(U_{AF}=1/7\), \(U_{AB}=U_{BC}=95/221\), and \(U_{CD}=U_{DF}=95/172\), writing \(M_0=2I+U\) for this table. Let
+\(x_A=42/95\), \(x_C=1/2\), \(x_F=77/190\) coordinatewise, and \(x_B=x_D=0\). Then \(M_0x=\one\) and \(\one^{\mathsf T}x=298/95\). A positive diagonal congruence with weights 1 on \(A,F\), \(23/20\) on \(C\), and \(6/5\) on \(B,D\) gives strict diagonal dominance, so \(M_0\) is positive definite. Centering along \(x\) gives \(M_0-(95/298)\one\one^{\mathsf T}\succeq0\).
+Now add \(1/100\) to the five genuine links incident to \(b\). All weights are still physical; this adds a nonnegative matrix whose quadratic value at \(x\) is zero. Thus the capacity does not change, \(x\) is still an optimizing law, and its only positive residual is \(221/9500\) at \(b\). This shows the support hypothesis is feasible, not that \(x\) must arise from a marked witness.
+
+
+\section*{A two-law extension to several charged B sites}
+\begin{theorem}\label{transport}
+Let \(q\) be a law omitting exactly \(I=\{0,9\}\), up to permutations within \(A\). Suppose a law \(x\) has nonempty residual support \(J\subseteq B\) and satisfies either of the following: (i) \(x\) omits exactly \(B\cup D\); or (ii) \(x\) omits both \(F\) sites and fills \(A,C,D\). Then \(K\in\SPN\) at the original capacity. There is no ordering or minimum-trim hypothesis.
+\end{theorem}
+\begin{proof}
+Let \(r=g_q,h=g_x\) and set \(s_i=x_ir_i\) for \(i\in I\), \(c_j=q_jh_j\) for \(j\in J\). Their totals agree by symmetry of \(K\). A nonnegative transport \(T_{ij}\) with these row and column margins gives a symmetric nonnegative correction \(N_{ij}=T_{ij}/(x_iq_j)\) on \(I\times J\) and its transpose, zero elsewhere. It satisfies \(Nq=r\), \(Nx=h\). Hence \(M'=M-N\) obeys \(M'q=M'x=\one\). We use the two-row transport framework of \cite{v40}, allowing a limited signed pattern in the repaired raw entries.
+
+For \(|J|\ge2\), put \(p_{ij}=x_iq_jU_{ij}\). Every row supply is at most its total \(p\)-capacity: in the omitted \(A\) contact the neighbors outside \(J\) are at most three and contribute at most \(3a/2<1\). Every column demand is also at most its total \(p\)-capacity: in the omitted \(B\) contact the three neighbors outside \(I\) are \(A10,C2,C8\). In column \(j\) the first-row transport \(t_j\) can respect both capacities if
+\[
+ L_j=\max(0,c_j-p_{9j})\ \le t_j\le H_j=\min(c_j,p_{0j}).
+\]
+Each interval is nonempty. If \(s_0\) is between the sums of the endpoints, take \(t_j\) in the intervals. If \(s_0<\sum_jL_j\), take \(0\le t_j\le L_j\) totaling \(s_0\). As \(L_j\le H_j\), only second-row capacities can be exceeded, and only at positive \(L_j\). At least one \(L_j\) is zero in this branch: otherwise the row-capacity inequality \(s_9\le\sum p_{9j}\) gives \(s_0=\sum c_j-s_9\ge\sum L_j\). The branch \(s_0>\sum H_j\) follows by interchanging rows. If \(|J|=1\), the transport is forced and the repaired exact \(B\) row cannot have two negative coefficients, since its three other terms contribute at most \(3a/2<1\). In all cases the repair makes at most two raw coefficients negative, in distinct \(B\) columns of one \(A\) row.
+
+The unchanged coefficients incident to the omitted degree-four sites (\(D\) in (i), both \(F\) sites in (ii)) are at least \(\delta\) by their contact equations. If a repaired coefficient of a \(B\) column equals \(-n<0\) at \(i\in A\), the exact repaired contact gives \(nx_i\le2a-1\), because the other four contributions are each at most \(a/2\). The exact original \(A\) row at \(x\) gives \(2x_i\ge1-a\) in either case: in (i) only the two \(F\) masses contribute, and in (ii) the \(F\) masses vanish and at most two \(B\) masses are positive since \(J\ne\varnothing\). Thus \(0\le n\le 172/207\). Each of the other four coefficients in that \(B\) column is at least \(\delta+(1-a)n\), by using the negative contribution and bounding the other three by \(3a/2\).
+
+Put \(W=\{z:\sum_i z_i=\sum_{b\in B}z_b=0\}\). For each sign pattern, lower the quadratic form by using weight \(a\) on crossing genuine pairs, floor \(\delta\) on same-sign pairs incident to the specified degree-four omissions and floor zero on other unedited same-sign pairs. For a signed \(B\) column, use \(-n\) at its same-sign signed slot and \(\delta+(1-a)n\) on each of its other same-sign contacts. Simultaneous within-class permutations reduce the signed shape to one or two columns of the same \(A\) row. For a fixed pattern each lower form is affine in the signed depths, so test their endpoint combinations. For each of (i) and (ii), the exact checker verifies 1,024, 2,048 and 4,096 strictly positive forms on \(W\) for the zero-, one- and two-negative shapes, in a difference basis of \(B\) and its complement. Thus \(M'\) is positive on \(W\setminus\{0\}\).
+
+Both \(q,x\) are kernels of \(K-N\) with the same positive total mass. Their \(B\)-masses differ: otherwise \(q-x\in W\setminus\{0\}\) is killed by \(M'\), contrary to strict positivity on \(W\). They allow centering onto \(W\) without changing repaired energy. On \(W\) the shift vanishes and the test above proves \(K-N\succeq0\). Since \(N\ge0\) entrywise, this gives the comparison.
+\end{proof}
+\paragraph{Application and scope.}
+The retained-link reduction and both-\(F\)-exact witness in the marked \(q513\) branch come from \cite{DH,v39}. Of the 99 outward first-witness rows with a single positive residual in \(B\), 83 fill \(D\) and use \cite[Theorem~1]{v46}. Of the 16 rows omitting \(D\), eight omit two \(B\) sites; reflection of the link transports the order-free singleton-\(A\) comparison of \cite{v45} to them. The other eight omit all of \(B,D\) and use Theorem~\ref{main}. Theorem~\ref{transport} covers all 24 \(B\)-only rows with this omission set, eight each with relative residual masks 2, 34 and 98. This adds 16 multi-residual rows beyond the eight singleton rows. The same theorem covers the 39 both-\(F\)-omitted \(B\)-only rows, including 22 already covered by the singleton theorem and 17 with multiple charged sites. The reflection is applied only to the order-free comparison, not to terminality. These are outward records, not realizable-law counts. The result rules out singleton-\(B\) companions within the marked reduction and the specified multi-\(B\) branches. It does not cover a charged \(D\) or the other remaining multi-residual branches, close \(q513\) or all of E13, or claim path-strengthened comparison. The counts stay at 16 of 21 terminal E13 orbits and 56 of 61 full parents. The accompanying solver-free checkers replay the sign certificates without any companion catalogue; with the marked catalogue of \cite{v39} it also verifies the applications.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{SM} N. Shaked--Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}; \href{https://arxiv.org/abs/1712.05115}{corrigendum}.
+\bibitem{v31} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/b22e8c81ed425c9d19da808554e099298e9f0e44/papers/pentagon-sdp/2026-12-20-v31}{E13 support restriction}, preprint version 31 (2026).
+\bibitem{v39} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/433fcc333df4318e9828b2ef81590de451bf05f8/papers/pentagon-sdp/2026-12-21-v39}{Three witness exclusions for the weighted radial link E13}, preprint version 39 (2026).
+\bibitem{v40} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/894e546f6ccceb1cc4abb9488516a4e77b925b1a/papers/pentagon-sdp/2026-12-21-v40}{Two exact repair tests for E13}, preprint version 40 (2026).
+\bibitem{v45} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/98499dd60ded3efadf4d5a5524e5e0348487c63e/papers/pentagon-sdp/2026-12-21-v45}{A single residual class for an eleven-site Gram repair}, preprint version 45 (2026).
+\bibitem{v46} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/9cfe72c97f8810cff05f80c3b38e0b4be90db399/papers/pentagon-sdp/2026-12-21-v46}{Singleton-\(B\) deletion and balanced comparison in E13}, preprint version 46 (2026).
+\end{thebibliography}
+\end{document}

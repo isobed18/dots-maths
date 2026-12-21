@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [E13 B-supported repairs on two omission families](papers/pentagon-sdp/2026-12-21-v56/README.md) | Proves singleton-B deletion with all B and D omitted, and two-law B-only comparisons for that support and both-F omissions; disposes of 41 additional marked profiles. Full q513 remains open. |
 | 21 December 2026 | [E13 full q773 terminal comparison](papers/pentagon-sdp/2026-12-21-v55/README.md) | Closes the four-omission terminal orbit at original capacity, including the double-C branch; 16/21 E13 terminal orbits and 56/61 full parents. Full E13 remains open. |
 | 21 December 2026 | [E13 q773 A-supported terminal repairs](papers/pentagon-sdp/2026-12-21-v54/README.md) | Covers every q773 residual pattern with a positive residual at an omitted A site; the double-C mask was resolved in release 55. |
 | 21 December 2026 | [E13 q773 singleton and B-supported repairs](papers/pentagon-sdp/2026-12-21-v53/README.md) | Proves the zero/singleton and actual B-supported-companion cases of q773; part of the full q773 comparison in release 55. |
