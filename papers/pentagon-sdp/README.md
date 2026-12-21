@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 74](2026-12-21-v74/README.md): original-capacity ordinary comparison in the E32 terminal two-site omission orbit q5 of minimal trims, by a protected-row argument and exact support screening. Full E32 remains open.
 - [21 December 2026, release 73](2026-12-21-v73/README.md): full original-capacity ordinary comparison for the reflected E10 one-B-plus-pair omission orbit, via calibrated signed repair and two four-dimensional rational bounds.
 - [21 December 2026, release 72](2026-12-21-v72/README.md): full original-capacity ordinary comparison for E10 when exactly two B sites are omitted, using three physical contact cuts, a sharp path equality, and a strict contrast bound.
 - [21 December 2026, release 71](2026-12-21-v71/README.md): protected-row ordinary comparison at original capacity independent of minimizing support, with a strictly physical q34 example outside conditional negative type.

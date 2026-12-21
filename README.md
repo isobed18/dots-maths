@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [A terminal two-site omission in E32](papers/pentagon-sdp/2026-12-21-v74/README.md) | Original-capacity comparison in the E32 terminal q5 orbit of minimal trims: one omitted A site and one omitted singleton. |
 | 21 December 2026 | [One B omission and an omitted pair](papers/pentagon-sdp/2026-12-21-v73/README.md) | Full ordinary comparison at original capacity for one B site and both D or both F sites omitted (q146). |
 | 21 December 2026 | [Two omissions in E10’s three-site class](papers/pentagon-sdp/2026-12-21-v72/README.md) | Full ordinary comparison at original capacity for exactly two omitted B sites (q34), for all physical weights and residuals. |
 | 21 December 2026 | [Protected rows beyond negative type](papers/pentagon-sdp/2026-12-21-v71/README.md) | Support-independent ordinary comparison at original capacity under a protected-row condition, with a negative-tangent example whose unique law omits two B sites. |

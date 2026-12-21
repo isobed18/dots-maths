@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{A terminal two-site omission in the eleven-site E32 radial link}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for the terminal E32 trim with one omitted site in the central three-site class and one omitted singleton. An aggregate order on all distinct minimizing laws and an exact support screen force every preceding law to have at least as much mass at each neighbor of the omitted three-class site. This monotonicity prevents that site from carrying positive residual in a minimal non-SPN trim.
+\end{abstract}
+
+\paragraph{Setting.}
+Use the five successive classes
+\[
+ A=\{0,9,10\},\qquad B=\{1,5,6\},\qquad C=\{2\},\qquad
+ D=\{3\},\qquad F=\{4,7,8\}.
+\]
+The only links are the complete joins of cyclically consecutive classes. Let \(M=2I+U\), where \(U\) is symmetric, vanishes off these links, and has each link coefficient independently in \([0,2-\sqrt2]\). Put \(\lambda=\min_{p\in\Delta}p^{\top}Mp\), with \(\Delta\) the probability simplex, and \(K=M-\lambda\one\one^{\top}\). This is the original-capacity copositive form; ordinary Gram comparison is the statement \(K\in\SPN\), i.e. \(K\) is a sum of positive semidefinite and entrywise nonnegative matrices \cite{v66}. A law below is a minimizing probability vector divided by \(\lambda\). It has total \(1/\lambda\), residual \(Kq=Mq-\one\ge0\), and residual zero on its support; in particular \(0\le q_i\le1/2\).
+
+A downward trim is obtained by decreasing only link coefficients, preserving \(\lambda\). Call a trim minimal if no retained positive link can be decreased alone while preserving \(\lambda\). A minimum of the sum of the coefficients among all trims is one such trim. A law is terminal if it maximizes \(\sum_{i\in A}q_i\). If a minimal trim is SPN, adding back the removed nonnegative coefficients proves SPN for the original table at the same capacity.
+
+\begin{theorem}
+A minimal downward trim of E32 is SPN if a terminal law omits exactly one site of \(A\) and one of the singleton classes \(C,D\). Consequently every original E32 table admitting such a minimal trim has ordinary Gram comparison at original capacity.
+\end{theorem}
+
+\section*{1. Ordering and screening the two laws}
+Relabel within \(A\) and, if needed, reflect the cycle exchanging \(B,F\) and \(C,D\). This preserves \(A\) and reduces the terminal omission mask to \(q5=\{0,2\}\).
+
+Let \(x\) and \(q\) be distinct laws, and write \(d=q-x\). Both are zeros of \(K\); copositivity gives \(x^\top Kq\ge0\), so \(\one^\top d=0\) and \(d^\top M d=-2x^\top Kq\le0\). For each coordinate sign pattern, lower bound this quadratic by replacing crossing links by \(a=293/500>2-\sqrt2\) and all same-sign links by zero. Zero coordinates may be assigned either sign. This supplies a rational outward form on the total-zero tangent. All but 119 complementary pairs of forms are strictly positive there. In each of the remaining 119 pairs, the section with \(A\)-sum zero is strictly positive; hence distinct laws have distinct \(A\) totals. If \(q\) is terminal, then \(\sum_A d_i>0\).
+
+For an adverse form, normalize \(\sum_A d_i=1\). Its restriction to the tangent of this affine slice is positive definite, so its nonpositive sublevel on the slice is convex and the form has a unique affine minimizer computable over the rationals. Whenever the additional section \(d_i=0\) is positive definite on the total-zero tangent, the sign of that coordinate is constant on the nonpositive sublevel, and the affine minimizer determines it. Applying this exact test leaves 119 oriented candidate sign masks.
+
+We can exclude a predecessor with fewer than two omissions under a non-SPN assumption: the support principal submatrix of a copositive matrix at a strictly positive zero on that support is PSD by a local perturbation of either sign. With one omitted site, the PSD principal-deletion criterion gives SPN \cite[Lemma 3.1]{SM}; zero omissions is immediate. At any omitted site, four or more neighboring coordinates must be live, because \(3a/2<1\). This leaves 89 degree-legal predecessor supports with at least two omissions.
+
+For each such support and each oriented sign mask, fix the common omissions to zero and require the strict signs prescribed by the asymmetric omissions. A stronger lower form uses coefficient \(2-3a\) on a same-sign link if either law omits one endpoint and that endpoint has just four potentially live neighbors, including the other endpoint. Indeed its contact pressure is at least one, and the other three terms total at most \(3a/2\); since the fourth coordinate is at most \(1/2\), its link weight is at least \(2-3a\). Test strict positivity of the stronger form on the common-zero, total-zero subspace. The accompanying integer and rational checker exhausts these tests. Exactly 18 predecessor charts survive and \emph{all} have positive sign mask \(1544=\{3,9,10\}\). Thus every distinct predecessor in a non-SPN trim satisfies
+\[
+                   x_i\ge q_i\qquad(i\in B\cup F).
+\]
+This is a necessary sign condition, not a claim that the surviving support charts are all realized.
+
+\section*{2. The protected omitted row}
+Suppose the trim is not SPN. If \((Kq)_0>0\), some positive link at site 0 is retained. Its entrywise nonnegative edge matrix cannot be subtracted in a positive multiple while retaining copositivity. The local retained-edge criterion \cite[Corollary 25]{DH} gives a zero exact at site 0: one endpoint of the edge is in its support and the other is exact, so site 0 is exact in either orientation. Normalize this zero to obtain a law \(x\). It is distinct from \(q\), hence precedes it. But site 0 has neighbors only in \(B\cup F\), yielding
+\[
+      (Mx)_0=2x_0+\sum_{i\in B\cup F}U_{0i}x_i
+      \ \ge\ \sum_{i\in B\cup F}U_{0i}q_i
+      =(Mq)_0>1.
+\]
+This contradicts exactness at site 0.
+
+It follows that \((Kq)_0=0\). Delete site 2, the other omission. The remaining principal form kills \(q\) on that deletion; its only zero coordinate in \(q\) is site 0. For any vector on the deletion, orient its site-0 coordinate nonnegative and translate it by a sufficiently large multiple of \(q\) into the nonnegative orthant. The quadratic value is unchanged. Copositivity therefore gives positive semidefiniteness of the deletion, and the principal-deletion criterion again yields \(K\in\SPN\). This proves the assertion.
+
+\paragraph{Scope.}
+The result settles the stated terminal omission orbit of minimal fixed-capacity E32 trims, including its reflection and all within-class permutations. It does not assert the same condition on a nonterminal law or settle the full E32 weighting problem.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P.\ J.\ C. Dickinson and R. Hildebrand, Considering copositivity locally,
+\emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195.
+\href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{SM} N. Shaked-Monderer, SPN graphs: when copositive equals SPN,
+\emph{Linear Algebra Appl.} 509 (2016), 82--113.
+\href{https://arxiv.org/abs/1604.02172}{Author version}.
+\bibitem{v66} Dots Maths, The three-site omission in the eleven-site E10 radial link (2026).
+\href{https://github.com/isobed18/dots-maths/tree/ee732f68cdcbada606e46a083161b0622260eacb/papers/pentagon-sdp/2026-12-21-v66}{Preprint}.
+\end{thebibliography}
+\end{document}
