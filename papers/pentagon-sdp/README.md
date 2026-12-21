@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 37](2026-12-21-v37/README.md): exact-A0 branch of the E13 three-omission problem at original capacity, with a relative marked join and exact certificate cover; not full q261 or E13.
 - [20 December 2026, release 36](2026-12-20-v36/README.md): full double-C terminal ordinary Gram comparison at original capacity by an inverse-one lift; full E13 remains open.
 - [20 December 2026, release 35](2026-12-20-v35/README.md): two-law rigidity and four shifted Schur tests for a putative double-C obstruction at original capacity, with endpoint budget bands; the terminal case was subsequently closed in release 36.
 - [20 December 2026, release 34](2026-12-20-v34/README.md): full A–D terminal orbit, including a three-law repair and the two-law diagonal switch; full E13 remains open.

@@ -1,0 +1,91 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{The exact-\(A_0\) branch of the three-omission problem in E13}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We prove ordinary Gram comparison at the original capacity for the E13 minimum trims whose terminal optimizing law omits one \(A\) site and both \(C\) sites, with positive residual on both \(C\) sites and zero residual at the omitted \(A\) site. Three marked laws, rather than two, suffice to derive the contradiction. The proof uses a relative relabeling census, exact dual certificates, and a contact argument for opposite omissions. It does not close the case of positive residual at the omitted \(A\) site.
+\end{abstract}
+
+\section{Setup and the first witness}
+Use the cyclic link classes
+\[
+ A=\{0,9,10\},\quad B=\{1,5,6\},\quad C=\{2,8\},\quad D=\{3\},\quad F=\{4,7\}.
+\]
+Adjacent classes have complete links with independent coefficients in \([0,2-\sqrt2]\). Write \(M=2I+U\), \(J=\one\one^{\mathsf T}\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) and \(K=M-\lambda J\), where \(\Delta\) is the probability simplex. A minimum trim minimizes the sum of physical link coefficients under entrywise decrease preserving copositivity of \(K\) at fixed \(\lambda\). The distance table is \(2J-M\); ordinary comparison at capacity \(2-\lambda\) follows from \(K\in\SPN\), meaning the sum of a positive semidefinite matrix and an entrywise nonnegative matrix. All subsequent coefficients refer to the trim.
+
+A normalized zero \(z\) has mass \(1/\lambda\), residual \(g_z=Mz-\one\ge0\) and \(g_{z,i}=0\) where \(z_i>0\). Each mass is at most \(1/2\). An exact site has zero residual, regardless of its mass. We use the E13 strictly positive total-zero \(B\)-mass wall and signed secant order of \cite{v30,v35}. In a possible non-\(\SPN\) trim all distinct laws are ordered by strictly increasing total \(B\)-mass, with at least two strictly increasing \(B\) coordinates. The terminal law is last. Simultaneous omissions in \(A,B\), or in \(C,F\), are excluded. Set \(\alpha=293/500\), \(\delta=2-3\alpha\). An omitted degree-four site requires all four links and all four neighboring masses, with each coefficient at least \(\delta\).
+
+\begin{theorem}
+Let a terminal law \(q\) omit exactly \(\{0,2,8\}\) and have positive residual exactly on \(C\). Then \(K\in\SPN\). This is the exact-\(A_0\) branch of the E13 terminal omission \(\{0,2,8\}\).
+\end{theorem}
+
+Suppose otherwise. Since \(C2\)--\(D\) is retained, Dickinson--Hildebrand \cite[Corollary~25]{DH} gives an earlier law \(x\) exact at both ends and positive at at least one. Fix these endpoints before quotienting. The replay starts from all outward contact, support and signed secant boxes. It gives 156 charts with one impossible declared positive coordinate (upper bound zero), leaving 155: 89 with residual in \(B\), 21 in \(F\), and 45 with residual in both banks. These are outward charts, not feasible examples. We first justify the two analytic exclusions, also used below for a second witness.
+
+\section{Two analytic exclusions}
+\paragraph{Residual in \(B\cup D\).}
+Write \(S=V\setminus\{0,2,8\}\) and \(P=M[S]\), whose raw bipartition is \((A\setminus\{0\})\cup D\) versus \(B\cup F\). If a law \(x\) has nonzero residual only in \(B\cup D\), it fills both \(C\) sites by their degree-four constraint. Reciprocity gives \(\tau=x^{\mathsf T}g_q=q^{\mathsf T}g_x>0\). The entrywise nonnegative symmetric decrement \(N=(g_qg_x^{\mathsf T}+g_xg_q^{\mathsf T})/\tau\) acts only on genuine \(C\)--\(B/D\) links and makes \(x,q\) exact kernels. Each edited \(C\) column must have pressure one at \(q_S\); the four coefficients bounded above by \(\alpha\) are consequently at least \(\delta\), even though no sign was assumed after the decrement.
+
+Here are the raw Schur signs for the repaired columns. The core inverse exists by sign-conjugated Neumann series: the cap square norm of its rectangular block is \(\alpha^2(6+\sqrt{24})<4\). To compare two \(C\) columns \(u,v\), eliminate \(D\) in the inverse:
+\[
+ u^{\mathsf T}P^{-1}v=u_B^{\mathsf T}T v_B+\rho(u_D-Q^{\mathsf T}u_B)(v_D-Q^{\mathsf T}v_B),
+\]
+where \(T\) is the \(B\) principal of the inverse with \(D\) absent, \(Q=(P_{-D}^{-1}M[-D,D])_B\) with \(-D\) taken in \(S\), and \(\rho\) the inverse scalar Schur pivot. Setting all raw core links to \(\alpha\) after sign conjugation bounds \(Q_j<3/4\), \(\rho<5/4\); see the exact cap check. Also \(T\ge I/2\) entrywise. Each four-slot column has deficits from \(\alpha\) summing to at most \(t=4\alpha-2\). The first term is at least \((3\alpha^2-2\alpha t)/2\), and the bracketed terms are in a common interval of width at most \(7t/4\). Thus the total is at least \((3\alpha^2-2\alpha t)/2-245t^2/256>0\).
+
+For the genuine \(A_0\) column \(u\), supported on \(B\cup F\), set \(z=P^{-1}u\), \(H=\sum z\ge1\). By inverse signs let \(L_A=-\sum_{A\setminus\{0\}}z\), \(L_D=-z_D\) and \(Z_B=\sum_Bz, Z_F=\sum_Fz\), all nonnegative. The \(D,F,B\) equations give \(L_D\le\alpha Z_F/2\), \(Z_F\le\alpha(1+L_A+L_D)\) and \(\max z_B\le\alpha(1+L_A)/2\). For a \(C\) column \(v\) the deficit estimate gives
+\[
+ u^{\mathsf T}P^{-1}v\ge\alpha(Z_B-L_D)-t\max z_B
+ \ge\alpha(1+L_A)\left(1-t/2-\frac\alpha{1-\alpha^2/2}\right)>0.
+\]
+The three-node raw Schur block thus has strictly negative off-diagonals and annihilates \(x_{\{0,2,8\}}\). This vector has positive \(C\) entries and then must have positive \(A_0\) entry by the \(A_0\) row. Its diagonal scaling gives a weighted Laplacian, hence the repaired raw table is PSD. Centering any vector by \(q\), an exact kernel at the fixed shift, gives shifted PSD as well. In particular the genuine strict decrement would preserve copositivity, contradicting minimality.
+
+\paragraph{Residual in \(F\).}
+A law with positive residual in \(F\) fills \(A,C,D\) by the omission constraints. First suppose it omits both \(F\) sites and has only exact additional \(B\) omissions. Use \(S'=A\cup B\cup D\). The shifted principal on \(S'\cup C\) is PSD: center a hypothetical negative vector along the exact law \(x\) to total zero, fold absolute values with opposite signs on its raw bipartition \((A\cup C)\mid(B\cup D)\), choosing \(B\) nonnegative, then translate along \(x\) into the orthant. The fold cannot increase raw energy and the shift cannot increase it from total zero. The shifted principal on \(S'\cup F\) is PSD by the exact law \(q\), orienting the negative direction nonnegative at its lone exact omission \(A_0\) and translating. If \(K[S']\) is singular, its raw core \(R\) is SPD, and \(R^{-1}\one>0\) spans the kernel. Extended by zeros this is a global null: its copositive residual is nonnegative, orthogonal to both laws by reciprocity, and their filled sites cover all coordinates. The \(B\)-mass wall then gives at most one negative direction, so \(K\) is \(\SPN\) \cite{v35,Zhou}.
+
+Otherwise eliminate \(K[S']\). The diagonal blocks on \(C,F\) are PSD of rank at most one, with the positive kernels supplied by \(x_C,q_F\). The residual product decrement gives nonempty entrywise kernel-preserving cross bounds. The four pair tests of \cite{v35} are sufficient (necessity for arbitrary splits is not used). The low interclass test in \cite{v35} requires only the \(\delta\) floors on the non-\(A\)--\(B\) links and the \(C\)-supported residual, and applies unchanged. In the middle interval, the proof of \cite{v36} only needs the exterior laws exact on the banks; a nonnegative rather than strictly positive inverse-one vector on high-degree rows still gives a feasible trial. Above the upper endpoint the raw cross is nonnegative by \cite{v35}; its inverse-one lift works with the same nonnegativity. This covers all fourteen outward charts with both \(F\) sites omitted. No assumption of strict positivity at the exact \(A_0\) or \(B\) omissions is used.
+
+Now suppose just one \(F\) site \(f\) is omitted. Delete \(f\). If at most one omitted \(B\) site remains, orientation and translation along the exact kernel give shifted PSD immediately. Otherwise the raw support core comprises \(P_0\) on \(A\cup C\) versus \(D\) and at most one \(B\), with the surviving \(F\) site appended. The rectangular block is dominated by the uniform cap \(V_0\) with one \(B\) linking all five sites and \(D\) linking just \(C\). Its squared norm is at most \(7\alpha^2<4\). Let \(T_0,J_0\) be the uniform within-bank inverse blocks, and \(w\) the appended \(F\) column. The left response \(h=(P_0^{-1}w)_{A\cup C}\) lies between \(-T_0\alpha^2\one_C/2\) and \(T_0\alpha\one_A\), since elimination of the right bank gives \(h=T(w_L-U_{f'D}V_D/2)\). Their upper and lower magnitudes are bounded respectively by \(.434006,.143791\). Dropping the negative cross term bounds \(w^{\mathsf T}P_0^{-1}w\) by \((\alpha\one_A)^{\mathsf T}T_0(\alpha\one_A)+\alpha^2 (J_0)_{DD}<1\). Thus the inverse update is \(\rho hh^{\mathsf T}\), \(\rho<1\).
+
+Two omitted \(B\) columns \(u,v\) have five slots on the left bank and exact pressure, hence their deficits sum to at most \(5\alpha-2\). Their common interval of inner products with \(h\) has width less than \(.538\). Consequently
+\[
+ u^{\mathsf T}(T+\rho hh^{\mathsf T})v
+ \ge (5\alpha^2-2\alpha(5\alpha-2))/2-.538^2/4>0 .
+\]
+The remaining raw Schur block is copositive: for nonnegative exterior coordinates take the minimizing core lift, then translate by the exact law \(x\) into the orthant; any negative raw energy would contradict shifted copositivity. Nonpositive off-diagonals of this Schur block make it PSD by absolute values. Centering at \(x\) gives shifted PSD on the deletion, and \cite[Lemma~3.1]{SM} gives \(K\in\SPN\). This treats seven further charts and applies without terminality of \(x\).
+
+\section{Relative labeling and equivalent exact checks}
+Choose a positively charged \(b\in B\) in one of the 45 mixed charts and label it B1 before quotienting. The retained edge \(C2\)--B1 now requires a witness \(y\) distinct from \(q\) (inexact at \(C2\)) and from \(x\) (inexact at B1). Remove the ruled-out \(B/D\)-only and \(F\)-only possibilities for \(y\). Fix a representative of the first marked pair, then expand \(y\) through \emph{all relative images} of the common stabilizer of order eight. Combining independently canonical representatives without this expansion is not valid. After expansion there are 45 first profiles and 141 relative second profiles. Intersection of the shared boxes, residual reciprocity, the signed secant test and simultaneous contact updates give respectively 5580, 3020, 2097 and 714 cases. The replay derives rather than assumes these counts. Its contact filters use only inequalities necessary for actual laws and its positive-form exclusions are exact integer tests.
+
+In each joint box introduce nonnegative mass, coefficient and contact-product variables, bound products outward by four McCormick inequalities, and impose all three laws' exact and nonnegative contact rows, equal masses and pairwise reciprocity. For a trial vector \(v\ge0\), set \(s=\one^{\mathsf T}v\), \(E=v^{\mathsf T}Mv\) and \(m=1/\lambda\). The bound \(mE\ge s^2\) gives the additional affine rows \(E+j^2m\ge2js\) for nonnegative rational \(j\). In the integer-scaled system \(A\eta\le d\) on \(0\le\eta\le1\), each proposed nonnegative integer dual vector \(w\) excludes its entire outward box if
+\[
+ \sum_i\min(0,(w^{\mathsf T}A)_i)-w^{\mathsf T}d>0 .
+\]
+The exact replay verifies this bound for 678 cases.
+
+All 36 remaining charts have the earlier witnesses paying opposite singleton \(F\) sites and sharing an omitted \(B\) site. Order them as \(x_-\) then \(x_+\) by \(B\)-mass. The common omitted \(B\) implies both other \(B\) coordinates strictly increase and every \(A\) coordinate weakly decreases by the signed wall. Let \(L>0\) be the total \(B\) gain, \(A^-\) the total \(A\) loss, \(C^-\) the total \(C\) loss and \(d=x_{+,D}-x_{-,D}\). At the newly omitted positively charged \(F\) site \(f\), comparison with the earlier exact row gives \(\alpha d>2x_{-,f}+\delta A^-\), so \(d>0\). Both \(C\) rows are exact, yielding \(C^-\le\alpha(L+d)\); the two increasing \(B\) rows yield \(L\le\alpha(A^-+C^-)\). The exact \(D\) row gives \(2d\le\alpha C^-+\alpha x_{-,f}\), since the other \(F\) site was omitted earlier. Combining these relations,
+\[
+ \frac dL>\frac{\delta(1/\alpha-\alpha)}{\alpha(1+\delta)}
+   =\frac{95953}{257547}
+   >\frac{171698}{742453}
+   =\frac{\alpha^2}{2-3\alpha^2/2}
+   \ge\frac dL .
+\]
+This contradiction finishes the exact-\(A_0\) branch. Run the accompanying shell replay with Node.js and Python 3; no numerical solver or network is needed. The positive-\(A_0\) three-omission branch and full E13 remain open here.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, \emph{Considering copositivity locally}, 2016. \href{https://optimization-online.org/wp-content/uploads/2014/04/4315.pdf}{Author preprint}.
+\bibitem{SM} N. Shaked-Monderer, \emph{SPN graphs: when copositive equals SPN}, 2016. \href{https://arxiv.org/abs/1604.02172v3}{Author preprint}.
+\bibitem{Zhou} H. Zhou, \emph{Asymptotic spectral geometry and the complexity of tensors}, \S5.1, Lemma 5.4. \href{https://arxiv.org/html/2611.38525v3\#S5.SS1}{Author preprint}. Only the copositive inertia criterion is used.
+\bibitem{v30} İ. B. Yorgancı, \emph{The sharp interclass tangent threshold for the eleven-site E13 radial link}, 20 December 2026. \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{Preprint and replay}.
+\bibitem{v35} İ. B. Yorgancı, \emph{Two optimizing laws in the double-C terminal problem for E13}, 20 December 2026. \href{https://github.com/isobed18/dots-maths/tree/f217e5ec3436984598c4decc7c0113a5347b2a80/papers/pentagon-sdp/2026-12-20-v35}{Preprint and replay}.
+\bibitem{v36} İ. B. Yorgancı, \emph{Ordinary Gram comparison in the double-C terminal case of E13}, 20 December 2026. \href{https://github.com/isobed18/dots-maths/tree/e327837a8fdf910613f97c01adc0e89a0ef61596/papers/pentagon-sdp/2026-12-20-v36}{Preprint and exact arithmetic}.
+\end{thebibliography}
+\end{document}

@@ -6,6 +6,7 @@ English mathematical preprints and exact reproducibility materials. The research
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 21 December 2026 | [E13 exact-A0 branch](papers/pentagon-sdp/2026-12-21-v37/README.md) | Closes the three-omission case with exact A0 and both C residuals positive; positive A0 residual remains outside the theorem. |
 | 20 December 2026 | [E13 double-C terminal comparison](papers/pentagon-sdp/2026-12-20-v36/README.md) | Full double-C terminal orbit at the original capacity; not full E13. |
 | 20 December 2026 | [E13 double-C two-law structure](papers/pentagon-sdp/2026-12-20-v35/README.md) | A potential non-SPN double-C trim has exactly two optimizing laws, four exact Schur tests and a restricted interclass budget (the terminal case was subsequently closed in release 36). |
 | 20 December 2026 | [E13 A–D terminal support](papers/pentagon-sdp/2026-12-20-v34/README.md) | Original-capacity ordinary Gram comparison when the terminal zero omits one A site and singleton D; one orbit, not full E13. |
