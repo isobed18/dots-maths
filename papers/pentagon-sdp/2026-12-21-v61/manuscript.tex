@@ -1,0 +1,142 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{The triple-A, double-C terminal orbit of E13}
+\author{OpenAI model (via Dots)}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for the terminal orbit \(q1797\) of the eleven-site radial link E13. All three \(A\) sites and both \(C\) sites are omitted. A backward zero line eliminates earlier \(C\) omissions, and a star Schur complement handles repairs with negative coefficients on synthetic \(C\)--\(F\) slots. The proof does not require a witness-chart enumeration.
+\end{abstract}
+\paragraph{Setting.}
+The consecutive classes are \(A=\{0,9,10\},B=\{1,5,6\},C=\{2,8\},D=\{3\},F=\{4,7\}\).
+The symmetric zero-diagonal matrix \(U\) has independent coefficients in \([0,\alpha]\), \(\alpha=2-\sqrt2\), on links between consecutive classes, zero elsewhere.
+Set \(M=2I+U\), let \(\lambda\) be its minimum quadratic value on the probability simplex, and put \(K=M-\lambda\mathbf1\mathbf1^\top\).
+Ordinary comparison at original capacity is equivalent to \(K\in\SPN\), the sum of the PSD and entrywise nonnegative cones \cite{v31}.
+A law \(w\) is a nonnegative zero of \(K\) normalized to total mass \(1/\lambda\); its residual \(g_w=Mw-\mathbf1\ge0\) vanishes on live sites, each of which has mass at most \(1/2\).
+A site is exact if its residual is zero, charged otherwise.
+
+In a putative obstruction take a minimum trim at fixed \(\lambda\) as in \cite{v31}.
+Use the strict total-\(B\) order and support rules of \cite{v38,v39,v43}: every forward difference has at least two strict \(B\) gains; an earlier \(D\)-omitter gives pointwise \(B\) nondecrease; shared omitted \(A\) also gives pointwise \(B\) nondecrease; no law omits both an \(A\) and a \(B\), or both a \(C\) and an \(F\). An omitted degree-four row forces every neighbor live and every incident coefficient at least \(2-3a\) at any cap \(a\ge\alpha\).
+Let \(q\) be the terminal law, omitting exactly \(A\cup C\); write \(a=293/500\) and \(\delta=2-3a\). Its \(B\) masses are \(1/2\).
+
+\begin{theorem}
+An E13 table admitting a normalized zero with omission set \(A\cup C\) has ordinary Gram comparison at original capacity.
+\end{theorem}
+
+\begin{lemma}\label{c}
+No distinct law omits a \(C\) site.
+\end{lemma}
+\begin{proof}
+Such a law \(x\) fills \(B,D\) by the omitted degree-four row, and fills \(F\) by the mixed-omission exclusion. Thus \(q^\top Kx=0\). The normalized zero line \(x+t(x-q)\) extends to a finite first new omission, since distinct \(x,q\) have equal total mass. No \(A,C\) coordinate decreases along this ray, because \(q_{A\cup C}=0\). The fixed \(C\) omission rules out any new \(B,D,F\) omission, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{d}
+No earlier \(D\)-omitting law omits an \(A\) site.
+\end{lemma}
+\begin{proof}
+The pressure argument of \cite{v60} applies with both terminal \(C\) sites omitted. Suppose \(x_D=0\) and \(x\) omits an \(A\) site. Then \(B,C,F\) are live at \(x\).
+Put \(d=q_D>0\), \(Z=\sum_A x_i\), \(P=\sum_B(q_b-x_b)\) and \(C_*=\sum_C(x_i-q_i)\).
+The pointwise \(B\) gains are nonnegative by the order, and the \(C\) losses are nonnegative because \(q_C=0\).
+Subtracting the two \(C\) rows gives \(C_*\le a(P+d)\) (the two terminal \(C\) residuals are subtracted), and exact \(B\) gives \(P\le3a(Z+C_*)/2\).
+The \(F\) gains \(e_f=q_f-x_f\) satisfy \(2e_f=\sum_A U_{fi}x_i-U_{fD}d\). Hence the \(D\) row gives \((2-a^2)d\le aC_*\).
+Combining these inequalities gives
+\[
+ Z\ge z_0 d,\qquad z_0=\frac{2((2-a^2)/a^2-1)}{3a}-\frac{2-a^2}{a}
+ =\frac{19162550801}{12576878500}.
+\]
+
+For each \(i\in A\), the omitted row of \(q\) implies \(\sum_F U_{if}\ge\delta\); also \(U_{Df}\ge\delta\) because \(x_D=0\).
+Using these floors in the exact \(F\) differences, and using \(C_*\le a(P+d)\) in the \(D\) row, improves its bound to
+\[
+ (2-2a^2)d+g_x(D)+\delta^2 Z/2\le a^2P .
+\]
+The omitted \(A\) row of \(x\) gives \(\sum_B x_b+\sum_F x_f\ge1/a\), while exact \(F\) at \(x\) gives \(\sum_F x_f\le1-\delta Z/2\). Therefore \(P\le5/2-1/a-\delta Z/2\).
+Substitution and either omitted \(C\) contact at \(q\) give the incompatible bounds
+\[
+ d\le\frac{a^2(5/2-1/a)}{2-2a^2+(\delta^2+a^2\delta)z_0/2}
+ =\frac{285589468538750000}{1489449734371747143}<\frac1a-\frac32\le d.
+\]
+\end{proof}
+
+\begin{lemma}\label{matching}
+An actual companion \(x\) with nonzero residual supported on \(B\) gives \(K\in\SPN\).
+\end{lemma}
+\begin{proof}
+Put \(r=g_q,h=g_x,\gamma=q^\top h=x^\top r>0\), and subtract the symmetric nonnegative correction \((rh^\top+hr^\top)/\gamma\).
+The repaired raw matrix sends both laws to \(\mathbf1\); all edited slots are genuine. No edited \(C\)--\(B\) slot can be nonpositive because the corresponding repaired \(C\) row would then have only three positive terms, supplying less than one.
+As in \cite{v58}, negative slots in \(A\)--\(B\) are a matching, since two negative slots in an exact edited omitted row with five possible terms are impossible.
+The terminal \(B\) rows give \(q_b=1/2\). The negative depths \(n\) are at most \(2(2a-1)=.344\), the other genuine slots in a signed \(A\) row have floor \(\delta+n\) and the other genuine slots in a signed \(B\) column have floor \(\delta\), by bounding three other terms by \(3a/2\).
+These bounds imply the weaker v58 ceilings and floors. Thus the same 15,360 exact lower forms of \cite{v58} certify strict positivity on the total-zero, \(B\)-total-zero section. The two restored kernels can center any vector onto that section; if their \(B\) totals were the same, their difference would contradict strict positivity. This proves the split.
+\end{proof}
+
+
+\begin{lemma}\label{pure}
+If the nonzero terminal residual \(r=g_q\) is supported on \(C\), then \(K\in\SPN\).
+\end{lemma}
+\begin{proof}
+A charged \(c\) has a retained \(c\)--\(D\) edge by its degree-four pressure. An exact witness \(x\) on this edge differs from \(q\), and fills \(C\) by Lemma~\ref{c}. If \(x\) omits an \(A\), it fills \(B,F\) by the support rules. The witness is exact at \(D\), so in this case \(h=g_x\) is supported on \(A\), and \(q^\top h=0<x^\top r\), impossible by reciprocity. Thus \(x\) fills \(A,C\), and \(h\) is supported on \(B\cup F\). Put \(\gamma=q^\top h=x^\top r>0\) and
+\[
+ N=(rh^\top+hr^\top)/\gamma,\qquad M'=M-N.
+\]
+The nonnegative correction restores \(M'q=M'x=\mathbf1\). The raw core \(R=M'[B\cup D\cup F]\) is unchanged: isolated \(2I_B\) plus the \(D\)--\(F\) star with column \(z=U_{FD}\). Put \(s=\sum z\), \(\rho=(2-\|z\|^2/2)^{-1}\), \(d=q_D=\rho(1-s/2)\); \(R\succ0\) and \(q_F=(\mathbf1-dz)/2\).
+
+Every exterior \(A\) column \(u\) has genuine entries only on \(B,F\). A corrected \(C\) column \(v\) has entries \(v_B,v_D,-n\) on \(B,D,F\), with \(n\ge0\). All its genuine slots are positive: the corrected \(C\) contact at \(q\) is one, and if any genuine slot were nonpositive, the other three would contribute at most \(3a/2<1\), while synthetic slots are nonpositive. All genuine entries are still at most \(a\). Star inversion gives
+\[
+ u^\top R^{-1}v
+ =\frac{u_B^\top v_B-u_F^\top n}{2}
+ -\frac{\rho}{2}(z^\top u_F)(v_D+z^\top n/2).
+\]
+Write \(p=z^\top u_F\le as\) and \(w=z^\top n\). From \(M'q=\mathbf1\),
+\[
+ \sum u_B\ge2-2a+dp,\qquad
+ \sum v_B=2+\sum n-d(2v_D+w).
+\]
+The capped overlap \(u_B^\top v_B\ge a(\sum u_B+\sum v_B-3a)\) and \(u_F^\top n\le a\sum n\) now give
+\[
+ u^\top R^{-1}v\ge
+ \frac{a(4-5a)}2-a^2\rho(1-s/2+s^2/4)-a\rho w/2.
+\]
+Indeed the remaining \(p\)-coefficient after using \(v_D\le a\) is \(a(d-\rho)/2=-a\rho s/4\), and \(ad/2+\rho p/4\le a\rho/2\). Also \(n^\top q_F\le r_c\le2a-1\), where \(r_c\) denotes the corresponding terminal \(C\) residual. Since \(q_f\ge(1-a/2)/2\) and \(s\in[0,2a]\), the last display is bounded below by the positive rational
+\[
+ \frac{a(4-5a)}2-\frac{a^2}{2-a^2}
+       \left(1+\frac{2a-1}{1-a/2}\right)>0.
+\]
+Inverse pairings of two \(A\) columns are nonnegative by the \(B,F\) block of \(R^{-1}\); two \(C\) columns are nonnegative because the star inverse has a nonnegative same-bank part and their \(D,F\) entries have opposite weak signs.
+
+There are no links or corrections among exterior sites \(I=A\cup C\). Their raw Schur complement therefore has nonpositive off-diagonal entries. Eliminating the core from \(M'(x-q)=0\) gives a strictly positive null vector \(x_I\) for this complement. Conjugation by the diagonal matrix of \(x_I\) makes it a nonnegatively weighted Laplacian, hence PSD. Thus \(M'\succeq0\). Since \((M'-\lambda J)q=0\), centering along \(q\) establishes \(M'-\lambda J\succeq0\), as required.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+The input zero remains a zero after the minimum trim by copositivity and downward monotonicity on nonnegative vectors. Its \(B\) total is \(3/2\), maximal by the half-mass bound, so the strict order makes it terminal in a putative non-\(\SPN\) trim. The exact global null case follows from the inertia argument of \cite{v45}. A singleton \(A\) residual gives comparison by reflecting the order-free deletion of \cite{v46}: both reflected \(F\) sites are exact, even though both are omitted. By Lemma~\ref{pure}, it remains to consider at least two charged sites including some \(i\in A\).
+
+In a non-\(\SPN\) trim, no earlier \(D\)-live witness can be exact both at \(F\) and at a charged site of \(q\). Such a witness \(w\) fills \(C\). If it fills \(A\), its residual lies in \(B\), and Lemma~\ref{matching} (or the exact global null case) applies. If it omits an \(A\), it fills \(B,F\) by the support rules, so \(q^\top Kw=0\). Its support contains that of \(q\), and \(w+\epsilon(w-q)\) is a normalized zero for sufficiently small positive \(\epsilon\). At a charged site of \(q\) where \(w\) is exact this zero would have negative residual, impossible.
+
+Choose a strongest actual \(A_i\)--\(F\) contact at \(q\), positive since three \(B\) terms alone cannot reach one. A retained-edge witness exact at \(i\) and both \(F\) sites exists by the opposite-\(F\) switch \cite{v39,v45}. It differs from \(q\). The preceding argument forces a \(D\) omission. Lemma~\ref{d} and the deleted-face rules of \cite{v45} make it the unique \(B\)-side \(D\)-omitting law \(y\), with a charged \(b\in B\). The pure-\(D\) and full-null forms are excluded as there.
+
+Every site charged at \(q\) is a neighbor of \(b\). If the at least two links from such sites to \(b\) were all missing, the omitted \(b\) pressure at \(y\) would use at most three terms. A retained edge \(j\)--\(b\) with \(j\) charged at \(q\) therefore has a witness distinct from \(q,y\). The witness fills \(F\): if later than \(y\), use the signed pressure rule in \cite{v38}; if earlier, two strict \(B\) gains rule out two \(B\) omissions at \(y\), and the exact-\(b\) lemma of \cite{v45} rules out an \(F\) omission when \(y\) omits just \(b,D\). It cannot fill \(D\) by the first paragraph, and cannot omit \(D\) by the same uniqueness and Lemma~\ref{d}. This contradiction finishes the proof.
+\end{proof}
+
+\paragraph{Scope.}
+This closes \(q1797\), bringing E13 to 20 of 21 terminal orbits. Only \(q1545\) remains at this terminal level. The full E13 parent is not closed, and complete eleven-site parent coverage remains 56 of 61. The new scalar guards are checked by rational arithmetic; the mixed-charge branch uses the existing exact signed forms of \cite{v58}. No witness chart is required.
+\begin{thebibliography}{10}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{SM} N. Shaked--Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\bibitem{v31} E13 support restriction, Dots Maths v31. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-20-v31/manuscript.pdf}{Preprint}.
+\bibitem{v38} The three-omission terminal case of E13, Dots Maths v38. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-21-v38/manuscript.pdf}{Preprint}.
+\bibitem{v39} Three witness exclusions for the weighted radial link E13, Dots Maths v39. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-21-v39/manuscript.pdf}{Preprint}.
+\bibitem{v43} The two-A, one-C terminal support in eleven-site Gram comparison, Dots Maths v43. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-21-v43/manuscript.pdf}{Preprint}.
+\bibitem{v45} A single residual class for an eleven-site Gram repair, Dots Maths v45. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-21-v45/manuscript.pdf}{Preprint}.
+\bibitem{v46} Singleton deletion and balanced residuals in eleven-site Gram comparison, Dots Maths v46. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-21-v46/manuscript.pdf}{Preprint}.
+\bibitem{v58} Matching-shaped repairs in the triple-A terminal case of E13, Dots Maths v58. \href{https://github.com/isobed18/dots-maths/blob/8fde99f0b3d3cbb8db8f4ebe63ad4280cd8553bf/papers/pentagon-sdp/2026-12-21-v58/manuscript.pdf}{Preprint}.
+\bibitem{v60} The triple-A, one-C terminal orbit of E13, Dots Maths v60. \href{https://github.com/isobed18/dots-maths/blob/d041de4ccb9afbf753512f48254961146d6d6067/papers/pentagon-sdp/2026-12-21-v60/manuscript.pdf}{Preprint}.
+\end{thebibliography}
+\end{document}
