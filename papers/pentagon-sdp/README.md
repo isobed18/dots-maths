@@ -1,7 +1,8 @@
 # Pentagon cone SDP preprints
+- [21 December 2026, release 44](2026-12-21-v44/README.md): two marked O520 first-witness exclusions in the double-A setting at original capacity; q513 and E13 remain open.
 - [21 December 2026, release 43](2026-12-21-v43/README.md): full q517 terminal orbit at original capacity; 14/21 E13 terminal cases, full E13 open.
-- [21 December 2026, release 42](2026-12-21-v42/README.md): B-supported residual companions and a balanced B+D extension at original capacity; q517 remains open.
-- [21 December 2026, release 41](2026-12-21-v41/README.md): sharp eight-site raw core bound and all singleton-residual cases on the two-A, one-C omission support; q517 remains open.
+- [21 December 2026, release 42](2026-12-21-v42/README.md): B-supported residual companions and a balanced B+D extension at original capacity; a scoped predecessor to the full q517 result in v43.
+- [21 December 2026, release 41](2026-12-21-v41/README.md): sharp eight-site raw core bound and all singleton-residual cases on the two-A, one-C omission support; a scoped predecessor to the full q517 result in v43.
 - [21 December 2026, release 40](2026-12-21-v40/README.md): exact convex and forced-sign repair tests in the double-A terminal setting; not a full q513 theorem.
 - [21 December 2026, release 39](2026-12-21-v39/README.md): three analytic E13 witness exclusions at the original ordinary capacity; the double-A terminal orbit remains open.
 - [21 December 2026, release 38](2026-12-21-v38/README.md): full E13 three-omission terminal orbit (q261), completing the positive-A0 branches; ordinary comparison only at the original capacity.

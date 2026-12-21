@@ -1,0 +1,72 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,booktabs}
+\setmainfont{Latin Modern Roman}\setmathfont{Latin Modern Math}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathsf{SPN}}
+\title{Two marked witness exclusions in eleven-site Gram comparison}
+\author{İshak Bedir Yorgancı}
+\date{21 December 2026}
+\begin{document}\maketitle
+\begin{center}\small Preprint. Mathematical and computational assistance: OpenAI Codex.\end{center}
+\begin{abstract}
+We exclude two marked first-witness profiles for the double-\(A\) terminal setting of the eleven-site radial link E13. The witness omits and charges one of the two terminal \(A\) omissions and the singleton \(D\). A pressure face forces another retained-edge witness with positive \(D\) mass. Three relative labeled atlases and exact integer certificates exclude it. The result does not close the double-\(A\) orbit or the full E13 box.
+\end{abstract}
+
+\section{Model and statement}
+Let the cyclic classes be \(A=\{0,9,10\},B=\{1,5,6\},C=\{2,8\},D=\{3\},F=\{4,7\}\). Neighboring classes have independent genuine links in \([0,2-\sqrt2]\), yielding the symmetric table \(U\) with zeros at other positions. Put \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^{\mathsf T}Mp\) on the probability simplex, and \(K=M-\lambda\one\one^{\mathsf T}\). Ordinary Gram comparison at capacity \(2-\lambda\) is equivalent to \(K\in\SPN\), the sum of the positive-semidefinite and entrywise nonnegative cones.
+A normalized law \(w\) is a nonnegative zero of \(K\) of mass \(1/\lambda\). Let \(O_w\) denote its omissions and \(H_w\) its positive residual support. The residual \(g_w=Mw-\one\) is nonnegative, zero at filled coordinates; each mass is at most \(1/2\). A site is exact if its residual is zero.
+
+Under a non-\(\SPN\) hypothesis, minimize the sum of the genuine entries among downward trims preserving copositivity at the given \(\lambda\). This keeps the original capacity; any split of the trim would imply a split of the original by adding back nonnegative differences. Each retained edge then has a normalized witness exact at both endpoints and filling at least one by \cite[Corollary~25]{DH}. Use the signed secant, support, and interclass-budget reductions of \cite{v30,v39}: the laws are strictly ordered by total \(B\)-mass; the \(B\)-zero tangent is strictly positive; joint \(A,B\) and \(C,F\) omissions are excluded; and the directed rows are restricted by the stated sign/support conditions in the accompanying proof supplement. Mintrim with non-\(\SPN\) requires a total \(A\)--\(B\) conductance of at least \(2.108178\) by \cite{v30}. The packet replays the relevant inherited numerical certificates; the general prior reductions are named antecedents, not new theorems here.
+
+\begin{theorem}
+Let \(q\) be terminal (maximal in the \(B\)-mass order), with \(O_q=H_q=\{0,9\}\). Relabel \(F\) so that \(q_4U_{04}\ge q_7U_{07}\), and let \(x\) be a witness for the retained edge \(0\)--\(4\). Neither of the profiles
+\[
+ O_x=H_x=\{9,3\},\qquad \operatorname{mask}(q-x)\in\{122,250\}
+\]
+can occur. In each mask, bit \(i\) of weight \(2^i\) designates a weakly nonnegative coordinate; zero differences are allowed.
+\end{theorem}
+
+\section{The pressure face and the extra witness}
+At \(A9\), the total \(B\) contribution to the contact of \(q\) is at most \(3a/2\), for \(a=293/500\). Thus the stronger actual product among \(q_4U_{94},q_7U_{97}\) is at least \((1-3a/2)/2=0.0605\). Its retained edge supplies an additional witness \(y\), distinct from \(q,x\) because both charge 9. The two strongest-\(F\) choices are covered without changing the original mark.
+
+The exact F atlases show that every admissible \(y\) has \(y_D=0\), fills \(0,9,F4,F7\), and has \(O_y\subseteq B\cup\{3\}\) and nonempty \(T=H_y\cap B\). At least one \(b\in T\) has \(U_{9b}>1/4\): the exact quarter-cap tests rule out simultaneous \(U_{9b}\le1/4\) for all \(b\in T\). The threshold rows use the omitted contact bound \(U_{ij}\ge2+2g_y(i)-\sum_{k\ne j}\overline U_{ik}\) for capped live-neighbor lists (also at the appropriate contacts of \(q\) and \(x\)).
+
+On the \(D\)-deleted face put \(P_0=K[-3]-N\), with \(N_{9b}=N_{b9}=g_y(b)/y_9\) for \(b\in T\) and zero elsewhere. Then \(P_0y=0\), and \(P_0x=0\) by reciprocity \(y_9g_x(9)=\sum_{b\in T}x_bg_y(b)\). The unchanged principal \(K[-3,-9]\) is PSD because its zero \(x\) is positive there. Subtract a multiple of \(y\) to center coordinate 9: this preserves \(P_0\)-energy and proves \(P_0\succeq0\).
+For any D-zero law \(w\), its \(P_0\)-energy is \(-2w_9\sum_bN_{9b}w_b\le0\), so \(P_0w=0\). If \(w_9>0\), every paid \(b\) is omitted and has \(g_w(b)=N_{9b}w_9>0\); if \(w_9=0\) and 9 is exact, its row forces every paid \(w_b=0\). Neither case witnesses edge \(9\)--\(b\). Thus the retained quarter-cap edge has a \(D\)-active witness \(z\), exact at 9 and at that \(b\). Relabel this \(b\) as B1 without changing the two A marks or the original F4 mark.
+
+Of 3,186 relative outward charts for this witness, 3,174 are excluded directly. Each of the twelve surviving outer profiles has omissions and residuals confined to \(B\). Thus \(z\) fills and is exact at both F sites, as well as exact at 9. The \emph{same} \(D\)-active law is eligible in whichever strongest-A9--F bank actually applies, already wholly excluded. This is routing, not a claim that any residual chart is realized.
+
+\section{Exact replay}
+The generators fix the selected labels, expand the relative position of the second law and quotient only by the stabilizer of the first support, residual and sign profile. The manuscript proof supplement in the archive gives every row family and its premise. In particular the overlapping three-law forced sign and the pair-deleted PSD inequality of \cite{v40} are used only in their verified scope. If \(q-x=3\rho d\) with signed magnitudes \(p_i=|d_i|\), \(u_0=(Md)_0\) and \(u_D=-(Md)_3\), reciprocity gives \(p_0u_0=p_Du_D\). The \(D\)-active F survivors have only \(B\) omissions, so each negative coordinate of \(d\) is active in \(y\). The first-hit ray \(y+\tau d\), \(\tau=y_k/p_k\), gives
+\(
+p_k y^{\mathsf T}Kd\ge y_kp_Du_D
+\)
+by copositivity and \(d^{\mathsf T}Kd=-2p_Du_D\). Ties are included in the closed hitting disjunctions.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Strongest A9--F witness & F4 & F7\\\midrule
+Relative outward charts &1980&1976\\
+After base, normalized and projective tests &27&26\\
+D-zero quarter-cap exclusions &11&10\\
+D-active charts &16&16\\
+First-hit charts before root tests &72&72\\
+Remaining complete split trees &56&56\\
+Strictly excluded tree leaves &362&357\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The standard-library auditor recombines 1,086,090 positive integer weights in 7,858 exact contradiction decisions. It verifies strict gaps on their bounded variable cubes and exact coverage by the two closed child intervals at each split. No optimizer is needed. Run \texttt{sha256sum -c SHA256SUMS} and \texttt{python3 -B -S audit.py} from the extracted archive; \texttt{--regenerate} also rebuilds all four marked censuses with Node.js. The supplement names the exact prior budget and mixed-support replays separately. This excludes only the two specified O520 first-witness profiles. The q513 terminal orbit, full E13, and path-strengthened comparison are not asserted here.
+
+\begin{thebibliography}{9}\small
+\bibitem{DH} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} \textbf{437} (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v30} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/fc378a6a302004d2258d090fd5255eead0dfab4a/papers/pentagon-sdp/2026-12-20-v30}{E13 interclass threshold and exact replay}, 2026.
+\bibitem{v39} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/433fcc333df4318e9828b2ef81590de451bf05f8/papers/pentagon-sdp/2026-12-21-v39}{Three witness exclusions for the weighted radial link E13}, 2026.
+\bibitem{v40} İ. B. Yorgancı, \href{https://github.com/isobed18/dots-maths/tree/894e546f6ccceb1cc4abb9488516a4e77b925b1a/papers/pentagon-sdp/2026-12-21-v40}{Exact repair tests for double-A omissions in E13}, 2026.
+\end{thebibliography}
+\end{document}
