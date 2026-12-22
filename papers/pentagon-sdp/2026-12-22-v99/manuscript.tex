@@ -1,0 +1,55 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{A conductance bound for adjacent-class omissions of E15}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove strict conditional negative type and ordinary Gram comparison at original capacity for independently weighted E15 inputs admitting a minimizing law with omissions in consecutive classes. The three possible omission types are q3, q6 and q11. Their missing-site pressures bound the total weight in a live bank of thirteen or fourteen links, and an exact sign-cut check uses this bound. No order, terminality or trimming hypothesis is required.
+\end{abstract}
+\section{The two live shores}
+Use cyclic classes \(A=\{0,10\},B=\{1,5,6,7\},C=\{2,8,9\},D=\{3\},F=\{4\}\), with symmetric neighboring-class coefficients in \([0,2-\sqrt2]\) and all others zero. Write \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^\top Mp\), and \(K=M-\lambda\one\one^\top\). A minimizing law \(q\) is normalized to \(Q=1/\lambda\), so \(Mq-\one=Kq\ge0\), with equality at each live site, and every mass is at most \(1/2\).
+\begin{theorem}
+If an E15 input has a minimizing law omitting sites in consecutive classes, then \(M\) is strictly positive on the nonzero total-zero vectors. In particular \(K\) is SPN, and the input has ordinary Gram comparison at original capacity. These are exactly the q3, q6 and q11 omission types up to within-class permutations.
+\end{theorem}
+The site F is always live (degree three). A simultaneous C and D omission would leave D with just three possible live neighbors, also impossible. Thus the adjacent omissions are A/B or B/C.
+
+For A/B, relabel the missing sites as 0 and 1. The four remaining neighbors of 0, namely \(R=\{5,6,7,4\}\), must all be live: three capped contributions of masses at most \(1/2\) cannot supply pressure one. Likewise the four remaining neighbors of 1, namely \(L=\{10,2,8,9\}\), are all live. Only D can also be omitted. In B/C relabel the missing sites as 1 and 2: the same argument forces \(L=\{0,10,8,9\}\) and \(R=\{5,6,7,3\}\) live. The remaining F is also live.
+
+Put \(a=293/500\), \(s=2-1/a=86/293\) and \(\kappa=1/2-s=121/586\). The pressure at the two omitted sites gives \(q_L,q_R\ge1/a\), where subscripts on sets denote total masses. For each live bank coordinate put \(d_i=1/2-q_i\). Then \(d_i\ge0\), each shore has total deficit at most \(s\), and each of its masses is at least \(\kappa\).
+
+Let \(T=\sum_{i\in L,j\in R}U_{ij}\), over the thirteen or fourteen genuine bank links. For \(j\in R\), write \(c_j=\sum_{i\in L}U_{ij}\). Exactness gives \(2d_j\ge c_j/2-a s\); summing exact L rows gives \(2s\ge T/2-\sum_{j\in R}d_jc_j\). Hence
+\[
+ T\le4s+8\sum_{j\in R}d_j^2+4as^2.
+\]
+The same estimate holds with L in place of R. With \(\theta=113/500\), if either shore has maximum deficit at most \(\theta\), this is at most \(4s+8\theta s+4as^2=69832/36625<191/100\). Otherwise choose one site on each shore attaining its largest deficit. All bank edges except their possible mutual edge are covered by the remaining L rows or remaining R columns. Exactness, with opposite masses at least \(\kappa\), bounds the sum covered by the remaining rows by \(2(s-\theta)/\kappa\), and likewise for columns. The bank total is then at most \(a+4(s-\theta)/\kappa=114581/60500<191/100\). Nonnegative contributions from other live sites can be discarded throughout.
+
+\newpage
+\section{Exact sign cuts and recentering}
+In each of the 1,024 complementary sign cuts for a total-zero vector, a quadratic lower form takes coefficient \(a\) on opposite signs and zero on same signs, except for the floor \(2-3a\) when an omitted site has exactly four live neighbors and the other endpoint is live. That floor follows by supplying the omitted pressure from four contacts, the other three contributing at most \(3a/2\). No bank link uses this floor, since all bank endpoints are live. At a bank edge crossing the cut, retain instead a variable in \([0,a]\). Ignore same-sign bank costs and use the necessary crossing sum bound \(191/100\). When the unrestricted outward lower form is already strictly positive on the total-zero hyperplane it needs no further test. For each other cut, there are at least four crossing bank links, as verified in the exact census. Increasing the crossing-bank coefficients to the equality slice can only decrease energy for this sign pattern. The slice vertices have three crossing-bank coefficients equal to \(a\), one equal to \(191/100-3a=19/125\), and the others zero. Fraction-free elimination on the total-zero basis checks the unrestricted forms and these clipped vertices exactly:
+\[
+\begin{array}{c|rr}
+\text{omissions}&\text{unrestricted strict forms}&\text{strict clipped vertices}\\\hline
+\{0,1\}&832&104276\\
+\{0,1,3\}&832&104276\\
+\{1,2\}&836&137688
+\end{array}
+\]
+For any actual coefficients and any nonzero total-zero vector, use its sign cut, a coordinatewise increased crossing vector if needed, and convexity of the slice. Energy is bounded below by a positive value. Equivalently, the radial distance table \(2\one\one^\top-M\) is strictly conditionally negative on total zero.
+
+Finally let \(r=Kq\ge0\) and \(N=(r\one^\top+\one r^\top)/Q\). Since \(r^\top q=0\), \(K-N\) kills \(q\). On total zero, its quadratic form is that of \(M\). Translating arbitrary vectors by multiples of \(q\) therefore proves \(K-N\succeq0\), while \(N\ge0\) entrywise. This is the desired SPN decomposition at the original shift. Moving the diagonal of \(N\) into the positive semidefinite part gives the ordinary comparator with Gram diagonal \(2-\lambda\).
+\paragraph{Reproduction and scope.}
+Run \texttt{node check-bank.js}. The exact checker reconstructs all three omission sets, the sign cuts and every clipped vertex. These are order-free comparisons on three support orbits, raising the known E15 terminal ledger to eleven of 21.
+\begin{thebibliography}{9}\small
+\bibitem{v91} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/8c87ee580f0bc309c24b362c5fa26d7cd895c321/papers/pentagon-sdp/2026-12-22-v91}{Terminal support exclusions for E15 and E16}, 2026.
+\bibitem{v97} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/5054ed16bdfe705ca135a8054635ea92d9caa44a/papers/pentagon-sdp/2026-12-22-v97}{Two terminal omission comparisons for the eleven-site E15 link}, 2026.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}

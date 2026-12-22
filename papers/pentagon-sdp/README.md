@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 99](2026-12-22-v99/README.md): strict conditional negative type and original-capacity comparison for all adjacent-class omissions of E15 (q3/q6/q11).
 - [22 December 2026, release 98](2026-12-22-v98/README.md): full selected-full-B q148 comparison and common charged B-hole; five selected support orbits remain.
 - [22 December 2026, release 97](2026-12-22-v97/README.md): E15 B-terminal q9 and q10 at original capacity by exact marked pressure certificates.
 - [22 December 2026, release 96](2026-12-22-v96/README.md): E16 B-terminal A–B q3 comparison at original capacity.
