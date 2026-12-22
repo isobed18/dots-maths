@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 95](2026-12-22-v95/README.md): selected full-B double-D/F comparison for E10; six selected support orbits remain.
 - [22 December 2026, release 94](2026-12-22-v94/README.md): full B-maximal terminal double-D/F q144 comparison for E10.
 - [22 December 2026, release 93](2026-12-22-v93/README.md): E16 full terminal q34 comparison by exact simultaneous pressure screening.
 - [22 December 2026, release 92](2026-12-22-v92/README.md): nonempty compact full-B law selection in E10, reducing remaining support selection to seven full-B orbits.

@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [The selected full-B double-D omission of E10](papers/pentagon-sdp/2026-12-22-v95/README.md) | Extension from global B-maximality to selected full-B B-maximality; six selected support orbits remain. |
 | 22 December 2026 | [The B-terminal double-D omission of E10](papers/pentagon-sdp/2026-12-22-v94/README.md) | Full B-maximal terminal q144 via marked atlas and physical-cap pressure inequalities. |
 | 22 December 2026 | [The terminal two-B omission of E16 at original capacity](papers/pentagon-sdp/2026-12-22-v93/README.md) | Terminal q34 closed using simultaneous marked and live-bridge pressure certificates. |
 | 22 December 2026 | [Selecting a full-B minimizing support in E10](papers/pentagon-sdp/2026-12-22-v92/README.md) | Every hypothetical non-SPN minimum trim has a full-B law; selectable support reduces to seven remaining patterns. |

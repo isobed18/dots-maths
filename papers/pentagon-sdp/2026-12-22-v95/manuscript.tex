@@ -1,0 +1,53 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The selected full-B double-D omission of E10}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the double-D comparison for the independently weighted eleven-site E10 link from a global B-maximal law to a law maximizing B-mass among the full-B minimizing laws. The new case is a marked witness of larger B-mass with one B and one F omission. An exact support screen and two opposing contact pressures exclude it at the physical cap. This removes the double-D orbit from the selected support ledger.
+\end{abstract}
+\section{The selected law}
+Take cyclic classes \(A=\{0,9\}, B=\{1,5,6\}, C=\{2,8\}, D=\{3,10\}, F=\{4,7\}\) with independent neighboring-class coefficients \(U_{ij}\in[0,a]\), \(a=2-\sqrt2\), and zero elsewhere. Put \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^\top Mp\) and \(K=M-\lambda\one\one^\top\). Laws are normalized to total mass \(1/\lambda\), with residual \(Kq=Mq-\one\ge0\), zero on the live coordinates. Each coordinate is at most \(1/2\). A downward trim is minimal if it preserves \(\lambda\) and no retained positive coefficient can be decreased alone with that minimum unchanged. A full-B law is live at all three B sites.
+\begin{theorem}
+Suppose a minimal downward trim has a law \(q\) maximizing B-mass among full-B laws and omitting exactly \(D\), or exactly \(F\) under reflection. Then \(K\) is SPN (a sum of PSD and entrywise nonnegative matrices). In particular the original table has ordinary Gram comparison at its original capacity. No assumption that \(q\) maximizes B-mass over all laws is needed.
+\end{theorem}
+\begin{proof}
+Suppose the trim is not SPN, and use the B-preserving reflection to take the omission set to be \(D\). Both omitted residuals are positive: a singleton residual gives SPN by \cite{v65}, and a zero residual gives a generalized centered Schur matrix of order two, which is SPN by \cite{sm}. The row at site 3 needs all four live C,F neighbors with positive coefficients, because three cap contributions cannot reach one. Mark the retained edge from 3 to 2. Minimality and \cite[Corollary 25]{dh} give a distinct law \(x\) exact at both endpoints.
+
+If \(x_B\le q_B\), the marked pairwise argument of \cite{v94} excludes \(x\). That proof uses global B-maximality only to impose the inequality on this pair: its zero-entry reciprocity, sign atlas and pressure estimates apply also when the two masses tie. We may therefore assume \(x_B>q_B\). By selection, \(x\) cannot fill B. The support ledger of \cite{v92} leaves just q10 and q42 for a law with a B omission in a non-SPN trim. The pairwise q42 screen in \cite{v90} places any such law strictly below every other law in B-mass. Thus \(x\) has the q10 omission type: one B and one D or F site.
+
+Use \(d=q-x\). Its total is zero and \(d^\top Md=-2x^\top Kq\le0\). The outward atlas of \cite{v90} has 63 regular positive-B orientations and six exceptional complementary pairs; for this negative-B difference reverse the regular orientations and retain both orientations of each exception. Match asymmetric omission signs, fix common omissions zero, and use the mandatory four-contact floor on same-sign links (the outward cap is \(293/500\)). Two omissions containing an exact marked endpoint cannot occur by \cite[Lemma 3.2]{sm}. The exact screen gives 69 compatible charts, of which 45 have strictly positive definite tangent forms. All 24 remaining charts (18 exceptional, six reversed regular) omit one B and one F site. In particular \(x\) fills C and both D sites.
+
+\
+ewpage
+Return now to the physical cap \(a\). Write \(X_G=\sum_{i\in G}x_i\), \(Q_G=\sum_{i\in G}q_i\), and \(t=X_D\). For each \(i\in D\) the positive omitted pressure at \(q\) implies
+\[
+ 1<\sum_{j\in C}U_{ij}q_j+\sum_{j\in F}U_{ij}q_j
+ \le\tfrac12\sum_{j\in C}U_{ij}+aQ_F
+ \le\tfrac12\sum_{j\in C}U_{ij}+a.
+\]
+Consequently \(\sum_{j\in C}U_{ij}>2(1-a)\). Sum the two exact C rows of \(x\) and discard the nonnegative B contribution. Since both D masses are positive, this gives \(X_C<1-(1-a)t\). Pressure at the omitted B site requires \(X_A+X_C\ge1/a\). Pressure at the omitted F site requires \(X_A+t\ge1/a\). With \(p=1/a-1=1/\sqrt2\) and \(X_A\le1\), these imply
+\[
+ t\ge p,\qquad X_A>p+(1-a)t\ge p(2-a)=1,
+\]
+a contradiction. Thus no marked witness can exist in the hypothetical non-SPN trim. Restoring a removed nonnegative coefficient preserves SPN. If \(K=P+N\) is SPN, putting \(\operatorname{diag}(N)\) into \(P\) gives a PSD Gram matrix of diagonal \(2-\lambda\) for the ordinary pointwise comparison.
+\end{proof}
+\paragraph{Reproduction and scope.}
+Run the pinned order checker and the selection checker with Python 3. It first reproduces the earlier 39-support, 329-chart atlas and then the 69 higher-mass charts. The new elimination after that discrete screen is the displayed physical-cap argument. By \cite{v92} the full-B laws form a nonempty compact set in any hypothetical non-SPN trim, so a maximizer in that set exists. The remaining selected support representatives are \(5,9,148,260,261,276\).
+\begin{thebibliography}{9}\small
+\bibitem{v65} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/1b50e8361bfcbf018e5e6c01796277856023b632/papers/pentagon-sdp/2026-12-21-v65}{All singleton-residual deletions for the eleven-site E10 radial link}, 2026.
+\bibitem{v90} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/2d620ef5b038c6830d58b60a38d79307a8928e8f/papers/pentagon-sdp/2026-12-22-v90}{A strict two-coordinate law order and terminal q42 in E10}, 2026.
+\bibitem{v92} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/1b50e8361bfcbf018e5e6c01796277856023b632/papers/pentagon-sdp/2026-12-22-v92}{Selecting a full-B minimizing support in E10}, 2026.
+\bibitem{v94} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/c2230b6079c4e452d96c9ab8affbbf1d34d17077/papers/pentagon-sdp/2026-12-22-v94}{The B-terminal double-D omission of E10}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}
