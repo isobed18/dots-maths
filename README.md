@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Two terminal omission comparisons for E15](papers/pentagon-sdp/2026-12-22-v97/README.md) | B-terminal q9 and q10 at original capacity; 298 exact linear certificates; eight E15 terminal orbits closed. |
 | 22 December 2026 | [The B-terminal A–B omission of E16](papers/pentagon-sdp/2026-12-22-v96/README.md) | Terminal q3 at original capacity via marked sign census and scalar pressure; seven E16 terminal orbits closed. |
 | 22 December 2026 | [The selected full-B double-D omission of E10](papers/pentagon-sdp/2026-12-22-v95/README.md) | Extension from global B-maximality to selected full-B B-maximality; six selected support orbits remain. |
 | 22 December 2026 | [The B-terminal double-D omission of E10](papers/pentagon-sdp/2026-12-22-v94/README.md) | Full B-maximal terminal q144 via marked atlas and physical-cap pressure inequalities. |

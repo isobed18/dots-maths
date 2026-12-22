@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 97](2026-12-22-v97/README.md): E15 B-terminal q9 and q10 at original capacity by exact marked pressure certificates.
 - [22 December 2026, release 96](2026-12-22-v96/README.md): E16 B-terminal A–B q3 comparison at original capacity.
 - [22 December 2026, release 95](2026-12-22-v95/README.md): selected full-B double-D/F comparison for E10; six selected support orbits remain.
 - [22 December 2026, release 94](2026-12-22-v94/README.md): full B-maximal terminal double-D/F q144 comparison for E10.

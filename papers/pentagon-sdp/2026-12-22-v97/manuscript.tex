@@ -1,0 +1,61 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Two terminal omission comparisons for the eleven-site E15 link}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the independently weighted E15 radial link we exclude two B-maximal minimizing support patterns by exact contact-pressure certificates. The two patterns omit D and a single vertex of either A or B. The proof uses the strict B-order, a marked irreducible link, and finite rational certificates for nonnegative linear combinations of signed row bounds.
+\end{abstract}
+\section{Setup and exact witness}
+Take cyclic classes \(A=\{0,10\}, B=\{1,5,6,7\}, C=\{2,8,9\}, D=\{3\}, F=\{4\}\) with independent consecutive-class weights \(U_{ij}\in[0,2-\sqrt2]\), zero elsewhere. Put \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^\top Mp\), and \(K=M-\lambda\one\one^\top\). Laws are scaled to total mass \(1/\lambda\); their residual is \(Kq=Mq-\one\ge0\), zero on every live site. In particular every mass is at most \(1/2\). A B-terminal law maximizes its B-class mass. A minimal downward trim preserves \(\lambda\) and admits no retained positive weight decrease singly at that minimum.
+\begin{theorem}
+If a minimal E15 trim admits a B-terminal law omitting exactly one A site and D (q9), or exactly one B site and D (q10), then \(K\) is SPN (the sum of a positive semidefinite and an entrywise nonnegative matrix). Consequently the input has ordinary Gram comparison at its original capacity.
+\end{theorem}
+\begin{proof}
+Assume a non-SPN trim and take the stated law \(q\). Each of its two omitted residuals is positive by \cite[Lemma 3.2]{sm}. In q9, D has four live neighbors, so every one of its four links is retained: three contributions bounded by \((2-\sqrt2)/2\) cannot provide pressure one. Mark D--F4. In q10 relabel the missing B as 1; the two A sites alone cannot supply its pressure, so it has a retained edge to some C vertex, relabeled as 2. Mark B1--C2. By minimality and \cite[Corollary 25]{dh}, both marked endpoints are exact in some minimizing law \(x\), at least one endpoint is live, and \(x\ne q\) since the marked source is charged at \(q\). A law with two omitted sites including an exact endpoint would imply SPN by \cite[Lemma 3.2]{sm}. We may therefore discard it. The strict B-order of \cite{v91} gives \(d_B>0\) for \(d=q-x\); also \(\one^\top d=0\) and \(d^\top Md=-2x^\top Kq\le0\).
+
+Use the rational outward cap \(a=293/500\). Any edge to the live support of an omitted row with exactly four live neighbors has coefficient at least \(\delta=2-3a\), by pressure one and the three other contacts at most \(3a/2\). The sign convention assigns zeros the nonpositive bit. The exact checker enumerates the degree-legal earlier omissions, orientations and strict aggregate signs of \cite{v91}, matches the asymmetric omissions and fixes common omitted coordinates at zero. On opposite-sign edges use coefficient \(a\), and on same-sign edges the mandatory floor \(\delta\) or zero; the resulting form lower bounds actual tangent energy. Drop charts strictly positive on the total-zero tangent. A positively charged marked source must have a strictly positive difference on at least one neighbor, by exactness at \(x\) and nonpositive source difference. The remaining charts are counted below.
+\newpage
+\section{Row bounds and donor alternatives}
+On a fixed sign chart each genuine edge coefficient has interval \([l_{ij},a]\), where \(l_{ij}=\delta\) if the four-contact condition applies to either law and zero otherwise. Nonedges remain zero. For a row exact in \(x\),
+\[
+ (Md)_i=(Kq)_i-(Kx)_i\ge0.
+\]
+An upper bound for this linear expression chooses \(a\) on positive differences and \(l_{ij}\) on nonpositive differences. Thus that outward upper row is nonnegative on \(d\). For a row exact in \(q\), use the negative of the lower bound, choosing \(l_{ij}\) on positive differences and \(a\) on nonpositive differences. This is again nonnegative. Include the coordinate sign and aggregate sign rows.
+
+Let \(k\) be the charged marked source and \(J\) its live contacts in \(q\). Pressure at \(q_k=0\) forces \(\sum_{j\in J}U_{kj}\ge2\), so the total deficit from the cap is at most \(D_J=|J|a-2\). Any neighbor omitted in \(q\) has nonpositive difference: dropping it can only increase the row upper bound. The deficit estimate gives at least one of the necessary inequalities
+\[
+ 2d_k+a\sum_{j\in J}d_j-D_J d_v\ge0,
+ \qquad v\in J,\ d_v\le0,
+\]
+or the same row with the last term absent. Indeed choose a contact of most negative difference when there is one, and otherwise omit that term. In q10, \(|J|=5\) and \(D_J=93/100\); in q9, \(|J|=4\) and \(D_J=43/125\). These are finite closed linear relaxations; no actual edge weight is selected by these tests.
+
+We group the surviving charts under the permutations fixing the reference omission set and marked edge: for q10 these permute the two A, three other B, and two unmarked C sites; for q9 these independently permute the four B and three C sites. In each representative, use integer-scaled rows in the total-zero basis, with common omissions fixed at zero. The certificates express the linear form \(-d_B\) as a positive rational combination of the nonnegative rows. The base cone is sufficient for some representatives; for each remaining one every donor alternative is certified separately. The exact counts are:
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+q & Charts & Orbits & Base only & Systems & Multipliers\\
+\midrule
+q9 &1052&98&78&148&854\\
+q10&264&70&50&150&772\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying solver-free integer replay regenerates the support and symmetry cover and verifies every coefficient identity and positive denominator. Each identity implies \(-d_B\ge0\), contrary to strict B-order. The marked witness cannot exist, completing both comparisons. Restoring any removed nonnegative coefficients preserves SPN at the same shift.
+\end{proof}
+\paragraph{Reproduction.}
+The two Python checkers use the pinned order census and frozen integer coefficients. Together these results close eight of the 21 B-preserving terminal support orbits of E15.
+\begin{thebibliography}{9}\small
+\bibitem{v91} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/8c87ee580f0bc309c24b362c5fa26d7cd895c321/papers/pentagon-sdp/2026-12-22-v91}{Terminal support exclusions for E15 and E16}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}
