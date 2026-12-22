@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 82](2026-12-22-v82/README.md): second-singular-mass cut bounds, q18 no-weight ratio 8/11, and a seven-ray original-capacity q50 residual cone. Neither entire omission pattern is closed.
 - [22 December 2026, release 81](2026-12-22-v81/README.md): mixed-residual fixed-input transfer, unconditional zero/one charge and explicit two/three-charge regions for E32 q50. Full q50 remains open.
 - [22 December 2026, release 80](2026-12-22-v80/README.md): fixed-input residual-hyperplane transfer with exact E32 q18, q34, and q50 applications, without requiring a trim or a second minimizing law.
 - [21 December 2026, release 79](2026-12-21-v79/README.md): full ordinary comparison at original capacity for every E32 minimizing support omitting all of B or F, including q98 proved by an incidence split and pressure-one interpolation.

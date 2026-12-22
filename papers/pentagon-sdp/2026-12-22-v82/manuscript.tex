@@ -1,0 +1,113 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{Sign-cut refinements and a residual cone for E32}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We use the second elementary symmetric function of the squared singular values to sharpen two sign-cut bounds for E32. This yields original-capacity ordinary Gram comparison for opposite-bank omissions with comparable residuals, without a weight budget, and a seven-ray comparison cone for a three-site omission. The cone includes positive residual vectors with unbounded maximum-to-minimum ratio.
+\end{abstract}
+
+\section{Statement}
+The eleven sites form cyclic classes \(A=\{0,9,10\}, B=\{1,5,6\}, C=\{2\}, D=\{3\}, F=\{4,7,8\}\). Let \(M=2I+U\), with independent symmetric link weights in \([0,2-\sqrt2]\) on consecutive classes and zero elsewhere. Let \(\lambda\) be the minimum quadratic energy on the probability simplex, \(q=p/\lambda\) a normalized minimizing law, \(S=\operatorname{supp}q\), \(P=M[S]\), and \(V=M[S,S^c]\). The exterior residual is \(r=V^\top q_S-\one\ge0\). Ordinary Gram comparison at original capacity is \(M-\lambda\one\one^\top\in\SPN\), where \(\SPN\) is the cone of sums of a positive semidefinite matrix and a symmetric entrywise nonnegative matrix \cite{v80,v81}.
+
+\begin{theorem}
+Ordinary Gram comparison holds in the following regimes and their reflected versions.
+\begin{enumerate}
+\item (q18) The omitted sites are one \(B\) and one \(F\). Both residuals are positive and \(\min r_i/\max r_i\ge8/11\).
+\item (q50) The omitted sites are two \(B\) and one \(F\). Let the residual coordinates be \(b_1,b_2,f\). Comparison holds on the cone
+\[
+ 4f\le\min(9b_1+6b_2,6b_1+9b_2),\qquad
+ 3b_1\le9b_2+10f,\qquad 3b_2\le9b_1+10f.
+\]
+\end{enumerate}
+No additional weight budget is required. The two conditions are sufficient, not asserted to be sharp. With at most one positive residual, \cite[Lemma~3.2]{sm} applies to q18 and \cite[Theorem~2]{v81} applies to q50.
+\end{theorem}
+
+\section{A sign-cut bound with a second singular moment}
+Put \(a=293/500\) and \(Q_0=1507/500\). The capped eight-site competitor of \cite{v81} gives \(\one^\top q>Q_0\); also \(Pq_S=\one\) and \(0<q_i\le1/2\) on \(S\). A cut of \(S\) defines its nonnegative crossing rectangle \(X\). For a vector split according to its signs, discard same-sign contributions to the \(U[S]\) quadratic. The remaining adverse term is bounded in magnitude by \(2\|X\|_{\rm op}\|z_+\|\|z_-\|\le \|X\|_{\rm op}\|z\|^2\). Thus a uniform bound \(\|X\|_{\rm op}<2-\epsilon\) proves \(P\succ\epsilon I\).
+
+For completeness, the cut budget ledgers use the live masses and crossing weights as variables, with \(0\le q_i\le1/2\), \(0\le w_{ij}\le a\), \(\sum q_i\ge Q_0\), and \(\sum_{A\cup C}q_i,\sum_{A\cup D}q_i\ge1/a\) by the two exterior bank pressures. These contact sums give \(q_i\ge1/a-3/2\) on \(A\cup C\cup D\). At each live row use the inequalities
+\[
+ 2q_i+a\sum_{j\sim i}q_j\ge1,\qquad
+ 2q_i+a\sum_{j\sim_{\rm cut} i}q_j+\tfrac12\sum_{j\sim_{\rm cut} i}w_{ij}
+ \le 1+\tfrac a2 d_{\rm cut}(i).
+\]
+The second follows by bounding each \(w_{ij}q_j\) below by \(a q_j-(a-w_{ij})/2\) and dropping the nonnegative same-side terms. For each cut, the verification combines these rows \(Lx\le h\) using nonnegative exact multipliers \(y\). For crossing-sum objective \(c^\top x\), the upper bound is \(y^\top h+\sum_i (c-L^\top y)_i^+\operatorname{cap}_i\). Orient \(C\) outside the cut, and permute within each live class. This gives 72 q18 cuts and 48 q50 cuts, of which 19 and 23 respectively require recorded multipliers; counting edges suffices for the others. The cut-weight caps certified are \(3073/500\) and \(493/125\).
+
+On a cut-weight polytope the spectral norm of \(X\) is convex and is monotone under nonnegative entrywise increase. Thus it suffices to check capped tables with at most one fragment, saturating the budget unless the cut has insufficient edges. Let \(s=\|X\|_F^2\) and let \(e_2\) be the sum of squares of all \(2\times2\) minors. By the Cauchy--Binet identity, \(s^2-2e_2=\sum_i \sigma_i(X)^4\), so \(\|X\|_{\rm op}^4\le s^2-2e_2\). The exact enumeration at those tables is:
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+Case & Capped entries and fragment & Count & Minimum \(e_2\)\\\midrule
+q18, 10 edges & \(10a,0\) & 4 & \(9a^4\)\\
+q18, at least 11 & \(10a,143/500\) & 80,432 & \(16585769253/31250000000\)\\
+q50, at least 7 & \(6a,214/500\) & 15,890 & \(2948655603/15625000000\)\\\bottomrule
+\end{tabular}
+\end{center}
+Here \(10a\) and \(6a\) denote ten and six entries equal to \(a\), respectively. The other cuts use \(\|X\|_{\rm op}^2\le9a^2\) for q18 or \(\le6a^2\) for q50. Substitution gives strict floors \(\epsilon=333/2000\) for q18 and \(\epsilon=531/1000\) for q50.
+
+\section{Residual directions}
+The two omission patterns are independent exterior sets. Thus in both cases \(D=2I-V^\top P^{-1}V\) is the raw exterior Schur block. The fixed-input transfer theorem of \cite{v81}, based on Sion \cite{sion} and the SPN characterization at order at most four \cite{sm}, applies when \(D\) is nonnegative on \(r^\perp\), including directions with some zero residuals.
+
+\paragraph{q18.}
+Orient the omitted columns \(u,v\) so their opposing wall vector has cross image \(g=u-tv\), where \(t=\min r_i/\max r_i\). Relabel by reflection if necessary so \(u\) meets \(C\) and \(v\) meets \(D\); then \(g_C\ge0\) and \(g_D\le0\). The identity \(P^{-1}=I/2-U[S]/4+U[S]P^{-1}U[S]/4\) bounds its energy by
+\[
+ \frac{\|g\|^2}{2}-\frac a2g_Cg_D+
+ \frac{a^2}{4\epsilon}\sum_{i\in S}
+ \max\left(\sum_{j\sim i}g_j^+,\sum_{j\sim i}g_j^-\right)^2.
+\]
+Indeed \(CD\) is the only edge internal to the support of \(g\); the term \((U[S]g)_i\) is a difference of two nonnegative sums. This upper bound is convex in \(g\): the first two terms form a convex quadratic, and the other terms are squares of nonnegative convex functions. Each genuine column has four contacts and entry sum at least two. In its cap-deficit simplex check the five vertices, putting zero or the full \(4a-2\) deficit on one contact. Break each induced quadratic in \(t\) only at coordinate sign changes and at equal positive and negative neighbor sums. The standard-library ledger checks 35 intervals on \([8/11,1]\). Subtracting the bound from \(2(1+t^2)\) gives minimum \(39974092481/5036625000000>0\). The transfer criterion proves the claimed case.
+
+\paragraph{q50 elementary walls.}
+Use \(G=A\cup C\cup D\), \(e=U_{CD}\), \(J_{CD}=e_Ce_D^\top+e_De_C^\top\) and the directional inverse bound of \cite{v81},
+\[
+ P^{-1}[G,G]\prec W_e=\frac{2}{\epsilon}\big((4-\epsilon)I+eJ_{CD}\big)^{-1}.
+\]
+It follows from the Schur complement of \(P-\epsilon I\) against the independent remainder, with diagonal block \((2-\epsilon)I\). For fixed exterior direction, the upper inverse energy is convex in each column and in \(e\). Check the same five cap-deficit vertices and endpoints \(0,a\).
+
+For three positive coefficients in the wall normal, orient a wall vector with the lone negative coordinate \(-1\). If max/min of the normal is at most \(15/4\), the two nonnegative coordinates have sum \(s\in[4/15,15/4]\). Their squared sum is at least \(s^2/2\); their image is \(s\) times a convex combination of two columns. It suffices to test \(2+s^2-(sv-u)^\top W_e(sv-u)\) for each pair of distinct column positions. The 300 quadratic tests have minimum \(1442417516563/344551626592560>0\).
+
+If one coordinate of the wall normal is zero, use the free coordinate and the paid pair with coefficient ratio \(k\), ordered so \(k\le1\). The two images are the exact column \(d\) and \(u-kv\). Check the positive leading entry and determinant of \(2\,\operatorname{diag}(1,1+k^2)\) minus their \(W_e\)-Gram matrix. The determinant is quadratic in \(k\). For each row there are 250 exact polynomial checks:
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Exact position, smaller residual & Range of \(k\) & Minimum determinant\\\midrule
+\(F\), either \(B\)&\([1/3,1]\)&\(674192484280/10179323032563\)\\
+\(B\), paid \(F\)&\([3/10,1]\)&\(472518418313/16965538387605\)\\
+\(B\), paid \(B\)&\([2/3,1]\)&\(10191267382747187756/119002037568174868095\)\\\bottomrule
+\end{tabular}
+\end{center}
+Vertex convexity is used for the quadratic form at each fixed wall vector, not for the determinant. These inequalities concern the same fixed \(P,V\): the assumptions on columns use pressures at least one regardless of the auxiliary wall normal.
+
+\newpage
+\paragraph{Combining q50 walls.}
+The off-diagonal entries of \(D\) are strictly negative by the genuine inverse-pair estimates in \cite{v81}. A single strict wall implies at least two positive eigenvalues. If \(D\) is positive definite, every wall works. Otherwise the unit lowest eigenvector \(n\) is strictly positive by applying Perron--Frobenius to a sufficiently large diagonal shift of \(-D\). If the lowest eigenvalue is zero, every nonzero nonnegative normal gives a strict wall since \(n\) is not perpendicular to it. If the lowest eigenvalue is \(-\tau<0\), with positive eigenvalues \(\ell_j\) and orthonormal eigenvectors \(n_j\) on its complement, a nonzero nonnegative normal \(\rho\) gives a strict wall exactly when
+\[
+ \rho\cdot n>\sqrt{\tau}\left(\sum_{j=1}^2 \frac{(\rho\cdot n_j)^2}{\ell_j}\right)^{1/2}.
+\]
+This follows by eliminating the coordinate parallel to \(n\) and using weighted Cauchy--Schwarz. The inequality defines a convex cone of admissible normals. Hence nonzero nonnegative combinations of previously certified normals work for the same \(D\).
+
+Take the six rays given by the unequal corners of \([4,15]^3\), and the six endpoint rays on the coordinate planes from the two-charge tests. Their section by \(b_1+b_2+f=1\) has seven vertices, on the rays
+\[
+ (0,2,3),\ (4,4,15),\ (2,0,3),\ (10,0,3),\
+ (3,1,0),\ (1,3,0),\ (0,10,3).
+\]
+The displayed inequalities of Theorem 1 are the four non-coordinate facets, as obtained by the cross products of adjacent rays. Apply the transfer criterion to the actual residual \(r\) once its direction lies in this cone. For instance, \((1,1,t)\) is in the cone for \(0<t\le15/4\), so the positive residual ratio is unbounded as \(t\) decreases to zero. The exceptional all-zero residual is covered by \cite{v81}.
+
+\paragraph{Exact physical controls.}
+For q18 the companion control has live weight \(27853/5000>5.40\) and ratio \(3/4<13/16\); a downward pressure-one calibration is strictly positive definite (LDL pivots \(>1/60\)) and has the same unique minimizing law. For q50 take \(P=2I\) and uniform exterior entries \((1+r_i)/2\) on each of the four contacts, with \(r=(8,1,2)/100\). This lies strictly within the cone with max/min \(8\). Lowering those entries to \(1/2\) gives a positive definite raw matrix (its exterior Schur debit has trace \(3/2<2\)) with exact unit pressures at \(q_S=\one/2\). Restoring the entries preserves this unique minimizing law. Neither control claims sharpness.
+
+\begin{thebibliography}{9}
+\bibitem{sion} M. Sion, On general minimax theorems. \emph{Pacific J. Math.} 8 (1958), 171--176. \href{https://doi.org/10.2140/pjm.1958.8.171}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN. \emph{Linear Algebra Appl.} (2016). \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\bibitem{v80} OpenAI model (via Dots). \href{https://github.com/isobed18/dots-maths/tree/1f12032193d20f178da7dea0ea2347dd01ca514b/papers/pentagon-sdp/2026-12-22-v80}{Fixed-input Schur transfer for radial graph comparisons}, 2026.
+\bibitem{v81} OpenAI model (via Dots). \href{https://github.com/isobed18/dots-maths/tree/f99f4514dea3ee645d4c2917b14ddd9b0534cf16/papers/pentagon-sdp/2026-12-22-v81}{Mixed residuals in fixed-input Schur transfer}, 2026.
+\end{thebibliography}
+\end{document}
