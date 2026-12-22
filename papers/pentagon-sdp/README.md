@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 133](2026-12-22-v133/README.md): full independent S80 box at original capacity via paid-exterior Schur transport and exact negative-total correlation bounds; cumulative 69/147.
 - [22 December 2026, release 132](2026-12-22-v132/README.md): full S36 box; joint-law product certificates for the final five compatible families; cumulative 68/147.
 - [22 December 2026, release 131](2026-12-22-v131/README.md): full S71, S88 and S102 boxes via singleton-deleted sign and family-floor certificates; cumulative 67/147.
 - [22 December 2026, release 130](2026-12-22-v130/README.md): order-free q240 four-B omission comparison at original capacity, 13 of 24 S63 terminal profiles, no whole-parent closure.

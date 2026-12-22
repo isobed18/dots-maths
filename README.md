@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Paid-exterior transportation repair for a twelve-site Gram comparison](papers/pentagon-sdp/2026-12-22-v133/README.md) | Full S80 independent physical box, exact correlation certificate and nonnegative Schur transport; cumulative 69/147. |
 | 22 December 2026 | [Joint-law product certificates for a twelve-site Gram comparison](papers/pentagon-sdp/2026-12-22-v132/README.md) | S36 complete box via shared-coefficient joint-law product relaxation with exact duals; cumulative 68/147. |
 | 22 December 2026 | [Singleton-deletion and family-floor comparison for three further twelve-site links](papers/pentagon-sdp/2026-12-22-v131/README.md) | S71, S88 and S102 complete independent physical ordinary comparison; cumulative 67/147. |
 | 22 December 2026 | [Order-free comparison for the four-B omission of a twelve-site pentagon](papers/pentagon-sdp/2026-12-22-v130/README.md) | Full q240 support comparison at original capacity via residual-plane proof, 13/24 S63 terminal profiles; no full-parent increment. |

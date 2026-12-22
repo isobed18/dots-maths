@@ -1,0 +1,143 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Paid-exterior transportation repair for a twelve-site Gram comparison}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at the original capacity throughout the independent physical coefficient box of the canonical maximal twelve-site link $S_{80}$. After finite witness-family reduction, a four-label Schur complement admits a nonnegative repair via a two-by-two transportation interval. An exact correlation enclosure handles the negative-total directions not covered by raw face copositivity. The certified maximal twelve-site parent cover reaches 69 of 147.
+\end{abstract}
+\section{Finite reduction}
+Set $a_0=2-\sqrt2$, $M=2I+U$ with independent genuine edge coefficients in $[0,a_0]$ and zero nonedge coefficients, $\lambda=\min_{p\in\Delta}p^\top Mp$, and $K=M-\lambda\one\one^\top$. Ordinary Gram comparison at capacity $4-2\lambda$ is exactly the SPN property of $K$, meaning that it is a sum of a positive semidefinite and an entrywise nonnegative matrix \cite{v125}.
+\begin{theorem}
+For the canonical maximal twelve-site link $S_{80}$ of \cite{v125}, the matrix $K$ is SPN throughout the independent physical coefficient box.
+\end{theorem}
+Take a minimum-sum genuine downward trim preserving $\lambda$; trimmed coefficients can be restored in the nonnegative summand. Each retained edge has a minimizing law exact at both endpoints with at least one endpoint live \cite[Corollary 25]{dh}. Put $\mu=1/\lambda$ and normalize every minimizing law $q$ to satisfy $\one^\top q=\mu$, $Mq-\one=Kq\ge0$, exact on live support. Then $0\le q_i\le1/2$. Its profile is
+\[
+ O=\{i:q_i=0\},\qquad R=\{i:(Kq)_i>0\}.
+\]
+In a non-SPN trim $|O|\ge2$, and $|O|=2$ implies $R=O$ \cite[Lemmas 3.1--3.2]{sm}. Every omitted row needs at least four live genuine neighbors, since $3a_0/2<1$.
+ 
+The exact sign-cut screen of \cite{v125,v127} gives 32 non-strict cut representatives, stable anchors $2,5,6,8,9,11$, and one relevant signature (bit mask 2816 relative to anchor 2) with eligible unsafe coordinates $0,10$. By the supported-residual criterion of \cite{v125} every $R$ in a non-SPN trim must meet this set. For two profiles $(O,R),(P,Q)$, cross-energy symmetry requires $R\setminus P\ne\varnothing$ exactly when $Q\setminus O\ne\varnothing$; if both vanish, the midpoint profile $(O\cap P,R\cup Q)$ is present. Distinct-profile secants are nonzero total-zero directions, vanish on common omissions, have opposite strict signs on exclusive omissions and nonpositive raw energy. Test their signature-compatible cuts. A four-live-contact omitted row forces each of the four coefficients to be at least $2-3a_0$. Propagate compatible retained-edge witnesses and the four-contact requirement. This gives $81\to51\to21$ profiles, including the bipartite singleton deletion test of \cite{v127}.
+
+Apply also the following singleton repair. When $R=\{i\}$, the $i$-deleted principal $K'$ kills the restricted law. A negative direction on that principal can be centered by the restricted law to a total-zero negative raw tangent. If every compatible adverse deleted cut has monochromatic unpaid omissions $O\setminus R$, orient that direction nonnegative on unpaid omissions and translate by a sufficiently large multiple of the law to a nonnegative vector without changing energy. Copositivity is contradicted, so $K'$ is PSD and $K$ is SPN by \cite[Lemma 3.1]{sm}. Eight profiles are excluded, leaving 13.
+
+Enumerate all nonempty compatible families with every required midpoint profile and sufficient live retained-edge witnesses. Forty-eight families survive. For each, restrict the possible retained graph to the union of the witnessable edges and impose the union of all compulsory floors \cite{v128}. The secant cut tests eliminate eight families. The remaining 40, in bit-mask profile notation, are precisely:
+\begin{itemize}
+\item 16 pairs $L\times R$, with $L=(O,5)$, $O\in\{5,37,69,101\}$ and $R=(P,3072)$, $P\in\{3072,3328,3584,3840\}$.
+\item 16 triples containing such a pair and the profile $(1025,1025)$.
+\item Eight singleton-vs-double pairs: $L$ with $(3073,1024)$ and their reflections under the graph automorphism $(0,1,\ldots,11)\mapsto(10,7,11,4,3,8,9,1,5,6,0,2)$.
+\end{itemize}
+It suffices to prove comparison given the corresponding two laws, irrespective of other laws.
+\section{The four-label Schur complement}
+Set $A=\{0,2\}$, $B=\{10,11\}$, $E=A\cup B$, and let $C$ be the other eight labels. The core graph has isolated labels $1,7$, edge $3$--$4$, and $K_{2,2}$ between $\{5,6\}$ and $\{8,9\}$. Write
+\[
+ Q=M_{CC},\quad V=M_{CE},\quad W=M_{EE},\qquad
+ h=Q^{-1}\one,\quad \mu_C=\one^\top h.
+\]
+The matrix $Q$ is PD by the degree-two spectral bound. The contraction $h_i=(1-\sum_j U_{ij}h_j)/2$ on $[0,1/2]^C$ gives $h>0$. Testing $h/\mu_C$ gives $\lambda\le1/\mu_C$; equality would yield a minimizing law omitting all four exterior sites (mask 3077), absent from the surviving profiles. Thus $\delta=\mu-\mu_C>0$ and $K_{CC}=Q-\lambda\one\one^\top$ is PD by Cauchy--Schwarz. Define
+\[
+ S=W-V^\top Q^{-1}V,\qquad b=\one-V^\top h,\qquad L=S-bb^\top/\delta.
+\]
+Writing $x_C=z-Q^{-1}Vv$ in the raw partition shows that $L$ is the Schur complement of $K_{CC}$ in $K$: minimize
+\[
+ z^\top Qz+v^\top Sv-\lambda(\one^\top z+b^\top v)^2
+\]
+over real $z$, obtaining $z=h(b^\top v)/\delta$ and total sum $(b^\top v)/(1-\lambda\mu_C)$.
+
+The law $q_L$ omits and pays both $A$ and has $q_{LB}=(l_{10},l_{11})>0$. In the double case $q_R$ omits and pays both $B$ and $q_{RA}=(r_0,r_2)>0$; in the singleton case $q_R$ has $O=\{0,10,11\}$, $R=\{10\}$, $q_{RA}=(0,r_2)$ with $r_2>0$. Exact rows on $C$ hold even at unpaid core omissions. The exact law equations give
+\[
+ S_A q_{RA}=b_A,\quad S_B q_{LB}=b_B,\qquad
+ b_A^\top q_{RA}=b_B^\top q_{LB}=\delta.
+\]
+The principal $K_{C\cup A}$ kills $q_R$ restricted and is PSD with exactly this kernel: centering on the law gives a total-zero tangent on the deletion of stable site 11, hence strictly positive unless that centered vector vanishes. Similarly $K_{C\cup B}$ has exactly the kernel of restricted $q_L$ by stability of site 2. Thus the two diagonal blocks $L_A,L_B$ are PSD rank one with kernels $q_{RA},q_{LB}$. The raw blocks $S_A,S_B$ are PD since restoring the $bb^\top/\delta$ shift is strictly positive on each kernel.
+\section{Opposite-pair copositivity}
+Fix $i\in A,j\in B$ and $F=C\cup\{i,j\}$. The rational comparison $1000I-293\operatorname{Adj}(F)$ is PD in the checker, proving raw $M_F$ PD throughout the box by evaluating the lower form on absolute coordinates. Every core label of this face has total degree at most three, internal degree at most two.
+
+\paragraph{Positive-total directions.}
+Minimize $\phi(x)=x^\top M_Fx/2-\one^\top x$ over real core coordinates and nonnegative exterior coordinates. Strict convexity gives a unique optimizer. For fixed exterior vector $v\in[0,1/2]^2$, the core solution is strictly positive and at most $1/2$: its inverse-one contraction maps the core half-box into itself with lower bound $(1-3a_0/2)/2>0$. The reduced raw potential has active equations $S_{PP}v_P=b_P$ for the active exterior set $P$. At the half-box corner $v_P=\one_P/2$ and inactive exterior zero, the core is positive and the active reduced gradients are nonnegative. When the active offdiagonal is nonpositive, the PD $Z$-matrix inverse is nonnegative, giving $v_P\le\one_P/2$. When the offdiagonal is positive, each single-active half-box corner gives $b_i\le S_{ii}/2$, and the exact active row with the other exterior nonnegative yields $v_i\le1/2$. Singleton and empty active sets are included. Thus the relaxed optimizer is entirely nonnegative, and its potential is at least $-\mu/2$ by the capacity inequality. For any relaxed vector with total sum $s>0$ and raw energy $e=x^\top M_F x$, scaling by $s/e$ gives potential $-s^2/(2e)$, so $e\ge\lambda s^2$. A negative Schur direction with $v\ge0$ must therefore have negative total, hence $b^\top v<0$; zero total is ruled out by raw PD.
+
+\paragraph{Negative-total directions.}
+For $i\in A$ with $b_i<0$, write $q_{RA}=(t,u)$ in the order $(i,k)$, where $t,u\ge0$. If $s=S_{ik}$, $d_i=S_{ii}$, $d_k=S_{kk}$, then $b_i=d_it+su<0$ and
+\[
+ b_i^2d_k-s^2\delta=(d_id_k-s^2)t(d_it+2su)\le0.
+\]
+Consequently $(b_i)_-\le\sqrt{\delta d_i}\rho_A$, where
+\[
+ \rho_A=\max(0,-S_{0,2}/\sqrt{S_{00}S_{22}}),
+ \qquad \rho_B=\max(0,-S_{10,11}/\sqrt{S_{10,10}S_{11,11}}).
+\]
+Set $r=\max(0,-S_{ij}/\sqrt{S_{ii}S_{jj}})$. For $v\ge0$ with $b^\top v<0$, put $y_i=\sqrt{S_{ii}}v_i$, $y_j=\sqrt{S_{jj}}v_j$. Then
+\[
+ v^\top Lv\ge y_i^2+y_j^2-2ry_iy_j-(\rho_A y_i+\rho_B y_j)^2.
+\]
+This is strictly positive for nonzero $y$ if $\rho_A^2+\rho_B^2+2r\rho_A\rho_B+r^2<1$, by the two-dimensional determinant test.
+
+\section{Uniform exact correlation enclosure}
+Let $a=293/500>a_0$. Let $T$ be the sum of four central $K_{2,2}$ coefficients (matrix $W_c$) and $T_i$ the sum of the two exterior coefficients from site $i$ to its core shore. Define $f(s)=\lfloor s/a\rfloor a^2+(s-a\lfloor s/a\rfloor)^2$, the cap-constrained upper bound for a sum of squares. On a five-sum box, use upper endpoints $H,H_i$ and lower endpoints $l,l_i$. The central same-shore inverse is $(2I-W_c^\top W_c/2)^{-1}$ or its transposed-shore counterpart. Its diagonal Gram contribution is at most
+\[
+ p_i=f(H_i)/(2-f(H)/2)
+\]
+since the squared operator norm of $W_c$ is at most its squared Frobenius norm. Same-shore cross contributions are at most $\sqrt{p_i p_k}$. The low-core diagonal bounds, in exterior order $0,2,10,11$, are
+\[
+ d_{\rm low}=\left(a^2+\frac{2a^2}{4-a^2},\ \frac{a^2}{2}+\frac{2a^2}{4-a^2}\right)\quad\text{repeated twice}.
+\]
+They count the isolated contacts and the single contact to edge 3--4. The same-side low-core cross is bounded by $a^2/2$ (the shared isolate), since the opposite entries of the edge inverse are negative. Thus $D_i=2-d_{{\rm low},i}-p_i$ bounds $S_{ii}$ from below, and $\rho_A\le(a^2/2+\sqrt{p_0p_2})/\sqrt{D_0D_2}$, similarly $\rho_B$.
+
+Opposite-side low-core contributions are bounded by
+\[
+ L_{0,10}^{\rm low}=a^2,\quad L_{0,11}^{\rm low}=L_{2,10}^{\rm low}=a^2/2+2a^2/(4-a^2),\quad L_{2,11}^{\rm low}=0.
+\]
+Genuine exterior edges can only increase the raw cross entry. The central opposite-shore inverse is the negative of $W_c/4$ times the entrywise nonnegative geometric series in $W_c^\top W_c/4$. Each core coefficient is at least $t=\max(0,l-3a)$ and each exterior component at least $w_i=\max(0,l_i-a)$. The sum of the first term is at least $l/4$; comparison of all higher terms to the uniform two-by-two matrix with entries $t$ gives sum at least $t^3/(1-t^2)$. Hence
+\[
+ r^2\le\max_{i\in A,j\in B}
+ \frac{\max(0,L_{ij}^{\rm low}-w_iw_j(l/4+t^3/(1-t^2)))^2}{D_iD_j}.
+\]
+The rational checker rounds each square root $\sqrt{p_i p_k}$ upward to a multiple of $1/10000$ and uses those bounds over a balanced dyadic partition of $[0,4a]\times[0,2a]^4$. At each accepted box, with upper squared bounds $u_A,u_B,u_r$, it checks
+\[
+ X=1-u_A-u_B-u_r>0,\qquad X^2>4u_Au_Bu_r.
+\]
+The exact tree has 463 nodes, 232 leaves and maximum depth 31. It proves the desired strict correlation inequality on the whole parameter box, so every opposite two-label principal of $L$ is copositive: $L_{ij}\ge-\sqrt{L_{ii}L_{jj}}$.
+
+\section{Nonnegative transportation repair}
+Write $C_{AB}$ for the cross block of $L$, and $g_{LA},g_{RB}$ for the exterior residuals of the two laws. After core elimination,
+\[
+ C_{AB}q_{LB}=g_{LA},\qquad C_{AB}^\top q_{RA}=g_{RB}.
+\]
+We construct an entrywise nonnegative symmetric matrix $N$ supported solely on the cross block $A\times B$ and its transpose with $L-N$ PSD. The PD core then gives $K-N$ PSD.
+
+\paragraph{Double-paid case.}
+Scale the two sides by their positive live exterior masses. Diagonal blocks become $\alpha\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$ and $\beta\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$ with $\alpha,\beta>0$. The scaled cross matrix $c$ has nonnegative row and column sums by the residual identities, and $c_{ij}\ge-\sqrt{\alpha\beta}$ by opposite-pair copositivity. The interval
+\[
+ [\max(-c_{12},-c_{21},-\sqrt{\alpha\beta}),\,
+   \min(c_{11},c_{22},\sqrt{\alpha\beta})]
+\]
+is nonempty: row and column sums handle the comparisons of signed entries, and the copositive bounds handle $\pm\sqrt{\alpha\beta}$. Choose $\gamma$ in it and retain the cross block $\gamma\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$. The difference is nonnegative, and the resulting matrix is PSD since $|\gamma|\le\sqrt{\alpha\beta}$. Undo scaling. This also covers all 16 triples, which contain these two laws.
+
+\paragraph{Singleton-vs-double case.}
+Here $L_A=\operatorname{diag}(\alpha,0)$ and $L_B$ has positive kernel $(l_{10},l_{11})$. The residual identity gives $C_{2,10}=g_{R,10}/r_2>0$, $C_{2,11}=0$ and $C_{0,10}l_{10}+C_{0,11}l_{11}=g_{L,0}>0$. Set $N_{2,10}=C_{2,10}$, $N_{2,11}=0$ and choose
+\[
+ 0\le N_{0,11}\le g_{L,0}/l_{11},\qquad
+ N_{0,10}=(g_{L,0}-N_{0,11}l_{11})/l_{10}.
+\]
+This is nonnegative and the retained cross row 2 is zero, row 0 kills the kernel of $L_B$. Writing $x=C_{0,11}-N_{0,11}$, positivity is equivalent to $|x|\le\sqrt{\alpha L_{11,11}}$ by rank one of $L_B$. The feasible interval for $x$ has upper endpoint $C_{0,11}\ge-\sqrt{\alpha L_{11,11}}$ and lower endpoint $-C_{0,10}l_{10}/l_{11}\le\sqrt{\alpha L_{11,11}}$ by opposite-pair copositivity and $L_{10,10}l_{10}^2=L_{11,11}l_{11}^2$. Thus it intersects the PSD interval. The free entry $N_{0,11}$ is permitted because 0 is a common omission of the two laws. Reflection covers the other singleton direction. This completes every remaining family and proves the theorem.
+
+\section{Exact replay}
+Run \texttt{python3 -I -B -S replay/check.py}. The first checker regenerates the canonical census and all finite family tests (48 families, eight excluded by graph cuts and 40 by the analytic repair); the second checks all two-label raw face PD tests and the 463-node exact correlation subdivision. Both require only the Python standard library. This is one additional full maximal parent, increasing the certified cover to 69 of 147.
+
+\begin{thebibliography}{9}\small
+\bibitem{v125} \href{https://github.com/isobed18/dots-maths/tree/f44fcea1a61a70b0c7a96237289f19f120bec202/papers/pentagon-sdp/2026-12-22-v125}{Ordinary Gram comparison for fifty-seven twelve-site parent boxes}, Release 125, 2026.
+\bibitem{v127} \href{https://github.com/isobed18/dots-maths/tree/c5aaed018d3aa662f639acba57ea68d556359084/papers/pentagon-sdp/2026-12-22-v127}{Three further twelve-site parent boxes for ordinary Gram comparison}, Release 127, 2026.
+\bibitem{v128} \href{https://github.com/isobed18/dots-maths/tree/a11a9ea3fb99682460f7d64d1b5c649acf66b15d/papers/pentagon-sdp/2026-12-22-v128}{Family-specific retained-edge bounds for three twelve-site Gram comparisons}, Release 128, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\bibitem{zhou} H. Zhou, \href{https://arxiv.org/html/2611.38525v3#S5}{Asymptotic Spectral Geometry and the Complexity of Tensors}, arXiv:2611.38525v3, 2026, Lemma 5.4.
+\end{thebibliography}
+\end{document}
