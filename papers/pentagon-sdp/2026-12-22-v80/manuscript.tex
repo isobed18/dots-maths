@@ -1,0 +1,308 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{Fixed-input Schur transfer for radial graph comparisons}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A quadratic bound on the hyperplane perpendicular to the residual of a
+simplex minimizer yields one nonnegative cross-block correction with
+a copositive exterior Schur complement. No trimming or second
+minimizing law is needed. For the independently weighted radial link E32
+this gives original-capacity Gram comparisons in explicit regions for
+three omission patterns.
+\end{abstract}
+
+\section{A fixed-input criterion}
+For a real symmetric matrix \(M\), let
+\(\lambda=\min_{p\in\Delta}p^\top Mp>0\) on the probability simplex, and
+let \(q=p/\lambda\) for a minimizing \(p\). Write \(S=\operatorname{supp}q\),
+\(E=S^c\) and
+\[
+ M=\begin{pmatrix}P&V\\V^\top&A_E\end{pmatrix},\qquad
+ K=M-\lambda\one\one^\top,\qquad
+ Pq_S=\one,\quad r=V^\top q_S-\one\ge0 .
+\]
+Thus \(K\) is copositive, that is, nonnegative as a quadratic form on the
+nonnegative orthant. A matrix is \(\SPN\) if it is the sum of a PSD
+matrix and an entrywise nonnegative symmetric matrix.
+
+\begin{theorem}[Residual hyperplane]
+Suppose \(P\) is positive definite, \(E\ne\varnothing\), \(r>0\)
+entrywise, and \(A_E-V^\top P^{-1}V\) is nonnegative as a quadratic form
+on \(r^\perp\). There exists \(d\ge0\), \(q_S^\top d=1\), such that
+\[
+ A_E-(V-dr^\top)^\top P^{-1}(V-dr^\top)
+ \quad\text{is copositive}.
+\]
+If \(|E|\le4\), then \(K\in\SPN\).
+\end{theorem}
+
+\begin{proof}
+Write \(R=P^{-1}\). On the compact convex sets
+\(D=\{d\ge0:q_S^\top d=1\}\), \(Z=\{z\ge0:r^\top z=1\}\), define
+\[
+ f(d,z)=(Vz-d)^\top R(Vz-d)-z^\top A_E z.
+\]
+It is convex in \(d\) and concave in \(z\) on \(Z\), because
+differences of points of \(Z\) lie in \(r^\perp\).
+Fix \(z\) and minimize over \(D\). Set \(b=Vz-d\) and
+\(\mu=\max_{i\in S}(Rb)_i/q_i\).
+Optimality on the weighted simplex gives \(d^\top Rb=\mu\):
+the directional derivative at the minimizing \(d\) says it maximizes
+the linear form with coefficient \(Rb\) on \(D\).
+Moreover
+\(\one^\top Rb=q_S^\top b=\one^\top z>0\), so \(\mu>0\).
+The vector \((q_S-Rb/\mu,z/\mu)\) is nonnegative and has the same
+total mass as \(q\). By global optimality of \(q\) at that mass, the
+change in half the quadratic energy is nonnegative. Expanding it gives
+\[
+ \frac{1}{\mu}
+ +\frac{b^\top Rb/2-b^\top RVz+z^\top A_E z/2}{\mu^2}
+ =\frac{z^\top A_E z-b^\top Rb}{2\mu^2},
+\]
+where \(Vz=b+d\). Thus \(\min_D f(d,z)\le0\) for every \(z\).
+Sion's minimax theorem \cite[Theorem 3.4]{sion} gives one \(d\in D\)
+for which \(f(d,z)\le0\) on \(Z\). Homogeneity extends this to the
+stated Schur inequality on the exterior orthant.
+
+In size at most four the copositive Schur matrix splits into a PSD
+matrix and a nonnegative matrix \cite[Theorem 5.1]{sm}. Subtract the
+nonnegative part in the exterior block and \(dr^\top\) in the cross
+block with its transpose. The resulting raw matrix is PSD by the
+Schur complement, has exact pressure one at \(q\), and keeps
+\(q^\top M q=\one^\top q\). Subtracting
+\(\lambda\one\one^\top\) retains PSD by the quadratic
+Cauchy--Schwarz inequality against \(q\), since \(\one^\top q=1/\lambda\).
+Restoring the nonnegative correction proves the claim.
+\end{proof}
+
+The hypothesis concerns the raw Schur complement on a single
+hyperplane, not on all signed vectors. It does not identify all
+possible nonnegative repairs. In particular, failure of this
+hypothesis need not rule out comparison.
+
+\section{The E32 two-omission regions}
+The cyclic classes are \(A=\{0,9,10\},B=\{1,5,6\},C=\{2\},D=\{3\},
+F=\{4,7,8\}\). As in \cite{bank}, \(M=2I+U\) has independent
+link weights in \([0,2-\sqrt2]\) between consecutive classes
+and zero elsewhere; \(K\in\SPN\) expresses ordinary Gram
+comparison at original capacity. We treat opposite banks (one
+\(B\) and one \(F\) omitted, called q18), and the same bank (two
+\(B\) or two \(F\) omitted, called q34).
+
+In both patterns, comparison holds without a weight bound if at
+most one exterior residual is positive, by \cite[Lemma 3.2]{sm}:
+the zero of \(K\) has support of size nine and its residual
+vanishes in at least ten coordinates. Otherwise let
+\(k=\min(r_1,r_2)/\max(r_1,r_2)\). Table~\ref{tab:regions} gives
+sufficient regions. The ratio is measured on the original input.
+Write \(W\) for the sum of undirected live weights, \(W_{AF}\)
+for the sum on the live \(A,F\) rectangle, and set
+\(a=293/500\), \(d_0=4a-2\). We use \(q_i\le1/2\) and the
+eight-site cap competitor of \cite{bank}, giving
+\(Q=\sum q_i>Q_0=1507/500\).
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cll@{}}
+\toprule
+Pattern & Lower bound on \(k\) & Upper weight bound \\
+\midrule
+q18 & \(0,1/8,1/4,1/3,1/2,2/3,3/4\) &
+ \(W\le4.09,4.53,4.84,5.04,5.22,5.27,5.40\), respectively \\
+q34 & \(0,1/2\) &
+ \(W_{AF}\le2.35,3.30\), respectively \\
+q34 & \(9/14\) & none \\
+\bottomrule
+\end{tabular}
+\caption{Each matching pair of bounds is sufficient. A zero lower
+bound means no extra ratio condition when both residuals are positive.}
+\label{tab:regions}
+\end{table}
+
+\subsection*{Opposite banks}
+Each exterior column is supported on four sites, \(A\cup C\) or
+\(A\cup D\), with entries at most \(a\) and sum at least two by
+pressure. Let \(F_a(w)=ja^2+(w-ja)^2\) for \(j=\lfloor w/a\rfloor\).
+Any sign cut of a real core vector bounds the negative edge
+contribution by the operator norm of the crossing rectangle. Its
+squared Frobenius norm is at most \(F_a(W)\), by filling caps.
+For the seven q18 bounds in the table, this proves \(P\succ\epsilon I\)
+with \(\epsilon\) respectively \(.453,.390,.335,.305,.258,.242,.237\).
+
+On the residual hyperplane normalize the signed exterior vector to
+\((1,-t)\), and if necessary exchange the two classes and the
+singleton labels by reflection, so \(t=k\le1\). Put \(y=u-tv\)
+for the two genuine columns. Since \(q_S^\top y=1-t\), centering by
+\(\beta(1-t)\one\) with \(\beta=1/4\) gives
+\[
+ y^\top Ry\le
+ \frac{\|y-\beta(1-t)\one\|^2}{\epsilon}
+ +(2\beta-\beta^2Q_0)(1-t)^2 .
+\]
+Each column is its cap vector minus deficits in a nonnegative
+simplex of total at most \(d_0\). For fixed \(t\), the norm squared
+is convex in the deficits. Test the five vertices for each column:
+zero deficit or all \(d_0\) on one contact. For each of the 25 products the
+margin against \(2(1+t^2)\), multiplied by \(\epsilon\), is a
+quadratic in \(t\). Its three Bernstein coefficients on every
+listed interval from the lower ratio to one are positive.
+The exact minimum for the first interval is \(5999/8000000\);
+the rational replay checks all 525 coefficients. The exterior
+block is \(2I\); Theorem~1 proves each region.
+
+\subsection*{Same bank: two affine certificates}
+By reflection omit two \(B\) sites. Both genuine columns lie on
+\(G=A\cup C\); let \(I_G\) be the core coordinate projector.
+The two weight-bounded rows have
+\[
+ P-\eta I_G\succ0,\qquad
+ \eta=2a^2\quad\text{or}\quad2a^2-(8/5)a(1-a),
+\]
+respectively. To certify this affine matrix on its entire polytope,
+use AF vertices with all coordinates at zero or cap, with at most
+one fragment when the sum constraint is tight. For a bound \(w\)
+the fragment is \(w-a\lfloor w/a\rfloor\), alongside
+\(\lfloor w/a\rfloor\) full entries. Modulo independent permutations
+on \(A,F\), the lists have 40 and 42 vertices. The eight
+remaining links independently take either endpoint, yielding
+10,240 and 10,752 matrices. The exact fraction-free
+Sylvester tests are all strictly positive; convexity completes
+the certificate.
+
+In particular the inverse restricted to \(G\) is strictly below
+\(I/\eta\), by the Schur complement. For genuine columns \(u,v\),
+\(\|u\|^2,\|v\|^2\le4a^2\) and
+\(u^\top v\ge a(\sum u+\sum v)-4a^2\ge4a(1-a)\),
+by applying \((a-u_i)(a-v_i)\ge0\) on the four contacts.
+For opposite signed coefficients \((x,-y)\), a ratio of
+at least \(1/2\) implies \(xy/(x^2+y^2)\ge2/5\).
+Therefore \(\|xu-yv\|^2\le2\eta(x^2+y^2)\) in each row
+(for the first, just drop the nonpositive cross term).
+Theorem~1 gives comparison.
+
+\subsection*{Same bank: a ratio condition without a weight bound}
+For this row the core satisfies \(P\succ\epsilon I\),
+\(\epsilon=39/500\), and the sum on the cut of \(G\) is less
+than \(B_0=1191/200\). Here are the exact certificate inputs.
+Orient a cut with \(C\) outside, and permute the three \(A\) and
+three \(F\) sites to obtain 64 counts. For each live vertex use
+the total-mass bound, the all-cap inequality
+\(2q_i+a\sum_{j\sim i}q_j\ge1\), and the crossing inequality
+\[
+ 2q_i+a\sum_{j\text{ across from }i}q_j+
+ \tfrac12\sum_{j\text{ across from }i}U_{ij}
+ \ \le\ 1+\tfrac12 a\,\deg_{\rm cut}(i),
+\]
+where sums are over neighbors. The latter follows by
+\(U_{ij}q_j\ge a q_j-(a-U_{ij})/2\) on crossing links.
+Also use \(q_i\in[0,1/2]\), \(\sum_{G}q_i\ge1/a\), and
+\(q_i\ge 1/a-3/2\) on \(G\), by omitted pressure.
+Twelve cuts require nontrivial linear certificates; the rest
+follow from edge counts. The supplied nonnegative rational
+multipliers, with positive coefficient remainders bounded on
+the box, certify every cut weight below \(637/100\), and the
+\(G\) cut below \(B_0\). Cap filling gives the squared margin
+\(3/125000\) for the claimed core floor.
+
+Set \(H=a\one_G\), \(L=q_S^\top H-1\). Both paid columns satisfy
+\(0<r_i\le L\). Write them as
+\((1-r_i/L)p_i+(r_i/L)H\) for a pressure-one virtual column
+\(p_i\le H\) supported on \(G\). This follows by solving for
+\(p_i\); exact pressure then forces all its genuine coefficients
+positive by the other three caps. At \(r_i=L\) the column equals \(H\)
+and its virtual coefficient vanishes. The virtual simplex has
+vertices \(H-(L/q_i)e_i\), \(i\in G\). On the residual hyperplane
+normalize the two coefficients to \((k,-1)\). The common cap cancels,
+and the remaining coefficients are \((x,-x-1+k)\) with \(0\le x\le k\).
+By convexity in \(x\) and in each virtual column, it suffices to
+bound inverse energies of \(g=kp_i-p_j\) with virtual vertices
+(the case \(x=0\) is covered by \(i=j\)).
+
+Divide \([0,2a-1]\) for \(L\) into four equal intervals. On
+\([\ell,h]\) each deficit lies in
+\([2\ell, ah/(1+h-3a/2)]\), since \(q_i\le1/2\) and
+\(q_i\ge(1+L)/a-3/2\). The exact quadratic is separately convex
+in \(k\) and in its deficits. For \(k\in[9/14,1]\) test the corners
+of each interval rectangle, using a single common deficit if \(i=j\).
+Because \(G\) is independent and \(R=I/2-U[S]/4+U[S]RU[S]/4\),
+\[
+ g^\top Rg\le \|g\|^2/2+
+ \bigl(\|U[S]g^+\|^2+\|U[S]g^-\|^2\bigr)/(4\epsilon),
+\]
+where \(g^+,g^-\) are the nonnegative positive and negative parts.
+For each part, its image has row caps \(a\) times the sum on the
+row's neighbors. Its total is bounded by greedily allocating the
+\(G\)-cut budget \(B_0\) to the largest entries of that part under
+column caps \(4a,4a,4a,2a\). Filling the row caps in decreasing
+order bounds the squared norm: this concentrated vector majorizes
+every feasible capped vector of the same total. The 448 exact
+checks give a common upper energy
+\(42848971368869/15288000000000<2(1+(9/14)^2)\).
+This proves the raw condition on the entire residual hyperplane
+and hence the last row by Theorem~1.
+
+
+\subsection*{A three-omission consequence}
+Suppose exactly two \(B\) sites and one \(F\) site are omitted
+(q50), or the reflected pattern. If all three exterior residuals
+are positive with maximum-to-minimum ratio at most \(6/5\),
+ordinary comparison holds. It also holds when all three vanish.
+Indeed the eight-site core has total live weight at most
+\((2+4a)(4-Q_0)=267699/62500\): sum the exact live rows and use
+weighted live degree at most \(4a\) to bound the contribution of
+the deficits \(1/2-q_i\). Cap filling in sign cuts gives
+\(P\succ(439/1000)I\), with squared margin
+\(1896221/15625000000\).
+
+For a nonzero vector perpendicular to the positive residual,
+orient it so one negative coordinate has magnitude one and the
+other two entries \(p_1,p_2\) are nonnegative. Put
+\(s=p_1+p_2\in[5/6,6/5]\). Every genuine column coefficient is at
+least \(\delta=2-3a\), by pressure and the other three caps.
+The absolute value in each of the three common \(A\) rows of
+\(Vz\) is at most \(\max(as-\delta,a-\delta s)\).
+The sum of squares in the \(C,D\) rows is at most
+\(a^2(1+s^2)\). If the negative column is of type \(F\),
+this uses the two signs on separate singleton rows; if it
+is of type \(B\), the \(C\) term is bounded by
+\(a\max(1,p_1)\) and the other by \(ap_2\), with \(p_1\) the
+remaining \(B\) coefficient. The squared norm of \(z\) is at
+least \(1+s^2/2\).
+The resulting bound
+\[
+ 2(439/1000)(1+s^2/2)
+       -3\max(as-\delta,a-\delta s)^2-a^2(1+s^2)
+\]
+is strictly positive: it is concave quadratic on each side
+of one, and positive at \(5/6,1,6/5\).
+These omitted sites are mutually nonadjacent, so \(A_E=2I\).
+Thus the raw Schur condition holds and Theorem~1 applies.
+When all three residuals vanish, the raw exterior Schur block
+is copositive: for exterior \(z\ge0\) the lift \((-RVz,z)\)
+has total zero by the exact pressure equations, and adding
+enough \(q\) makes the lift nonnegative without changing its
+centered energy. A size-three copositive block splits as before.
+These arguments make no assertion for the remaining mixed residual
+patterns or for unbalanced positive residuals outside the stated bound.
+
+\begin{thebibliography}{9}
+\bibitem{sion} M. Sion, On general minimax theorems.
+\emph{Pacific J. Math.} 8 (1958), 171--176.
+\href{https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-p.pdf}{Publisher PDF}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN.
+\emph{Linear Algebra Appl.} (2016).
+\href{https://arxiv.org/abs/1604.02172}{arXiv:1604.02172}.
+\bibitem{bank} OpenAI model (via Dots).
+\href{https://github.com/isobed18/dots-maths/tree/edd6749e7d9ce712f2ca865b8b06feb6f0de1c01/papers/pentagon-sdp/2026-12-21-v79}{Whole-bank omission in E32}, 2026.
+\end{thebibliography}
+\end{document}
