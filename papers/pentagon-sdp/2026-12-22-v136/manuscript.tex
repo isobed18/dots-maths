@@ -1,0 +1,105 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Eliminating all mixed-law chambers of the independent six-by-six bipartite Gram comparison}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at the original capacity throughout every minimum-trim mixed-law chamber of the independent $K_{6,6}$ physical coefficient box. The four-by-four case follows from raw Schur bounds. A five-bucket mass-and-entry certificate proves a uniform strict raw principal estimate for four-by-five laws and, after witness reduction, every five-by-five law. The remaining full-parent question is reduced to two pure families with two paid labels each.
+\end{abstract}
+\section{Minimum trims and the ordered law set}
+Let $a=2-\sqrt2$, $M=\left(\begin{smallmatrix}2I&C\\C^\top&2I\end{smallmatrix}\right)$ with a six-by-six cross matrix $0\le C_{ij}\le a$. Let $\lambda=\min_{p\in\Delta}p^\top Mp$, $K=M-\lambda\one\one^\top$. Ordinary comparison at capacity $4-2\lambda$ is the SPN property of $K$ \cite{v125}. An input admits a minimum genuine downward trim preserving $\lambda$; restored coefficients form a nonnegative summand. In such a trim each positive edge has a minimizing witness exact at both ends with at least one endpoint live \cite[Corollary 25]{dh}. Normalize laws $q=(x,y)$ by $\one^\top q=\mu=1/\lambda$, $Mq-\one=Kq\ge0$, exact on live support. Hence $q_i\le1/2$. At an omitted site its opposite live contacts supply unit pressure, requiring at least four positive opposite sites. Call a law mixed when it omits a label on each shore; otherwise it covers at least one full shore.
+\begin{theorem}
+If some minimum genuine trim of the $K_{6,6}$ physical input has a mixed minimizing law, then ordinary Gram comparison holds at the original input capacity.
+\end{theorem}
+We use the bipartite law order ($x$ increasing, $y$ decreasing) from \cite{v121,v129}. For completeness, the normalized laws are a lattice under shorewise min/max with the complementary max/min: diagonal energies are preserved in sum, cross terms do not increase because $C\ge0$, and the defining lower energy bound and fixed total mass force equality and the original mass for both new laws. For a tangent $z=(u,v)$ satisfying $\sum u=\sum v=0$, the cross term may use $C-aJ/2$; its Frobenius norm is at most $3a<2$. Thus the raw energy is strictly positive for nonzero such $z$. Were two laws incomparable, their two nonzero disjoint increments from their meet would have nonpositive energy and zero cross energy (subtract the energies of the meet, each increment and the join). A nontrivial linear combination canceling both shore sums would contradict the strict wall. The laws are totally ordered, with a least and greatest element by compactness. In particular the $x$ support increases and the $y$ support decreases along the order. Every distinct law secant has nonpositive raw energy by copositivity:
+\[
+ (q-r)^\top M(q-r)=(q-r)^\top K(q-r)=-2q^\top Kr\le0.
+\]
+An $x$ label omitted at the greatest law is universally omitted with its residual minimized there; hence its residual there is zero by the retained-edge witness requirement. The analogous statement holds at the least law for an omitted $y$ label.
+
+Two repairs will be used. If a law is null for $K$ and covers a whole shore, then $M$ is PSD: a negative raw direction can be folded to absolute values on each shore with opposite signs across shores without increasing its energy. Orient it negative only on the full shore, then translate by the null law to obtain a nonnegative vector of negative $K$ energy, contradiction. Centering by the null law gives $K$ PSD. This applies to a principal after deleting paid labels when the restricted law is null and covers a full shore. Deleting one label and obtaining a PSD principal gives SPN by \cite[Lemma 3.1]{sm}.
+
+If a null law covers all but at most four labels, let $P$ be its active principal of $K$. It is PSD by perturbation about the strictly positive active law. For every vector $h\in\ker P$, small perturbations of either sign by $h$ on the support are nonnegative zeros; the nonnegative outside residuals of both signs, and original zero residual, force all cross columns into the range of $P$. The generalized Schur complement is copositive: at a nonnegative exterior vector the minimizing lift on the active coordinates can be translated by the null law into the orthant without altering energy. Its order is at most four, so Diananda's decomposition theorem (see \cite{zhou,sm}) makes it SPN. Embedding its nonnegative part on the exterior and using the block PSD extension proves $K$ SPN.
+\section{Raw active Schur bounds}
+When mixed, each shore has four or five live sites. On an active $4\times N$ block with $N\in\{4,5\}$, call the cross matrix $W$ and active masses $x,y$. Both shore sums are at least $1/a$. The active row pressure gives
+\[
+ \sum_j(a-W_{ij})y_j=a\sum_j y_j-(1-2x_i)\ge2x_i,
+\]
+so the row sum of $W$ is at most $Na-4x_i$; column sums are at most $4a-4y_j$. Set $A=293/500>a$, $z_0=1707/1000<1/a$ and $k_0=z_0-3/2$. The squared norm bound is $\|W\|^2\le S=A(4NA-4z_0)<4$ by the Frobenius norm. The active raw block is SPD. Its same-shore inverse blocks are entrywise nonnegative with sums at most
+\[
+ L=2+\frac{Q_C}{2(4-S)},\qquad R=N/2+\frac{Q_R}{2(4-S)},
+\]
+where $Q_R=\sum(NA-4x_i)^2$, $Q_C=\sum(4A-4y_j)^2$ bounded by evaluating the decreasing convex expressions on the relaxed mass lists $(k_0,1/2,1/2,1/2)$, adding a zero to the $y$ list if $N=5$. This follows from the inverse block formula, e.g. $I/2+W(4I-W^\top W)^{-1}W^\top/2$, and the norm bound. The opposite-shore inverse block is entrywise nonpositive by the geometric series. The active raw Schur complements therefore have nonnegative opposite-shore cross entries; for $m$ omitted labels on a shore, its diagonal block is bounded below by $(2-mA^2 L)I$ or $(2-mA^2R)I$ using entrywise bounds and the norm estimate.
+
+The exact margins needed below are those verified in \cite{v121}:
+\begin{center}\small
+\begin{tabular}{ccc}\toprule Active & $2-A^2R$ & $2-(6-N)A^2L$\\\midrule
+$4\times4$ & $88640132597/78339750000$ & $10300382597/39169875000$\\
+$4\times5$ & $5595228393/70830500000$ & $2791132597/35415250000$\\\bottomrule
+\end{tabular}
+\end{center}
+For $4\times4$, symmetry permits the second bound on both exterior blocks, each of dimension two. A different law secant has nonnegative exterior coordinates and would have strictly positive raw completed-square energy, contradiction. Thus the law is unique, retained-edge witnesses force its residual zero and the four-label exterior null-Schur argument applies.
+
+For $4\times5$, call the four-live shore $x$ and let $j$ be the single omitted $y$ label. A smaller law activates at most this one exterior $y$ coordinate, so the positive second margin excludes any distinct smaller law. Therefore this $q$ is least, $j$ universally omitted and $g_j(q)=0$.
+\section{The mixed four-by-five chamber}
+Suppose this law occurs in a non-SPN trim. If an $x$ label is universally omitted, delete it; the $K_{5,6}$ principal has the same capacity, retains exact edge witnesses and contains a mixed $4\times5$ law. The \cite{v121} two-sided Schur uniqueness proof (both margins above) makes this law unique in the principal, hence unique in the original. Its residual vanishes by witnesses and the null-Schur argument closes the case.
+
+Otherwise the greatest law covers all $x$. Delete the universally omitted $j$ and consider the $K_{6,5}$ principal, with same capacity and witnesses. There cannot be a mixed law relative to that principal, by the mixed-law uniqueness result in \cite{v121}, since $q$ itself covers all five remaining $y$ sites. No law covers that entire principal in a non-SPN case by \cite[Lemma 3.2]{sm}. Thus the set of laws full on the five remaining $y$ sites is closed, characterized by having at least one $x$ omission. Let $p$ be the greatest such law. If $p$ has five active $x$, its support contains that of $q$. Their reciprocal cross energy is zero since $p$ is exact on that support. The PSD active principal at $p$ kills their secant, also for the raw form by zero total sum. Extend the secant beyond $p$ to a boundary of the support, preserving mass and objective. The resulting law loses at least one $y$ site and no $x$ site. It cannot have fewer than four live $y$ sites, by omitted pressure, hence has $5\times4$ support. The reflected one-sided argument makes it greatest with its omitted $x$ label universal, a contradiction. If $p$ has just four active $x$, it shares the support of $q$ and the active raw SPD gives equality. Thus $q$ is the sole law full on the five remaining $y$ sites.
+
+Let $r$ be the least law full on $x$, and $b=g_x(q)$, $c=g_y(r)$ the residuals. If $b=0$, the first law is null since $g_j(q)=0$, and the null-Schur argument applies. If $c$ has at most one paid label, use the full-shore null folding and single-deletion repair. Otherwise every edge from a positive $b$ label to a positive $c$ label must vanish, since every pure-$x$ law pays the latter and the only other law $q$ pays the former. A paid $x$ at $q$ needs four contacts among its five live $y$ sites. Thus $c$ can contain at most one live $y$ label of $q$; it consists of $j$ and exactly one such label $l$.
+
+The paid omitted $x$ site has no genuine links to $j,l$. Let $A_4,Y_4$ denote the four $q$-live $x$ sites and four $q$-live $y$ sites excluding $l$. Their masses each sum to at least $1/a$: $j$ is exact at $q$, and the paid omitted $x$ site receives pressure exceeding one only from $Y_4$. Let $W$ be this $4\times4$ cross core.
+\section{An exact five-bucket estimate}
+We establish a uniform estimate used in this case and the next. Suppose the eight active masses of a $4\times4$ core $W$ have each shore sum at least $1/a$ and their live row equations hold in the full input. Set $A_0=.586$, $B_0=4A_0-2=.344$, $D_0=.293$, $k_0=.207$. Deficits $\alpha_i=1/2-x_i$ and $\beta_j=1/2-y_j$ each sum to at most $D_0$, and each mass is at least $k_0$. With $L=\sum W_{ij}$ and $m$ the minimum mass across the core, its row sums $r_i$ and column sums $c_j$ satisfy
+\[
+ r_i\le B_0+4\alpha_i,\quad \alpha_i\ge mr_i/2,
+ \qquad c_j\le B_0+4\beta_j,\quad\beta_j\ge mc_j/2 .
+\]
+The first pair of upper bounds is by cap pressure as above (other live contributions are nonnegative); the lower deficit bounds follow directly from exact live pressure. If the minimum mass is in row $i$, the other deficits together are at least $m(L-r_i)/2$; the column case is identical. Therefore
+\[
+ D_0\ge 1/2-m+(m/2)(L-4A_0+4m),
+\]
+or $2m^2+[-2+(L-B_0)/2]m+k_0\le0$. Since $L\le16A_0-4z_0<4+B_0$, nonnegative discriminant implies $L<1.771$ (the discriminant at that threshold is strictly negative). For each lower total threshold $L_0$, the positive value at $m_0$ and negative derivative on $[0,m_0]$ of the polynomial at $L_0$ prove $m>m_0$ whenever $L\ge L_0$. Then
+\[
+ D_0\ge(r_i-B_0)/4 + m_0(L-r_i)/2,
+\]
+and similarly for columns. This gives the following exact outward buckets:
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$1000L_0$ & total upper & $1000m_0$ & row/column upper & distinct Gram matrices\\\midrule
+0&1625&0&1516&165\\
+1625&1650&229&1424&165\\
+1650&1700&237&1396&165\\
+1700&1750&254&1327&165\\
+1750&1771&283&1212&445\\\bottomrule
+\end{tabular}
+\end{center}
+All coefficient bounds on $W$ are at most 586 in milliunits. The $4\times4$ core can be enlarged entrywise to total exactly the bucket upper $T$ preserving the entry cap and row/column upper $R$: since $2R>T$, at most one row and one column can saturate below that total, leaving at least nine unsaturated intersections, not all at entry cap since $T<9\cdot586$. Compact maximality forces the target total.
+
+At a vertex of this capped polytope, at most three fractional entries can occur, because the active constraints on fractional coordinates are among the total and the at most one saturated row and column. Their incidence columns must be linearly independent, else a two-sided perturbation stays in the face. Permute the saturated row and column to fixed index zero. Enumerate full entries, fractional incidence columns, solve their exact linear equations, assign actual cells and check original bounds. This covers every vertex. Construct the dominating $6\times5$ cross matrix with $W$ in its upper-left block, two additional all-cap rows on its first four columns, and final column all-cap on the first four rows and one additional row, zero on the last row. Its squared column Gram matrix has upper-left block $W^\top W+2A_0^2J$, cross entries $A_0 c_i+A_0^2$, last diagonal $5A_0^2$. The exact enumeration checks $4I$ minus this Gram is SPD at every vertex (counts shown in table). Convexity of the operator norm and monotonicity under nonnegative entrywise domination prove that the raw matrix of every such dominated cross shape is SPD. The $j$-deleted raw matrix of Section 3 has precisely this shape. Both $q,r$ omit $j$ and are distinct, contradicting their nonpositive raw secant. This completes the $4\times5$ and reflected $5\times4$ cases.
+\section{The mixed five-by-five chamber}
+Suppose a non-SPN trim has any mixed law. By the foregoing results all its mixed laws have $5\times5$ support, with both omissions paid by \cite[Lemma 3.2]{sm}. Their common support is forced by chain nesting and fixed cardinalities. The active raw principal is PSD by the corresponding fact for the active $K$ block. If singular, a kernel direction has total sum zero because $M_{\rm act}q_{\rm act}=\one$. It can be extended to a boundary law, losing an active site and still mixed, which is impossible by omitted pressure or the previous cases. Hence SPD gives uniqueness of the mixed law $q$; write $i,j$ for its omitted $x,y$ labels.
+
+Both pure families occur by witness monotonicity: otherwise an omitted paid label would be paid at all laws. They are compact (their closures cannot contain the paid mixed law, because residuals on a full shore vanish). Take $p$ greatest full-$y$ law and $r$ least full-$x$ law and let $b,c$ be their paid label sets. We have $i\in b$, $j\in c$, by monotonicity. The same witness argument forces zero genuine entries on $b\times\{j\}$ and $\{i\}\times c$, since each pure family pays its corresponding endpoint and $q$ pays both. At $q$, the omitted rows each need four contacts among five opposite live labels, so $|b|,|c|\le2$. If either is singleton, delete its paid label and use raw full-shore null folding. Otherwise $b=\{i,k\}$ and $c=\{j,l\}$ with $k,l$ live at $q$.
+
+Let $W$ be the $4\times4$ core of $q$-live labels excluding $k,l$. Both core sums are at least $1/a$ because paid $i$ only contacts the remaining four live $y$ labels and paid $j$ only the remaining four live $x$ labels. The five-bucket estimate applies. In the $i$-deleted raw principal, transpose the cross matrix: its upper-left block is $W^\top$, the two extra rows $j,l$ have at most cap entries on the four core columns, and the final column $k$ has at most five cap entries and zero on row $j$. This is exactly the certified dominating six-by-five shape, since row and column bounds are symmetric. Its raw matrix is SPD. Yet $p$ and $q$ are distinct and both omit $i$, contradicting the nonpositive secant. The theorem follows.
+
+\section{Replay and scope}
+The standard-library command \texttt{python3 -I -B -S replay/check.py} verifies the exact active Schur margins, scalar bucket bounds and all 1,105 distinct Gram matrices. The theorem closes every mixed chamber. In a pure-only trim, if all laws have a common full shore then its appropriate extremal law is null by witness monotonicity and full-shore folding applies. Otherwise both pure families occur; at their respective maximal-full-$y$ and minimal-full-$x$ laws the paid sets have a zero cross rectangle by the same witness argument. A paid row must have four contacts among six opposite labels, hence the other paid set has size at most two. If it is empty both laws are null by reciprocity. If either paid set is a singleton, the corresponding pure-law principal deletion is null and covers a full shore, giving SPN by \cite[Lemma 3.1]{sm}. Thus the outstanding pure-only case has two paid sites on each shore; no additional whole-parent box is asserted.
+\begin{thebibliography}{9}\small
+\bibitem{v121} \href{https://github.com/isobed18/dots-maths/blob/a35ceb551509177953ddb6c65206d1c14e6da529/papers/pentagon-sdp/2026-12-22-v121/appendices/baseline.md}{Baseline: five bipartite and 34 nonbipartite parents}, Release 121, 2026.
+\bibitem{v125} \href{https://github.com/isobed18/dots-maths/tree/f44fcea1a61a70b0c7a96237289f19f120bec202/papers/pentagon-sdp/2026-12-22-v125}{Ordinary Gram comparison for fifty-seven twelve-site parent boxes}, Release 125, 2026.
+\bibitem{v129} \href{https://github.com/isobed18/dots-maths/tree/f63d57c51df4be6c8f4ebc387916ac5dfb9bdfb3/papers/pentagon-sdp/2026-12-22-v129}{Ordinary comparison for the full independent five-by-seven bipartite box}, Release 129, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\bibitem{zhou} H. Zhou, \href{https://arxiv.org/html/2611.38525v3#S5}{Asymptotic Spectral Geometry and the Complexity of Tensors}, arXiv:2611.38525v3, 2026.
+\end{thebibliography}
+\end{document}
