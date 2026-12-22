@@ -1,0 +1,90 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\title{Ordinary Gram comparison for fifty-seven twelve-site parent boxes}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We certify ordinary Gram comparison at the original capacity for 57 of the 147 maximal triangle-free links on twelve unit radial sites, with independent physical link coefficients. The cover combines exact negative-type and deleted-tangent tests, a retained-edge support analysis, and four complete bipartite families. The twelve-site comparison question remains unresolved outside this cover.
+\end{abstract}
+\section{Model and certified cover}
+Let $M=2I+U$ with diagonal of $U$ zero, independent edge coefficients in $[0,a]$ on a triangle-free link, $a=2-\sqrt2$, and zero nonedge coefficients. Put $\lambda=\min_{p\in\Delta}p^\top Mp$, $K=M-\lambda\one\one^\top$; $\Delta$ is the probability simplex. Ordinary Gram comparison at original capacity is $K\in\mathrm{SPN}$, a sum of a PSD and an entrywise nonnegative matrix \cite{v121}. The distance table is $2\one\one^\top-M$ and capacity $4-2\lambda$. This proof treats whole independent coefficient boxes, not just common angles or their uniform-cap subboxes.
+\begin{theorem}
+The 53 nonbipartite representatives in the table below and $K_{p,12-p}$ for $1\le p\le4$ have ordinary comparison throughout the physical box. This certifies 57 of the 147 maximal twelve-site links and their same-order subgraphs obtained by assigning zero to additional links.
+\end{theorem}
+
+Every maximal bipartite graph is complete bipartite, giving six shore splits. A nonbipartite maximal triangle-free graph contains an induced five-cycle: on a shortest odd cycle of length at least seven, positions zero and three are nonadjacent and must have a common neighbor, which makes a five-cycle. Mark such a cycle and enumerate the seven outsiders' independent neighborhoods as multisets. Each possible outside edge is added or omitted subject to triangle-freeness; each completed graph must have a common neighbor for every missing edge. Pruning uses only potential neighbors from accepted or undecided edges. Degree and neighborhood invariants prune the final adjacency-preserving isomorphism search, but do not decide it. The replay gives 19,448 neighborhood profiles and 20,191 marked maximal completions, then 141 isomorphism types, agreeing with the known total 147 \cite{bgs}. The sorted adjacency masks fix our labels $S_1,\ldots,S_{141}$, distinct from the order-eleven labels.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.33\linewidth}p{.52\linewidth}r@{}}\toprule
+Certificate & Nonbipartite IDs (subscripts of $S$) & Count\\\midrule
+Strict tangent positive & 1,2,8,25,29,66,67,129,130,138,139,140 &12\\
+Tangent PSD, including singular cuts & 26,31 &2\\
+All eligible deletions stable & 28,34,37,73,74,76,79,81,89,95,101,117,119,127,141 &15\\
+One exceptional eligible deletion & 69,78,94,116,122,128,132,135,137 &9\\
+Two linked exceptional deletions & 4,75,84,104,106,133 &6\\
+Retained-edge support propagation & 44,47,68,107,125,126,131,134,136 &9\\\bottomrule
+\end{tabular}
+\end{center}
+The two singular-cut parents are the maximal four-regular Types 7 and 8 already known to have negative type throughout the physical box \cite{v13}. Earlier four-regular results on nonmaximal types are not counted as additional parent boxes. The four complete bipartite boxes follow from the smaller-shore-at-most-four comparison in \cite[baseline appendix]{v121}; this does not cover the two other complete bipartite splits at order twelve.
+
+\section{Cut forms and supported residuals}
+For a vector $y$ of total zero, a lower bound on $y^\top My$ on its sign orthant is obtained by putting $a$ on crossing edges and zero on the other edges. There are 2,048 masks up to reversal, with the same lower-bound rule when one coordinate is deleted. The checker uses exact arithmetic in $\mathbb Q(\sqrt2)$, with a rational outward-cap positive-definiteness prefilter. The first two rows of the table have positive semidefinite full tangents on every orthant; the two weak cases contain three and two singular cut forms respectively. A site is stable for a table if its actual deleted tangent is strictly positive; it is universally stable if every cut form on that deletion is strictly positive. An omitted site must have at least four live neighbors by $3a/2<1$, and only such omissions matter.
+
+Choose a downward trim preserving $\lambda$ of minimum total genuine retained weight. Every retained edge has an exact-at-both-endpoints witness law with at least one endpoint live \cite[Corollary 25]{dh}. A probability minimizing law $q$ has $g=Kq\ge0$, exact on its support, with masses at most $\lambda/2$. Removed coefficients are entrywise nonnegative and can be restored after any SPN decomposition.
+
+\begin{lemma}[Supported residuals]
+If the full raw tangent is PSD, or there is a stable deletion and some minimizing law has residual supported only on stable sites, ordinary comparison holds.
+\end{lemma}
+\begin{proof}
+Write $x=sq+y$, $\one^\top y=0$. The matrix $K_0=K-(g\one^\top+\one g^\top)$ kills $q$ and has quadratic form $y^\top My$ on this decomposition. This proves the PSD-tangent case. Otherwise a stable deletion is strictly positive, so the tangent has exactly one negative direction and no zero eigenvalue.
+
+In Lorentz coordinates the two negative sheets of the tangent have form $\|z\|^2-v^2<0$, with opposite signs of $v$. Each stable coordinate has fixed nonzero sign on each sheet. If the support of $g$ meets both stable signs on a sheet, centering a nonnegative $x$ by $sq$ leaves its coordinates on that support nonnegative and cannot enter either sheet. Thus $K_0$ is copositive and has at most one negative eigenvalue, so it is SPN by \cite[Lemma 5.4]{zhou}. Add the entrywise nonnegative correction back. If the residual uses only one sign, orient the sheet so $g^\top y=b^\top z+\eta v\ge0$ there. Then $\eta\ge\|b\|$ and the original quadratic is
+\[
+ \|z+s b\|^2-(v-s\eta)^2+s^2(\eta^2-\|b\|^2).
+\]
+Thus $K$ itself has at most one negative eigenvalue and is SPN by the same criterion.
+\end{proof}
+
+The third table row has all omission-eligible sites universally stable. In the fourth row, if no stable-supported law exists then the unique exceptional site is charged by every law. A retained incident edge exists by that omitted pressure, but has no exact witness, contradiction. In the fifth row the two exceptional sites are adjacent and one has degree four. Without a stable-supported residual every law charges at least one of them. If the degree-four site is never omitted, the other must be charged universally, already impossible. If a law omits the degree-four site, it forces all four incident links, including the exceptional pair, to be retained. That pair then has no witness at both endpoints. This closes the six linked cases.
+
+\section{Retained-edge propagation}
+For the last nine parents fix an actually trimmed table. On a universally stable anchor coordinate $h$, normalize a nonzero nonpositive tangent direction to $y_h=1$. Its section is convex, since the raw quadratic is strictly convex on the differences, which have $y_h=0$ and total zero. Any other universally stable coordinate is nonzero throughout the section and thus has fixed sign there. The signs on these labels give a finite list of possible relative signatures. An actual unstable deletion must have a nonpositive cut on that deleted tangent with a mask consistent with the actual signature. Thus signature-filtered cuts give an outward set of possible unstable eligible sites, and all eligible sites outside that set are stable for the actual trimmed table. The same masks give an outward secant compatibility test.
+
+Assume a non-SPN trim, and fix any signature surviving the exact tests. The initial finite law profiles are pairs $(O,R)$ of an omitted set and the support of the positive residual. The omissions satisfy the four-live-contact rule, $|O|\ge2$, $R\subseteq O$, and $R$ meets the possible unstable set by the supported-residual lemma. When $|O|=2$, both omissions are paid by \cite[Lemmas 3.1--3.2]{sm}. A distinct actual law exists whenever a residual is positive, by the retained-edge witness test, so a non-SPN trim supplies a nonzero nonpositive secant and hence one of the tested signatures.
+
+Two distinct profiles can occur together only if their reciprocal cross energies have the same positivity. In notation $(O,R),(O',R')$ this requires
+\[
+    (R\not\subseteq O')\quad\Longleftrightarrow\quad(R'\not\subseteq O).
+\]
+If both cross energies vanish, their average is another minimizing law and has profile $(O\cap O',R\cup R')$. A secant of distinct profiles is nonzero and has raw tangent energy $-2q^\top Kq'\le0$. It vanishes on common omissions, with opposite strict signs on the two sides of the symmetric difference. In particular, at least one signature-consistent cut with these signs must fail strict positivity on that common deletion. Using the whole deleted tangent rather than its sign cone only enlarges the compatibility test. Profiles of the same type are conservatively allowed as companions.
+
+For every candidate law and every omitted site, count its possible live neighbors whose edges can be retained. Each requires an exact witness at both endpoints with at least one endpoint live, of a compatible profile in the current list. Delete a profile if any omitted site has fewer than four such neighbors. Test average profiles against the current list as well. Iterating this deletion cannot remove the type of any actual law: its four retained links have actual witnesses, reciprocal cross pressures and secants satisfy the necessary tests, and zero-cross averages are actual laws. The exact lists empty as follows, with one possible unsafe signature for each parent:
+\[
+\begin{array}{c|rrrrrrrrr}
+\text{parent}&44&47&68&107&125&126&131&134&136\\
+\text{initial}&45&14&14&37&19&19&37&21&7\\
+\text{next}&1&1&0&0&0&0&0&0&0\\
+\text{final}&0&0&0&0&0&0&0&0&0
+\end{array}
+\]
+Thus none of the nine permits a non-SPN minimum trim. The signature restriction is essential to this certificate for $S_{44}$: the opposite signature has no unsafe eligible deletion even though it has a nonpositive full tangent cut. No excluded parent or path-strengthened comparison follows from the screen.
+
+\paragraph{Exact reproduction.} The census and checkers use only standard-library Python and exact ordered-field arithmetic. The compact representative encoding and file hashes are pinned in the replay. The six categories are disjoint and total 53 nonbipartite parents; adding the four complete bipartite parents gives 57. The other 90 maximal boxes are not certified by this theorem.
+\begin{thebibliography}{9}\small
+\bibitem{bgs} G. Brinkmann, J. Goedgebeur and J.-C. Schlage-Puchta, \href{https://arxiv.org/abs/1208.0501}{Ramsey numbers $R(K_3,G)$ for graphs of order 10}, Electron. J. Combin. 19(4) (2012), P36.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\bibitem{zhou} H. Zhou, \href{https://arxiv.org/html/2611.38525v3#S5}{Asymptotic Spectral Geometry and the Complexity of Tensors}, arXiv:2611.38525v3, 2026, Lemma 5.4.
+\bibitem{v13} \href{https://github.com/isobed18/dots-maths/tree/a5c285c8dea545d39378beceea8d961736fc85f2/papers/pentagon-sdp/2026-12-19-v13}{Sharp uniform negative-type caps for twelve-site four-regular links}, Release 13, 2026.
+\bibitem{v121} \href{https://github.com/isobed18/dots-maths/tree/a35ceb551509177953ddb6c65206d1c14e6da529/papers/pentagon-sdp/2026-12-22-v121}{Ordinary Gram comparison through eleven sites in radial graph cones}, Release 121, 2026.
+\end{thebibliography}
+\end{document}
