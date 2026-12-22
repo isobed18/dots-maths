@@ -1,0 +1,89 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The B-terminal double-D omission of E10}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the eleven-site link E10, a B-maximal minimizing law omitting exactly both D sites in a minimal fixed-capacity trim forces ordinary Gram comparison. A marked exact witness and the E10 two-coordinate sign atlas are combined with sharp physical-cap pressure estimates. Both the one-entry and two-entry witness types contradict the original minimizing laws. The result is terminal, with no additional ratio or core-weight restriction.
+\end{abstract}
+\section{The marked atlas}
+Use the cyclic E10 classes \(A=\{0,9\},B=\{1,5,6\},C=\{2,8\},D=\{3,10\},F=\{4,7\}\), and \(M=2I+U\) with independent consecutive-class symmetric weights in \([0,2-\sqrt2]\) and zero elsewhere. Put \(\lambda\) for its simplex minimum, \(K=M-\lambda\one\one^\top\). A law is a normalized minimizing vector of mass \(1/\lambda\), with residual nonnegative and zero on its support, each mass at most \(1/2\). A B-terminal law maximizes its total B mass. A minimal downward trim preserves \(\lambda\) while no positive retained link may decrease alone at that capacity.
+\begin{theorem}
+A minimal downward trim of E10 with a B-terminal law omitting exactly the two D sites (or exactly the two F sites under reflection, q144) has ordinary Gram comparison at original capacity: \(K\in\mathrm{SPN}\). Restoring the removed nonnegative coefficients preserves comparison at that capacity.
+\end{theorem}
+Suppose the trim is not SPN. Let q omit exactly D and let \(r=Kq\). Both D residuals must be positive by \cite{v65}. The omitted D row needs all four C,F contacts with positive weights. Mark the retained link from site 3 to site 2. Minimality and \cite[Corollary 25]{dh} give another normalized minimizing law x exact at both marked endpoints. Denote \(h=Kx\). In a non-SPN table every law has at least two positive residuals: the singleton case is \cite{v65}; for zero residual, kernel translation and generalized exterior Schur of order at most four gives SPN by \cite{sm}, and the degree-legal five-omission orbits are already covered in \cite{closed}. (Every law has at most five omissions by the mass trial in \cite{v90}.) If x omits both D, reciprocity \(q^\top h=x^\top r=0\) forces h zero on every site outside D, since q is strictly positive there, including any A site omitted by x. Marked D3 is exact; there would be at most one positive residual. This contradiction proves at least one D enters x.
+
+Let \(d=q-x\), with total zero, \(B(d)\ge0\) and \(d^\top Md\le0\). The rational outward atlas of \cite{v90} uses \(293/500\) (only in this integer screen), crossing links at that cap, and same-sign links zero or mandatory floor \(2-3(293/500)\) if either law has a degree-four omitted endpoint. Good masks are the 63 positive-B orientations; exceptional masks are the six B-neutral adverse complementary pairs in both orientations. Assign zeros the nonpositive bit. Enumerate all degree-legal x supports of size two through five omissions after the eight previous full orbit comparisons. With the mark exact, fewer than two omissions outside the marked endpoints cannot occur: both endpoints cannot be omitted because D needs all four neighbors, and any two omissions including a marked exact endpoint yield SPN \cite[Lemma 3.2]{sm}. Common omissions are fixed zero, signs of asymmetric omissions matched. The resulting exact checker counts are:
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Eligible supports &39\\
+Compatible form charts &329\\
+Strictly positive definite &141\\
+One D enters &54\\
+Both D enter, mixed F signs &12\\
+Both D enter, both F signs positive &122\\\bottomrule
+\end{tabular}
+\end{center}
+All 188 survivors have both A sites live and their differences on A nonpositive. In every surviving regular orientation all three B bits are positive; surviving exceptional masks have A,D negative and C,F positive. In the one-entry group every omission of x is a B site or the other D, with one or two B omissions; C,F are fully live. In the two-entry group every x omits at least one F. The only mixed-F masks are 114,226, regular masks with both C differences nonpositive. In all other cases both F differences are nonnegative. These are exact structural sign and support tests, not claims of chart realizability.
+\section{Excluding both-entry witnesses}
+In the estimates below use the exact physical cap \(a=2-\sqrt2\), and put \(p=1/a-1=1/\sqrt2\). For any class C' write \(Q_{C'}\) and \(X_{C'}\) for q- and x-mass there. Suppose both D sites enter x. Let \(t=X_D\), \(y=X_A-Q_A\ge0\), \(b=Q_B-X_B\ge0\), \(f=Q_F-X_F\), \(c=Q_C-X_C\). Because x omits at least one F, its pressure requires \(X_A+t\ge1/a\), so \(t\ge p\). Sum the exact D rows of x and the positively charged rows of q to obtain
+\[
+           t<a\left(\sum_{j\in C}(d_j)_+ + \sum_{j\in F}(d_j)_+\right). \tag{1}
+\]
+Each F difference satisfies \(2d_j+h_j=(U_{FD}x_D)_j-(U_{FA}d_A)_j\le a(t+y)\); here q is live at F and x may omit it. In the mixed-F masks of the checker no C coordinate is positive, so \(t<a^2(t+y)/2\le a^2(t+1)/2\), impossible for \(t\ge p\). Hence both F differences are nonnegative and \(0\le f\le1\), \(f\le a(t+y)\).
+
+In a regular mask all B differences are nonnegative. Each C row then satisfies \(2d_j+h_j\le at\). If at most one C coordinate is positive, (1) implies \(t<a(1+at/2)\), or \(t<p\), since \(a/(1-a^2/2)=p\). In all remaining masks every C difference is nonnegative (including exceptional masks). Total mass gives \(c=y+t-b-f\), so (1) yields
+\[
+                         y>b+pt. \tag{2}
+\]
+Let \(s=\sum_{j\in B}(d_j)_+\) and \(L=s-b\), the total negative B magnitude. Summing the two exact A-row differences gives \(y\le a(s+f)\). If at most one B difference is negative, its x coordinate is live, and the exact B row with nonpositive A differences and nonnegative C differences gives \(2L\le ac\) (also true when L=0). Set \(k=a/2\). We infer
+\[
+ y\le a[(1-k)(f+b)+k(y+t)].
+\]
+Substituting \(f\le a(t+y)\) and \(b<y-pt\) yields \([1-a(1+a(1-k))]y\le a[(1-k)(a-p)+k]t\). The two coefficients are \(3-2\sqrt2\) and \(p(3-2\sqrt2)\), respectively; hence \(y\le pt\), contradicting (2). If at least two B differences are negative, B-maximality leaves precisely one positive B difference, s. Its q row is exact, and x residual nonnegative implies \(2s\le ay\) (all C differences are nonnegative). Hence \(y\le a(f+ay/2)\), so \(y\le pf\le pa(t+y)=(1-a)(t+y)\), again \(y\le pt\). This excludes every two-entry witness.
+\newpage
+\section{Excluding a single-entry witness}
+Only one D enters x, with mass \(t\in(0,1/2]\), and the atlas forces A,C,F live with one or two omitted B sites. Denote by v the entering D column supported on C,F. Its genuine pressure at q is greater than one; since \(Q_F\le1\) and each C mass is at most \(1/2\), \(\sum_{C}v_i>2(1-a)\). Summing the two exact x C rows gives \(X_C<1-(1-a)t\). An omitted B at x forces \(X_A+X_C\ge1/a\), whence \(X_A>p+(1-a)t\). Exact F rows yield \(x_f\ge[1-a(X_A+t)]/2>0\). Summing the two exact A rows gives the following strict bound on the undirected A--F weight w:
+\[
+ w\le \frac{4(1-X_A)}{1-a(X_A+t)}<2 .
+\]
+The ratio decreases strictly in \(X_A\), since \(1-a-at>0\), and equals two at \(X_A=p+(1-a)t\) by \(4(1-p)=2a\) and \(2(1-a)=a(2-a)\).
+
+Write \(P_0\) for the raw base core on A,F,C, consisting of the A--F bipartite block W and isolated C sites. Define \(R_0=P_0^{-1}\), \(\rho_0(u)=u^\top R_0\one\), \(\ell_0(u,v)=u^\top R_0v\). For a genuine capped B column u supported on A,C, the v65 overlap identity \cite{v65} applies: \(H_A=2I-WW^\top/2\) has entrywise nonnegative inverse and \(H_A\one\ge(2-a)\one\) from \(w<2\). The genuine D column v has cap deficit at most \(4a-2\) by its pressure at q. Block inversion gives
+\begin{align*}
+ \ell_0(u,v)+a(1-\rho_0(u))
+ &=a-u_C^\top(a\one-v_C)/2\\
+ &\quad-u_A^\top H_A^{-1}[a\one-W(a\one-v_F)/2]\\
+ &\ge a-a(4a-2)/2-2a^2/(2-a)=0 .
+\end{align*}
+The equality uses the physical cap exactly. Now append the one or two B columns L live in x to the base, obtaining a core T shared by q,x. The matrix \(S_0=2I-\ell_0(L,L)\) is a strictly positive definite Z-matrix: B/B pairings are nonnegative and every row sum of \(\ell_0(L,L)\) is bounded by \(2[a^2+2a^2/(2-a)]<2\), as in \cite{v65}. Thus \(S_0^{-1}\ge0\) entrywise. For the inverse of the enlarged core write \(\ell_T,\rho_T\), analogously. Since \(\ell_0(u,L)\ge0\), the block inverse shows
+\[
+\begin{aligned}
+ \ell_T(u,v)-a(\rho_T(u)-1)
+ &=\ell_0(u,v)-a(\rho_0(u)-1)\\
+ &\quad+\ell_0(u,L)S_0^{-1}[\ell_0(L,v)+a(\one-\rho_0(L))]\ge0.
+\end{aligned}
+\]
+This transfer does not require the inverse-one vector to be nonnegative. Set \(p_u=\rho_T(u)-1\) for each B column u omitted by x, and collect them in a vector \(p_H\) indexed by the omitted B set H. Exact x rows on T give \(x_T=R_T(\one-tv)\), so its omitted B residual obeys
+\[
+             0\le h_u=p_u-t\ell_T(u,v)\le(1-at)p_u.
+\]
+There is at least one positive \(h_u\) because the only other omission of x is a D site and the hypothetical non-SPN table cannot have just one positive residual. Thus \(p_H\ge0\) and at least one entry is positive. On the complete live support of q (all sites except D), the exact equations after eliminating T give \(S_H q_H=-p_H\), where \(S_H\) is the raw Schur complement of the strict core T. The full raw support matrix of q is PSD: the centered support is PSD by the positive law, and adding back \(\lambda\one\one^\top\) preserves PSD. Hence \(S_H\succeq0\). Since \(q_H>0\), dotting the equation with \(q_H\) gives a strict negative energy, contradiction.
+
+Both entry types have been excluded, as has a marked witness with neither D entering. The assumed non-SPN trim cannot occur. This proves the terminal result under B-maximality, which is invariant under the stated reflection. No unrestricted nonterminal q144 or full E10 theorem is asserted.
+\begin{thebibliography}{9}\small
+\bibitem{v65} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/1b50e8361bfcbf018e5e6c01796277856023b632/papers/pentagon-sdp/2026-12-21-v65}{All singleton-residual deletions for the eleven-site E10 radial link}, 2026.
+\bibitem{v90} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/2d620ef5b038c6830d58b60a38d79307a8928e8f/papers/pentagon-sdp/2026-12-22-v90}{A strict two-coordinate law order and terminal q42 in E10}, 2026.
+\bibitem{closed} Dots Maths, E10 order-free comparison releases \href{https://github.com/isobed18/dots-maths/tree/2d620ef5b038c6830d58b60a38d79307a8928e8f/papers/pentagon-sdp}{64, 66--70, 72--73}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}
