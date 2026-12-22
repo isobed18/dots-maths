@@ -1,0 +1,65 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Three terminal omissions involving D in the E16 radial link}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For independently weighted E16 we prove ordinary Gram comparison at original capacity for three B-maximal terminal support types. The omitted singleton D is accompanied by one A site, one B site, or both. Retained-edge witnesses are excluded by exact signed-row certificates. The three-omission case also has a null-residual Schur argument.
+\end{abstract}
+\section{The marked witness}
+Use the cyclic classes \(A=\{0\},B=\{1,5,6,7\},C=\{2,8,9,10\},D=\{3\},F=\{4\}\), with independent symmetric neighboring-class weights in \([0,2-\sqrt2]\) and zero elsewhere. Let \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^\top Mp\), and \(K=M-\lambda\one\one^\top\). A law is normalized to mass \(1/\lambda\), with each coordinate at most \(1/2\) and residual \(Kq=Mq-\one\ge0\), zero on its support. In a minimal downward trim no retained positive edge can decrease singly while preserving \(\lambda\). A B-terminal law has maximal total B-mass.
+\begin{theorem}
+If a minimal E16 trim admits a B-terminal law omitting exactly \(A,D\) (q9), one B site and D (q10), or \(A\), one B site and D (q11), its matrix \(K\) is SPN, a sum of a PSD and an entrywise nonnegative matrix. The original input therefore has ordinary Gram comparison at its original capacity.
+\end{theorem}
+\begin{proof}
+Suppose the trim is not SPN. In either two-omission case both omitted residuals are positive by \cite[Lemma 3.2]{sm}. For q9 use the charged row D3; it must have a retained C contact since its only other possible neighbor is F4. For q10 relabel the omitted B as B1 and use that row; it must have a retained C contact since its only other possible neighbor is A0. Relabel the marked C site as C2.
+
+For q11 with any positive residual, mark from one charged omitted row. If that row is A0, the four other neighbors B5,B6,B7,F4 must all be live with positive coefficients; mark A0--F4. If the charged row is B1, its four live neighbors are C, so mark B1--C2 after relabeling. If it is D3, use a retained C contact, again relabeled C2. All asserted four-contact necessities follow since three terms of size at most \((2-\sqrt2)/2\) cannot supply pressure one.
+
+For any such mark \cite[Corollary 25]{dh} gives a distinct law \(x\) exact at both endpoints, with at least one endpoint live. The distinct law is earlier by strict B-order \cite{v91}. Write \(d=q-x\); then \(d_B>0\), \(\one^\top d=0\), and \(d^\top Md=-2x^\top Kq\le0\). Discard laws omitting at most one site by \cite[Lemma 3.1]{sm}, and those omitting exactly two with an exact marked omission by \cite[Lemma 3.2]{sm}. The marked source's positive residual at \(q\), exactness at \(x\), and nonpositive difference there force a positive difference at some neighbor.
+
+If all q11 residuals vanish instead, \(Kq=0\). Let \(P\) be the principal block on the live support, \(V\) its coupling to the three omitted sites, and \(W\) the exterior block. For arbitrary live coordinates and nonnegative exterior coordinates, translating along \(q\) reaches the nonnegative orthant without changing energy. This proves \(P\succeq0\); varying an element of \(\ker P\) in either direction with an exterior unit vector also shows \(\operatorname{range}V\subseteq\operatorname{range}P\). Minimizing over the live coordinates gives the copositive generalized Schur block \(W-V^\top P^\dagger V\). It is SPN by \cite[Theorem 5.1]{sm}; its nonnegative summand lifts to an exterior-supported nonnegative matrix, and completing the square gives a PSD remainder. This contradicts non-SPN, including when \(P\) is singular.
+
+\newpage
+\section{Signed-row certificates}
+Use the B-oriented degree and sign census of \cite{v91}. Match asymmetric omission signs, fix common zeros, and discard charts strictly positive on the tangent. For the outward cap \(a=293/500\), an omitted row with exactly four live neighbors imposes the floor \(\delta=2-3a\) on those four genuine links. Use the cap on crossing links, and the part of this floor warranted by either law on same-sign links, zero otherwise. The q9 and q11 screens also allow higher-cardinality omissions involving both marked endpoints, a harmless enlargement of the witness set.
+
+In each surviving chart take all coordinate and aggregate sign rows. At a site exact in \(x\), \((Md)_i\ge0\); an upper row bound uses the cap on positive differences and the appropriate genuine floor on nonpositive differences. At a site exact in \(q\), \((Md)_i\le0\); negate the lower row bound, which uses the floor on positive differences and the cap on nonpositive differences. All these signed linear forms are nonnegative on the actual difference. Relabeling within classes, subject to preserving the two marked endpoints and the omissions of \(q\), partitions the charts into the exact orbits listed below.
+
+For q9 there is one further finite alternative when the base rows do not suffice. The marked omitted D row has five live neighbors \(J\) at \(q\), with cap deficit at most \(5a-2=93/100\). Its exact row at \(x\) therefore implies at least one nonnegative form
+\[
+ 2d_D+a\sum_{j\in J}d_j-(5a-2)d_v,
+\]
+where \(v\) ranges over nonpositive-difference contacts (or omit the final term). This follows by charging all cap deficit to a most negative contact; if none is negative the uncorrected cap row suffices. No donor alternatives are needed for q10 or q11.
+
+\begin{center}\small
+\begin{tabular}{llrrrrr}
+\toprule
+Type & Mark & Charts & Orbits & Systems & Multipliers & Min. denominator\\
+\midrule
+q9 & D3--C2 &1034&102&218&991&242\\
+q10& B1--C2 &260&72&72&439&242000\\
+q11& A0--F4 &308&58&58&304&121000\\
+q11& B1--C2 &200&44&44&222&50094000\\
+q11& D3--C2 &230&58&58&327&242000\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each certificate writes \(-d_B\) as a positive rational combination of the stated nonnegative rows in the total-zero basis on the free coordinates. The standard-library replay verifies the symmetry cover, all identities, and every denominator. Seventy q9 orbits use only base rows; every donor alternative of each other q9 orbit is verified. Thus \(-d_B\ge0\), a contradiction. Restoring removed nonnegative coefficients preserves SPN at the original shift.
+\end{proof}
+\paragraph{Replay and scope.}
+Run \texttt{python3 -I -B -S} with each of \texttt{check-q9.py}, \texttt{check-q10.py}, and \texttt{check-q11.py}, beside the pinned \texttt{base.py}. These are three additional B-terminal comparisons, bringing the E16 terminal ledger to ten of twenty.
+\begin{thebibliography}{9}\small
+\bibitem{v91} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/8c87ee580f0bc309c24b362c5fa26d7cd895c321/papers/pentagon-sdp/2026-12-22-v91}{Terminal support exclusions for E15 and E16}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}

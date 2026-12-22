@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Three terminal omissions involving D in E16](papers/pentagon-sdp/2026-12-22-v100/README.md) | B-terminal q9/q10/q11 at original capacity; ten of 20 terminal profiles now covered. |
 | 22 December 2026 | [A conductance bound for adjacent-class omissions of E15](papers/pentagon-sdp/2026-12-22-v99/README.md) | Order-free q3, q6 and q11 strict negative type and ordinary comparison; eleven of 21 terminal profiles covered. |
 | 22 December 2026 | [The selected full-B C–F omission of E10](papers/pentagon-sdp/2026-12-22-v98/README.md) | Full selected q148 comparison, common charged B-hole and exact-C transfer; five selected supports remain. |
 | 22 December 2026 | [Two terminal omission comparisons for E15](papers/pentagon-sdp/2026-12-22-v97/README.md) | B-terminal q9 and q10 at original capacity; 298 exact linear certificates; eight E15 terminal orbits closed. |
