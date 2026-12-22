@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The selected double-C and single-F omission of E10}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for a minimal E10 trim whose B-mass maximizing full-B law omits both C sites and one F site. A common charged B omission controls a retained-edge witness. Exact sign cuts, a live A--B weight bound and two pressure boxes then permit a rank-two comparison.
+\end{abstract}
+\section{Selection and the A--B weight bound}
+Use cyclic classes \(A=\{0,9\},B=\{1,5,6\},C=\{2,8\},D=\{3,10\},F=\{4,7\}\), with independent neighboring-class weights \(U_{ij}\in[0,\alpha]\), \(\alpha=2-\sqrt2\), and zero elsewhere. Put \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^\top Mp\), \(K=M-\lambda\one\one^\top\). A law has total \(1/\lambda\), each mass at most \(1/2\), and nonnegative residual \(Kq=Mq-\one\) zero on its support. A minimal downward trim preserves \(\lambda\) and admits no single retained positive link decrease at that minimum. A selected law maximizes total B-mass among laws live at all three B sites; such candidates form a nonempty compact set in any non-SPN minimal trim by \cite{v92}.
+\begin{theorem}
+A minimal E10 trim admitting a selected law omitting exactly both C sites and one F site (q276), or its B-preserving reflection, is SPN. Thus the original table has ordinary Gram comparison at its original capacity.
+\end{theorem}
+Suppose not, relabel the omitted F site as 4, and put \(r=Kq\). Some C site is charged: the singleton residual case is covered by \cite{v65}, and a null law gives a copositive centered Schur block of order three, hence SPN by \cite{sm}. Relabel that C site as 2. If any B-omitting law exists, all such laws share a charged omitted B site, whose four links are retained \cite{v98}; mark from C2 to that site. Otherwise mark any retained C2--B link, one of which exists since the two D contacts alone cannot supply pressure one. The exact witness \(x\) from \cite[Corollary 25]{dh} fills B (it is exact at the common site if there is one) and differs from \(q\). Thus \(x_B\le q_B\).
+
+We first prove \(W=\sum_{i\in A,j\in B}U_{ij}<1.9\). The omitted F4 pressure and \(Q_D\le1\) give \(Q_A\ge1/\alpha-1>b=707/1000\), where \(Q_G\) is the mass of q on class G. Use the outward cap \(a=293/500\). For an A--B column of total \(t\), its pressure at the two A masses is at most \(\min(t,a)/2+(Q_A-1/2)(t-a)_+\), by placing the cap first at the larger mass. Exact B and A rows, dropping the nonnegative A--F load, therefore give
+\[
+ \sum_{j\in B}g_{Q_A}(t_j)\le4(1-Q_A),\qquad
+ g_u(t)=t[1-\min(t,a)/2-(u-1/2)(t-a)_+].
+\]
+The right side minus the sum decreases with \(u\) since its derivative is at most \(-4+6a^2<0\). It therefore suffices to test \(u=b\). The function \(g_b\) is increasing and concave separately on \([0,a]\) and \([a,2a]\). If \(W\ge1.9\), decrease column totals to sum 1.9. On each box cut by the breakpoints, the concave sum is minimized at a slice vertex, with all but one total in \(\{0,a,2a\}\). At these vertices the minimum above \(4(1-b)\) is \(966903/125000000>0\), contradiction.
+\newpage
+\section{The witness and tangent tests}
+The difference \(d=q-x\) has total zero and \(d^\top Md=-2x^\top Kq\le0\). Use the positive-B orientations or both exceptional orientations of \cite{v90}, allowing B-mass equality. Match asymmetric omissions, fix common zeros, and use cap on crossing links and the mandatory floor \(2-3a\) on same-sign four-live-contact links. Discard laws with at most one omission and two-omission laws exact at a marked omission by \cite[Lemmas 3.1--3.2]{sm}. The charged source C2 also forces a positive difference at a neighbor. The exact atlas has 287 charts, 195 strictly positive. Among the 92 remaining, the only witnesses that do not fill C and F have both F sites omitted, on four charts. On those cuts all six A--B links cross; clip their subtotal to the weaker bound 2 and test all slice vertices. All 240 are strictly positive, the minimum scaled pivot being \(20432389045214000/304224092313607\). This leaves \(x\) live on B,C,F with omissions only in A and D.
+
+Next use just the reference support of \(q\) and the bound \(W<1.9\) for tangent directions on coordinate deletions. The same outward forms, with the A--B crossing subtotal clipped to 1.9, give the following exact counts. The middle column counts cuts adverse before clipping.
+\[
+\begin{array}{c|rrl}
+\text{deleted site}&\text{adverse cuts}&\text{clipped forms}&\text{residue}\\\hline
+2,8\ \text{(each)}&4&240&\varnothing\\
+3,10\ \text{(each)}&10&600&\varnothing\\
+4&10&480&389,900,901
+\end{array}
+\]
+Here a cut mask is the sum of \(2^i\) over its positive sites, with the last remaining site fixed nonpositive up to reversal (site 10 for the F4 deletion). A zero coordinate may use either bit. On each bank, increasing crossing weights to the cap slice can only lower the signed energy, so the slice vertices suffice.
+
+For masks 389 and 900, let \(j=0\) or \(9\), respectively, be the positive A site. Put \(\ell=U_{j,7}\), \(s=\sum_{i\in D}U_{i,7}\), and \(f=q_7\). Exact D rows give \(Q_D=1-sf/2\); the omitted F4 pressure thus gives \(q_j>207/1000+sf/2\), using the physical cap \(\alpha\) in \(1/\alpha-3/2>207/1000\). The exact F7 row gives \(f\ge[2-a-\ell-s]_+/4\). In a box \(\ell\in[\ell_0,\ell_1]\), \(s\in[s_0,s_1]\), we may use
+\[
+ u=207/1000+\min_{s=s_0,s_1}s[2-a-\ell_1-s]_+/8\le q_j.
+\]
+The endpoint minimum is valid by concavity on the positive segment and zero thereafter. If \(t=\sum_{i\in B}U_{j,i}\), the exact B rows and A row \(j\), with the other A mass at most \(1/2\), give \(2(1-2q_j)\ge(1-aq_j+a/2)t-a(1.9)/2\). Its resulting ratio decreases with \(q_j\), hence
+\[
+ t\le \frac{2(1-2u)+a(1.9)/2}{1-au+a/2}.
+\]
+Use this crossing-row cap, the crossing D--F7 cap \(s_1\), and the same-sign A--F7 floor \(\ell_0\). The exact partition endpoints for \(\ell\) are \(0,.05,.10,.15,.20,.25,a\), and for \(s\) are \(0,.8,1,2a\). All 90 product vertices per cut are strict. Thus only mask 901 remains untreated on the F4-deleted tangent.
+\newpage
+\section{The rank-two repair and the last mask}
+Let \(h=Kx\) and \(\gamma=x^\top r=q^\top h>0\); the inequality follows since x fills all q omissions and some C residual is positive. The support of \(h\) is in A and D, and \(N=(rh^\top+hr^\top)/\gamma\) is nonnegative. As \(r^\top q=h^\top x=0\), \(K-N\) kills both laws. Translate any test vector by \(q\) to a total-zero vector \(z\), and then vary \(z(t)=z+t(x-q)\), preserving its repaired energy. Put \(t_r=-r^\top z/\gamma\) and \(t_h=h^\top z/\gamma\). The energy of \(N\) is \(2\gamma(t-t_r)(t_h-t)\), nonpositive outside the interval between the roots, including endpoints.
+
+For a q-omitted site \(i\) with \(r_i>0\), its deletion parameter \(t_i=-z_i/x_i\) is defined, since x fills that site. The root \(t_r\) is the mean of those parameters with weights \(r_i x_i/\gamma\). Choose one on the side of \(t_r\) away from \(t_h\), or any if the roots coincide. The resulting vector has nonpositive N energy; if it deletes C, its raw tangent is nonnegative by the deletion checks. If it deletes F4, only mask 901 requires consideration.
+
+Orient and rebase at the F4 deletion so that its parameter is zero and the mask is 901: A, C and F7 are positive, B and D nonpositive. Any additional zero at a C or D site already gives a certified deletion. Otherwise the positive C coordinates and a positive C residual give \(t_r<0\). The choice of the F4 parameter on the side away from \(t_h\) then gives \(t_h\le t_r<0\). Now \(t_h\) is also the mean of the h-positive deletion parameters \(z_i/q_i\), with weights \(h_iq_i/\gamma\). Those at A are positive, so one at D is at most \(t_h\). At that parameter N energy is still nonpositive, and the D-deleted tangent test applies. This gives a representative of every test vector with nonnegative repaired energy. Therefore \(K-N\succeq0\). Restoring the removed trim weights preserves SPN.
+\subsection*{Replay and scope}
+Run both scripts (\texttt{check-F2.py} and \texttt{check-gauge.py}) with \texttt{python3 -I -B -S}. Keep the pinned \texttt{check-order.py} beside them. This closes selected q276, leaving selected representatives \(5,9,260,261\). The result does not cover q276 without selection or the full E10 parent.
+\begin{thebibliography}{9}\small
+\bibitem{v65} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/1b50e8361bfcbf018e5e6c01796277856023b632/papers/pentagon-sdp/2026-12-21-v65}{All singleton-residual deletions for the eleven-site E10 radial link}, 2026.
+\bibitem{v90} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/2d620ef5b038c6830d58b60a38d79307a8928e8f/papers/pentagon-sdp/2026-12-22-v90}{A strict two-coordinate law order and terminal q42 in E10}, 2026.
+\bibitem{v92} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/1b50e8361bfcbf018e5e6c01796277856023b632/papers/pentagon-sdp/2026-12-22-v92}{Selecting a full-B minimizing support in E10}, 2026.
+\bibitem{v98} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/248f4603426ef8a6313d7caee1e9fbc8b7e1d80e/papers/pentagon-sdp/2026-12-22-v98}{The selected full-B C--F omission of E10}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}

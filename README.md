@@ -18,11 +18,12 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [The selected double-C and single-F omission of E10](papers/pentagon-sdp/2026-12-22-v103/README.md) | Full selected q276 at original capacity via exact signed deletion and rank-two repair; four selected support orbits remain. |
 | 22 December 2026 | [The B-terminal A–D omission of E15](papers/pentagon-sdp/2026-12-22-v102/README.md) | Full terminal q1033 via exact D-positive marking and D-exact rank-two repair; twelve of 21 terminal profiles covered. |
 | 22 December 2026 | [The C–D terminal omissions of E16](papers/pentagon-sdp/2026-12-22-v101/README.md) | B-terminal q12 and q13; actual order-free exact-D branch of q13; twelve of 20 terminal profiles covered. |
 | 22 December 2026 | [Three terminal omissions involving D in E16](papers/pentagon-sdp/2026-12-22-v100/README.md) | B-terminal q9/q10/q11 at original capacity; ten of 20 terminal profiles now covered. |
 | 22 December 2026 | [A conductance bound for adjacent-class omissions of E15](papers/pentagon-sdp/2026-12-22-v99/README.md) | Order-free q3, q6 and q11 strict negative type and ordinary comparison; eleven of 21 terminal profiles covered. |
-| 22 December 2026 | [The selected full-B C–F omission of E10](papers/pentagon-sdp/2026-12-22-v98/README.md) | Full selected q148 comparison, common charged B-hole and exact-C transfer; five selected supports remain. |
+| 22 December 2026 | [The selected full-B C–F omission of E10](papers/pentagon-sdp/2026-12-22-v98/README.md) | Full selected q148 comparison, common charged B-hole and exact-C transfer; five selected supports remained at this release; release 103 closes q276. |
 | 22 December 2026 | [Two terminal omission comparisons for E15](papers/pentagon-sdp/2026-12-22-v97/README.md) | B-terminal q9 and q10 at original capacity; 298 exact linear certificates; eight E15 terminal orbits closed. |
 | 22 December 2026 | [The B-terminal A–B omission of E16](papers/pentagon-sdp/2026-12-22-v96/README.md) | Terminal q3 at original capacity via marked sign census and scalar pressure; seven E16 terminal orbits closed. |
 | 22 December 2026 | [The selected full-B double-D omission of E10](papers/pentagon-sdp/2026-12-22-v95/README.md) | Extension from global B-maximality to selected full-B B-maximality; six selected support orbits remain. |
