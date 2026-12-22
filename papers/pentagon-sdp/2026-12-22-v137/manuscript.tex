@@ -1,0 +1,103 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Two-sided transportation repairs at a calibrated pure-law capacity}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the exact-long Gram comparison for the twelve-site pentagon link with short cyclic class sizes $(4,4,1,2,1)$ to a heterogeneous two-sided region. Equalizing the two pure-law capacities by trimming one singleton-to-core row allows both opposite singleton rectangles to vary independently. A transportation subtraction on the four-by-four rectangle enforces both sets of required margins. A strict uniform Schur estimate proves the comparison throughout the calibrated region, and an explicit open example falls outside both orientations of the earlier single-row tests.
+\end{abstract}
+\section{Calibration and theorem}
+The short five-cycle of genuine rectangles has cyclic groups $A,B,P,J,Q$ of sizes $(4,4,1,2,1)$. All genuine coefficients of $M=2I+U$ are independent in $[0,2-\sqrt2]$, and long nonedge coefficients are zero. Let $\lambda$ be the simplex minimum of $M$. Ordinary comparison at capacity $4-2\lambda$ is the SPN property of $M-\lambda\one\one^\top$ \cite{v125}. A PSD minorant preserving the diagonal and all long entries gives an exact-long comparison. The earlier regions \cite{v123,v124} allow a uniform, or a single independently varying, opposite singleton row, but impose a uniform cap on the other row. Here both rows can vary.
+
+Denote input singleton-to-core rows $PJ,QJ$ by $u_0,v_0$. Retain one actual row, say $u=u_0$, and choose $0\le v_J\le v_0$ componentwise (reflection interchanges the roles). Put
+\[
+ p=1-\one^\top u/2,\quad p'=1-\one^\top v_J/2,\quad
+ D=2-\|u\|^2/2,\quad D'=2-\|v_J\|^2/2,\quad d=u^\top v_J/2,
+\]
+\[
+ t=p/D,\qquad s=p'/D',\qquad k=pt=p's .
+\]
+Assume the displayed equality of capacity increments. Here $0<t,s\le1/2$ follows from the physical box (summing each coordinate gives $\one^\top u\ge\|u\|^2/2$), hence $k\le1/2$. Such an equalizing choice is always possible in one orientation: retain the input row with larger increment $k(x)=(1-\one^\top x/2)^2/(2-\|x\|^2/2)$, and scale the other toward zero until its increment agrees. The partial derivative is $-t_x+t_x^2x_i<0$; scaling a nonzero row down increases the increment continuously and strictly to $1/2$. The chosen equalizing row depends continuously on the original rows whenever the target lies in the attainable interval; at equal input increments it is the unchanged row.
+
+Let $W$ be the input $AB$ matrix and $w_0,c_0$ the input $AQ,BP$ columns respectively. For a proposed nonnegative $n$ (shortening the long $PQ$ raw entry to $-n$), assume the following intervals and totals are simultaneously feasible:
+\begin{align}
+ \max(0,(2-\sum_j W_{ij})/(2s))\le w_i\le (w_0)_i,\label{wi}\\
+ \max(0,(2-\sum_i W_{ij})/(2t))\le c_j\le (c_0)_j,\label{ci}\\
+ \sum_i w_i=2(p'+(d+n)t),\qquad\sum_j c_j=2(p+(d+n)s).\label{total}
+\end{align}
+Use $w^\circ,c^\circ$ for the vectors after subtracting their separate means.
+\begin{theorem}
+With $a=293/500$, if the following two-by-two matrix is PSD, the input admits ordinary Gram comparison at its actual shift $\lambda=(3+k)^{-1}$:
+\[
+ \begin{pmatrix}
+ D-p^2/(2+k)-\|c^\circ\|^2/(4-5a)&-(d+n)-pp'/(2+k)\\
+ -(d+n)-pp'/(2+k)&D'-p'^2/(2+k)-\|w^\circ\|^2/(4-5a)
+ \end{pmatrix}.
+\]
+In particular at $n=0$, the matrix is strictly PD throughout the feasible region \eqref{wi}--\eqref{total}, and the comparison preserves all long entries.
+\end{theorem}
+\section{Constructing the repair}
+The required $AB$ margins are $r_i=2(1-sw_i)$ and $c'_j=2(1-tc_j)$. Their totals agree because $s\sum w=t\sum c$ by \eqref{total} and $pt=p's$. They lie below the corresponding input margins by \eqref{wi}, \eqref{ci}. Set $R_i=\sum_jW_{ij}-r_i$, $C_j=\sum_iW_{ij}-c'_j$, all nonnegative, and $T=\sum R=\sum C$. If $T>0$ subtract $N_{ij}=R_iC_j/T$; otherwise $N=0$. Then $Z=W-N$ has the prescribed margins and is entrywise at most $W$. No lower bound on $Z$ is needed for ordinary comparison.
+
+The repaired raw matrix $R$ keeps the fine diagonal, uses $u,v_J,w,c,Z$ for the five short rectangles, and sets the long $PQ$ entry to $-n$, preserving all others. It is no larger entrywise than the input. Eliminate the independent $J$ block with pivot $2I$. In order $A,B,P,Q$ the reduced raw form is
+\[
+ \mathcal R=\begin{pmatrix}
+ 2I&Z&0&w\\Z^\top&2I&c&0\\0&c^\top&D&-d-n\\w^\top&0&-d-n&D'
+ \end{pmatrix}.
+\]
+Let $f=(\one_A,\one_B,p,p')$. By the prescribed margins and sums, both vectors
+\[
+ q=(\one_A/2,0_B,t,0),\qquad q'=(0_A,\one_B/2,0,s)
+\]
+are sent to $f$ by $\mathcal R$, with $q^\top f=q'^\top f=2+k$. Every reduced vector can be written as $\alpha q+\gamma q'+(\xi,\zeta,h_P,h_Q)$ where $\xi,\zeta$ have mean zero. Its quadratic form depends on $\alpha+\gamma$ with pivot $2+k$ and cross term $2(\alpha+\gamma)(p h_P+p'h_Q)$. Eliminating that scalar leaves the $P,Q$ block
+\[
+ \begin{pmatrix}D&-d-n\\-d-n&D'\end{pmatrix}
+ -\frac{(p,p')^\top(p,p')}{2+k}.
+\]
+On the contrast spaces of the two four-site groups, the cross $Z$ is equal to $-H$ where $H=a\one\one^\top-Z\ge0$. Its row sums are $4a-2+2sw_i\le5a-2$, its column sums at most $5a-2$. Thus its operator norm is at most $5a-2$, and the combined contrast form is at least $(4-5a)I>0$. Its remaining coupling maps $h_P$ to $c^\circ h_P$ in $B$, and $h_Q$ to $w^\circ h_Q$ in $A$. The Schur cost of eliminating these contrasts is bounded above by
+\[
+ \operatorname{diag}(\|c^\circ\|^2,\|w^\circ\|^2)/(4-5a).
+\]
+The theorem's matrix condition now gives $\mathcal R\succeq0$ and hence $R\succeq0$.
+
+At $n=0$, the raw two-by-two block is bounded below by $(2-2a^2)I$ since $D,D'\ge2-a^2$, $d\le a^2$. The rank-one center term has norm at most $4k/(2+k)\le4/5$ since $p^2=kD$, $p'^2=kD'$, $D,D'\le2$. The squared centered norms of four entries in $[0,a]$ are each at most $a^2$ (subtracting their midpoint gives this upper bound). Thus the theorem's two-by-two block is at least
+\[
+ \left(2-2a^2-\frac45-\frac{a^2}{4-5a}\right)I
+ =\frac{2571707}{13375000}I>0 .
+\]
+No additional matrix test is needed for feasible unshortened long entries.
+
+The full repaired inverse-one laws (before eliminating $J$) have masses $\one_A/2,t,(\one-tu)/2$ on $A,P,J$ and $\one_B/2,s,(\one-sv_J)/2$ on $B,Q,J$ respectively, with other masses zero. Both satisfy $R q=\one$ and have total mass $3+k$. The repaired matrix agrees with the input on the support of the law with retained actual row. By PSD Cauchy--Schwarz, its simplex minimum is $(3+k)^{-1}$, so the same is true of the input (entrywise larger, with equality on that law support). Its centered form is PSD by centering along the law, and the nonnegative subtraction witnesses the claimed ordinary comparison. When $n=0$ every long entry is unchanged.
+\section{A strict heterogeneous open example}
+Set $u=v_J=(14/25,14/25)$ and $\varepsilon=1/100$. Then $t=s=275/1054$, $\lambda=1054/3283$. Take
+\[
+ w=t\one+(-\varepsilon,\varepsilon,0,0),\qquad c=t\one+(0,-\varepsilon,\varepsilon,0),
+\]
+and with $z_0=(1-t^2)/2$ define
+\[
+ Z_{ij}=z_0-\frac t2\big((w_i-t)+(c_j-t)\big)
+ +\frac1{1000}(e_0-e_1)_i(e_2-e_3)_j .
+\]
+All these entries are positive and strictly physical; both $AQ$ and $BP$ vary genuinely. Let the input be $W=Z+J/1000$, $w_0=w+\one/1000$, $c_0=c+\one/1000$ and keep the two equal actual singleton-to-core rows. The required margins of $Z$ follow by summing the displayed formula; each row and column deficit is $4/1000$, so the transportation formula recovers $Z$. The calibration intervals are strict. The minimum input coefficient on either $w_0$ or $c_0$ is
+\[
+ 132757/527000<275/1054=t .
+\]
+For the earlier tests \cite{v123,v124}, retaining either singleton-to-core row requires a uniform coefficient on the reflected opposite singleton rectangle at least $(1-u^\top J_{\rm mass})/2=t$, because the trimmed row is componentwise at most the actual row and $J_{\rm mass}=(\one-tu)/2>0$. This is impossible whichever orientation is chosen. Thus the example is outside both single-sided families.
+
+This is an open region in the full independent physical box, not just the equal-row slice. Under small perturbations of either core row, retain the row with larger capacity increment, continuously scale the other to equality, and shift the means of $w,c$ by the small amounts necessary to satisfy the new totals. They approach the example even if the retained orientation changes. The interval inequalities are strict and persist by continuity, as does the gap excluding both earlier uniform-row orientations. The uniform positive Schur margin for $n=0$ is unchanged.
+\section{Replay and scope}
+Run \texttt{python3 -I -B -S replay/check.py}. It verifies the exact uniform scalar margin, the rational heterogeneous example, its transportation deficits, both inverse-one contact equations, the entrywise minorant and raw and centered PSD. This is a sufficient comparison region of the twelve-site link, not a closure of its full independent physical box.
+\begin{thebibliography}{9}\small
+\bibitem{v123} \href{https://github.com/isobed18/dots-maths/tree/8fba9106362890136c14233d7a311091896fd9e5/papers/pentagon-sdp/2026-12-22-v123}{An asymmetric exact-long Gram comparison}, Release 123, 2026.
+\bibitem{v124} \href{https://github.com/isobed18/dots-maths/tree/246a05c84ef1f75c4a0119733b4ee70b5d4fdffb/papers/pentagon-sdp/2026-12-22-v124}{Rowwise exact-long Gram comparison}, Release 124, 2026.
+\bibitem{v125} \href{https://github.com/isobed18/dots-maths/tree/f44fcea1a61a70b0c7a96237289f19f120bec202/papers/pentagon-sdp/2026-12-22-v125}{Ordinary Gram comparison for fifty-seven twelve-site parent boxes}, Release 125, 2026.
+\end{thebibliography}
+\end{document}

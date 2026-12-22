@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Two-sided heterogeneous transportation repair for a twelve-site pentagon](papers/pentagon-sdp/2026-12-22-v137/README.md) | Open independent-weight region outside earlier uniform one-sided tests; no full-parent addition. |
 | 22 December 2026 | [Ordinary Gram comparison for all mixed laws of a balanced twelve-site bipartite link](papers/pentagon-sdp/2026-12-22-v136/README.md) | K6,6 all mixed-law supports at original capacity; only pure-family regime remains; no full-parent addition. |
 | 22 December 2026 | [Aggregate walls and floor-pattern propagation in a twelve-site Gram comparison](papers/pentagon-sdp/2026-12-22-v135/README.md) | S110 full B-positive trim chamber: eight floor-pattern orbits; original capacity, no full-parent addition. |
 | 22 December 2026 | [A sharp four-contact bank bound and seven twelve-site support comparisons](papers/pentagon-sdp/2026-12-22-v134/README.md) | Sharp abstract bank cap 3(2−√2) and seven order-free support comparisons; no whole-parent addition. |

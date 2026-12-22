@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 137](2026-12-22-v137/README.md): Open independent-weight region outside earlier uniform one-sided tests; no full-parent addition.
 - [22 December 2026, release 136](2026-12-22-v136/README.md): K6,6 all mixed-law supports at original capacity; only pure-family regime remains; no full-parent addition.
 - [22 December 2026, release 135](2026-12-22-v135/README.md): S110 full B-positive trim chamber: eight floor-pattern orbits; original capacity, no full-parent addition.
 - [22 December 2026, release 134](2026-12-22-v134/README.md): sharp abstract four-contact bank cap 3(2−√2) and seven additional twelve-site order-free marked support comparisons; whole-parent count unchanged.
