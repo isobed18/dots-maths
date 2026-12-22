@@ -1,0 +1,55 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The B-terminal A--B omission of E16}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison for an independently weighted E16 minimum trim when a B-maximal minimizing law omits the singleton A and one B site. The exact sign census forces a marked earlier law to decrease the three previously live B coordinates and just one C coordinate. Four contact inequalities then exclude it with two strict rational margins.
+\end{abstract}
+\section{The marked earlier law}
+The cyclic classes are \(A=\{0\}, B=\{1,5,6,7\}, C=\{2,8,9,10\}, D=\{3\}, F=\{4\}\). Let \(M=2I+U\) with independent neighboring-class weights in \([0,2-\sqrt2]\), and all other weights zero. Let \(\lambda\) be its minimum quadratic energy on the probability simplex and \(K=M-\lambda\one\one^\top\). A minimizing law is scaled to mass \(1/\lambda\), so \(Kq=Mq-\one\ge0\) and is zero on its live sites. Each coordinate is at most \(1/2\). A B-terminal law maximizes total B-mass; a minimal downward trim preserves \(\lambda\) and admits no individual retained positive coefficient decrease at that minimum.
+\begin{theorem}
+If a minimal downward trim of E16 has a B-terminal law omitting exactly \(A\) and one B site (q3 up to B-twin relabeling), then \(K\) is SPN, a sum of a positive semidefinite and an entrywise nonnegative matrix. Hence the original input has ordinary Gram comparison at its original capacity.
+\end{theorem}
+\begin{proof}
+Suppose the trim is not SPN and relabel the omitted B site as \(b=1\). Both omitted residuals are positive by \cite[Lemma 3.2]{sm}. Put \(a=293/500\) and \(\delta=2-3a\). The omitted row at \(b\) has four live C contacts, because A is omitted and three cap contributions cannot give pressure one; each of those four coefficients is at least \(\delta\). Mark any such retained edge. By \cite[Corollary 25]{dh} there is a law \(x\) exact at \(b\), distinct from \(q\). The strict B-order of \cite{v91} gives \(x_B<q_B\). Put \(d=q-x\). Thus \(\one^\top d=0\) and \(d^\top Md=-2x^\top Kq\le0\).
+
+Use the B-oriented outward sign forms and degree-legal supports of \cite{v91}. Match asymmetric omission signs, remove common zero coordinates, and use the mandatory same-sign four-contact floor. There are 664 non-positive-definiteness candidates. Positivity of the residual at \(b\), exactness there at \(x\), and \(d_A=-x_A\le0\) force a positive C difference. Also discard any \(x\) with exactly two omissions including the exact site \(b\), by \cite[Lemma 3.2]{sm}. The remaining 376 charts have \(d_i>0\) on all three B sites live in \(q\), and exactly one positive C difference. This is an outward sign test; no existence of a law is inferred from a surviving chart.
+
+\newpage
+\section{The pressure obstruction}
+Write \(p>0\) for that positive C difference, \(n\) for the sum of the negative C magnitudes, \(s=x_A\), \(t=x_b\), and \(w=(-d_D)_+\). Site F has only two neighbors, so it is live in both laws. Its exact rows give \(2d_F\le a(s+w)\). At any of the three B sites live at \(q\), exactness in \(q\) and nonnegative residual in \(x\) give \(2d_i\le a(s+n)\). If \(s>0\), the row at A is exact in \(x\) and positively charged in \(q\); dropping the nonpositive term from \(b\) gives the first inequality below, which is also true for \(s=0\). If \(w>0\), the row at D is exact in both laws; using the F bound gives the second inequality, also true for \(w=0\). The rising C row gives the third since the other three B differences are positive. The marked row at \(b\), using the floor on its four C contacts, gives the strict fourth:
+\begin{align*}
+(2-2a^2)s&\le(3a^2/2)n+(a^2/2)w,\\
+(2-a^2/2)w&\le ap+(a^2/2)s,\\
+2p&\le a(t+w),\\
+ap&>2t+\delta n.
+\end{align*}
+Let \(c=a^2/2\), \(\beta=3c\), \(g=2-2a^2\), \(J=2-c-c^2/g\), and \(L=2-a^2/J\). All denominators are positive. The first two inequalities give \(Jw\le ap+c\beta n/g\); the third then yields
+\[
+ ap\le(a^2/L)t+\frac{a^2c\beta}{gJL}n.
+\]
+At \(a=293/500\) the strict margins \(2-a^2/L\) and \(\delta-a^2c\beta/(gJL)\) are respectively
+\[
+ \frac{485599475138354853}{268248177803500000},\qquad
+ \frac{63017924554801853}{268248177803500000}.
+\]
+This contradicts the marked row, since \(t,n\ge0\). Therefore the trim is SPN; restoring nonnegative removed coefficients preserves comparison at the same minimum.
+\end{proof}
+\paragraph{Replay and scope.}
+Run \texttt{python3 -I -B -S check-q3.py} alongside \texttt{order-base.py}. The replay regenerates the exact chart counts and both scalar margins. It adds the B-terminal q3 orbit to the previous results \cite{v91,v93}.
+\begin{thebibliography}{9}\small
+\bibitem{v91} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/8c87ee580f0bc309c24b362c5fa26d7cd895c321/papers/pentagon-sdp/2026-12-22-v91}{Terminal support exclusions for E15 and E16}, 2026.
+\bibitem{v93} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/0a1b81a7171910e775a287b82089ab68257245f9/papers/pentagon-sdp/2026-12-22-v93}{The terminal two-B omission of E16 at original capacity}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}
