@@ -1,0 +1,70 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The terminal q34 omission of E32 at original capacity}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve the terminal q34 omission of the independently weighted eleven-site radial link E32. Marking each central-class contact of a charged omitted site yields three witnesses. An exact sign-and-pressure screen excludes all harmful live-bridge omissions. Either one witness gives a genuine contrast repair, two different witnesses contradict the mass order, or their common witness proves a positive semidefinite principal deletion. This leaves a single terminal omission orbit in E32.
+\end{abstract}
+\section{Setup and marks}
+Let the cyclic E32 classes be \(A=\{0,9,10\},B=\{1,5,6\},C=\{2\},D=\{3\},F=\{4,7,8\}\), with independent consecutive-class symmetric weights in \([0,2-\sqrt2]\), and zero elsewhere. Put \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^\top Mp\) on the probability simplex, and \(K=M-\lambda\one\one^\top\). Each minimizing law has mass \(1/\lambda\), at most \(1/2\) per coordinate, and nonnegative residual \(Kq\), zero on the positive support. A terminal law maximizes its A-mass; distinct laws have distinct such totals \cite{v74}. A minimal downward trim preserves \(\lambda\), permitting no retained positive edge to be decreased alone at that capacity.
+\begin{theorem}
+If a minimal downward trim of E32 has a terminal law omitting two B sites (q34), or its reflection, then its centered matrix is SPN, i.e. a sum of a positive semidefinite and an entrywise nonnegative matrix. The original table has ordinary Gram comparison at original capacity.
+\end{theorem}
+Assume to the contrary that the trim is not SPN. Let \(q\) omit \(b_1=1,b_2=5\), with the remaining B site \(b_0=6\). Write \(S=\operatorname{supp}q\), \(E=\{b_1,b_2\}\), \(P=M[S]\), \(V=M[S,E]\), and \(r=(Kq)_E>0\) by \cite[Lemma 3.2]{sm}. Let \(a=293/500\) and \(d_0=4a-2\). Each omitted site requires four live neighbors, since \(3a/2<1\). Thus all four contacts of each omitted B are positive. For each \(i\in A\), mark the retained link \(b_1i\). By minimality and \cite[Corollary 25]{dh}, choose a law \(x^{(i)}\) exact at both \(b_1\) and \(i\). It differs from \(q\) and precedes it in A-mass.
+\section{Bridge exclusion and entry of both omitted sites}
+For any one of the three marks, let \(x=x^{(i)}\) and \(h=Kx\). By relabeling A we may screen the mark \(b_1 0\). Call \(Y=\{b_0\}\cup F\) the old live bridges. An omission of any bridge by \(x\) forces all three A sites live. All laws have mass greater than three \cite{v82}, so at most four omissions; in a non-SPN table each has at least two. The full comparisons in \cite{closed} eliminate their respective order-free orbits, and \cite[Lemma 3.2]{sm} eliminates any two-omission support containing an exact marked endpoint.
+
+The exact atlas of \cite{v74}, with common zeros and the same-sign degree-four floors, leaves 148 marked bridge-omission charts, 36 in already closed order-free orbits and 16 eliminated by the omitted exact mark rule. The other 96 have the masks
+\[
+20,48,72,80,96,132,144,160,192,260,272,288,320,384.
+\]
+For a mask use the sum of the powers \(2^j\) for its omitted sites. The replay regenerates the count. As in the q18 pressure refinement \cite{v87}, write \(D=q-x\) scaled to \(\sum_A D_i=1\). If an old live bridge is omitted in \(x\), its four contact weights \(w\) on \(J=A\cup C\) or \(A\cup D\) satisfy \(w^\top D_J<0\). Its cap deficits total at most \(d_0\) by the omitted pressure of \(x\) and its half-mass cap. Thus for some \(j\in J\), \(d_0D_j-a\sum_{k\in J}D_k>0\). If all four signs in the bank are nonnegative, the pressure loss is impossible; this excludes 45 charts outright.
+
+For the remaining 51, enumerate the four possible donor inequalities for each omitted bank, relaxed to weak inequality. Restrict the rational outward quadratic to the common-zero, total-zero subspace and to \(\sum_A D_i=1\). Its curvature on the affine tangent is strictly positive by the exact sign test. The minimum on each nonempty closed polyhedron is attained and included among the feasible affine stationary systems for independently selected active rows. This is the same active-set replay as in \cite{v87}, with q34 and the new mark substituted. Across all 240 feasible donor systems the least scaled energy is \(19126092253371261013/82316560993260500>0\) (the scale is 500). Nonpositive true difference energy is impossible. Hence all old live bridges are live in every marked witness, by class symmetry.
+
+We now show that both old exterior sites are also live in every witness. If \(b_1\) were omitted, all A and C must be live. Only \(b_1,b_2,D\) could be omitted. At most two omissions including exact \(b_1\) give SPN by \cite[Lemma 3.2]{sm}; all three give q42, already closed in \cite{closed}. Thus \(b_1\) is live. If \(b_2\) is omitted, all A,C are live, so it is either the sole omission (SPN by \cite[Lemma 3.1]{sm}) or D is also omitted. In the latter case the two degree-four pressure bounds at \(b_2,D\) yield
+\[
+  X_A=\sum_{j\in A}x_j\ge1/a-1/2,\qquad
+  X_F=\sum_{j\in F}x_j\ge1/a-1/2.
+\]
+All A and F rows are exact. For the total undirected A--F weight \(W\), summing their stationary rows gives \(\sum_{A,F}U_{jk}(x_j+x_k)\le 6-2(X_A+X_F)\). Each A or F has weighted degree at most \(3a\) within this block, so
+\[
+ W\le(2+3a)(3-X_A-X_F)\le(2+3a)(4-2/a)=80797/36625<47/20.
+\]
+The q34 all-ratio A--F weight theorem of \cite{v80}, applied to the original terminal law \(q\) of the same trim, then gives SPN. This proves the assertion about both old B sites. Consequently every witness has \(h_E=0\), and its other residuals are supported on \(A\cup C\cup D\).
+\newpage
+\section{Three witnesses force comparison}
+If any mark has a witness with \(h_D=0\), let \(\gamma=q^\top h=x_E^\top r>0\) and set the symmetric nonnegative correction \(N_{SE}=h_Sr^\top/\gamma\), with other blocks zero. Both \(q,x\) annihilate \(K-N\). The adjusted exterior columns of \(M-N\) remain genuine, with their four contacts on \(A\cup C\), entries at most \(a\) and pressure one against \(q\). Each contact remains positive since the other three can contribute at most \(3a/2<1\). Both cap deficit totals are at most \(d_0\). Thus their difference \(g\) has squared norm at most \(2d_0^2\). The q34 raw-core bound from \cite{v80} gives \(P\succ(39/500)I\), and
+\[
+         4-g^\top P^{-1}g\ge4-\frac{2d_0^2}{39/500}=4708/4875>0.
+\]
+Subtract a multiple of \(x\) from any vector to set its exterior sum to zero, then a multiple of \(q\) to set total mass to zero. On this gauge the centered term disappears, and the sole exterior direction is a multiple of \((1,-1)\), giving nonnegative energy by Schur complementation of \(P\). It follows that \(K-N\succeq0\), and the trim is SPN.
+
+We may therefore suppose every one of the three selected marks has \(h_D>0\). Each such witness omits D, has C live by the omitted D pressure, and has at least one A omission since a single omission would force SPN. If at least two selected witnesses are distinct, choose the one with largest A-mass, denoted \(x\). It cannot omit two or more A sites, since the earliest-law constraint \cite{v86} would contradict the existence of an earlier distinct witness. Thus it omits just one A site \(i\) and D. Its residual at \(i\) must also be positive, by \cite[Lemma 3.2]{sm}. The witness selected for the mark \(b_1i\) is therefore distinct, exact at \(i\), and earlier in the A-order. Call it \(y\). The pairwise q5 predecessor screen of \cite{v74} forces \(y_j\ge x_j\) for every \(j\in B\cup F\). But these are precisely the neighbors of \(i\), whence
+\[
+ (My)_i=2y_i+\sum_{j\in B\cup F}U_{ij}y_j
+ \ge \sum_{j\in B\cup F}U_{ij}x_j=(Mx)_i>1,
+\]
+contrary to its mark exactness.
+
+Finally, if all three selected witnesses are one law \(x\), every A site is exact by its mark; all B,F,C sites are live, so only D has positive residual. Delete D. The resulting raw matrix \(M'\) is bipartite with shores \(A\cup C\) and \(B\cup F\); its centered matrix \(K'=M'-\lambda\one\one^\top\) annihilates the restricted law \(x'\) of mass \(1/\lambda\), which is positive on the entire B,F shore. If \(M'\) were not PSD, its nonnegative crossing rectangle would have a largest singular value greater than two. A nonnegative singular pair, with opposite signs on its two shores, gives a strictly negative raw direction with nonnegative coordinates on \(A\cup C\). Adding enough of \(x'\) makes the direction nonnegative, preserving its negative centered energy, contrary to copositivity of \(K'\). Hence \(M'\succeq0\); since \(M'x'=\one\), Cauchy--Schwarz yields \(K'\succeq0\). The PSD principal deletion criterion \cite[Lemma 3.1]{sm} gives SPN for the trim. This final contradiction proves the theorem, and restoring the nonnegative removed edges preserves SPN. In the terminal ledger \cite{v86,v87} only q10 is now unresolved.
+\begin{thebibliography}{9}\small
+\bibitem{v74} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/167322a3f0e40124add1e2061dc62b51879e3932/papers/pentagon-sdp/2026-12-21-v74}{A terminal two-site omission in the eleven-site E32 radial link}, 2026.
+\bibitem{v80} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/1f12032193d20f178da7dea0ea2347dd01ca514b/papers/pentagon-sdp/2026-12-22-v80}{Fixed-input Schur transfer for radial graph comparisons}, 2026.
+\bibitem{v82} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/e426c8f258813a651462f5663bfaed467b04fdfa/papers/pentagon-sdp/2026-12-22-v82}{Sign-cut refinements and a residual cone for E32}, 2026.
+\bibitem{v86} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/91f16d07c51a8d131d9511a5638290384e21e3d9/papers/pentagon-sdp/2026-12-22-v86}{A terminal support reduction for E32}, 2026.
+\bibitem{v87} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/3f9eea5038df66fcdbba01608b81b878b57e97a9/papers/pentagon-sdp/2026-12-22-v87}{The terminal q18 omission of E32 at original capacity}, 2026.
+\bibitem{closed} Dots Maths, E32 full omission releases \href{https://github.com/isobed18/dots-maths/tree/3f9eea5038df66fcdbba01608b81b878b57e97a9/papers/pentagon-sdp}{75, 77--79, 84--85}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}
