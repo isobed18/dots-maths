@@ -1,0 +1,51 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Two contact criteria for an E10 mixed omission}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an independently weighted E10 input with a minimizing law omitting one A and one C site, we give two alternative bounds for each deleted tangent. The alternatives can be chosen independently at the two deletions. They imply ordinary Gram comparison at original capacity without a terminal-law assumption.
+\end{abstract}
+\section{Contact criteria}
+Use cyclic classes \(A=\{0,9\}\), \(B=\{1,5,6\}\), \(C=\{2,8\}\), \(D=\{3,10\}\), \(F=\{4,7\}\). Put \(M=2I+U\), where neighboring-class weights are independent in \([0,2-\sqrt2]\) and other weights vanish. Set \(\lambda=\min_{p\in\Delta}p^\top Mp\) on the probability simplex and \(K=M-\lambda\one\one^\top\). We normalize minimizing laws to mass \(1/\lambda\), so \(Kq=Mq-\one\ge0\) vanishes on the live sites, and \(q_i\le1/2\). Let \(L_i=\sum_j U_{ij}\) be the contact sum at site \(i\), and let \(T_A=L_0+L_9\) and \(T_C=L_2+L_8\).
+\begin{theorem}
+Suppose a minimizing law \(q\) omits exactly \(\{0,2\}\), the mixed omission q5. If
+\[
+ (T_C\le51/10\ \,\text{or}\,\ L_8\le223/100)
+ \qquad\text{and}\qquad
+ (T_A\le51/10\ \,\text{or}\,\ L_9\le223/100),
+\]
+then \(K\) is a sum of a positive semidefinite matrix and an entrywise nonnegative matrix. In particular ordinary Gram comparison holds at original capacity. The inequalities hold, for example, if \(q_8,q_9\ge7/40\). Corresponding relabelings give the other mixed omissions in this orbit.
+\end{theorem}
+The half-mass bound and the omitted C2 pressure give \(\sum_{j\in B\cup D}q_j\ge1/a\), with outward cap \(a=293/500\). For the live twin C8, its exact row gives
+\[
+ L_8/2=1-2q_8+\sum_{j\in B\cup D} U_{8j}(1/2-q_j)
+ \le 1-2q_8+a(5/2-1/a).
+\]
+Thus \(L_8\le5a-4q_8\le223/100\) at mass at least \(7/40\). Reflection, exchanging \(A,C\) and \(D,F\) while fixing \(B\), gives the A9 bound.
+
+\paragraph{The A0-deleted tangent.}
+On each sign orthant, a lower bound for the raw quadratic form is obtained by capping crossing coefficients at \(a\) and setting same-sign coefficients to zero. Among the 512 sign masks up to simultaneous reversal, this form is already positive definite on the A0-deleted total-zero space for 508. The remaining masks are 404, 788, 900 and 916 in the label-bit convention of the checker. In each, all ten contacts at C2 and C8 cross. Cap their total by \(51/10\), or instead cap the five C8 contacts by \(223/100\), leaving the other outward coefficients unchanged. Increasing crossing coefficients only decreases the form, so each upper quota can be filled to equality. A full-family vertex has eight entries at \(.586\), one at \(.412\), and one zero; a live-row vertex has three at \(.586\), one at \(.472\), and one zero. Exact integer elimination on a total-zero basis proves all \(4\cdot90\) and \(4\cdot20\) respective vertices strictly positive. Convex interpolation proves strict positivity on the sign orthant. Reflection proves the C2-deleted tangent under the other clause.
+\newpage
+\section{From the tangents to ordinary comparison}
+Take a downward trim minimizing total retained weight at the same \(\lambda\). It exists by compactness, preserves \(q\) as a minimizing law, and preserves both contact clauses since all the quotas are upper bounds. We continue to denote the trimmed matrices by \(M,K\) and write \(r=Kq\).
+
+If at most one of the omitted sites is charged, delete it, or either site when both are exact. The principal block of \(K\) kills \(q\), so centering along \(q\) onto the corresponding strict tangent proves that the block is PSD. The matrix is then SPN by \cite[Lemma 3.1]{sm}.
+
+If both omitted sites are charged, choose a retained link incident to a charged site. Corollary 25 of \cite{dh} supplies a distinct minimizing law \(x\) exact at that endpoint. Any distinct law fills both omitted sites: otherwise \(x-q\) would lie in a strict deleted tangent, yet have raw energy \(-2x^\top r\le0\). Put \(h=Kx\), \(\gamma=x^\top r=q^\top h>0\), and \(N=(rh^\top+hr^\top)/\gamma\ge0\). The correction \(K-N\) kills \(q\) and \(x\). For any test vector first center along \(q\) to total zero, then move along \(x-q\). The repaired energy is constant, while the two residual linear forms have slopes \(\gamma\) and \(-\gamma\). The root of the r-form is a weighted mean of the two omitted-coordinate roots, with weights \(r_i x_i/\gamma\). Choose an omitted-coordinate root on its side away from the h-root, as in \cite{v105}. There the raw energy is nonnegative by the deleted tangent and the N energy is nonpositive. This proves \(K-N\succeq0\). Restoring the removed nonnegative coefficients gives SPN for the original input, with the same \(\lambda\).
+\subsection*{Exact replay and scope}
+Run the scripts \texttt{check-q5-cap.py} and \texttt{check-q5-live-row.py} with \texttt{python3 -I -B -S}. Each repeats the 512-mask baseline; the clipped replays are separate. The result concerns the stated mixed-omission criteria. It does not settle all inputs admitting a q5 law.
+\begin{thebibliography}{9}\small
+\bibitem{v105} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/430f857a147b423fdbd01cdccb48a3990f6c30c9/papers/pentagon-sdp/2026-12-22-v105}{The order-free double-C omission of E10}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}

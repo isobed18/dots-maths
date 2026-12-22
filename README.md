@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Two contact criteria for an E10 mixed omission](papers/pentagon-sdp/2026-12-22-v108/README.md) | Order-free sufficient q5 conditions using either contact quota independently per deletion; twin masses at least 7/40 suffice. |
 | 22 December 2026 | [Residual regimes for three C-rich omissions of E16](papers/pentagon-sdp/2026-12-22-v107/README.md) | Order-free q772/q773/q1797 residual thresholds, including five-site calibrated Z-Schur transfer; no full orbit claim. |
 | 22 December 2026 | [The exact-A branch of the E10 double-C omission](papers/pentagon-sdp/2026-12-22-v106/README.md) | Order-free q261 when the omitted A site has zero residual; strict C-deletion checks and paired repair. |
 | 22 December 2026 | [The order-free double-C omission of E10](papers/pentagon-sdp/2026-12-22-v105/README.md) | Full order-free q260 at original capacity; strict coordinate-deletion tangents and rank-two repair. Three selected E10 support orbits remain. |
