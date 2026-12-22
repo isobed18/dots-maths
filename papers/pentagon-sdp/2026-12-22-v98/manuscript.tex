@@ -1,0 +1,89 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\title{The selected full-B C--F omission of E10}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for a minimal E10 trim whose selected full-B minimizing law omits exactly one C and both F sites. A common charged B omission controls the mark when the C residual is positive. When it is zero, an exact principal face permits a Schur transfer. Two marked sign censuses and physical-cap contact estimates exclude all witnesses.
+\end{abstract}
+\section{A common charged B omission}
+Use cyclic classes \(A=\{0,9\},B=\{1,5,6\},C=\{2,8\},D=\{3,10\},F=\{4,7\}\) and raw \(M=2I+U\) with independent neighboring-class weights in \([0,a]\), \(a=2-\sqrt2\), zero elsewhere. Put \(\lambda=\min_{p\in\Delta}p^\top Mp\), \(K=M-\lambda\one\one^\top\). Laws have total \(1/\lambda\), each coordinate at most \(1/2\), and residual \(Kq=Mq-\one\ge0\), zero on their support. A minimal downward trim preserves \(\lambda\) and permits no individual retained positive link decrease at that minimum. A selected law maximizes total B-mass among laws live on all of B. Such laws form a nonempty compact set in any non-SPN minimal trim by \cite{v92}. Here SPN means a sum of a positive semidefinite and an entrywise nonnegative matrix.
+\begin{lemma}
+If an E10 non-SPN minimal trim has any B-omitting law, there is a B site omitted with positive residual by every B-omitting law. In particular, all laws exact at that site fill B. All four genuine links at that site are retained.
+\end{lemma}
+\begin{proof}
+By \cite{v92} the only B-omitting types are q10 and q42. The q10 laws all omit the same B site \(b\), charged by \cite[Lemma 3.2]{sm}. The q42 law, if present, is unique and strictly earlier in B-mass than every other law \cite{v90,v92}. If both types occur, q42 fills A and cannot be exact at \(b\): it would otherwise be an earlier exact witness for the q10 mark \(b\)--A, forcing full B by \cite{v92}. Thus it also omits and charges \(b\). If there is only q42, choose one of its charged B sites: at least one exists because a law with three omissions cannot have zero residual (centered Schur of order three), or just one charge \cite{v65}, on a non-SPN trim. The chosen site has four neighbors and an omitted pressure of at least one, so none of the four links can vanish.
+\end{proof}
+\begin{theorem}
+A minimal E10 downward trim admitting a selected law omitting exactly one C site and both F sites (q148), or its B-preserving reflection, is SPN. Thus ordinary Gram comparison holds for the original table at its original capacity.
+\end{theorem}
+\section{The two exact witness screens}
+Suppose otherwise. Relabel the C omission as 2, and write \(r=Kq\). Every law has at least two charged omissions: a singleton residual is covered by \cite{v65}, a zero residual with at most four omissions by the centered small Schur argument, and five omissions by the previously closed five-site orbit. This uses the degree-legal ledger and mass bound of \cite{v90}. Let \(x\) be a marked witness and \(d=q-x\). Its total is zero and \(d^\top Md=-2x^\top Kq\le0\).
+
+If \(r_2>0\), mark the edge from 2 to the common charged B site of Lemma 1; relabel that B site as 1. If there are no B-omitting laws, choose any retained C2--B edge (the two D neighbors alone cannot supply pressure one). In either case the witness exact at both ends given by \cite[Corollary 25]{dh} fills B, so \(x_B\le q_B\). If \(r_2=0\), both F sites are charged. Mark F4--D3, a retained edge because F4 needs all four neighbors. A witness of greater B-mass then must be q10 by \cite{v90,v92}: it cannot be full B by selection, or q42 by the earlier-law property.
+
+Regenerate the same-sign four-contact floor and total-zero form on each compatible support chart of \cite{v90}, with common omissions set to zero. Discard charts whose marked witness omits both endpoints, or has just two omissions including an exact endpoint by \cite[Lemma 3.2]{sm}. Use the regular positive-B orientations for \(x_B\le q_B\) and both exceptional orientations; in the exact-C case also screen reversed regular q10 orientations for higher B. The checker obtains:
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & supports & charts & PD & no F & one F & both F\\
+\midrule
+charged C &23&157&74&4&0&70+3+6\\
+exact C &40&354&193&0&54&67+36+4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three numbers on the right count the standard, crude-A and omitted-A classes below. All surviving charts have \(d_C\le0\); the both-F witnesses fill C. Six reversed regular q10 charts are positive definite. No surviving chart is asserted to be realizable.
+
+\section{Neither or just one F site enters}
+If no F enters in the charged-C case, the atlas forces \(x\) live on the whole F-deleted principal set. It is a strictly positive zero of that principal block of \(K\), making the block PSD by translation into the orthant. The zero law \(q\) then lies in its kernel, contradicting \(r_2>0\).
+
+If one F enters, we are in the exact-C case, and \(x\) omits the other F and one or two B sites, filling A,C,D. The F-deleted block of \(K\) kills \(q\), including at C2, where \(q\) has its only zero in that block. For any vector on the block, orient its C2 coordinate nonnegative and translate along \(q\) into the nonnegative orthant. Its energy is unchanged, so this block is PSD; the corresponding raw block is also PSD and calibrated by \(q\).
+
+Let \(t\in(0,1/2]\) be the entering F mass and \(p=1/a-1=1/\sqrt2\). Positive omitted pressure of this F at \(q\) forces the sum of its A coefficients to exceed \(2(1-a)\). Sum the exact A rows of \(x\) and use its omitted B pressure, obtaining \(X_A<1-(1-a)t\) and \(X_C>p+(1-a)t\), where \(X_G\) denotes the mass of \(x\) on a class. Its exact D rows give \(x_j\ge[1-a(X_C+t)]/2\) for \(j\in D\). Sum its exact C rows and discard the B load. The total \(w\) of C--D weights satisfies
+\[
+w\le\frac{4(1-X_C)}{1-a(X_C+t)}<2.
+\]
+The ratio decreases in \(X_C\) and equals two at \(X_C=p+(1-a)t\).
+
+Now apply the reflected physical-cap inverse estimate of \cite{v94}, with base A,C,D and append the one or two live B columns to form the raw core \(T\). More explicitly, \(H_C=2I-WW^\top/2\), for the C--D block \(W\), has nonnegative inverse and \(H_C\one\ge(2-a)\one\). The entering F column \(v\) has deficit at most \(4a-2\) by its pressure at \(q\). For any B column \(u\), base inversion gives
+\[
+\ell_0(u,v)+a(1-\rho_0(u))\ge a-a(4a-2)/2-2a^2/(2-a)=0.
+\]
+Here \(\ell_0(u,v)=u^\top P_0^{-1}v\) and \(\rho_0(u)=u^\top P_0^{-1}\one\), with \(P_0\) the raw base block. The live-B Schur block is a positive definite Z-matrix with nonnegative inverse; B/B base pairings are nonnegative. Thus the block-inverse update adds a nonnegative term to this same inequality for \(\ell_T,\rho_T\), as in \cite{v94}.
+
+For omitted B columns set \(p_u=\rho_T(u)-1\). Exact \(x\) on \(T\) gives \(0\le (Kx)_u=p_u-t\ell_T(u,v)\le(1-at)p_u\); at least one such residual is positive. Exact \(q\) on the F-deleted raw block then gives \(S_Hq_H=-p_H\) on the omitted B set \(H\), with \(S_H\succeq0\) by the PSD principal block. Since \(q_H>0\) and \(p_H\ge0\) has a positive entry, this is impossible. This transfer uses exactness rather than positivity at the omitted C2 coordinate of \(q\).
+
+\newpage
+\section{Both F sites enter}
+Write \(t=X_F\), \(g=X_C-Q_C\ge0\), \(b=Q_B-X_B\), \(c=Q_A-X_A\), and \(f=Q_D-X_D\), so \(c=g+t-b-f\). Here \(Q_G\) is the class mass of \(q\). If \(x_B>q_B\), its two omissions must be B and D because both F sites live. Then the positive pressures of both F sites at \(q\) imply that the sum of the two A coefficients in each F row exceeds \(2(1-a)\). The exact A rows of \(x\) yield \(X_A<1-(1-a)t\); its omitted B gives \(X_C>p+(1-a)t\), and its omitted D forces \(X_C+t\ge1/a\), hence \(t\ge p\). Thus \(X_C>p(2-a)=1\), a contradiction. This also covers the nine non-PD exceptional q10 charts for which a larger B-mass is not ruled out by orientation. We now use \(b\ge0\).
+
+For the standard class, all A and D differences are nonnegative. Sum the F rows to get \(t<a(c+f)\), hence \(g>b+pt\). Exact/nonnegative D rows give \(f\le a(g+t)\). The exact C rows of \(x\), with \(q\)'s nonnegative C residual subtractive, give \(g\le a(s+f)\), where \(s=\sum_{i\in B}(d_i)_+\). If at most one B difference is negative, its magnitude \(s-b\) is at most \(ac/2\) by its exact \(x\)-row, so
+\[
+g\le a[(1-a/2)(f+b)+(a/2)(g+t)].
+\]
+Substitute \(f\le a(g+t)\) and \(b<g-pt\); the two resulting coefficients are \(3-2\sqrt2\) and \(p(3-2\sqrt2)\), giving \(g\le pt\). If two B differences are negative, the sole positive one satisfies \(2s\le ag\) by its exact \(q\)-row and nonnegative \(x\)-residual. Hence \(g\le pf\le pa(g+t)\), again \(g\le pt\), a contradiction.
+
+In the crude-A class all B differences are nonnegative and \(x\) omits a D site, so \(t\ge p\). If no A difference is positive, the F pressure gives \(t<a\). Otherwise exactly one A difference is positive and its site is live in \(x\). Its exact row gives \(d_i\le at/2\); F pressure gives \(t<a(1+at/2)\), hence \(t<p\). Both are impossible.
+
+In the omitted-A class the sole positive A difference is at an omitted site of \(x\), and the B and D differences are nonnegative. The other A site's negative magnitude \(Y\), if any, is at most \(ab/2\) by its exact row. F pressure gives \(t<a(c+Y+f)\), so \(g>b-Y+pt\ge p(b+t)\). The C and D rows give \((1-a^2)g\le ab+a^2t\). Since \((1-a^2)p-a^2=a-(1-a^2)p=-2+3\sqrt2/2>0\), these imply \(b>t\). But the omitted A row of \(x\) requires \(X_B+t\ge1/a\), so \(b\le t+1/2-p<t\). This completes the witness exclusion. Restoring removed nonnegative links preserves SPN.
+\paragraph{Replay and scope.}
+Run the pinned order checker and the q148 selection checker with Python 3. This removes the selected full-B q148 orbit, leaving \(5,9,260,261,276\).
+\begin{thebibliography}{9}\small
+\bibitem{v65} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/1b50e8361bfcbf018e5e6c01796277856023b632/papers/pentagon-sdp/2026-12-21-v65}{All singleton-residual deletions for the eleven-site E10 radial link}, 2026.
+\bibitem{v90} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/2d620ef5b038c6830d58b60a38d79307a8928e8f/papers/pentagon-sdp/2026-12-22-v90}{A strict two-coordinate law order and terminal q42 in E10}, 2026.
+\bibitem{v92} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/1b50e8361bfcbf018e5e6c01796277856023b632/papers/pentagon-sdp/2026-12-22-v92}{Selecting a full-B minimizing support in E10}, 2026.
+\bibitem{v94} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/c2230b6079c4e452d96c9ab8affbbf1d34d17077/papers/pentagon-sdp/2026-12-22-v94}{The B-terminal double-D omission of E10}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}
