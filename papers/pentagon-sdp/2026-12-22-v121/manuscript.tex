@@ -1,0 +1,128 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathrm{SPN}}
+\newcommand{\release}[3]{\href{https://github.com/isobed18/dots-maths/tree/40b19f251c49c21ed43948e3d250a1b96b032b6d/papers/pentagon-sdp/2026-12-#1-v#2}{Release #2: #3}}
+\title{Ordinary Gram comparison through eleven sites in radial graph cones}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For unit radial sites of a finite triangle-free graph cone with independent link angles in $[\pi/2,\pi]$, we prove ordinary Gram comparison at the original capacity through eleven sites. At order eleven the proof covers all sixty-one maximal link graphs. A nonnegative congruence transfers these comparisons to smaller orders at their own capacities. An exact thirteen-site obstruction then places the first ordinary failure at order twelve or thirteen.
+\end{abstract}
+\section{Model and statement}
+Let $H$ be a finite simple triangle-free graph. Put $a_0=2-\sqrt2$ and assign each edge $ij$ its own coefficient $U_{ij}=U_{ji}\in[0,a_0]$, with $U_{ij}=0$ on nonedges and on the diagonal. Write
+\[
+ M=2I+U,\qquad \lambda=\min_{p\in\Delta}p^\top Mp,
+ \qquad K=M-\lambda J,\qquad J=\one\one^\top,
+\]
+where $\Delta$ is the probability simplex. The unit radial distance table is $D=2J-M$: an edge of angle $\theta_{ij}$ has distance $2\sin(\theta_{ij}/2)$, so every weight in the physical box is realized, while any path of two link edges has length at least $\pi$ and hence a nonedge has radial distance two. The triangle-free metric link has no circuit shorter than $2\pi$, so its Euclidean cone is CAT(0) \cite[II.3.14]{bh}. If needed its components can be joined by angle-$\pi$ tree edges without altering these distances.
+
+For at least two sites the original capacity is $\mathcal C(D)=2\max_{p\in\Delta}p^\top Dp=4-2\lambda>0$. Ordinary comparison requires a symmetric hollow table $P\ge D/\mathcal C(D)$ with $J-2P\succeq0$, in the normalization of \cite[\S5.1]{zhou}. Equivalently there is a PSD matrix $G$ with diagonal $2-\lambda$ and $G\le K$ entrywise. This is equivalent to $K\in\SPN$, the sum of a PSD and an entrywise nonnegative matrix: move the diagonal of the latter to the PSD summand. In the other direction, if $G$ exists, $K-G$ is entrywise nonnegative. One-site SPN is automatic. For related geometry, Tomar \cite{tomar} establishes an aspect-ratio criterion for CAT(0) realization; the question here is the capacity-preserving Gram comparison for the specified radial tables.
+
+\begin{theorem}
+For every $H$ on at most eleven sites and every independent physical coefficient assignment, $K\in\SPN$. There is an explicit thirteen-site physical table with $K\notin\SPN$. Hence the least cardinality of ordinary comparison failure in this class is in $\{12,13\}$.
+\end{theorem}
+
+\section{Reduction and the exact parent ledger}
+At a fixed order, extend a triangle-free graph to a maximal one and set each added coefficient to zero. This does not alter $M$, $D$, or $\lambda$. A maximal bipartite graph is complete bipartite; at order eleven there are the five shore splits $K_{i,11-i}$ for $1\le i\le5$.
+
+A nonbipartite maximal triangle-free graph contains an induced five-cycle. To see this, take a shortest odd cycle, which is chordless. If it has length at least seven, its vertices at cycle positions 0 and 3 are nonadjacent, and maximality gives a common neighbor. The common neighbor is outside the cycle by chordlessness and triangle-freeness. Together with the three-edge arc this makes an induced five-cycle. This contradiction proves the claim.
+
+Fix such a cycle. The census enumerates the six remaining vertices' independent cycle-neighborhoods as multisets, then includes or excludes each possible outside edge, forbidding a shared neighbor at the time of insertion. At a leaf it requires a shared neighbor for every missing edge. It removes duplicates by a full adjacency-preserving isomorphism search, not just a symmetry of the distinguished cycle. The program finds 3,346 marked completions before this last quotient and 56 nonbipartite isomorphism types. The exact edge histogram is
+\[
+\begin{array}{c|rrrrrrrrrr}
+\text{edges}&17&18&19&20&21&22&23&24&25&26\\
+\text{types}&4&2&2&10&12&10&6&3&5&2.
+\end{array}
+\]
+Together with the five complete bipartite parents this gives 61, agreeing with the independently enumerated catalogue \cite{bgs,house}. We call the sorted adjacency-mask representatives $E_1,\dots,E_{56}$; the exact numbering is supplied with the census.
+\begin{center}\small
+\begin{tabular}{@{}p{.30\linewidth}p{.54\linewidth}r@{}}
+\toprule
+Proof family & Parents (subscripts of $E$ unless shown otherwise) & Count\\
+\midrule
+Capped bipartite trimming & $K_{i,11-i}$, $1\le i\le5$ &5\\
+Strict centered form & 1, 17, 18, 19, 20, 23, 24, 41, 46, 47, 53, 54, 55, 56 &14\\
+Stable eligible deletions & 2, 5, 6, 21, 27, 29, 40, 43, 44, 45, 52 &11\\
+One exceptional deletion & 8, 22, 28, 31, 42, 49, 50, 51 &8\\
+Two linked exceptional deletions & 48 &1\\
+Individual supplements & 4, 7, 11, 26, 30, 33, 34, 35, 36, 37, 38 &11\\
+Earlier complete boxes & 3, 9, 10, 12, 13, 14, 15, 16, 25, 32, 39 &11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The baseline proof, \texttt{appendices/baseline.md}, includes the five bipartite boxes, using capped trimming and the mixed-contact Schur argument for the $5\times6$ split. For the other baseline rows, on each of 1,024 sign orthants up to reversal we put $a_0$ on crossing edges and zero on noncrossing edges. This is a lower bound on that orthant; exact $\mathbb Q(\sqrt2)$ tests apply on the sum-zero space and the relevant coordinate deletions. The deletion argument only needs omission-eligible sites, of degree at least four. A capacity-preserving minimum trim and exact retained-edge witnesses \cite[Corollary 25]{dh} handle exceptional coordinates. The linked pair of exceptional sites in $E_{48}$ is treated separately in that appendix.
+
+The proof in \texttt{appendices/tangent-inertia.md} supplies the one-negative-direction bound used by individual parents. A negative two-plane admits a generic antipodal sign walk whose coordinate crossings are separate. Each crossing requires a nonpositive deleted tangent at an outward corner, so the exact sign-wall graph restricts the walk. For the single remaining parent $E_{10}$, the replay also intersects the one-edge coefficient bounds required by consecutive crossings of the same table. Together the exact tests rule out every antipodal walk. This argument concerns the tangent form; it is not a comparison theorem by itself.
+
+Eleven remaining individual proofs are supplied in \texttt{appendices/E4.md} through the individual files listed in the replay index. The other eleven boxes use the earlier full-box proofs: $E_3$ \cite{v27}, $E_9$ \cite{v26}, $E_{10}$ \cite{v114}, $E_{12}$ \cite{v20}, $E_{13}$ \cite{v62}, $E_{14}$ \cite{v29}, $E_{15}$ \cite{v120}, $E_{16}$ \cite{v119}, $E_{25}$ \cite{v28}, $E_{32}$ \cite{v89}, and $E_{39}$ \cite{v21}. The disjoint rows cover every maximal eleven-site graph. No interpolation between separately normalized capacities is used.
+
+\section{Descent to smaller orders}
+For a table $M$ on $n<11$ sites, add $k=11-n$ isolated labels to form $M^+=M\oplus 2I_k$. If the probability mass on the old labels is $t$, the best energy is $\lambda t^2+2(1-t)^2/k$. Hence $\lambda^+=\lambda/(1+k\lambda/2)$. Let
+\[
+ L=\begin{pmatrix}I_n\\ (\lambda/2)\one_k\one_n^\top\end{pmatrix}\ge0.
+\]
+Direct calculation gives
+\[
+ L^\top(M^+-\lambda^+J_{n+k})L
+ =M+\left[k\lambda^2/2-\lambda^+(1+k\lambda/2)^2\right]J_n
+ =M-\lambda J_n.
+\]
+The larger table is covered at its own capacity. The congruence preserves both positive semidefiniteness and entrywise nonnegativity, so it transfers the decomposition at $\lambda^+$ to the required decomposition at $\lambda$. A direct principal restriction would in general retain the wrong shift.
+
+\section{The thirteen-site obstruction}
+We give the already published rational obstruction of \cite{v12} in the same normalization. The long cyclic groups $J_0,A,P,Q,B$ have sizes $(3,4,1,1,4)$; long pairs are within or between consecutive groups. Split $A=I\cup\{E\}$ with $|I|=3$. On the short pairs the nonzero coefficients are
+\[
+ PJ_0=QJ_0=x,\qquad IQ=EQ=EB=PB=w,\qquad IB=z,
+\quad (x,w,z)=\left(\frac{14}{25},\frac{29289}{50000},\frac{448711}{956000}\right).
+\]
+The short-link graph is the blow-up of the complementary five-cycle and every coefficient is less than $a_0$. On groups $(J_0,I,E,P,Q,B)$ let $\widehat M$ have diagonal entries $2$/group size and the above cross coefficients. Aggregating masses in each group preserves the minimum, since the original diagonal term is smallest under uniform splitting. Exact stationarity on all nonempty quotient supports gives $\lambda=478/1681$ and $\mathcal C=5768/1681$. The replay discards negative candidate masses; a least-support minimizer cannot have a singular bordered stationarity system, since a null tangent would preserve its energy up to a boundary of that support.
+Let $j=675/478$, $\beta=25/239$, and put $\widehat K=\widehat M-\lambda J_6$. Define
+\[
+ u=(j,3/2,1/2,\beta,0,0),\qquad r=(j,0,0,0,\beta,2),\qquad
+ v=(-2j,-3,0,1/8,1,0),\quad s=e_I+(3000/\beta)r.
+\]
+The rational matrix
+\[
+ W=vv^\top+\frac{uu^\top}{4\beta}+\frac{ss^\top}{1000}
+\]
+is PSD and entrywise nonnegative, with
+\[
+ \langle W,\widehat K\rangle
+   =-\frac{48986274227}{14403060150000}<0.
+\]
+These are exact arithmetic identities. If a comparator $G$ existed on the fine sites, average its entries with uniform weight in each group; the resulting $\widehat G$ is PSD. The entrywise bound $\widehat G\le\widehat K$ holds also on group diagonals, because it uses both the fixed fine diagonals and the bounds on distinct fine pairs within each group. Therefore $0\le\langle W,\widehat G\rangle\le\langle W,\widehat K\rangle<0$, a contradiction.
+
+\paragraph{Reproduction and scope.}
+The replay index specifies the census, baseline, tangent-inertia calculation, individual parent supplements, and rational separator, with immutable links for inherited proof packages. Checks are exact arithmetic; neither a numerical SDP solve nor a floating-point sign decision certifies a parent. The theorem concerns ordinary comparison for unit radial tables of the stated graph cones. It makes no assertion at order twelve and does not impose path inequalities on the comparison.
+
+\begin{thebibliography}{20}\small
+\bibitem{bh} M. R. Bridson and A. Haefliger, \emph{Metric Spaces of Non-Positive Curvature}, Springer, 1999.
+\bibitem{zhou} H. Zhou, \href{https://arxiv.org/html/2611.38525v3#S5}{Asymptotic Spectral Geometry and the Complexity of Tensors}, arXiv:2611.38525v3, 2026, Definition 5.1 and Proposition 5.3.
+\bibitem{tomar} T. S. Tomar, \href{https://hexagonmath.org/2612.05119v1}{Ptolemaic and CAT(0) Metric Relaxations of Clique-Decomposed Graphs}, Hexagon 2612.05119v1, 2026.
+\bibitem{bgs} G. Brinkmann, J. Goedgebeur and J.-C. Schlage-Puchta, \href{https://arxiv.org/abs/1208.0501}{Ramsey numbers $R(K_3,G)$ for graphs of order 10}, Electron. J. Combin. 19(4) (2012), P36.
+\bibitem{house} House of Graphs, \href{https://houseofgraphs.org/MTF}{Maximal triangle-free graphs catalogue}.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{v12} \href{https://github.com/isobed18/dots-maths/tree/e85226a0c4be7f527a4a4838a941b8c582e490f8/papers/pentagon-sdp/2026-12-19-v12}{The unique comparison obstruction core of a thirteen-site pentagon}, Release 12.
+\bibitem{v20} \release{20}{20}{Ordinary Gram comparison throughout the physical E12 box}.
+\bibitem{v21} \release{20}{21}{Full independent-angle E39 ordinary comparison}.
+\bibitem{v26} \release{20}{26}{Ordinary Gram comparison on the eleven-site E9 radial link}.
+\bibitem{v27} \release{20}{27}{Ordinary Gram comparison on the eleven-site E3 radial link}.
+\bibitem{v28} \release{20}{28}{Original-capacity Gram comparison on the eleven-site E25 radial link}.
+\bibitem{v29} \release{20}{29}{Original-capacity Gram comparison on the E14 radial link}.
+\bibitem{v62} \release{21}{62}{Ordinary Gram comparison throughout the E13 radial box}.
+\bibitem{v89} \release{22}{89}{Full original-capacity ordinary Gram comparison for E32}.
+\bibitem{v114} \release{22}{114}{Full original-capacity ordinary Gram comparison for E10}.
+\bibitem{v119} \release{22}{119}{Full original-capacity Gram comparison for E16}.
+\bibitem{v120} \release{22}{120}{E15 ordinary Gram comparison at original capacity}.
+\end{thebibliography}
+\end{document}
