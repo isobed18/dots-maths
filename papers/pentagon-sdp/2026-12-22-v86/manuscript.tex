@@ -1,0 +1,59 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{A terminal support reduction for E32}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extract an earliest-law constraint from the exact sign atlas of the eleven-site radial link E32. Any minimizing law omitting two or more sites of the central three-site class is the unique earliest law in its mass order. In a minimal downward trim this closes four previously untreated terminal omission orbits. Together with existing comparison theorems, only three of the 18 terminal orbits remain.
+\end{abstract}
+\section{Earliest and terminal laws}
+Use the E32 cyclic classes \(A=\{0,9,10\}, B=\{1,5,6\}, C=\{2\}, D=\{3\}, F=\{4,7,8\}\), with independent weights in \([0,2-\sqrt2]\) on consecutive classes and zero elsewhere. Write \(M=2I+U\), \(\lambda\) for its minimum energy on the probability simplex, and \(K=M-\lambda\one\one^\top\). A law is a minimizing vector normalized to mass \(1/\lambda\), with exact pressure one on its support and nonnegative residual \(Kq\). Ordinary Gram comparison is the assertion that \(K\) is SPN (a sum of a positive semidefinite and an entrywise nonnegative matrix).
+A terminal law maximizes its total mass on \(A\). A minimal downward trim preserves \(\lambda\) while no retained positive link can decrease alone with the same capacity; one exists by minimizing the total weight among the compact set of admissible trims.
+\begin{theorem}
+Every minimizing law omitting at least two sites of \(A\) uniquely minimizes the \(A\)-mass among all minimizing laws. If such a law is terminal in a minimal downward trim, the trim is SPN, and hence so is the original table at its original capacity.
+\end{theorem}
+\begin{proof}
+Distinct laws have distinct \(A\)-totals by the exact sign test in \cite{v74}. For laws \(q,x\) with \(\sum_A(q_i-x_i)>0\), write \(d=q-x\). This vector has total zero and \(d^\top Md=-2x^\top Kq\le0\). Use the outward sign form of \cite{v74}: put \(a=293/500\) on opposite-sign links and zero on same-sign links, assigning all zero coordinates the nonpositive bit. This outward form has energy at most that of \(M\) on \(d\). Its mask is among the 119 retained oriented masks of the earlier exact atlas: forced signs cannot be zero because the section setting that coordinate to zero is strictly positive. The replay accompanying this paper establishes the following histogram of positive \(A\) bits across those masks:
+\[
+\begin{array}{c|cc}
+\text{Positive bits on }A&2&3\\ \hline
+\text{Number of masks}&27&92
+\end{array}
+\]
+Thus \(q-x\) has at least two strictly positive coordinates on \(A\). A law omitting two or more \(A\) sites cannot have strictly larger \(A\)-mass than any other law: its difference from another law is nonpositive on these omitted sites. It is therefore the unique earliest law in the \(A\)-mass order.
+
+If this law is also terminal, it is the only law. In a minimal trim, any positive residual at an omitted site requires a positive retained incident link. Local irreducibility with respect to that nonnegative edge direction gives a law exact at the site \cite[Corollary~25]{dh}. It would differ from \(q\), contrary to uniqueness. Hence \(Kq=0\) on all sites.
+Write \(K=(P,V;V^\top,B_*)\) in the live and omitted coordinates \(S,E\). If \(x\in\mathbb R^S\) and \(z\ge0\) on \(E\), adding a sufficiently large multiple of \(q\) makes \((x,z)\) nonnegative and leaves its \(K\)-energy invariant. Thus \(P\succeq0\), and every column of \(V\) lies in its range (otherwise vary a kernel vector of \(P\) against one exterior coordinate vector to obtain negative energy). Choose \(Y\) with \(PY=V\). Completing the square proves that \(B_*-Y^\top PY\) is copositive. The capped eight-site trial in \cite{v82} gives mass greater than three, while every live mass is at most \(1/2\); hence there are at most four omitted sites. The exterior Schur matrix is SPN by \cite[Theorem~5.1]{sm}. Subtract its nonnegative summand before the square completion and restore it after; this proves SPN of the trim. Restore the removed nonnegative links to obtain SPN of the original table at the same capacity.
+\end{proof}
+\section{Complete terminal ledger}
+Every omitted site must have at least four neighbors in the live support since \(3a/2<1\). With at most four omissions, there are 94 labeled omission sets in 18 orbits under the within-class permutations and the reflection interchanging B with F and C with D. For an omitted set \(E\), the mask number is \(\sum_{i\in E}2^i\); take the least mask number among its orbit. The companion exact replay enumerates all masks and verifies the orbit counts. If any site of A is omitted, no B or F site can be omitted: either has only four possible neighbors and needs all four. Similarly C and D cannot both be omitted. In particular the new theorem covers the four nontrivial terminal orbits with at least two A omissions. The table summarizes the complete cover to date.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}\toprule
+Representatives & Orbits & Labeled sets & Proof\\\midrule
+0, 1, 2, 4 &4&12& PSD principal deletion \cite{sm}\\
+5 &1&6& Terminal q5 \cite{v74}\\
+513, 517, 1537, 1541 &4&12& Theorem 1 (terminal)\\
+42, 50, 98, 106, 114, 178 &6&43& Full orbit comparisons \cite{completed}\\
+10, 18, 34 &3&21& Not yet closed\\\midrule
+Total &18&94&\\\bottomrule
+\end{tabular}
+\end{center}
+For the zero- and one-omission cases the principal support form is PSD by perturbing the positive coordinates of the law in either direction, and the principal-deletion criterion applies \cite[Lemma~3.1]{sm}. Theorem 1 and the other published results therefore close \emph{every} terminal possibility except these three two-site omissions. Their respective patterns are one B and D (or reflection), one B and one F, and two B sites (or two F sites). Resolving those three terminal cases would suffice to establish the full E32 ordinary comparison. The existing restricted regions for them do not imply such a closure. No claim about a nonterminal law omitting multiple A sites is needed for this reduction.
+
+As an independent check on the terminal exclusion, enumerate the 82 degree-legal earlier omission sets of sizes two through four and combine them with the 119 oriented masks. For q513, q517, q1537, q1541, not a single chart is compatible with the strict signs on asymmetric omissions, even before the same-sign floor test of \cite{v74}. For the three remaining representatives the before/after floor-screen counts are respectively \(709/600\), \(1178/793\), and \(1301/826\). Those are necessary candidate screens, not realizability claims.
+\begin{thebibliography}{9}
+\bibitem{v74} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/167322a3f0e40124add1e2061dc62b51879e3932/papers/pentagon-sdp/2026-12-21-v74}{A terminal two-site omission in the eleven-site E32 radial link}, 2026.
+\bibitem{v82} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/e426c8f258813a651462f5663bfaed467b04fdfa/papers/pentagon-sdp/2026-12-22-v82}{Sign-cut refinements and a residual cone for E32}, 2026.
+\bibitem{completed} Dots Maths, E32 complete omission releases \href{https://github.com/isobed18/dots-maths/tree/82158e6434fb4aceb2687f84589ff67438175aa5/papers/pentagon-sdp/2026-12-21-v75}{75}, \href{https://github.com/isobed18/dots-maths/tree/82158e6434fb4aceb2687f84589ff67438175aa5/papers/pentagon-sdp/2026-12-21-v77}{77}, \href{https://github.com/isobed18/dots-maths/tree/82158e6434fb4aceb2687f84589ff67438175aa5/papers/pentagon-sdp/2026-12-21-v78}{78}, \href{https://github.com/isobed18/dots-maths/tree/82158e6434fb4aceb2687f84589ff67438175aa5/papers/pentagon-sdp/2026-12-21-v79}{79}, \href{https://github.com/isobed18/dots-maths/tree/82158e6434fb4aceb2687f84589ff67438175aa5/papers/pentagon-sdp/2026-12-22-v84}{84}, and \href{https://github.com/isobed18/dots-maths/tree/82158e6434fb4aceb2687f84589ff67438175aa5/papers/pentagon-sdp/2026-12-22-v85}{85}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} (2016). \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}

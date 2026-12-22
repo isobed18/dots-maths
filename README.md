@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [A terminal support reduction for E32](papers/pentagon-sdp/2026-12-22-v86/README.md) | Earliest-law constraint closes four A-rich terminal orbits; only q10, q18 and q34 remain in the 18-orbit terminal ledger. |
 | 22 December 2026 | [Original-capacity comparison for the three-site q50 omission](papers/pentagon-sdp/2026-12-22-v85/README.md) | Full q50 ordinary comparison, via the normalized donor inequality and exact opposite-singleton bounds; no residual or live-weight restriction. |
 | 22 December 2026 | [Full ordinary Gram comparison for the q42 omission of E32](papers/pentagon-sdp/2026-12-22-v84/README.md) | Full original-capacity comparison for q42, for the two B omissions plus D or their reflection; no residual restriction. |
 | 22 December 2026 | [Ordered residuals and an all-ratio region for E32](papers/pentagon-sdp/2026-12-22-v83/README.md) | A larger uniform q50 cone and comparison at every residual ratio up to live weight 49/25. |
