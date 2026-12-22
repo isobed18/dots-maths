@@ -1,0 +1,52 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The terminal two-B omission of E16 at original capacity}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the eleven-site link E16 we close the B-maximal terminal two-B omission q34 at original capacity. A marked edge at the common A contact, together with the strict B-mass order, restricts earlier witnesses to a small sign atlas. Exact pressure inequalities at lost core bridges are incompatible with pressure loss at the marked exterior. The resulting comparison uses no residual-ratio or total-weight assumption.
+\end{abstract}
+\section{Setup and the A mark}
+Use the E16 cyclic classes \(A=\{0\}, B=\{1,5,6,7\}, C=\{2,8,9,10\}, D=\{3\}, F=\{4\}\), with independent consecutive-class weights in \([0,2-\sqrt2]\) and zero elsewhere. Write \(M=2I+U\), \(\lambda\) for the minimum of \(p^\top Mp\) on the probability simplex, and \(K=M-\lambda\one\one^\top\). A minimizing law has mass \(1/\lambda\) and nonnegative residual, zero on its positive support. A B-terminal law has maximal total B-mass; distinct laws have distinct B-masses by \cite{v91}. A minimal downward trim preserves \(\lambda\) and admits no individual retained positive link decrease at that capacity.
+\begin{theorem}
+Every minimal downward trim of E16 with a B-terminal law omitting exactly two B sites (q34) has ordinary Gram comparison at original capacity: \(K\) is SPN. Consequently the same holds for any original table admitting this trim.
+\end{theorem}
+Suppose for contradiction that the trim is not SPN. Let q omit sites 1,5 by within-B symmetry. Both residuals are positive by \cite[Lemma 3.2]{sm}. By the degree rule every omitted site requires four live neighbors. All laws omit at most five sites (use the cap trial in \cite{v91}) and at least two in a non-SPN table. The exact B-oriented sign atlas, with same-sign floors and common zeros as in \cite{v91}, gives 122 compatible earlier charts for this q. In all of them every C difference \(d_j=q_j-x_j\) is nonpositive. Exactly 70 charts have positive A difference; their only sign masks are 201 and 217 (the mask is the sum of the powers \(2^i\) for strictly positive differences). In both masks D is positive. The companion checker regenerates these 122 charts.
+
+The omitted B site b=1 has at least one positive retained link, and the edge irreducibility criterion \cite[Corollary 25]{dh} produces an earlier law x exact at b. It differs from q since the residual of b at q is positive. Thus the pressure difference at b is positive: \(\sum_{j\sim b} U_{bj} d_j=r_b+2x_b>0\). Since all C differences are nonpositive, the A link must be strictly positive. Now mark specifically the retained edge \(bA\), and choose a law x exact at both b and A. Again \(d_A>0\), so its sign mask is 201 or 217 and \(d_D>0\). The F site (degree two) is live in every law. Its two exact rows give \(2d_F=-U_{FA}d_A-U_{FD}d_D\le0\). Hence only mask 201 can occur, assigning zero coordinates the nonpositive bit. All C and F sites are live in x because their masses in q are positive and their differences nonpositive.
+\section{Simultaneous pressure screen}
+The only remaining potentially lost old core sites are the live B sites 6,7 and D. Let \(Y=\{6,7,3\}\). If x omits any of Y, the 122-chart enumeration refined by the exact mark, \(d_A>0\), and \(d_F\le0\) leaves 26 sign/support charts. Here an x with exactly two omissions including an exact marked endpoint is excluded by \cite[Lemma 3.2]{sm}.
+
+We derive the paired pressure inequalities used to exclude these charts. Set \(a=293/500\). For the marked omitted row b of q, its live contact set is \(J_0=A\cup C\). Put \(c_J=|J|a-2\) for any live contact set J of an omitted row. Its cap deficits have total at most \(c_J\), since the omitted pressure is at least one and all masses are at most \(1/2\). If its pressure increases from x to q, as at b, there must be a nonnegative quantity among the following linear upper bounds on that increase:
+\[
+ a\sum_{j\in J_0}d_j,\qquad a\sum_{j\in J_0}d_j-c_{J_0}d_i\quad(i\in J_0).
+ \tag{1}
+\]
+Indeed one takes the first bound if all differences in the bank are nonnegative, or charges the entire deficit to a minimum negative difference. The actual increase is strictly positive by exactness at b and its positive residual at q.
+
+If x omits an old live site \(k\in Y\), pressure at k is exact for q and at least one for x; thus its contact contribution difference obeys \(\sum_{j\sim k}U_{kj}d_j=-2q_k-(Kx)_k<0\). Dropping contacts omitted in x can only decrease this sum, since their differences are nonnegative. On the remaining live-neighbor set \(J=\{j\sim k:x_j>0\}\), the deficit estimate gives a necessary nonnegative bound among
+\[
+ -a\sum_{j\in J}d_j,\qquad c_J d_i-a\sum_{j\in J}d_j\quad(i\in J).
+ \tag{2}
+\]
+This includes the zero-deficit case and permits either four or five live contacts. These necessary conditions involve the actual minimizing laws, not a separate stationary core.
+
+For every support chart use all common omissions as zeros, restrict to total mass zero, and normalize the B-mass difference to one by the strict B-order. The rational outward matrix (scaled by 500) has cap coefficients on opposite signs and the valid mandatory same-sign floor \(2-3a\) for a four-live-neighbor omitted endpoint. Its restriction to the affine tangent is checked strictly positive, or the same-sign floors are dropped if needed for strict curvature; the weaker lower bound remains valid. Enumerate the product of all donor choices (1) and (2), relaxing the inequalities to weak form. A nonempty feasible closed polyhedron has a quadratic minimum by strict curvature on the normalized affine tangent. Enumerating independent active subsets and solving the exact affine-stationarity equations covers any such minimum, including redundant constraints. The companion replay checks all donor products over the 26 charts: there are 3,384 feasible systems, each with strictly positive minimum, and the least rational scaled energy is \(296428100031033173/1395555611858171>0\). The outward matrix scale is 500. Thus omitted live-bridge pressure gain and marked pressure loss cannot coexist on an actual earlier secant, whose outward energy would be nonpositive. In particular every such x fills both formerly live B sites and D.
+\section{Completion}
+The A site cannot be omitted by x: its neighbors are B and F, so omitted pressure would require \(x_B+x_F\ge1/a\), giving \(x_B\ge1/a-1/2>1\). Yet q omits two B sites and has \(q_B\le1\), and x precedes q in B-mass. Hence A is live. All other old live sites are already proved live; the only possible omissions of x are the two originally omitted B sites. If there are at most one, \cite[Lemma 3.1]{sm} applies; if both are omitted, one is exact by the mark and \cite[Lemma 3.2]{sm} applies. Either contradicts non-SPN. Restoring the removed nonnegative links preserves the SPN decomposition, proving the theorem.
+
+This adds E16 terminal q34 to the five terminal cases of \cite{v91}, under the same B-maximal order. Neither nonterminal q34 nor the full E16 parent is asserted here.
+\begin{thebibliography}{9}
+\bibitem{v91} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/8c87ee580f0bc309c24b362c5fa26d7cd895c321/papers/pentagon-sdp/2026-12-22-v91}{Terminal support exclusions for E15 and E16}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}

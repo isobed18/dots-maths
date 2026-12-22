@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [The terminal two-B omission of E16 at original capacity](papers/pentagon-sdp/2026-12-22-v93/README.md) | Terminal q34 closed using simultaneous marked and live-bridge pressure certificates. |
 | 22 December 2026 | [Selecting a full-B minimizing support in E10](papers/pentagon-sdp/2026-12-22-v92/README.md) | Every hypothetical non-SPN minimum trim has a full-B law; selectable support reduces to seven remaining patterns. |
 | 22 December 2026 | [Terminal support exclusions for E15 and E16](papers/pentagon-sdp/2026-12-22-v91/README.md) | Strict B-mass orders, six E15 and five E16 B-terminal cases closed, including the five-omission q234. |
 | 22 December 2026 | [A strict two-coordinate law order and terminal q42 in E10](papers/pentagon-sdp/2026-12-22-v90/README.md) | Lexicographic mass order for E10 and B-maximal q42 comparison at original capacity. |
