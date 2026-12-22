@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Three further twelve-site parent boxes by exact witness extensions](papers/pentagon-sdp/2026-12-22-v127/README.md) | S90, S100 and S105 fully compare at original capacity; cumulative cover 60/147. |
 | 22 December 2026 | [Twelve terminal support comparisons in one twelve-site pentagon parent](papers/pentagon-sdp/2026-12-22-v126/README.md) | 12/24 A-terminal profiles at original capacity for the fixed S63 parent; not a full parent closure. |
 | 22 December 2026 | [Ordinary Gram comparison for fifty-seven twelve-site parent boxes](papers/pentagon-sdp/2026-12-22-v125/README.md) | 57/147 complete maximal link boxes; exact census, stable-deletion and nine retained-edge propagation results. |
 | 22 December 2026 | [Rowwise exact-long Gram comparison on a twelve-site pentagon](papers/pentagon-sdp/2026-12-22-v124/README.md) | Necessary and sufficient mean–variance gate for the calibrated rowwise repair; exact clipping algorithm and a strict region impossible for every uniform row. |

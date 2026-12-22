@@ -1,0 +1,54 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\title{Three further twelve-site parent boxes for ordinary Gram comparison}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at the original capacity for the twelve-site parents $S_{90}$, $S_{100}$ and $S_{105}$ throughout their independent physical coefficient boxes. The proof strengthens retained-edge propagation with a forced edge floor, a bipartite deletion test, and a search for a mutually compatible family of minimizing laws. The certified cover increases from 57 to 60 of the 147 maximal twelve-site links.
+\end{abstract}
+\section{Model and initial support screen}
+Let $a=2-\sqrt2$, $M=2I+U$ with independently variable genuine edge entries in $[0,a]$ and zero nonedge entries, and let $\lambda=\min_{p\in\Delta}p^\top Mp$ on the probability simplex. Set $K=M-\lambda\one\one^\top$. Ordinary comparison at capacity $4-2\lambda$ is equivalent to $K$ being a sum of a positive semidefinite and an entrywise nonnegative matrix (SPN) \cite{v125}.
+\begin{theorem}
+For each of the canonical links $S_{90}$, $S_{100}$ and $S_{105}$ of \cite{v125}, $K$ is SPN for every input in its independent coefficient box. These three links lie outside the 57-parent cover of \cite{v125}.
+\end{theorem}
+Minimize the sum of the retained edge coefficients among downward trims preserving $\lambda$. This compact minimization does not restrict the desired conclusion: any removed coefficients can be restored in the nonnegative summand. For a probability minimizing law $q$, write $g=Kq\ge0$ and record $(O,R)$, where $O=\{i:q_i=0\}$ and $R=\{i:g_i>0\}\subseteq O$. The normalized masses $q_i/\lambda$ are at most $1/2$. At each omitted site at least four genuine edges to live sites must be retained, since $3a/2<1$. Each retained edge has some minimizing law exact at both endpoints, with at least one live endpoint \cite[Corollary 25]{dh}. In a non-SPN trim all laws have at least two omissions, and a law with exactly two omissions pays both \cite[Lemmas 3.1--3.2]{sm}.
+
+On a sign orthant the raw zero-sum form is bounded below by the cut form with crossing coefficients $a$ and same-sign coefficients zero. Test the 2,048 cuts up to reversal on the full zero-sum space and on each coordinate deletion. A deletion is universally stable if every such deleted form is positive definite. Normalize nonzero nonpositive tangent vectors by setting one universally stable coordinate to $1$; the resulting section is convex and every universally stable coordinate is nonzero there. Thus all these directions have one relative sign signature on the universally stable sites. A non-SPN trim with a positive residual has a distinct retained-edge witness, hence a nonzero nonpositive secant. For the actual signature, every eligible site whose deletion fails no cut of that signature has a strictly positive actual deleted tangent on sign-compatible vectors. The supported-residual lemma of \cite{v125} forces every $R$ to meet the remaining possible unstable sites. In the three cases the replay finds one possible unsafe signature each.
+
+Two distinct profiles $(O,R),(O',R')$ can coexist only if $R\not\subseteq O'$ exactly when $R'\not\subseteq O$. This is symmetry of the cross energy $q^\top Kq'$. If this energy is zero, the midpoint is a minimizing law with profile $(O\cap O',R\cup R')$. Their secant has raw energy $-2q^\top Kq'\le0$, vanishes on $O\cap O'$, and has opposite strict signs on the two parts of the symmetric difference. Some signature-consistent cut with that orientation must therefore fail strict positivity on the common deleted tangent. Equal profiles are conservatively allowed. Iteratively remove a profile if some omitted site has fewer than four possibly retained live neighbors with compatible exact-edge witnesses. Test midpoint membership in the current candidate list. All these tests are necessary for actual laws, so removing candidates cannot remove a real profile.
+\section{Three additional certificates}
+\paragraph{Forced floors on same-sign edges.}
+If a degree-four site is omitted by either law of a secant, all four neighbors are live in that law. Each incident coefficient is at least $\delta=2-3a=3\sqrt2-4$: the omitted raw pressure is at least $1$, and each of the other three contributions is at most $a/2$ in inverse-one normalization. When checking such a pair of profiles we can therefore replace zero by $\delta$ on same-sign edges incident to these sites, without invalidating the lower form. Crossing edges still use $a$. This strengthened rule suffices for $S_{90}$.
+
+\paragraph{Bipartite deletion with one paid site.}
+Suppose $R=\{i\}$. On deleting $i$, the principal matrix $K'$ kills the restricted law $q'$; its only zero law-coordinates are $O\setminus\{i\}$. Suppose the genuine graph after deletion is bipartite and in each component these remaining omitted labels belong to one shore. Then the raw principal matrix $M'$ is PSD. Indeed, if its form were negative on some vector, replace the vector coordinates by their absolute values with opposite signs on the two shores of each component. Since the edge coefficients are nonnegative and the diagonal is unchanged, the form cannot increase. Orient each component so the vector is nonnegative on its omitted labels. The resulting vector has negative $K'$ energy too, since $\lambda>0$. Adding a large multiple of $q'$ puts it in the nonnegative orthant without changing that energy, contradicting copositivity. Now subtract a multiple of $q'$ from an arbitrary vector to make it zero-sum. This preserves $K'$ energy, which there is the $M'$ energy, so $K'$ is PSD. The original $K$ is SPN by \cite[Lemma 3.1]{sm}. This excludes the indicated singleton-residual profiles for $S_{100}$ and $S_{105}$.
+
+\paragraph{One family must witness all retained edges.}
+Pairwise propagation need not use the same witness choices throughout. For $S_{105}$, start a search from each surviving profile and require one family containing it. A partial family is rejected if a pair is incompatible; for every zero-cross pair adjoin its midpoint profile until closed, rejecting if a required profile was already removed. For the retained-edge test, admissible additions are precisely the remaining profiles pairwise compatible with the partial family. If even their union of possible witnesses leaves fewer than four candidate neighbors at some omission, reject. Otherwise, if the present family itself lacks four at some omission, branch over every admissible profile that can witness an additional edge there. Any actual family containing the present profiles has such a member, so one branch remains inside the actual family. This rule adds a new profile each time, and midpoint closure is finite. Thus exhaustion excludes an actual family. Profiles, rather than actual laws, suffice: edges witnessed by a law depend only on its two support sets, and the required midpoint profile is the same for any representatives of a compatible distinct zero-cross pair.
+
+\section{Exact replay}
+The tests use standard-library Python and exact ordered arithmetic in $\mathbb Q(\sqrt2)$. The bundled graph masks use the canonical order of \cite{v125}. Signature masks are relative to the first universally stable label. The successive profile counts include the singleton screen when used.
+\begin{center}\small
+\begin{tabular}{@{}lrll@{}}\toprule
+Parent & Signature mask & Possible unstable labels & Profile counts / family search\\\midrule
+$S_{90}$ & 898 & $3,11$ & $179\to0$\\
+$S_{100}$ & 784 & $0,2$ & $47\to39\to1\to0$\\
+$S_{105}$ & 0 & $0,3,11$ & $16\to14\to11$; 49 states, none complete\\\bottomrule
+\end{tabular}
+\end{center}
+From the release directory run \texttt{python3 -I -B -S replay/check-twelve-witness-extensions.py}. This closes three additional maximal boxes, for a combined cover of 60 of 147. The other 87 are not certified by this theorem.
+\begin{thebibliography}{9}\small
+\bibitem{v125} \href{https://github.com/isobed18/dots-maths/tree/f44fcea1a61a70b0c7a96237289f19f120bec202/papers/pentagon-sdp/2026-12-22-v125}{Ordinary Gram comparison for fifty-seven twelve-site parent boxes}, Release 125, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}

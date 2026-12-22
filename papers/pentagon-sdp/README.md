@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 127](2026-12-22-v127/README.md): full independent physical ordinary comparison for S90, S100 and S105; 60 of 147 maximal twelve-site parent boxes certified cumulatively.
 - [22 December 2026, release 126](2026-12-22-v126/README.md): 12 of 24 A-terminal support profiles in the fixed S63 twelve-site pentagon parent at original capacity.
 - [22 December 2026, release 125](2026-12-22-v125/README.md): complete independent physical ordinary comparison for 57 of the 147 maximal twelve-site radial link graphs.
 - [22 December 2026, release 124](2026-12-22-v124/README.md): exact mean–variance test for rowwise calibration, including an open exact-long region outside all uniform row tests.
