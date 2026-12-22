@@ -1,5 +1,6 @@
 # Pentagon cone SDP preprints
-- [22 December 2026, release 86](2026-12-22-v86/README.md): earliest-law constraint closes four A-rich terminal orbits; the complete 18-orbit ledger leaves only q10, q18 and q34. Full E32 remains open.
+- [22 December 2026, release 87](2026-12-22-v87/README.md): full terminal q18 ordinary comparison at original capacity. Only q10 and q34 remain in the terminal ledger.
+- [22 December 2026, release 86](2026-12-22-v86/README.md): earliest-law constraint closes four A-rich terminal orbits; the complete 18-orbit ledger left q10, q18 and q34; release 87 closes terminal q18. Full E32 remains open.
 - [22 December 2026, release 85](2026-12-22-v85/README.md): full q50 ordinary comparison at original capacity for all permitted weights and residuals, by the normalized donor criterion. E32 remains open.
 - [22 December 2026, release 84](2026-12-22-v84/README.md): full q42 ordinary comparison at original capacity, using a witnessed trim and exact contrast bounds. Full E32 remains open.
 - [22 December 2026, release 83](2026-12-22-v83/README.md): pressure order enlarges the uniform q50 residual cone; all ratios hold up to total live weight 49/25.

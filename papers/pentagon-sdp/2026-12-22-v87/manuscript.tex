@@ -1,0 +1,74 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The terminal q18 omission of E32 at original capacity}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We close the terminal q18 omission of the eleven-site radial link E32. In a minimal fixed-capacity trim, marking the two omitted sites gives two exact witnesses. An exact pressure refinement of the sign atlas excludes all live-bridge omissions from each witness. The mass order and the terminal q5 support screen then show that at least one witness permits a genuine-column repair. A strict contrast bound completes ordinary Gram comparison. Only two terminal omission orbits of E32 remain.
+\end{abstract}
+\section{Setting and the two marks}
+Use the cyclic E32 classes \(A=\{0,9,10\},B=\{1,5,6\},C=\{2\},D=\{3\},F=\{4,7,8\}\), with independent symmetric weights in \([0,2-\sqrt2]\) on consecutive classes, zero elsewhere. Write \(M=2I+U\), \(\lambda\) for the simplex minimum of its quadratic energy, and \(K=M-\lambda\one\one^\top\). Each minimizing law is normalized to mass \(1/\lambda\), with \(Kq\ge0\) and equality on its support. A terminal law maximizes its total mass on \(A\); by \cite{v74}, this order is strict among distinct laws. A minimal downward trim preserves \(\lambda\) and does not permit a retained positive link to decrease singly while preserving that capacity.
+\begin{theorem}
+A minimal downward trim of E32 with a terminal minimizing law omitting exactly one B and one F site (q18) is SPN, that is, its centered matrix \(K\) is a sum of a positive semidefinite and an entrywise nonnegative matrix. Thus original-capacity ordinary Gram comparison holds for any original table admitting such a minimal trim.
+\end{theorem}
+\begin{proof}[Reduction to marked witnesses]
+Assume that the trim is not SPN. By symmetry let \(q\) omit \(b=1\) and \(f=4\). Write \(S=\operatorname{supp}q\), \(E=\{b,f\}\), \(P=M[S]\) and \(V=M[S,E]\); put \(r=(Kq)_E\). By \cite[Lemma 3.2]{sm} both residuals are positive. Set \(a=293/500\), \(d_0=4a-2\), \(p=1/a-3/2\). All law coordinates are at most \(1/2\), so any omitted site needs at least four live neighbors since \(3a/2<1\). In particular the marked edges \(bC\) and \(fD\) are positive. Minimality and \cite[Corollary 25]{dh} produce a law \(x^{(b)}\) with \((Kx^{(b)})_b=(Kx^{(b)})_C=0\), and by reflection a law \(x^{(f)}\) exact at \(f,D\). Each differs from \(q\), and precedes it in the \(A\)-mass order. The following screen controls the supports of these witnesses.
+\end{proof}
+\section{Bridge-omission exclusion}
+Let \(x=x^{(b)}\) and \(h=Kx\). Put \(Y=(B\setminus\{b\})\cup(F\setminus\{f\})\), the four live bridges of the core. We show \(x_i>0\) at every \(i\in Y\). If one such live bridge is omitted by \(x\), all three A sites are live in \(x\) (its pressure needs all four possible neighbors). Every law has total greater than three by the cap-trial bound \cite{v82}, hence at most four omissions. In a non-SPN table no law has fewer than two omissions or belongs to a pattern already covered by the full comparisons in \cite{closed}. If a candidate witness in a two-omission support omits either marked endpoint \(b,C\), its residual there is zero, so \cite[Lemma 3.2]{sm} applies; exclude it.
+
+For the difference \(q-x\), the oriented sign atlas and stronger same-sign floor tests of \cite{v74} leave 146 bridge-omission charts before using these two exclusions. Of them 38 belong to already closed order-free orbits and 42 have an omitted exact mark in a two-omission support. The 66 remaining charts have omission masks
+\[
+ 40,48,72,80,96,144,160,192,272,288,320,384,
+\]
+where a mask is the sum of the powers \(2^i\) for omitted sites. These numbers are regenerated rather than assumed in the companion check.
+
+Let \(D=q-x\), scaled to \(\sum_A D_i=1\). For an omitted bridge \(i\) of \(x\), let \(J=A\cup C\) or \(A\cup D\) be its four contact positions and \(w\) its vector of weights. Pressure at this bridge is at least one for \(x\), whereas its row is exact and its own mass positive for \(q\). Thus \(w^\top D_J<0\). Since \(w=a\one-\Delta\) with \(\Delta\ge0\), \(\sum_J\Delta\le d_0\), it follows that for some \(j\in J\),
+\[
+                 d_0D_j-a\sum_{k\in J}D_k>0. \tag{1}
+\]
+The deficit bound follows because all four masses of \(x\) are at most \(1/2\) and its omitted row has pressure at least one. If all four signs on \(J\) are nonnegative, the nonnegative edge weights already contradict \(w^\top D_J<0\), excluding 34 charts.
+
+For each of the remaining 32 charts, impose the common-zero coordinates of the two laws and the total-zero constraint. The rational outward form from \cite{v74} is nonpositive on the true \(D\): crossing weights are raised to \(a\), same-sign weights are lowered to zero or to the mandatory floor \(2-3a\) when either law has an omitted degree-four endpoint. Restrict this form to \(\sum_A D_i=1\); its quadratic part on the corresponding tangent is strictly positive definite (checked exactly). For each required bank \(J\), enumerate the four possible inequalities in (1), replacing strictness by weak inequality. Minimize the outward quadratic on the resulting closed polyhedron. The finite active-set test enumerates every subset of active inequalities and solves the affine stationarity equations over the rationals. Strict positive definiteness on the affine tangent implies coercivity and existence of a minimizer on every nonempty feasible polyhedron. The minimizer's independent active gradients together with the \(A\)-sum row give one of the enumerated systems (dependent active rows can be discarded). Checking feasibility of each solved point therefore exhausts all possible nonpositive minima, without assumptions about which charts are realized.
+
+The replay checks 176 such feasible donor charts (one or two banks, four or sixteen choices respectively). The minimum rational scaled energy is \(9346970346150353569/35684245982944500>0\), with the outward matrix scaled by 500. Every chart is excluded. This proves that all live bridges are also live in the marked witness. Reflection gives the same conclusion for \(x^{(f)}\).
+\section{A clean marked witness must exist}
+Continue with the b-marked witness. If \(b\) were omitted in \(x\), its four neighbors \(A,C\) would be live. Since all live bridges are live, the only other possible omissions are \(D,f\), and they cannot coexist (an omitted D needs all three F). There would be at most two omissions, one exact, contradicting \cite[Lemma 3.2]{sm}. Thus b is live. If all A were live, the only possible omissions would be \(C,D,f\). Neither \(C,D\) nor \(D,f\) can coexist by the degree-four requirement; the sole two-site possibility is \(C,f\), and C is exact by the mark. This again gives SPN. Hence at least one A site is omitted by \(x\). Omitting any A excludes omission of any B or F, so both exterior sites are live. We have \(h_E=0\), and \(h_S\) is supported on \(A\cup\{D\}\). Reflection gives the analogous fact for the f-mark with possible residual only on \(A\cup\{C\}\).
+
+Call a witness clean if its unmarked singleton residual is zero. Suppose neither is clean. Then the b-marked witness omits D with positive residual and is exact at C; the f-marked witness omits C with positive residual and is exact at D. Each of C and D must be live in the witness omitting the other. The witnesses are distinct and ordered by their A-mass. The later witness cannot omit two or more A sites, by the earliest-law constraint in \cite{v86}. Consequently it omits exactly one A site and one singleton (it has no B or F omissions). The pairwise q5 predecessor screen of \cite{v74} applies to these two laws: its sign enumeration uses only that the later law has greater A-mass, not that it is globally terminal. It forces every B and F mass in the later witness to be no greater than in the earlier witness.
+
+Let \(i\) denote the singleton omitted by the later witness, \(j\) the opposite singleton omitted by the earlier witness. Since the earlier omission needs its four neighbors, its mass at \(i\) is at least \(p\) (the other three are at most \(1/2\)). Subtract its exact pressure at \(i\) from the later pressure: the diagonal contribution falls by at least \(2p\), the B or F neighbor contribution cannot increase, and the j contribution increases by at most \(a/2\). The difference is at most
+\[
+                  -2p+a/2=-35151/293000<0,
+\]
+contradicting the later pressure being at least one. Thus a clean marked witness exists.
+\section{Genuine contrast and conclusion}
+For a clean witness \(x\), let \(h=Kx\) and \(\gamma=q^\top h=x_E^\top r>0\). Here \(h_E=0\) and \(h_S\) is supported on A. Define a symmetric nonnegative matrix \(N\) with zero diagonal blocks on \(S,E\) and cross block \(h_Sr^\top/\gamma\). Then \((K-N)q=(K-N)x=0\), since \(h^\top x=0\). The adjusted exterior columns \(\tilde u,\tilde v\) of \(M-N\) remain supported on their genuine four contact sets \(A\cup C,A\cup D\), are bounded above by \(a\), and both have unit pressure against \(q\). Every contact entry is at least \(2-3a>0\), because the other three can contribute at most \(3a/2\). Their total cap deficits are at most \(d_0\), so
+\[
+\|\tilde u-\tilde v\|^2\le2d_0^2+2a^2.
+\]
+The v82 q18 cut estimate gives \(P\succ\epsilon I\) with \(\epsilon=333/2000\). On \(G=A\cup C\cup D\), the directional inverse bound of \cite{v82} has operator norm at most \(2/[\epsilon(4-\epsilon-a)]\) (the complement consists of the four independent live bridges). Hence the exterior contrast has strict margin
+\[
+ 4-(\tilde u-\tilde v)^\top P^{-1}(\tilde u-\tilde v)
+ \ge 4-\frac{2(2d_0^2+2a^2)}{\epsilon(4-\epsilon-a)}
+ =1263628/2162835>0.
+\]
+For an arbitrary vector subtract a multiple of \(x\) to make the sum of its two exterior coordinates zero, then a multiple of \(q\) to make its total mass zero. Both translations preserve the quadratic of \(K-N\). In this gauge the centered term vanishes; the exterior direction is a multiple of \((1,-1)\), and the Schur complement of \(P\) is nonnegative by the strict contrast just proved. Therefore \(K-N\succeq0\), a contradiction to the non-SPN assumption. Restoring \(N\) and then the nonnegative removed trim weights proves the theorem at original capacity. Thus the terminal ledger of \cite{v86} now leaves only q10 and q34.
+
+\begin{thebibliography}{9}\small
+\bibitem{v74} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/167322a3f0e40124add1e2061dc62b51879e3932/papers/pentagon-sdp/2026-12-21-v74}{A terminal two-site omission in the eleven-site E32 radial link}, 2026.
+\bibitem{v82} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/e426c8f258813a651462f5663bfaed467b04fdfa/papers/pentagon-sdp/2026-12-22-v82}{Sign-cut refinements and a residual cone for E32}, 2026.
+\bibitem{v86} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/91f16d07c51a8d131d9511a5638290384e21e3d9/papers/pentagon-sdp/2026-12-22-v86}{A terminal support reduction for E32}, 2026.
+\bibitem{closed} Dots Maths, full omission comparisons in \href{https://github.com/isobed18/dots-maths/tree/91f16d07c51a8d131d9511a5638290384e21e3d9/papers/pentagon-sdp}{releases 75, 77--79, 84--85}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}
