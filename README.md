@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Mixed residuals in fixed-input Schur transfer](papers/pentagon-sdp/2026-12-22-v81/README.md) | Mixed zero/positive residual transfer; q50 holds for at most one charge and in explicit two- and three-charge regimes. |
 | 22 December 2026 | [Fixed-input Schur transfer for radial graph comparisons](papers/pentagon-sdp/2026-12-22-v80/README.md) | A fixed-input minimax criterion and explicit E32 regions for the q18, q34, and q50 omission patterns. |
 | 21 December 2026 | [Whole-bank omission in E32](papers/pentagon-sdp/2026-12-21-v79/README.md) | Full original-capacity comparison whenever the entire B or F bank is omitted, including the new exact-bank case q98. |
 | 21 December 2026 | [Two omitted pairs and a nonbipartite core in E32](papers/pentagon-sdp/2026-12-21-v78/README.md) | Full original-capacity comparison for q178: two B sites and two F sites omitted, via a sign-cut core bound and a calibrated repair. |

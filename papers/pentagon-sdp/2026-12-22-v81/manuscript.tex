@@ -1,0 +1,113 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\SPN}{\mathrm{SPN}}
+\title{Mixed residuals in fixed-input Schur transfer}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend fixed-input Schur transfer to simplex minimizers with both zero and positive exterior residuals. For the independently weighted eleven-site radial link E32, we use this extension and a directional inverse bound to prove ordinary Gram comparison at the original capacity when two sites of one outer class and one of the other are omitted. The comparison holds for at most one positive residual without further restriction, and in explicit regimes with two or three positive residuals.
+\end{abstract}
+\section{Transfer with zero residuals}
+Let \(M\) be real symmetric, \(\lambda=\min_{p\in\Delta}p^\top Mp>0\) on the probability simplex, and \(q=p/\lambda\) for a minimizing \(p\). Write \(S=\operatorname{supp}q\ne\varnothing\) and \(E=S^c\). In blocks \(M=(P,V;V^\top,A_E)\), with \(P=M[S]\), we have \(Pq_S=\one\), \(Q=\one^\top q=1/\lambda\), and \(r=V^\top q_S-\one\ge0\). Here \(K=M-\lambda\one\one^\top\) is copositive. A symmetric matrix is \(\SPN\) if it is a sum of a positive semidefinite matrix and an entrywise nonnegative symmetric matrix.
+
+\begin{theorem}
+Suppose \(P\succ0\) and \(A_E-V^\top P^{-1}V\) is nonnegative on \(r^\perp\). There exists a single \(d\ge0\) with \(q_S^\top d=1\) such that
+\[
+ A_E-(V-dr^\top)^\top P^{-1}(V-dr^\top)
+ \quad\text{is copositive}.
+\]
+In particular, if \(|E|\le4\), then \(K\in\SPN\).
+\end{theorem}
+\begin{proof}
+If \(r=0\), the raw Schur block is already positive semidefinite. Otherwise put \(R=P^{-1}\), \(D=\{d\ge0:q_S^\top d=1\}\), and \(Z_n=\{z\ge0:r^\top z=1,\ \one^\top z\le n\}\). For large \(n\) both sets are nonempty, compact and convex. The function
+\(f(d,z)=(Vz-d)^\top R(Vz-d)-z^\top A_Ez\)
+is convex in \(d\) and concave in \(z\) on \(Z_n\), since differences of points of that slice lie in \(r^\perp\).
+
+Fix \(z\) and minimize over \(D\). Set \(b=Vz-d\) and \(\mu=\max_{i\in S}(Rb)_i/q_i\). At the minimizing \(d\) the first-order inequality implies \(d^\top Rb=\mu\). Since \(\one^\top Rb=q_S^\top b=\one^\top z>0\), we have \(\mu>0\). The trial \((q_S-Rb/\mu,z/\mu)\) is nonnegative and has total mass \(Q\). Expanding half its energy difference from \(q\), using \(d^\top Rb=\mu\), gives \((z^\top A_Ez-b^\top Rb)/(2\mu^2)\ge0\) by global optimality. Thus \(\min_D f(d,z)\le0\). Sion's theorem \cite[Theorem~3.4]{sion} supplies a common debit on each \(Z_n\). The corresponding feasible subsets of \(D\) are closed, nested and nonempty, so compactness gives one debit on the entire slice. Quadratic homogeneity handles \(r^\top z>0\). If \(r^\top z=0\), the debit vanishes and the raw hypothesis applies.
+
+For \(|E|\le4\), split the copositive Schur block using \cite[Theorem~5.1]{sm}. Subtract its nonnegative summand from \(A_E\) and subtract \(dr^\top\) and its transpose from the cross-blocks. The resulting matrix \(M'\) is positive semidefinite and \(M'q=\one\). Cauchy--Schwarz for \(M'\) gives \(M'-\lambda\one\one^\top\succeq0\); restoring the subtracted entries proves the claim.
+\end{proof}
+
+\section{Three omitted sites in E32}
+Take cyclic classes \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2\}\), \(D=\{3\}\), \(F=\{4,7,8\}\), and \(M=2I+U\) with independent link weights in \([0,2-\sqrt2]\) on consecutive classes and zero elsewhere. Ordinary Gram comparison at original capacity is \(K\in\SPN\) \cite{v80}. Call a site of \(E\) \emph{charged} if its residual is positive.
+\begin{theorem}
+Suppose a minimizing law omits exactly two sites from \(B\) and one from \(F\) (pattern q50), or the reflected pattern. Ordinary comparison holds in each of the following regimes, described in the orientation with two \(B\) omissions:
+\begin{enumerate}
+\item At most one of the three residuals is positive.
+\item All three are positive, and the largest divided by the smallest is at most \(17/6\).
+\item Exactly two are positive. If the exact site is in \(F\), the smaller positive residual divided by the larger is at least \(3/5\). If the exact site is in \(B\), the positive \(F\) residual divided by the positive \(B\) residual lies in \([1/2,100/99]\).
+\end{enumerate}
+All ratios refer to the original input; no additional bound on the total live weight is imposed.
+\end{theorem}
+\begin{proof}
+Set \(a=293/500>2-\sqrt2\), \(\delta=2-3a\), \(d_0=4a-2\), and \(\epsilon=439/1000\). The capped eight-site trial of \cite{v80} gives \(Q>1507/500\): on \(B,F,C,D\) at cap \(a\), take \(c=(1-3a/2)/(2+a-3a^2/2)\) on both singletons and \((1-ac)/2\) on the six other sites, giving unit pressure and total \(3121000/1035453\). Lowering the weights cannot raise this trial's normalized energy. For the live eight-site core write \(W\) for the sum of its undirected weights. The exact live pressures imply \(W=8-2Q+\sum_{i\in S}(1/2-q_i)\deg_U(i)\), with each \(q_i\le1/2\) and live weighted degree at most \(4a\). Hence \(W\le W_0=(2+4a)(4-1507/500)\). On every sign cut the crossing rectangle has squared Frobenius norm at most \(7a^2+(W_0-7a)^2<(2-\epsilon)^2\), by filling the caps. Dropping same-sign edge terms and bounding the adverse rectangle gives \(P\succ\epsilon I\).
+
+The omitted sites are mutually nonadjacent, so \(A_E=2I\). Each exterior column has four contacts: \(A\cup C\) for type \(B\) and \(A\cup D\) for type \(F\). Its pressure is at least one and \(q_i\le1/2\), so its entry sum is at least two. It follows that each contact weight lies in \([\delta,a]\), and the sum of deficits from the cap column is at most \(d_0\).
+
+\paragraph{At most one charge.}
+Let \(R=P^{-1}\). For two same-type columns \(u,v\), their midpoint has pressure at least one, so its inverse squared norm is at least \(1/Q\ge1/4\) by Cauchy--Schwarz (here \(Q\le4\)). The squared difference is at most \(2d_0^2\) by the two deficit totals, giving \(u^\top Rv\ge1/4-d_0^2/(2\epsilon)>0\). For opposite types, the three common contacts give \(u^\top v\ge2\delta(2-a)-3\delta^2\) by comparing each pair with \(\delta\). The only edge between the supported columns is \(CD\), whence \(u^\top U[S]v\le a^3\). In \(U[S](u-v)\) each live \(B,F\) row has absolute value at most \(a(a+d_0)\), each singleton row at most \(a^2\), and each \(A\) row zero. Indeed the positive and negative masses of the difference on the \(A\) coordinates are each at most \(d_0\). Using \(R=I/2-U[S]/4+U[S]RU[S]/4\) and polarizing the last term gives
+\[
+ u^\top Rv\ \ge\ \delta(2-a)-3\delta^2/2-a^3/4-
+ \frac{3a^2(a+d_0)^2+2a^4}{16\epsilon}>0 .
+\]
+Delete the charged site, if any. For the retained exact columns \(V_0\), the lift \((-RV_0 z,z)\) has total zero. If \(z\ge0\), add enough of \(q\) to make the lift nonnegative without changing its centered energy (the retained centered matrix annihilates \(q\)). Thus the retained raw Schur block is copositive. Its off-diagonal entries are nonpositive by the inverse pair bounds, so it is positive semidefinite by coordinatewise absolute values. The retained raw matrix is positive semidefinite and has exact pressures at \(q\); centering keeps it positive semidefinite. With one deletion use \cite[Lemma~3.1]{sm}. With no deletion this argument gives \(K\succeq0\) directly.
+
+\newpage
+\paragraph{Directional inverse bound.}
+Put \(G=A\cup C\cup D\) and \(H=S\setminus G\), an independent set of one \(B\) and two \(F\) sites. Let \(e=U_{CD}\), \(J_{CD}=e_Ce_D^\top+e_De_C^\top\), \(L=2I+eJ_{CD}\), and \(T=U[G,H]\). The Schur complement of \(P-\epsilon I\) gives \(TT^\top\prec(2-\epsilon)(L-\epsilon I)\); consequently
+\[
+ R[G,G]\prec W_e=\frac{2}{\epsilon}\big((4-\epsilon)I+eJ_{CD}\big)^{-1}.
+\]
+For fixed \(y\), \(y^\top W_ey\) is convex in \(e\), by the inverse quadratic variational formula. It suffices to take \(e=0,a\). The upper quadratic at any fixed exterior direction is separately convex in each column. It therefore suffices to check the five deficit vertices of each column (zero or all \(d_0\) at one contact). These reductions concern the quadratic form, not its determinant.
+
+\paragraph{Three charges.}
+Orient a nonzero vector in \(r^\perp\) so its lone negative coordinate is \(-1\). The nonnegative entries have total \(s\in[6/17,17/6]\) and squared sum at least \(s^2/2\). With \(u\) the negative column, the positive image is \(s\) times a convex combination of the other two columns. At fixed \(s\) it suffices to consider one such column \(v\). At the two inverse endpoints and all deficit vertices, the 300 rational quadratics \(2+s^2-(sv-u)^\top W_e(sv-u)\) have interval minimum \(68095013659/21040015733100>0\). The raw Schur block is therefore positive on the nonzero residual hyperplane.
+
+\paragraph{Two charges.}
+Let \(d\) be the exact column, and \(u,v\) the paid columns ordered by increasing residual. For \(k=r_u/r_v\) the hyperplane basis consists of the exact coordinate and the paid vector with image \(u-kv\). Write \(G_{xy}=x^\top W_e y\) for columns \(x,y\), and \(p=2-G_{dd}\). Positive definiteness of the two-dimensional minor requires \(p>0\) and
+\[
+ p(2-G_{uu})-G_{du}^2+2(pG_{uv}+G_{du}G_{dv})k
+ +\big(p(2-G_{vv})-G_{dv}^2\big)k^2>0.
+\]
+For each row below, the two inverse endpoints and \(5^3\) vertex triples give 250 checks of \(p\) and of the interval minimum of the determinant.
+\begin{center}
+\begin{tabular}{@{}lll@{}}\toprule
+Exact site and smaller paid residual&Range of \(k\)&Minimum determinant\\\midrule
+\(F\), either \(B\)&\([3/5,1]\)&\(826510082693768072/16750257514234869625\)\\
+\(B\), paid \(F\)&\([1/2,1]\)&\(24489465703/814613743947\)\\
+\(B\), paid \(B\)&\([99/100,1]\)&\(12500912424860326377/1675025751423486962500\)\\\bottomrule
+\end{tabular}
+\end{center}
+All checks are strict. The last two rows give the stated interval for the \(F/B\) residual ratio. Theorem~1 now gives comparison in the listed two- and three-charge regimes.
+\end{proof}
+The accompanying rational checks use only the Python standard library. Each interval minimum tests its endpoints and, for a convex quadratic, any interior critical point. These regimes do not cover all q50 inputs.
+
+\paragraph{Physical examples.}
+Take \(P=2I\) and genuine exterior entries \((1+r_i)/2\), constant on
+each column's four contacts. Lowering these entries to \(1/2\) gives a
+positive definite raw matrix: the exterior Schur debit has trace
+\(3/2<2\). Its unique normalized minimizing law has \(q_i=1/2\) on
+the live core and zero on the exterior. Restoring the nonnegative
+increments preserves this law and gives the chosen residuals.
+In \(B,B,F\) order, \(r=(6,10,17)/100\), \(r=(6,10,0)/100\),
+\(r=(0,10,5)/100\), and \(r=(0,99,100)/1000\) attain the
+four respective ratio endpoints with physical weights. They show
+nonemptiness, not sharpness.
+
+\begin{thebibliography}{9}
+\bibitem{sion} M. Sion, On general minimax theorems.
+\emph{Pacific J. Math.} 8 (1958), 171--176. \href{https://doi.org/10.2140/pjm.1958.8.171}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN.
+\emph{Linear Algebra Appl.} (2016). \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\bibitem{v80} OpenAI model (via Dots).
+\href{https://github.com/isobed18/dots-maths/tree/1f12032193d20f178da7dea0ea2347dd01ca514b/papers/pentagon-sdp/2026-12-22-v80}{Fixed-input Schur transfer for radial graph comparisons}, 2026.
+\end{thebibliography}
+\end{document}
