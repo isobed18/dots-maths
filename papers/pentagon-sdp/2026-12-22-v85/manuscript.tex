@@ -1,0 +1,101 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\title{Original-capacity comparison for the three-site q50 omission}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the independently weighted eleven-site radial link E32, we prove ordinary Gram comparison at the original capacity whenever a minimizing law omits exactly two sites from one outer class and one from the other. The proof uses optimality of the original law to pay for mixed signs in the exterior Schur form, together with pressure-one column enlargement and an exact three-variable interval estimate. All residual patterns are covered.
+\end{abstract}
+\section{A donor criterion}
+Let \(M=(P,V;V^\top,2I_3)\) be real symmetric in live and exterior coordinates, with \(\lambda>0\) its minimum quadratic energy on the probability simplex. Take a minimizing law \(q\), normalized so \(Pq_S=\one\), \(q_S>0\), \(q_E=0\), and \(Q=\one^\top q_S=1/\lambda\). Put \(R=P^{-1}\) when \(P\succ0\), \(r=V^\top q_S-\one\ge0\), and \(D_*=2I_3-V^\top RV\). We write \(u,v\) for columns of \(V\) and \(r_u=q_S^\top u-1\).
+\begin{lemma}
+Suppose \(P\succ0\), the diagonal of \(D_*\) is strictly positive, and every distinct pair of exterior columns obeys
+\[
+ u^\top Rv\ \ge\ r_u\max_{i\in S}\frac{(Rv)_i}{q_i}.
+ \tag{1}
+\]
+Then \(D_*\) is nonnegative on \(r^\perp\), and \(M-\lambda\one\one^\top\) is SPN (a sum of a positive semidefinite and an entrywise nonnegative matrix).
+\end{lemma}
+\begin{proof}
+For nonnegative \(z\in\mathbb R^3\), let \(\rho=r^\top z\) and \(t=\max_{i\in S}(RVz)_i/q_i\). The vector \(y=(tq_S-RVz,z)\) is nonnegative, of mass \(tQ-\rho\); its raw energy is \(t^2Q+z^\top D_*z\) because \(Pq_S=\one\). By the original minimum,
+\[
+ z^\top D_* z\ge -2t\rho+\rho^2/Q. \tag{2}
+\]
+For a one-sign vector perpendicular to \(r\), choose its sign nonnegative and apply (2) with \(\rho=0\). For a mixed-sign vector in three coordinates, orient it as \(z-\gamma e_u\), where \(z\ge0\), \(z_u=0\), \(\gamma>0\). Then \(\rho=\gamma r_u\); by (1) and subadditivity of the maximum, \(u^\top RVz\ge r_u t\). The mixed cross term in its Schur energy is \(2\gamma u^\top RVz\), which cancels the loss in (2). The remaining lower bound \(\gamma^2(D_*)_{uu}+\rho^2/Q\) is positive. This proves the wall inequality including all zero residuals. Fixed-input Schur transfer \cite[Theorem 1]{v81}, using Sion's minimax theorem \cite{sion} and low-order copositive decomposition \cite{sm}, gives SPN at the original capacity.
+\end{proof}
+\section{E32 and the normalized donor}
+The link E32 consists of cyclic classes \(A=\{0,9,10\}, B=\{1,5,6\}, C=\{2\}, D=\{3\}, F=\{4,7,8\}\). Let \(M=2I+U\) with independent weights in \([0,2-\sqrt2]\) on consecutive classes and zero elsewhere.
+\begin{theorem}
+If a minimizing law of E32 omits exactly two sites of \(B\) and one of \(F\) (q50), or the reflected pattern, then ordinary Gram comparison \(M-\lambda\one\one^\top\in\mathrm{SPN}\) holds at original capacity, for all permitted weights.
+\end{theorem}
+\begin{proof}
+Use the orientation in the statement. The live core \(S\) has eight sites. Write \(G=A\cup C\cup D\) and \(H=S\setminus G\); \(H\) consists of one live \(B\) and two live \(F\) sites and is independent. Set
+\[
+ a=293/500,\quad d=4a-2,\quad h=2a-1,\quad p=1/a-3/2,\quad
+ \epsilon=531/1000,\quad e=U_{CD}.
+\]
+We have \(q_i\le1/2\) on \(S\). Every exterior column is genuine: supported on its four contacts \(A\cup C\) or \(A\cup D\), entries at most \(a\), pressure at least one. Its total entry sum is at least two, so its deficit from the four caps totals at most \(d\). The existing core and pair bounds \cite{v81,v82} give \(P\succ\epsilon I\) and positive inverse pairing between any two genuine columns. The pairing proof uses only their four contact sets and pressure, not their being actual columns. Moreover
+\[
+ R[G,G]\prec \frac{2}{\epsilon}((4-\epsilon)I+e(e_Ce_D^\top+e_De_C^\top))^{-1},
+\]
+so \(u^\top Ru\le 8a^2/[\epsilon(4-\epsilon-a)]=2747168/1530873<2\). Thus the diagonal of \(D_*\) is positive.
+
+Fix distinct columns \(u,v\). We show (1) by considering a maximizing donor of \(t_i=(Rv)_i/q_i\). Every live bridge \(i\in H\) has a contact vector \(w\) on its own bank \(A\cup C\) or \(A\cup D\). Its exact row gives \(q_S^\top w=1-2q_i\). The cap on that bank has pressure at least one, by the existence of an omitted site of the same type. Enlarge \(w\) coordinatewise, staying below cap, to \(w^+\) of pressure exactly one. This is genuine. With \(T=\max_{j\in G}t_j\), positivity of genuine inverse pairing gives
+\[
+ 2q_i t_i=-w^\top Rv= - (w^+)^\top Rv+(w^+-w)^\top Rv < 2q_iT.
+\]
+The maximizing donor therefore belongs to \(G\). Its value \(t\) is positive because \(\one^\top Rv=q_S^\top v\ge1\).
+
+If the maximizer \(i\) belongs to the contacts of \(u\), reduce the entry \(u_i\) by \(r_u/q_i\). The other three contacts contribute at most \(3a/2<1\), so the adjusted entry is positive and the adjusted column is genuine of pressure one. Positive inverse pairing proves (1). The sole remaining possibility is the singleton \(j\) outside the contacts of \(u\). If \(v_j=0\), the vector \(\zeta=q_S-Rv/t\) is nonnegative, \(\zeta_j=0\), and \(P\zeta=\one-v/t\le\one\). All \(\zeta_i\le1/2\) (diagonal 2 and nonnegative off-diagonal). At \(j\), there are at most three live-core neighbors, giving \((P\zeta)_j\le3a/2<1\), in contradiction to its exact value one. It remains only to bound the opposite-type singleton donor where \(u\) is supported on \(A\cup\{k\}\) and \(v\) on \(A\cup\{j\}\), \(\{j,k\}=\{C,D\}\).
+\newpage
+\section{Opposite-singleton estimate}
+For the remaining donor in the proof, set \(s=q_j\), \(r=r_u\), \(\tau=r/s\), and \(L=1/a-1-s\). We have \(p\le s\le1/2\), \(L\ge p>0\), and \(q_i\ge L\) on \(A\) because \(q_S^\top v\ge1\). Write \(U_0,V_0\) for the deficit totals of \(u,v\) on \(A\) alone. Then weighted deficit sums give
+\[
+ U_0\le\min(d,(h-r)/L),\qquad V_0\le\min(d,a(s-p)/L).
+\]
+The exact live row at \(k\) implies \(q_k\le(1-es)/2\), hence \(0\le r\le h-aes/2\). Let \(f=u-\tau e_j\), so it suffices to prove \(f^\top Rv>0\).
+
+Put \(W=U[S]\) and let \(m=1\) for \(j=C\), \(m=2\) for \(j=D\) (the number of live bridge sites attached to \(j\)). The common three \(A\) contacts give
+\[
+ f^\top v\ge 3a^2-a(U_0+V_0+\tau),\qquad f^\top Wv\le a^2e.
+\]
+Indeed the only possible cross edge on \(G\) is \(CD\). In \(W(f-v)\), the \(A\) coordinates vanish. The \(m\) bridge coordinates in the bank of \(j\) have absolute value at most \(a\max(V_0,U_0+a+\tau)\); the other \(3-m\) are bounded by \(a\max(V_0+a,U_0)\). The two singleton coordinates are bounded by \(ea\) and \(e(a+\tau)\). The resolvent identity \(R=I/2-W/4+WRW/4\) and polarization yield
+\[
+ f^\top Rv\ge \tfrac12 f^\top v-\tfrac14 f^\top Wv-\frac{\|W(f-v)\|^2}{16\epsilon}.
+\]
+These inequalities imply the lower bound
+\begin{align*}
+ \mathcal L_m={}&\frac{3a^2-a(U_0+V_0+\tau)}{2}-\frac{a^2e}{4}\\
+ &-\frac{m a^2\max(V_0,U_0+a+\tau)^2+(3-m)a^2\max(V_0+a,U_0)^2
+ +e^2(a^2+(a+\tau)^2)}{16\epsilon}.
+\end{align*}
+The following exterior-box computation establishes \(\mathcal L_m>0\) wherever \(p\le s\le1/2\), \(0\le r\le h\), \(0\le e\le a\), and \(r\le h-aes/2\). Start at that rectangular box; on a subbox \([s_0,s_1]\times[r_0,r_1]\times[e_0,e_1]\), discard it if \(r_0>h-ae_0s_0/2\), otherwise replace the upper residual by \(r_1'=\min(r_1,h-ae_0s_0/2)\). Substitute
+\[
+ \bar\tau=r_1'/s_0,\quad \bar U=\min(d,(h-r_0)/(1/a-1-s_1)),\quad
+ \bar V=\min(d,a(s_1-p)/(1/a-1-s_1)),\quad \bar e=e_1.
+\]
+All substitutions lower the displayed bound. If it is not strictly positive, bisect the coordinate of greatest width relative to its original interval length, breaking ties in coordinate order. The exact rational replay gives:
+\begin{center}
+\begin{tabular}{@{}crrrl@{}}\toprule
+\(m\)&Positive leaves&Empty leaves&Max depth&Minimum lower bound\\\midrule
+1&22&0&7&\(>1/800\)\\
+2&56&1&13&\(>3/8000\)\\\bottomrule
+\end{tabular}
+\end{center}
+Every nonempty leaf has strictly positive lower bound. The companion standard-library rational script reproduces the full cover. This proves (1) in the last donor case, so Lemma 1 completes Theorem 1. No condition on the size or ordering of actual residuals or total live weight has been used.\end{proof}
+\begin{thebibliography}{9}
+\bibitem{v81} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/f99f4514dea3ee645d4c2917b14ddd9b0534cf16/papers/pentagon-sdp/2026-12-22-v81}{Mixed residuals in fixed-input Schur transfer}, 2026.
+\bibitem{v82} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/e426c8f258813a651462f5663bfaed467b04fdfa/papers/pentagon-sdp/2026-12-22-v82}{Sign-cut refinements and a residual cone for E32}, 2026.
+\bibitem{sion} M. Sion, On general minimax theorems, \emph{Pacific J. Math.} 8 (1958), 171--176. \href{https://doi.org/10.2140/pjm.1958.8.171}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} (2016). \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}

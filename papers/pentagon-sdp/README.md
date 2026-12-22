@@ -1,8 +1,9 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 85](2026-12-22-v85/README.md): full q50 ordinary comparison at original capacity for all permitted weights and residuals, by the normalized donor criterion. E32 remains open.
 - [22 December 2026, release 84](2026-12-22-v84/README.md): full q42 ordinary comparison at original capacity, using a witnessed trim and exact contrast bounds. Full E32 remains open.
 - [22 December 2026, release 83](2026-12-22-v83/README.md): pressure order enlarges the uniform q50 residual cone; all ratios hold up to total live weight 49/25.
-- [22 December 2026, release 82](2026-12-22-v82/README.md): second-singular-mass cut bounds, q18 no-weight ratio 8/11, and a seven-ray original-capacity q50 residual cone. Neither entire omission pattern is closed.
-- [22 December 2026, release 81](2026-12-22-v81/README.md): mixed-residual fixed-input transfer, unconditional zero/one charge and explicit two/three-charge regions for E32 q50. Full q50 remains open.
+- [22 December 2026, release 82](2026-12-22-v82/README.md): second-singular-mass cut bounds, q18 no-weight ratio 8/11, and a seven-ray original-capacity q50 residual cone. The q18 omission remains partial; the q50 result is extended in release 85.
+- [22 December 2026, release 81](2026-12-22-v81/README.md): mixed-residual fixed-input transfer, unconditional zero/one charge and explicit two/three-charge regions for E32 q50. The full q50 case is now covered by release 85.
 - [22 December 2026, release 80](2026-12-22-v80/README.md): fixed-input residual-hyperplane transfer with exact E32 q18, q34, and q50 applications, without requiring a trim or a second minimizing law.
 - [21 December 2026, release 79](2026-12-21-v79/README.md): full ordinary comparison at original capacity for every E32 minimizing support omitting all of B or F, including q98 proved by an incidence split and pressure-one interpolation.
 - [21 December 2026, release 78](2026-12-21-v78/README.md): full original-capacity ordinary comparison for E32 support q178 (two B and two F omissions), using a sign-cut bound on the nonbipartite live core.
