@@ -1,0 +1,58 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\title{Selecting a full-B minimizing support in E10}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a support reduction for the independently weighted E10 radial link. Every hypothetical non-SPN minimal fixed-capacity trim admits a minimizing law with full support on its three-site B class. The set of these full-B laws is compact. The proof screens a marked q10 witness under weak B-mass order and uses the previously established terminal q42 comparison. This reduces the remaining support selection to seven full-B omission orbits.
+\end{abstract}
+\section{Setting and a marked pairwise test}
+E10 has cyclic classes \(A=\{0,9\},B=\{1,5,6\},C=\{2,8\},D=\{3,10\},F=\{4,7\}\), with independently weighted consecutive-class links in \([0,2-\sqrt2]\) and zero elsewhere. Put \(M=2I+U\), \(\lambda\) the simplex minimum of its quadratic energy, and \(K=M-\lambda\one\one^\top\). A minimizing law has normalized mass \(1/\lambda\) and nonnegative residual, zero on the positive support. A minimal downward trim decreases only link coefficients, preserving \(\lambda\), until no single retained positive link may be decreased at that capacity. Write \(q_B\) for a law's total B mass. Ordinary Gram comparison is \(K\in\mathrm{SPN}\), the sum of a PSD and an entrywise nonnegative matrix.
+\begin{lemma}
+Suppose a minimal E10 trim is not SPN and a law q omits exactly sites \(b=1\) and \(3\) (q10). If x is a minimizing law exact at both ends of the marked link \(b0\), with \(x_B\le q_B\), then all three B sites are live in x.
+\end{lemma}
+\begin{proof}
+Both omissions of q have positive residual by \cite[Lemma 3.2]{sm}. All four links of the omitted b to its A,C contacts are positive, since each mass is at most \(1/2\) and three weights alone cannot supply pressure one. Thus a marked exact law exists under minimality by \cite[Corollary 25]{dh}; it differs from q. For any such x put \(d=q-x\) with total zero and \(d^\top Md\le0\). Use the rational outward atlas of \cite{v90} with cap \(a=293/500\), assigning zero coordinates the nonpositive bit. Of the 69 adverse complementary sign pairs, the 63 regular pairs are strictly positive on the B-neutral wall; use their unique positive-B orientation. In the six exceptional pairs retain both orientations and impose weak \(d_B\ge0\) in the pressure program itself. The latter covers equal B masses, without assuming a choice of the tie-break coordinate.
+
+Every law needs at least four live neighbors per omitted row, and its total mass is greater than \(5/2\) by the trial in \cite{v90}. It thus has at most five omissions. For non-SPN, discard supports with at most one omission by \cite[Lemma 3.1]{sm}, and the eight previously closed order-free orbits \cite{closed}. This leaves 52 labeled masks. Discard also x with two omissions including an exact marked endpoint, which forces SPN by \cite[Lemma 3.2]{sm}. Combine each remaining x with the allowed signs of d, matching strict signs on asymmetric omissions and fixing common omissions zero. Apply the same-sign mandatory floor \(2-3a\) on a contact to an omitted law's degree-four row, as the other three weights contribute at most \(3a/2\). The integer outward matrix is scaled by 500. There are 133 compatible charts; 93 have a positive definite full-floor quadratic on the total-zero tangent.
+
+Let \(J=A\cup C\) and let u be the vector of four weights from b. Since x is exact at b and \(q_b=0\), with residual \(r_b>0\), we have \(u^\top d_J=r_b+2x_b>0\). In particular if every neighbor difference is nonpositive the chart is impossible, eliminating ten more. Write \(d_0=4a-2\). The deficits of u from cap total at most \(d_0\) by omitted pressure at q. If \(\min_{J} d_i<0\), then \(u^\top d_J\le a\sum_J d_j-d_0\min_J d_j\). If \(\min_J d_i\ge0\), the sum is positive and its minimum coordinate at most one quarter of the sum. Since \(d_0<4a\), in either case there is a contact i with
+\[
+                    a\sum_{j\in J}d_j-d_0d_i>0 .
+\]
+For each chart normalize the positive-mask sum of d to one; this is positive because d is nonzero with zero total. The exact checker verifies strict curvature of the full-floor form on this affine tangent. For each possible contact i, relax the inequality to weak inequality, with \(d_B\ge0\) also imposed. The minimum on every nonempty closed polyhedron is attained; solving the affine first-order equations over every independent active subset of the two inequalities covers its minimizer. Dropping individual sign constraints can only weaken this exclusion. The rational replay retains 30 relaxed support charts, all on masks 436, 468 or 500 and all of whose x supports fill B. The surviving omission sets are
+\[
+20,132,144,148,260,272,276,384,388,400.
+\]
+This establishes the claimed necessary full-B support, whether or not any of those charts is realized.
+\end{proof}
+\section{A compact full-B selection}
+\begin{theorem}
+Every hypothetical non-SPN minimal fixed-capacity trim of E10 has a minimizing law with all three B sites live. The subset of these full-B laws is nonempty and compact.
+\end{theorem}
+\begin{proof}
+Suppose no law fills B. The set of all minimizing laws at fixed capacity is nonempty and compact, so choose q maximizing B-mass over this entire set. The degree-legal omission ledger in \cite{v90} has 17 orbits; the eight order-free comparison results exclude masks 34,98,106,146,178,242,404,773. Among the remaining nine, the only orbits with a B omission are q10 and q42, up to the B-preserving reflection. If q is q42, the terminal comparison of \cite{v90} contradicts the non-SPN assumption. If q is q10, minimality gives a law x exact at the marked endpoints by the preceding lemma. Then \(x_B\le q_B\), so x fills B, also a contradiction. Both arguments respect relabeling and the reflection preserving total B mass. Thus some minimizing law fills B.
+
+It remains important that this selected support condition can be imposed in compact maximization arguments. On the non-SPN trim, take a convergent sequence of full-B laws. If its limit lost B positivity, every B row of the limit would still be exact by continuity. The limit would have support q10 or q42, as above. In q10 the exact omitted B row gives SPN by \cite[Lemma 3.2]{sm}; in q42 the two omitted B rows are exact, leaving at most the singleton charged. If that residual is positive, the E10 singleton theorem \cite{v65} gives SPN; otherwise the generalized copositive Schur form on the three omissions is SPN by \cite[Theorem 5.1]{sm}, translating by the null law as in \cite{v86}. Both are contradictions. Hence the nonempty full-B subset is closed and therefore compact. B-mass maximization and the A+D tie-break of \cite{v90} can now be performed within it.
+\end{proof}
+A further pairwise consequence is that all q10 laws of a hypothetical non-SPN trim omit the same B site. Otherwise take two such laws ordered by weak B-mass. The smaller law fills the larger law's omitted B site and fills both A sites (its own omitted B requires all four contacts), so it is exact at the larger law's marked endpoints. The lemma then forces it to fill B, a contradiction. Also at most one q42 law can occur, by the strict pairwise earliest-law exclusion of \cite{v90}.
+
+The remaining representative omissions for a selected full-B minimizing law in a hypothetical non-SPN trim are \(5,9,144,148,260,261,276\). This reduction does not assert that a full-B law maximizing within the subset globally maximizes B-mass among all laws. In particular any q42 law must precede it in B-mass by the pairwise exceptional screen of \cite{v90}; no such order is inferred for q10. The support reduction does not settle the seven remaining full-B cases.
+\begin{thebibliography}{9}\small
+\bibitem{v90} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/2d620ef5b038c6830d58b60a38d79307a8928e8f/papers/pentagon-sdp/2026-12-22-v90}{A strict two-coordinate law order and terminal q42 in E10}, 2026.
+\bibitem{closed} Dots Maths, E10 full omission releases \href{https://github.com/isobed18/dots-maths/tree/2d620ef5b038c6830d58b60a38d79307a8928e8f/papers/pentagon-sdp}{64, 66--70, 72--73}, 2026.
+\bibitem{v65} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/2d620ef5b038c6830d58b60a38d79307a8928e8f/papers/pentagon-sdp/2026-12-21-v65}{All singleton-residual deletions for the eleven-site E10 radial link}, 2026.
+\bibitem{v86} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/91f16d07c51a8d131d9511a5638290384e21e3d9/papers/pentagon-sdp/2026-12-22-v86}{A terminal support reduction for E32}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}
