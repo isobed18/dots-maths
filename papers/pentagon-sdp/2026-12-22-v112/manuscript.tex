@@ -1,0 +1,81 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Three strict deletion walls for an E10 triple omission}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An independently weighted E10 input has ordinary Gram comparison at original capacity if a minimizing law omits one A site and both D sites. Three strictly positive deleted tangents permit a two-law repair. The reflected result removes the full-B selection condition from the earlier E10 q148 comparison.
+\end{abstract}
+\section{Pressure bounds}
+Take cyclic classes \(A=\{0,9\},B=\{1,5,6\},C=\{2,8\},D=\{3,10\},F=\{4,7\}\). Put \(M=2I+U\), with independent neighboring weights in \([0,2-\sqrt2]\) and all other coefficients zero. Put \(\lambda=\min_{p\in\Delta}p^\top Mp\) on the probability simplex and \(K=M-\lambda\one\one^\top\). A minimizing law \(q\) is normalized to mass \(Q=1/\lambda\), so \(Kq=Mq-\one\ge0\), zero on its support, and \(q_i\le1/2\).
+\begin{theorem}
+If there is a minimizing law omitting exactly \(\{0,3,10\}\), or a corresponding graph relabeling, then \(K\) is SPN: a sum of a positive semidefinite matrix and an entrywise nonnegative matrix. Thus ordinary Gram comparison holds at the original capacity. No order or selection assumption is required.
+\end{theorem}
+The reflection interchanging A with C and D with F gives the support omitting one C site and both F sites (q148). This extends the selected full-B result of \cite{v98}.
+
+Use outward cap \(a=293/500\), set \(u=q_9\), and let \(b,c,f\) be the masses on B,C,F. Denote the coefficient totals of A9--B, B--C and A9--F by \(X,Y,L\). Both D sites are omitted; the exact F rows give \(f=1-uL/2\) and each F mass is at least \(f_*=\max(f-1/2,(1-au)/2)\). The omitted pressures give \(b+f,c+f\ge1/a\), and therefore \(c\ge 1/a-1>1/2\). The exact A9 row and the half-mass bounds imply
+\[
+ 2-4u\le X+L\le5a-4u,\qquad b+f\le[1-2u+(5a-X-L)/2]/a.
+\tag{1}
+\]
+The lower bound on each B mass is \((1-a(u+c))/2\); letting \(d=3a-X\) and \(e=6a-Y\), its upper bound is \(J=\min(1/2,[1-a(u+c)+ud+e/2]/2)\) by comparison with a fully capped exact B row. Hence
+\[
+ ab\le1-2u+dJ-Lf_*,\qquad X\le2-4u+2a(3/2-b),\qquad
+ X\le\frac{2(1-2u)}{1-a(u+c)},\qquad L\le\frac{1-2u}{f_*}.
+\tag{2}
+\]
+Exact sums on B and C similarly give
+\[
+ b\le3/2-\tfrac12[uX+(Y/2-3a(1-c))_+],\quad
+ c\le1-(1-a(u+c))Y/4,\quad Y\le4(1-c)+4a(3/2-b).
+\tag{3}
+\]
+For example, the first inequality replaces each C mass by a half and subtracts the resulting deficit cost, at most \(3a(1-c)\). No exact D row is used.
+\newpage
+\section{Exact contact boxes}
+For the two C coefficients of a B site with sum \(t\), their pressure is at most \(\min(t,a)/2+(c-1/2)(t-a)_+\). Set \(g(t)=t[1-au-\min(t,a)/2-(c-1/2)(t-a)_+]\). Exact B and C sums give
+\[
+ \sum_{i=1}^3 g(t_i)+u(3a-X)(Y-4a)_+\le4(1-c),\qquad \sum_i t_i=Y.
+\tag{4}
+\]
+For the credit, each \(t_i\ge(Y-4a)_+\), and the three A9 deficits sum to \(3a-X\). In outward evaluation use the upper endpoint of \(u\) within \(g\), lower-bound the credit, and replace \(c\) by its lower endpoint: the derivative of \(4(1-c)-\sum_i g(t_i)\) is at most \(-4+6a^2<0\). To test a proposed lower total \(Y\ge y\), minimize the piecewise-concave sum over three slots in \([0,2a]\) with sum at least \(y\). Each cell split at \(a\) has only corner vertices and boundary vertices with two coordinates at endpoints. Bisection yields a rational outward upper cap. Dropping \(Lf_*\) from the first inequality of (2) gives a second bisection in the deficit \(d\), using its increasing envelope.
+
+The variational form \(Q=\max_{z\ge0}(2\one^\top z-z^\top Mz)\) gives \(Q\ge\mu=3/2+2/(1+a)\) by a trial with half masses on B and mass \(1/[2(1+a)]\) at each D,F site. Adding A9 with optimized nonnegative mass gives \(Q\ge\mu+[1-X/2-L/(2(1+a))]_+^2/2\). For a box \(W\), write subscripts \({\rm lo},{\rm hi}\) for outward endpoints. The upper bound
+\[
+ Q_*=\min\left(u_{\rm hi}+b_{\rm hi}+c_{\rm hi}+f_{\rm hi},
+ 1+u_{\rm lo}+\frac{1-2u_{\rm lo}+(5a-X_{\rm lo}-L_{\rm lo})/2}{a}\right)
+\]
+uses \(c\le1\) and (1). Therefore \(L\ge2(1+a)[1-X_{\rm hi}/2-\sqrt{2(Q_*-\mu)}]\), rounding the root upward and discarding negative radicand boxes. These are closed intervals in \((u,X,Y,L)\), initialized by the half-mass and physical cap ranges. The verifier intersects each box with outward evaluations of (1)--(4) and the trial bounds. A box not certified after contraction is bisected; both closed children are retained. Thus contraction and subdivision cover all actual tables.
+
+On a sign orthant after deletion, put \(a\) on crossing links and zero on same-sign links by monotonicity of the signed form. For any surviving omitted D site, its four coefficients are each at least \(2-3a\), since its neighbors have masses at most a half. Use that floor on same-sign links. For an unresolved orthant, a bank total \([l,h]\) gives an upper quota \(h\) for crossing coefficients and lower quota \((l-a\,\#\mathrm{cross})_+\) for same-sign coefficients. For each surviving site among A0 and D10, its omitted row has total at least two, giving the analogous same-sign quota; the other surviving D row only needs its individual floors. These banks are disjoint. Fill crossing quotas and reduce same-sign quotas to their least permitted sums. Every quota-slice vertex has at most one nonendpoint coefficient, so exact positive definiteness at the product vertices proves it through the lower comparison. Each form is tested on a basis of the total-zero subspace.
+\newpage
+\section{Coverage and rank-two repair}
+The coarse screen passes 1,010 of 1,024 sign masks across A0 and D3 deletion. The unresolved masks are
+\[
+ \begin{array}{c|l}
+ \text{A0-deleted}&1130,1146,1258,1642\\
+ \text{D3-deleted}&773,789,901,917,1541,1793,1797,1813,1925,1941.
+ \end{array}
+\]
+The F interchange pairs \(789\) with \(901\) and \(1813\) with \(1925\); the C interchange pairs \(1541\) with \(1793\). Although \(1146\) and \(1258\) are also F twins, the verifier checks both A-deleted masks separately. The eleven trees have 331 visited nodes, 154 strict leaves, 17 inconsistent leaves and 24,552 vertex attempts, including tests at subsequently split nodes. D3--D10 symmetry gives the third wall. Thus the raw quadratic form is strictly positive on every nonzero total-zero vector with any one omitted coordinate equal to zero.
+
+Choose a downward trim minimizing total retained weight at the same \(\lambda\). It exists by compactness; \(q\) remains a minimizing law and all bounds apply to the trimmed table. Put \(r=Kq\). If at most one omission is charged, delete that site, or any omitted site if all are exact. The principal block kills \(q\), so centering along \(q\) onto the strict deleted tangent proves PSD there, and SPN follows from \cite[Lemma 3.1]{sm}.
+
+Otherwise mark a retained link at a charged site. Edge irreducibility gives a distinct minimizing law \(x\) exact there by \cite[Corollary 25]{dh}. It must fill every site omitted by \(q\): a common omission would put the nonzero secant \(x-q\) on a strict deleted tangent, though its raw energy is \(-2x^\top r\le0\). With \(h=Kx\), \(\gamma=x^\top r=q^\top h>0\), and \(N=(rh^\top+hr^\top)/\gamma\ge0\), the corrected matrix kills \(q\) and \(x\). Center an arbitrary test vector along \(q\) and vary it along \(x-q\); its repaired energy is constant. The r- and h-forms have slopes \(\gamma,-\gamma\). The r-root is the weighted mean of the charged coordinate roots, with weights \(r_i x_i/\gamma\). A charged root on the side away from the h-root has raw energy nonnegative and N-energy nonpositive, just as in \cite{v111}. Thus \(K-N\) is PSD. Restoring the removed entries proves the result at the original capacity.
+\paragraph{Replay and scope.}
+Run \texttt{python3 -I -B -S check-q1033-three-walls.py} using standard-library Python. This is order-free for the stated E10 orbit, not a conclusion for all of E10 or for a path-strengthened comparison.
+\begin{thebibliography}{9}\small
+\bibitem{v98} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/248f4603426ef8a6313d7caee1e9fbc8b7e1d80e/papers/pentagon-sdp/2026-12-22-v98}{The selected full-B C--F omission of E10}, 2026.
+\bibitem{v111} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/d0effc363a4739fa4878e958fc1040431e086ab6/papers/pentagon-sdp/2026-12-22-v111}{Two strict deletion walls for the E10 A--D omission}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}

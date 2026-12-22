@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 112](2026-12-22-v112/README.md): full order-free E10 q1033/reflected q148 from three strict deleted tangents, extending release 98.
 - [22 December 2026, release 111](2026-12-22-v111/README.md): full order-free E10 q9 comparison via two strict deletion walls; selected q5 and q261 remain.
 - [22 December 2026, release 110](2026-12-22-v110/README.md): full order-free q772 and exact-A q773 at original capacity; 16/20 terminal E16 profiles.
 - [22 December 2026, release 109](2026-12-22-v109/README.md): full order-free q1796 and q1797 at original capacity; 15/20 terminal E16 profiles.
