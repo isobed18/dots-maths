@@ -1,0 +1,98 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Exact-long Gram comparison on a heterogeneous twelve-site region}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a twelve-site pentagon radial link we give an exact original-capacity comparison that keeps every long distance unchanged and dominates every short distance. An asymmetric condition reduces the existence of the proposed repair to a scalar quadratic interval. Two rational examples certify open regions of independently varying weights beyond the symmetric contact bounds. The same method removes the signed long change from a previously certified site deletion.
+\end{abstract}
+\section{Model and a scalar condition}
+Use long cyclic groups $J,A,P,Q,B$ of sizes $(2,4,1,1,4)$. Long pairs are within or between consecutive groups; the short pairs are the complementary five-cycle of rectangles. Put $a=2-\sqrt2$ and $M=2I+U$ with zero long coefficients and independently chosen short coefficients in $[0,a]$. Write $\lambda=\min_{p\in\Delta}p^\top Mp$, where $\Delta$ is the probability simplex. A comparison is PSD, has the same diagonal as $M-\lambda\one\one^\top$, and is no larger entrywise. It is exact on the long pairs if their entries are unchanged. Earlier comparisons cover two full singleton rectangles and a matching \cite{v5}, or certain three-row selections \cite{v11}. Here all short-pair bounds are imposed together, on the region below.
+
+Let $u=U_{Q,J}$ and choose $v\ge0$ componentwise with $v\le U_{P,J}$. Define
+\[
+ h=2-\|u\|^2/2,\quad r=1-\one^\top u/2,\quad t=r/h,
+ \quad j=(\one-tu)/2,\quad b=(1-v^\top j)/2.
+\]
+For a scalar $c\ge0$ put $z=(1-ct)/2$. Denote the three rectangle minima by $m_{AQ},m_{PB},m_{AB}$; require
+\[
+ c\le m_{AQ},\qquad b\le m_{PB},\qquad z\le m_{AB}.       \tag{1}
+\]
+Put $p=\|v\|^2/2$, $d=u^\top v/2$, and
+\[
+ D=2-2b^2-p-d^2/h,\qquad k=t^2/2+1/h,\qquad \ell=tb+d/h,\qquad g=Dk+\ell^2.
+\]
+\begin{theorem}
+If (1) holds and
+\[
+       -g c^2+(Dt+2b\ell)c-b^2\ge0,                  \tag{2}
+\]
+then the table has comparison at the actual shift $\lambda=(3+tr)^{-1}$, exactly on all long pairs. The unconstrained scalar interval (2) is nonempty exactly when
+\[
+ \frac{(1-\one^\top v/2)^2}{2-\|v\|^2/2}
+ \le \frac{(1-\one^\top u/2)^2}{h}.        \tag{3}
+\]
+The full sufficient test also requires intersection with (1) and $c\ge0$.
+\end{theorem}
+\begin{proof}
+Form $R\le M$ by keeping $QJ=u$, taking $PJ=v$, and placing constants $c,b,z$ on $AQ,PB,AB$ respectively. Keep all long entries zero and the fine diagonal two. The inequalities and $0<t\le1/2$ ensure nonnegative new entries. The latter bound follows from $h>0$, $r>0$ and $\one^\top u\ge\|u\|^2/2$; also $0<j_i\le1/2$ and $0<b\le1/2$. The candidate inverse-one law has mass $1/2$ at each B site, vector $j$ on J, mass $t$ at Q, and zero at A and P. The J and Q pressures are one by the definitions of $j,t$; the B rows are exact, while the A and P pressures are $2z+ct=1$ and $2b+v^\top j=1$. Thus $Rq=\one$, with total mass $3+tr$.
+
+A and B can be compressed in their mass coordinates, each with diagonal $1/2$; their within-group contrasts have coefficient two. Both J sites remain separate. Eliminate B and J, then Q. The Q pivot is $h>0$, and the residual form on the A mass and P is
+\[
+ S=\begin{pmatrix}
+  tc-kc^2&-b+c\ell\\
+  -b+c\ell&D
+ \end{pmatrix}.
+\]
+Indeed eliminating B costs $2z^2,2zb,2b^2$ in the A/P entries; eliminating J costs $p,d,2-h$ in the P/Q entries; the remaining Q column is $(c,-d)^\top$. Moreover
+\[
+ D\ge\frac32-a^2-\frac{a^4}{2-a^2}>0
+\]
+using $a<3/5$. Thus (2) gives $S\succeq0$ and hence $R\succeq0$. Cauchy--Schwarz for $R$ gives $R-(3+tr)^{-1}\one\one^\top\succeq0$. Since $M$ and $R$ agree on the support $J\cup B\cup Q$ of $q$, this is both a lower bound for the input shift and an upper bound by the normalized law. So it is the actual capacity shift, not a substitute.
+
+Finally the discriminant of (2) is
+\[
+ (Dt+2b\ell)^2-4g b^2
+ =D\left[t^2(2-p)-\frac{(1-\one^\top v/2)^2}{h}\right].
+\]
+For example, expansion reduces the bracket to $t^2(2-p)-(td-2b)^2/h$, and $2b=1-\one^\top v/2+td$. Since $g,D>0$, the roots bound the interval in (2), giving (3).
+\end{proof}
+
+\section{Symmetric specialization and strict asymmetric examples}
+If $U_{P,J}\ge u$ coordinatewise, choose $v=u$. Then $b=t$; choosing $c=t$ gives $z=(1-t^2)/2$ and
+\[
+ S=t^2(1-t^2/2-1/h)
+ \begin{pmatrix}1&-2/t\\-2/t&4/t^2\end{pmatrix}\succeq0.
+\]
+The coefficient is positive since $t^2/2\le1/8$ and $h\ge2-a^2>41/25$. Thus it suffices in this specialization that $m_{AQ},m_{PB}\ge t$ and $m_{AB}\ge(1-t^2)/2$. The $J$-deleted input from \cite{v122} satisfies these bounds: $u=(14/25,14/25)$, $t=275/1054$, $m_{AQ}=m_{PB}=29289/50000$, and $m_{AB}=448711/956000$. Its original shift is again $1054/3283$, but this repair keeps $P$--$Q$ and every other long pair unchanged, unlike the signed minorant in \cite{v122}.
+
+For the first strict asymmetric example set $u=(14/25,14/25)$, the actual $PJ=(551/1000,576/1000)$, and the actual $AQ,PB,AB$ rectangles constant at $1/3,1/3,1/2$, respectively. Choose
+\[
+ v=(11/20,23/40),\quad c=18519307/71012800,
+ \quad b=2191/8432,\quad z=5294473/11362048.
+\]
+The first actual $PJ$ coefficient is below the corresponding $QJ$ coefficient, so coordinatewise dominance fails. Nevertheless all the inequalities (1) and $v<U_{P,J}$ are strict, and
+\[
+ \det S=2069134603449/5048912366387200>0.
+\]
+For the second example keep the same $u$, set the actual $PJ$ entries to $73/125$ and the actual $AQ,PB,AB$ rectangles to $14/25,127/500,47/100$, respectively. Take both chosen $v$ entries equal to $364/625$ and put $c=t$. Then $b=6623/26350$, $z=1035291/2221832$, and
+\[
+ \det S=81334556079/22686293365000>0.
+\]
+Here the actual $PB$ coefficient $127/500$ is less than $t$, so the symmetric floor on $PB$ fails. The actual paid bounds and the two $PJ$ bounds are again strict. The two examples have the same original shift $1054/3283$. All their input link values are strictly physical. Holding the displayed choices of $v,c$ fixed and varying the input values slightly preserves the inequalities by continuity; the re-evaluated $t,b,z$ are continuous functions of $u$. Thus each example lies in an open region allowing independent fine perturbations of every short coefficient.
+
+\paragraph{Replay and scope.} The standard-library rational replay checks both strict examples and the $J$ deletion, including fine positive semidefiniteness, the contact equations and the actual capacity. The theorem is a sufficient test on this one twelve-site parent; it does not assert comparison for its entire physical box.
+\begin{thebibliography}{9}\small
+\bibitem{v5} \href{https://github.com/isobed18/dots-maths/tree/b4cb9b94f90bc56295e1cfaf7da6ddc3986185d5/papers/pentagon-sdp/2026-12-19-v5}{Gram comparison beyond dominant pentagon pivots}, Release 5, 2026.
+\bibitem{v11} \href{https://github.com/isobed18/dots-maths/tree/ba19964cb36a91492302dc32aa04304053713abb/papers/pentagon-sdp/2026-12-19-v11}{The three-row phase diagram for pentagon Gram comparisons}, Release 11, 2026.
+\bibitem{v122} \href{https://github.com/isobed18/dots-maths/tree/b4cb9b94f90bc56295e1cfaf7da6ddc3986185d5/papers/pentagon-sdp/2026-12-22-v122}{One-site deletions of a thirteen-site Gram obstruction}, Release 122, 2026.
+\end{thebibliography}
+\end{document}
