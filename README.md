@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Terminal support exclusions for E15 and E16](papers/pentagon-sdp/2026-12-22-v91/README.md) | Strict B-mass orders, six E15 and five E16 B-terminal cases closed, including the five-omission q234. |
 | 22 December 2026 | [A strict two-coordinate law order and terminal q42 in E10](papers/pentagon-sdp/2026-12-22-v90/README.md) | Lexicographic mass order for E10 and B-maximal q42 comparison at original capacity. |
 | 22 December 2026 | [Full original-capacity ordinary Gram comparison for E32](papers/pentagon-sdp/2026-12-22-v89/README.md) | Completes terminal q10 and the full E32 independent physical box; every one of the 18 terminal orbits is covered. |
 | 22 December 2026 | [The terminal q34 omission of E32 at original capacity](papers/pentagon-sdp/2026-12-22-v88/README.md) | Three marked A contacts close terminal q34; terminal q10 was closed in release 89. |

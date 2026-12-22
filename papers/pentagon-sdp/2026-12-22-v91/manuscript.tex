@@ -1,0 +1,79 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Terminal support exclusions for E15 and E16}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two independently weighted eleven-site radial links, exact sign forms establish a strict mass order on minimizing laws. Five terminal omission patterns in each parent admit no distinct predecessor, including a five-omission case whose exterior Schur matrix is a copositive Z-matrix. For E15, a separate protected-row screen closes the terminal two-B omission. These are terminal reductions at original capacity.
+\end{abstract}
+\section{The strict mass order}
+Consider the cyclic class graphs E15 and E16 defined by
+\[
+\begin{array}{c|ccccc}
+ &A&B&C&D&F\\ \hline
+ E15&\{0,10\}&\{1,5,6,7\}&\{2,8,9\}&\{3\}&\{4\}\\
+ E16&\{0\}&\{1,5,6,7\}&\{2,8,9,10\}&\{3\}&\{4\}.
+\end{array}
+\]
+Let \(M=2I+U\), with independent symmetric weights in \([0,2-\sqrt2]\) on consecutive classes, zero elsewhere. Write \(\lambda\) for the minimum energy on the probability simplex and \(K=M-\lambda\one\one^\top\). A minimizing law q is normalized to mass \(1/\lambda\), so \(Kq\ge0\) with equality on its support. A B-terminal law maximizes its total B-mass; a minimal downward trim preserves \(\lambda\) and permits no individual retained positive link decrease preserving that capacity.
+\begin{theorem}
+Within either E15 or E16, distinct minimizing laws have distinct B-masses. For a B-terminal law in a minimal trim, the following omission masks give ordinary Gram comparison at original capacity:
+\[
+\begin{array}{c|l}
+E15&34,42,98,106,226,234\\
+E16&42,98,106,226,234 .
+\end{array}
+\]
+Masks are sums of \(2^i\) over omitted labels, with within-class permutations allowed. In E16, no interchange of B and C is implied by the terminal condition.
+\end{theorem}
+For any distinct laws q,x, \(d=q-x\) has total zero and \(d^\top Md=-2x^\top Kq\le0\). Assign zero coordinates the nonpositive bit; use the outward sign form with rational cap \(a=293/500\) on crossing links and zero on same-sign links, scaling the matrix by 500 to integers. Test all complementary sign pairs on the total-zero tangent with fraction-free elimination, as in \cite{v74,v90}. The only adverse forms are 174 complementary pairs for E15 and 216 for E16. Across each of these, the wall of zero B-mass is strictly positive definite. This proves the B-mass order.
+
+For d with positive B-mass, normalize it to one. The outward quadratic has strictly positive curvature along this affine slice, hence a unique affine minimizer and a convex nonpositive sublevel. If an additional aggregate-zero wall is strictly positive on the total-zero tangent, its sign on this sublevel cannot change and is determined at the affine minimizer. Analogous tests on coordinate-zero walls force particular coordinate signs. The checker reproduces the following tested aggregate masks and signs (a mask denotes its set of coordinates):
+\[
+\begin{array}{c|l|l}
+ &\text{Positive aggregates}&\text{Negative aggregates}\\ \hline
+E15&226,234&772,1797,1805\\
+E16&226,227,234,235&1796,1797,1804,1805
+\end{array}
+\]
+For each adverse complementary pair, exactly one orientation matches all forced coordinate signs and contains at least one coordinate of the required sign in each tested aggregate. This supplies a complete outward screen: an actual d cannot violate any forced sign, and an aggregate of strictly one sign must contain at least one coordinate with that sign. The full nonpositive region need not realize every surviving chart.
+\newpage
+\section{Terminal predecessor screens}
+Independently of order, every omitted site has at least four live neighbors, since each mass is at most \(1/2\) and \(3a/2<1\). The trial with mass \(1/2\) on B and equal optimal masses on D,F at their capped link yields \(Q\ge2+2/(2+a)>5/2\), using the orthant objective \(2\one^\top y-y^\top My\). Thus at most five sites can be omitted. In a hypothetical non-SPN trim all laws omit at least two (the support form is PSD and \cite[Lemma 3.1]{sm} applies). There are 83 degree-legal labeled supports in E15 and 85 in E16 of omission sizes two through five. Within-class permutations yield 21 and 20 respective profiles; the E16 extra reflection exchanges B and C and cannot reduce the B-terminal ledger.
+
+Now let q be terminal and x distinct. Then d has positive B-mass. For each q in the theorem, enumerate all degree-legal x and all oriented masks of the first screen. Match strict signs on asymmetric omissions, fix common omitted coordinates to zero, and impose the tested aggregate signs after these zeros. On each surviving chart refine the outward form by giving a same-sign link coefficient at least \(2-3a\) if an endpoint is omitted in either law with exactly four live neighbors, the other endpoint being live there. This floor follows by bounding the other three contributions to that omitted pressure by \(3a/2\). Crossing coefficients retain the cap. Positivity is tested on the remaining total-zero tangent with common zeros. The rational checker yields:
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ &34&42&98&106&226&234\\\midrule
+E15&26&0&0&0&0&0\\
+E16&--&0&0&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+For the zero-count cases, a distinct predecessor is impossible in the hypothetical non-SPN trim, so q is unique. A positive residual at an omitted row requires a positive retained incident link. Its decrement direction is irreducible under a minimal trim; \cite[Corollary 25]{dh} gives a law exact at that endpoint, different from q. Hence every residual must vanish. For E15 q34 the 26 surviving charts give a union of positive bits of 216, disjoint from all neighbors of both omitted B sites. Every earlier law x therefore has at least as much mass as q at every neighbor of either omitted B. If a residual there were positive, a retained-edge mark gives an earlier exact witness x at that row, whose pressure is at least the pressure at q, a contradiction. Thus Kq=0 also in this case.
+
+When Kq=0 and up to four sites are omitted, the generalized Schur argument completes the proof. Indeed translating by q makes arbitrary live coordinates and nonnegative exterior coordinates nonnegative, preserving centered energy. The live block is PSD and its cross columns lie in its range (else a signed kernel direction produces negative energy). Completing the square gives a copositive generalized exterior Schur form of order at most four, which is SPN by \cite[Theorem 5.1]{sm}. Subtract its nonnegative summand before square completion and restore it thereafter. Restoring the removed trim weights yields ordinary comparison at the original capacity.
+\newpage
+\section{The five-omission case}
+It remains to justify q234 with its five omitted sites, all four B and the singleton D. These five exterior sites are mutually nonadjacent. Write \(P=M[S]\) and \(V=M[S,S^c]\), where S is the live support. The raw core consists of the A--F star with \(k=|A|\) leaves and the isolated C class, where \(k=2\) in E15 and \(k=1\) in E16; \(|C|=5-k\). It is strictly positive definite since the star link norm is bounded by \(\sqrt{k}a<2\). All exterior pressures are exact by the predecessor argument. Thus \(Pq_S=\one\), \(V^\top q_S=\one\). For any exterior \(z\ge0\), the lift \((-P^{-1}Vz,z)\) has total zero; adding enough q makes it nonnegative without changing centered energy. Consequently the raw exterior Schur form \(2I_5-V^\top P^{-1}V\) is copositive.
+
+Any B exterior column is nonnegative on A and C; its total is at least two by pressure one and the half-mass cap. The D column is nonnegative on C and F and similarly has total at least two. The inverse of the star has nonnegative A--A block, so B/B inverse pairings are nonnegative. For a B column u and D column v, the C contributions satisfy
+\[
+ \sum_{i\in C} u_i\ge 2-ka,\quad \sum_{i\in C}v_i\ge2-a,\quad
+ \tfrac12\sum_{i\in C}u_i v_i\ge (4a-6a^2)/2.
+\]
+The last inequality uses \(u_iv_i\ge a(u_i+v_i)-a^2\) and \(|C|=5-k\). In the raw star inverse each A--F entry is \(-w_i/(4-\sum_j w_j^2)\). The adverse A--F contribution in \(u^\top P^{-1}v\) is therefore at most \(ka^3/(4-ka^2)\), which is strictly smaller than \((4a-6a^2)/2\) for both k. Hence all distinct exterior inverse pairings are nonnegative. The Schur form is a copositive Z-matrix and so PSD: replacing a real vector by its entrywise absolute values cannot increase the quadratic of a Z-matrix. This does not require a general order-five SPN theorem. The raw M is then PSD; using \(Mq=\one\) and mass \(1/\lambda\), Cauchy--Schwarz gives \(K\succeq0\). This finishes q234 and the two sets of terminal comparisons. The remaining terminal patterns of E15/E16 are not asserted to satisfy comparison here.
+\begin{thebibliography}{9}\small
+\bibitem{v74} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/167322a3f0e40124add1e2061dc62b51879e3932/papers/pentagon-sdp/2026-12-21-v74}{A terminal two-site omission in the eleven-site E32 radial link}, 2026.
+\bibitem{v90} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/2d620ef5b038c6830d58b60a38d79307a8928e8f/papers/pentagon-sdp/2026-12-22-v90}{A strict two-coordinate law order and terminal q42 in E10}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}
