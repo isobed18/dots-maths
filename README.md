@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Five order-free adjacent-omission comparisons for E16](papers/pentagon-sdp/2026-12-22-v118/README.md) | Full q3, q6, q11 and reflected q12, q13, all physical coefficients, via seven strict deletion walls. |
 | 22 December 2026 | [Full comparison for two double-A omissions of E15](papers/pentagon-sdp/2026-12-22-v117/README.md) | Full order-free q1025 and q1029 at all physical D–F weights; 14/21 E15 terminal profiles covered. |
 | 22 December 2026 | [Support restrictions for three eleven-site E16 omissions](papers/pentagon-sdp/2026-12-22-v116/README.md) | Order-free q261 with at most one positive residual; full-DF companion and marked-witness restrictions for q5, q260 and q261. |
 | 22 December 2026 | [Donor criteria and a common-debit obstruction for E16 q773](papers/pentagon-sdp/2026-12-22-v115/README.md) | All residuals under C-column B-donor condition or D–F coefficient ≤1/30; exact physical counterexample to a common calibrated debit, with separate-debit ordinary comparison. |

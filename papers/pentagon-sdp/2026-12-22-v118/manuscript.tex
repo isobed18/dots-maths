@@ -1,0 +1,69 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Five order-free adjacent-omission comparisons for E16}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison for every independently weighted E16 input admitting a minimizing law omitting both A and one B site, with or without an additional D omission, or one B and one C site. A single conductance bound makes every deleted tangent at an omitted coordinate strictly positive. The two-law repair then proves the full statement, including all residual values. Reflection gives two further omission patterns and removes the terminal-order conditions in their earlier comparisons.
+\end{abstract}
+\section{Pressure and deletion bounds}
+Use cyclic classes \(A=\{0\},B=\{1,5,6,7\},C=\{2,8,9,10\},D=\{3\},F=\{4\}\). Set \(M=2I+U\) with independent neighboring coefficients in \([0,2-\sqrt2]\) and all others zero. Let \(\lambda=\min_{p\in\Delta}p^\top Mp\), \(K=M-\lambda\one\one^\top\). A minimizing law \(q\) is normalized to mass \(1/\lambda\), with residual \(r=Kq=Mq-\one\ge0\), exact on live sites, and \(q_i\le1/2\). A table has ordinary Gram comparison at original capacity when \(K\) is SPN.
+\begin{theorem}
+If an actual minimizing law omits exactly \(\{0,1\}\), \(\{1,2\}\) or \(\{0,1,3\}\), then E16 has ordinary Gram comparison at original capacity. No residual or support-selection hypothesis is required. The corresponding reflected masks \(\{2,3\}\) and \(\{0,2,3\}\) satisfy the same conclusion.
+\end{theorem}
+Write \(a=293/500\) for the outward physical cap. For both original omission sets, put \(B'=B\setminus\{1\}\), \(Q_B=\sum_{i\in B'}q_i\), \(Q_C=\sum_{j\in C}q_j\). The omitted A and B1 rows require respectively
+\[
+ Q_B+q_F\ge1/a,\qquad Q_C\ge1/a.
+\]
+Since \(q_F\le1/2\), one has \(Q_B\ge1/a-1/2\). Define \(w_j=\sum_{i\in B'}U_{ij}\le3a\) and \(W=\sum_{j\in C}w_j\). Exact active B' rows give \(\sum_{j\in C}w_j q_j=3-2Q_B\). Using the half-mass bound on C gives
+\[
+ W=2(3-2Q_B)+2\sum_{j\in C} w_j(1/2-q_j)
+ \le (4+6a)(2-1/a)=\frac{80797}{36625}.
+\tag{1}
+\]
+In every retained row of an omitted site with exactly four live neighbors, each of the four coefficients is at least \(2-3a\): the other three masses provide at most \(3a/2\) of the unit pressure. These bounds hold for both omitted sets and every allowed D--F weight. For the mask q6, omitting B1 and C2, use \(B\prime=B\setminus\{1\}\) and \(C\prime=C\setminus\{2\}\). Its omitted pressures give \(Q_B+q_D,Q_C+q_A\ge1/a\). Both active banks have three sites, so the same lower bounds \(Q_B,Q_C\ge1/a-1/2\) hold. In (1) the summed exact B rows only acquire nonnegative A loads, and \(3/2-Q_C\le2-1/a\); hence the identical bank cap applies (with \(C\prime\) in place of C).
+\newpage
+\section{Strict deleted tangents}
+For each omitted coordinate \(k\), restrict to \(z_k=0\), \(\one^\top z=0\). On each sign orthant up to global reversal take coefficient \(a\) on opposite-sign edges, and zero or the compulsory four-contact floor \(2-3a\) on same-sign edges. This lowers the raw quadratic form. If it is not strictly positive on the entire total-zero tangent, retain the bound (1) on opposite-sign edges in the live bank B'--C; nonnegative same-sign edge weights have already been bounded below. By monotonicity, for any actual crossing vector we can fill unused crossing coefficients up to total \(\min(W,\#\text{crossing edges}\cdot a)\). This only lowers the signed energy. The resulting box-slice vertices take all coefficients at endpoints except at most one fractional entry. Here (1) lies strictly between \(3a\) and \(4a\), so the nontrivial slices have three full entries and one fractional entry of size \(80797/36625-3a\). Their positive definiteness on the total-zero basis is a sufficient exact test by convexity.
+
+The verifier enumerates 512 masks for each of the seven deleted tangents, then checks all needed clipped vertices by integer fraction-free elimination:
+\[
+\begin{array}{ccrrr}
+\toprule
+\text{mask} & \text{deleted} & \text{plain strict} & \text{clipped masks} & \text{vertices}\\
+\midrule
+3 & 0 &432&80&36360\\
+3 & 1 &468&44&31296\\
+6 & 1 &468&44&8856\\
+6 & 2 &468&44&8856\\
+11&0&432&80&36360\\
+11&1&468&44&31296\\
+11&3&432&80&35376\\
+\bottomrule
+\end{array}
+\]
+All are strictly positive. The labels are omission bit masks. Reflection interchanges A with D, B with C, and fixes F; it gives masks q12 and q13 with all deletion walls preserved.
+
+\section{The two-law repair}
+Choose a downward trim preserving \(\lambda\) of minimum total retained weight; the original law remains minimizing. The bounds of Sections 1 and 2 apply to the trimmed table. If at most one omitted site is charged, delete the charged site (or any omitted site if none is charged). The remaining block of \(K\) annihilates \(q\); centering along \(q\) puts any vector on a strict deleted tangent, proving that principal block PSD. Apply \cite[Lemma 3.1]{sm} to get SPN.
+
+Otherwise choose a retained link at a charged omitted site. Edge irreducibility gives a distinct minimizing law \(x\) exact there by \cite[Corollary 25]{dh}. If \(x\) shared any omitted site of \(q\), their nonzero total-zero secant would be on a strict deleted tangent but have raw energy \(-2x^\top Kq\le0\), contradiction. Thus \(x\) fills every omission of \(q\). Put \(h=Kx\), \(\gamma=x^\top r=q^\top h>0\), and
+\[
+ N=(rh^\top+hr^\top)/\gamma\ge0.
+\]
+The corrected matrix \(K-N\) kills \(q,x\). Center any vector along \(q\) to total zero, then vary along \(x-q\), preserving corrected energy. On this line the forms \(r^\top z\) and \(h^\top z\) have slopes \(\gamma\) and \(-\gamma\). The zero of the first form is the weighted average of the coordinate roots for charged sites, with weights \(r_i x_i/\gamma\). An extreme coordinate root lies on the side of this average away from the zero of the second form. There the product of the two forms is nonpositive, while the raw quadratic energy is nonnegative by the tested deletion. Hence the corrected energy is nonnegative for arbitrary input vectors. This proves SPN, as in \cite{v112}. Restoring the removed coefficients preserves SPN at the original capacity.
+\paragraph{Replay.} Run \texttt{python3 -I -B -S check-q3-q6-q11-simple-cap.py}. The script reconstructs all forms and the reflection exactly. These are full omission comparisons for the stated masks, not a whole-link theorem.
+\begin{thebibliography}{9}\small
+\bibitem{v112} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/b72410be5124d98217dc0798b0e5b527d8c5ea79/papers/pentagon-sdp/2026-12-22-v112}{Three strict deletion walls for an E10 triple omission}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}

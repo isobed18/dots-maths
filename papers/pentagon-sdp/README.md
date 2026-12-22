@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 118](2026-12-22-v118/README.md): full order-free q3/q6/q11 and reflection q12/q13, seven strict deletion walls, all residuals.
 - [22 December 2026, release 117](2026-12-22-v117/README.md): full order-free original-capacity q1025 and q1029 comparison in E15, all physical weights; 14/21 terminal profiles.
 - [22 December 2026, release 116](2026-12-22-v116/README.md): q261 zero-or-one charged residual comparison and companion support restrictions for q5/q260/q261.
 - [22 December 2026, release 115](2026-12-22-v115/README.md): two q773 donor regions and an exact obstruction to common-debit calibration, not ordinary comparison.
