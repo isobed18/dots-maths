@@ -1,0 +1,214 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Order-free comparison for the four-B omission of a twelve-site pentagon}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the twelve-site pentagon parent with short classes $A_4,B_4,P_1,J_2,Q_1$, we establish ordinary Gram comparison at the original capacity whenever a minimizing law omits exactly the four $B$ labels. No minimum-trim or selected-law order assumption is required. A core Schur reduction, pressure clipping and an alternate-support capacity inequality control every residual-balanced exterior sign configuration. The remaining small-$Q$ sector is certified by a rational subdivision of only four scalar parameters. This closes the thirteenth of 24 selected terminal profiles in the fixed parent, not the complete parent.
+\end{abstract}
+\section{Statement and core calculation}
+Use the cyclic classes $A=\{0,1,2,3\}$, $B=\{4,5,6,7\}$, $P=\{8\}$, $J=\{9,10\}$ and $Q=\{11\}$. Write $M=2I+U$, with independently variable genuine neighboring coefficients in $[0,2-\sqrt2]$ and other off-diagonal entries zero, and
+\[
+ \lambda=\min_{p\in\Delta}p^\top Mp,\qquad K=M-\lambda\one\one^\top,
+\]
+where $\Delta$ is the probability simplex. Ordinary Gram comparison at the original capacity $4-2\lambda$ is equivalent to $K$ being SPN \cite{v125}.
+\begin{theorem}
+If $M$ admits a minimizing law whose live labels are exactly $A+P+J+Q$, then $K$ is SPN. In particular this closes the support mask 240 for the fixed parent of \cite{v126}, without assuming extremality in a law order.
+\end{theorem}
+
+Throughout the proof use the outward rational coefficient cap $a=293/500$. Normalize the given law to $q$ of mass $\mu=1/\lambda$, i.e. divide the probability minimizer by $\lambda$. Denote the live core block by $C$ and its cross columns to $B$ by $F$, so
+\[
+ M=\begin{pmatrix}C&F\\F^\top&2I_4\end{pmatrix},\qquad Cq_S=\one,qquad S\ \text{here denotes the live labels}.
+\]
+Write
+\[
+ u=(U_{Pj})_{j\in J},\quad v_J=(U_{Qj})_{j\in J},\quad
+ w=(U_{Qi})_{i\in A},\quad W=\one^\top w,\quad V=\one^\top v_J,
+\]
+and define
+\[
+ D_0=2-a^2,\quad D=2-\|u\|^2/2,\quad d=u^\top v_J/2,\quad
+ p=1-\one^\top u/2,
+\]
+\[
+ S_0=2-3a^2-a^4/D_0,\qquad
+ S=2-\|w\|^2/2-\|v_J\|^2/2-d^2/D.
+\]
+Eliminating the diagonal $A,J$ blocks gives the positive pivots $D\ge D_0>0$ and $S\ge S_0>0$, hence $C\succ0$. The live pressure equations give
+\[
+ q_Q=\frac{1-W/2-V/2+dp/D}{S},\quad
+ q_P=\frac{p+dq_Q}{D},\quad
+ q_{A_i}=\frac{1-w_iq_Q}{2},\quad
+ q_{J_i}=\frac{1-u_iq_P-v_{J_i}q_Q}{2},\quad
+ \mu=3+\frac{p^2}{D}+S q_Q^2 .
+\]
+The mass identity follows from the same Schur elimination. Every live coordinate is at most $1/2$. In particular $1-a\le p\le1$, $d\le a(1-p)$, $d\le a^2$, $S,D\le2$, and $p/D\le q_P\le1/2$. Since $q_Q>0$,
+\[
+ W<2-V+2dp/D\le2-V+d\le2-(1-a/2)V.
+\]
+Also $d^2/D\le a^3V/(2D_0)$. The checked inequality $a/2+a^3/(2D_0)<1-a/2$ gives
+\[
+ S\ge2-aW/2-\bigl(a/2+a^3/(2D_0)\bigr)V\ge(2-a)W/2.
+\]
+
+Every nonnegative core column $v=(b,c,0,0)$ supported on $A+P$ has entries $0\le b_i,c\le a$. For $y=C^{-1}v$, write $\eta=w^\top b/2-dc/D$. Then
+\[
+ y_Q=-\eta/S,\quad y_A=(b+w\eta/S)/2,\quad
+ y_P=(c-d\eta/S)/D,\quad y_J=(-uy_P+v_J\eta/S)/2,
+\]
+\[
+ \|v\|_C^2:=v^\top C^{-1}v=\|b\|^2/2+c^2/D+\eta^2/S .
+\]
+Put $\eta_0=a^3/D_0$, $m_0=\eta_0/S_0$, $T=a/(2-a)$, and $r_0=5a/2-1$. The bounds $-\eta_0\le\eta\le2a^2$ give $\|v\|_C^2\le2a^2+a^2/D_0+4a^4/S_0<2$. If $\eta\ge0$, then $\eta/S\le T$ (with $\eta=0$ if $W=0$). More generally for a column capped by $a s$ and $\eta\ge0$ the following bound holds:
+\begin{equation}
+ \eta^2/S+asq_Q\eta\le s^2a^2/(2-a). \label{eta-est}
+\end{equation}
+Indeed $\eta\le asW/2$, and
+$\eta/S+asq_Q\le(as/S)(W/2+S q_Q)\le as/S$; combine with the lower bound on $S$ (or $W=0$).
+
+\section{The residual-balanced tangent}
+The exterior residual is $r=F^\top q_{\rm core}-\one\ge0$, extended by zero to the core, so $Kq=r$. We will show that $K$ is nonnegative on $r^\perp$. For a total-zero direction $x$ with $r^\top x_B=0$, let $z=x_B$. Completing the square through $C$ gives
+\begin{equation}
+ x^\top Mx\ge2\|z\|^2-\|Fz\|_C^2. \label{schur}
+\end{equation}
+The unconstrained minimizing core $-C^{-1}Fz$ already gives total zero, because
+$\one^\top C^{-1}Fz=q_{\rm core}^\top Fz=\one^\top z+r^\top z$.
+If $z=0$, positivity is immediate unless $x=0$. If $z$ is one-signed, orient it nonnegative. The vector $q+\epsilon x$ is nonnegative for small positive $\epsilon$, since the core of $q$ is strictly positive; its $K$ energy is $\epsilon^2 x^\top Mx$ because $Kq=r$ and $r^\top x=0$. Actual copositivity proves nonnegativity in this case. It remains to check the mixed sign configurations in four exterior coordinates.
+
+\subsection{At most two coordinates of each sign}
+Normalize the positive exterior mass to one, the negative mass to $\tau>0$, so $2\|z\|^2\ge1+\tau^2$. Write $Fz=t_+-t_-$ for the positive and negative parts \emph{in core coordinate space}, with disjoint supports in $A+P$. Their entrywise caps are $a$ and $a\tau$. The balance equation gives $q^\top(t_+-t_-)=1-\tau$. Thus $P_+=q^\top t_+\le1$ and $P_-=q^\top t_-\le\tau$: a violation of either implies both are exceeded, requiring at least four sites on each disjoint sign support by $q_i\le1/2$ and $3a/2<1$, impossible on five sites.
+
+Write $t_\pm=(b_\pm,c_\pm,0,0)$ with their associated $\eta_\pm$. Exact core contacts give
+$\one^\top b_\pm/2=P_\pm-c_\pm p/D+q_Q\eta_\pm$.
+Disjoint support and the entrywise caps imply
+\[
+\begin{split}
+ \|Fz\|_C^2\le{}&a(1+\tau^2)
+ +\frac{c_+^2-ac_+p+c_-^2-a\tau c_-p}{D}\\
+ &+a q_Q(\eta_++\tau\eta_-)+(\eta_+-\eta_-)^2/S .
+\end{split}
+\]
+For each term involving $c_\pm$ the cap-scaled convex quadratic is bounded above by $a^3/D_0$ times the respective squared mass scale. If both $\eta_\pm\ge0$, using \eqref{eta-est} separately yields
+\[
+ \|Fz\|_C^2\le U_0(1+\tau^2),\qquad
+ U_0=a+a^3/D_0+a^2/(2-a)<1.
+\]
+If $\eta_-<0$ then $c_->0$, hence $c_+=0$ and $\eta_+\ge0$. Drop the negative $q_Q$ term and bound the cross term using $|\eta_-|\le\tau\eta_0$, $\eta_+/S\le T$. This gives
+\[
+ \|Fz\|_C^2\le a(1+\tau^2)+(a^3/D_0)\tau^2
+ +a^2/(2-a)+2\tau\eta_0T+\tau^2\eta_0^2/S_0.
+\]
+The gap from $1+\tau^2$ is at least $A_0+B_0\tau^2-C_0\tau$, where
+\[
+ A_0=1-a-a^2/(2-a),\quad
+ B_0=1-a-a^3/D_0-\eta_0^2/S_0,\quad C_0=2\eta_0 T.
+\]
+Exact $A_0,B_0>0$ and $C_0^2<4A_0B_0$ establish strict positivity. If $\eta_+<0$, exchange signs; both strictly negative is impossible because the two $P$ coordinates are disjoint. This proves the required gap for these mixed supports.
+
+\subsection{Three coordinates against one}
+Orient so the positive exterior weights $\theta$ occupy three coordinates and sum to one. Let the negative singleton mass be $\tau>0$, $v$ the corresponding $\theta$-weighted average of the three core columns, and $f$ the singleton core column. Set
+\[
+ r_v=q^\top v-1\ge0,\qquad R=q^\top f-1\ge0,\qquad r_v=\tau R.
+\]
+With $\langle v,f\rangle_C=v^\top C^{-1}f$, the desired positive gap in \eqref{schur} is
+\begin{equation}
+ G=2\|\theta\|^2-\|v\|_C^2+2\tau\langle v,f\rangle_C+\tau^2(2-\|f\|_C^2). \label{gap}
+\end{equation}
+The final coefficient is positive by the individual column bound.
+
+\paragraph{Nonnegative $\eta(v)$, or negative $\eta(v)$ with $q_Q\ge1/8$.}
+Let $y=C^{-1}v$, $L=\max_{i\text{ in core}} y_i/q_i>0$. The trial vector with core $q-y/L$ and exterior $\theta/L$ on the three positive sites, zero on the singleton, is nonnegative. Its centered energy is
+\[
+ \frac{2\|\theta\|^2-\|v\|_C^2}{L^2}+\frac{2r_v}{L}-\frac{r_v^2}{\mu L^2}.
+\]
+Actual copositivity gives
+\begin{equation}
+ G\ge2\tau(\langle v,f\rangle_C-RL)+\tau^2(2-\|f\|_C^2)+r_v^2/\mu. \label{trial-gap}
+\end{equation}
+Let $R_{\max}=a(\sum_Aq+q_P)-1$, so $R\le R_{\max}\le r_0$. Writing $Y=\sum_{A+P}y$ and using $y_i\le L q_i$ and $f_i\le a$ on $A+P$ shows
+\[
+ \langle v,f\rangle_C-RL\ge aY-R_{\max}L,
+ \qquad
+ Y=1+r_v+c(1-p)/D+(\eta/S)\bigl(1-V/2-d(1-p)/D\bigr).
+\]
+The bracket is in $(0,1]$, since $1-a-a^3/D_0>0$.
+For $\eta\ge0$, $Y\ge1$ and $\eta/S\le T$. The $Q$ ratio is nonpositive. Put $L_p=(2a-1)/(1-a)+a/D_0$. The possible positive ratios obey
+\[
+\begin{array}{c|l}
+\text{class}&R_{\max}y_i/q_i\text{ upper bound}\\\hline
+ A&r_0a(1+T)/(1-a/2)\\
+ P&a L_p\\
+ J&r_0(a+\eta_0)T/(1-a)
+\end{array}
+\]
+All three bounds are strictly smaller than $a$. The $A$ and $J$ bounds follow from the explicit inverse and the half-mass bounds; for $P$ use $y_P\le c/D$, $q_P\ge p/D$ and $R_{\max}\le2a-1+aq_P$. Hence $aY-R_{\max}L>0$.
+For $\eta<0$, write $m=-\eta/S\le m_0$. Then $Y\ge1-m_0$, while the $J$ ratios are nonpositive. If $q_Q\ge1/8$, the remaining ratios multiplied by $R_{\max}$ are bounded respectively (for $A,P,Q$) by
+\[
+ r_0a/(1-a/2),\qquad (a+a^2m_0)L_p,\qquad 8r_0m_0.
+\]
+The inverse formulas give these bounds exactly as above, now using $y_P\le(c+dm)/D$. They are all strictly smaller than $a(1-m_0)$ by rational scalar tests. This proves $G>0$ in both regimes via \eqref{trial-gap}.
+
+\paragraph{Negative $\eta(v)$ and $0<q_Q<1/8$.}
+Put $h=\sqrt{(2/3)(\|\theta\|^2-1/3)}$; then $2\|\theta\|^2=2/3+3h^2$ and $\theta_i\ge1/3-h$ by projection onto the zero-sum plane.
+An alternate-support capacity bound is useful. For each $A_i$ let $b_{\rm tot}=\sum_{j\in B}F_{ij}$ and $D_i=2-\sum_{j\in B}F_{ij}^2/2$. In the face $B_4+J_2+A_i$, take $t=(1-b_{\rm tot}/2)_+/D_i$ at $A_i$, masses $(1-F_{ij}t)/2$ at $B_j$, and $1/2$ at each $J$ site. The bound $D_i\ge2-a b_{\rm tot}/2$ ensures $0\le t\le1/2$. Optimizing scale over the simplex, the global minimum over nonnegative vectors of $x^\top Mx/2-\one^\top x$ is $-\mu/2$. The displayed trial has value $-3/2-(1-b_{\rm tot}/2)_+^2/(2D_i)$, so
+\[
+ \mu-3\ge(1-b_{\rm tot}/2)_+^2/D_i,qquad
+ b_{\rm tot}\ge2-2\sqrt{2(p^2/D+1/32)},
+\]
+using $D_i\le2$ and $\mu-3=p^2/D+S q_Q^2<p^2/D+1/32$. Removing the singleton column's possible contribution $a$ from this weight sum gives a uniform lower bound on each averaged row $b_i$ of $v$:
+\[
+ \beta=\bigl[2-a-2\sqrt{2(p^2/D+1/32)}\,\bigr]_+\,[1/3-h]_+\le b_i\le a .
+\]
+Also $\eta<0$ implies $\sum b_i\le s+2r_v$, where $s=2(1-cp/D)$.
+
+Let $E(t,\beta)$ be the maximum of $\sum_{i=1}^4 b_i^2/2$ under $\beta\le b_i\le a$ and $\sum b_i\le t$. If $t\ge4a$ the value is $2a^2$; otherwise it is
+\[
+ E(t,\beta)=\frac{k a^2+(\beta+\rho)^2+(3-k)\beta^2}{2},\qquad
+ k=\left\lfloor\frac{t-4\beta}{a-\beta}\right\rfloor,\quad
+ \rho=t-4\beta-k(a-\beta).
+\]
+This follows by transferring mass to the largest unsaturated coordinate. The function is nondecreasing and $a$-Lipschitz in $t$, and nonincreasing in $\beta$. Here $\beta\le a/3$ by $p\ge1-a,D\le2$, and $s\ge2(1-a/D_0)>4a/3$. Since $|\eta|\le dc/D\le a(1-p)c/D$, we have
+\[
+ \|v\|_C^2\le E(s,\beta)+2a r_v+c^2/D+(a(1-p)c/D)^2/S_0.
+\]
+To cancel $2a r_v$, observe both $v,f$ have raw coefficient sum at least two by their pressure lower bounds and $q_i\le1/2$. Their coordinatewise complementary products on the five core contact sites imply a raw dot product of at least $a(4-5a)$. The inverse bilinear formula and $D\le2$ then give
+\[
+ \langle v,f\rangle_C\ge a(4-5a)/2-2a^4(1-p)/(D_0S_0),\qquad
+ R\le a\left(2+\frac{p+a(1-p)/8}{D_0}\right)-1.
+\]
+For the bilinear bound use $|\eta(v)|\le a^2(1-p)/D_0$ and $\eta(f)\le2a^2$; for the residual bound use $q_P=(p+dq_Q)/D$ and $q_Q<1/8$. The difference of the first lower bound and $a$ times the second upper bound is affine in $p$ and strictly positive at both endpoints $1-a,1$, as verified exactly. Therefore \eqref{gap} gives
+\[
+\begin{split}
+ G\ge{}&2/3+3h^2-E(s,\beta)-c^2/D-(a(1-p)c/D)^2/S_0\\
+ &+2\tau(\langle v,f\rangle_C-aR)+\tau^2(2-\|f\|_C^2).
+\end{split}
+\]
+The last line is strictly positive. For $h\ge1/3$, the direct bound $\|v\|_C^2\le2a^2+a^2/D_0+\eta_0^2/S_0<1\le2\|\theta\|^2$ together with the positive cross term already suffices. For $0\le h\le1/3$ the first line is itself strictly positive throughout the independent four-parameter box
+\[
+ p\in[1-a,1],\qquad D\in[D_0,2],\qquad c\in[0,a],\qquad h\in[0,1/3].
+\]
+Here is the complete interval certificate. In a box with lower and upper endpoints labelled $l,u$, evaluate a lower bound on $\beta$ using an upper rational square root at $(p_u,D_l,h_u)$; use $s$ at $(c_l,p_l,D_u)$ as its upper bound, and the upper quadratic terms at $(c_u,D_l,p_l)$; subtract these from $2/3+3h_l^2$. These are valid monotone endpoint bounds by the formulas and the properties of $E$. Bisect until the resulting lower gap is positive throughout each leaf. The exact replay covers 369 leaves (737 total nodes, maximum depth 22); its least bound is
+\[
+ \frac{239420466832127425367525387351653437218177269519039}
+ {12500418318578868849302755150844168336000000000000000000}>0.
+\]
+Thus the entire small-$Q$ chamber is covered for every $\tau>0$.
+
+\section{Conclusion and reproduction}
+Every total-zero direction $x$ with $r^\top x=0$ now has nonnegative raw energy. An arbitrary $x\in r^\perp$ can be written $x=tq+v$ with $v$ total-zero and $r^\top v=0$, since $r^\top q=0$. Its centered energy is $v^\top Mv$ because $Kq=r$. Hence $K$ is nonnegative on $r^\perp$ and has at most one strictly negative eigenvalue (when $r=0$ it is positive semidefinite). The copositive one-negative-eigenvalue criterion gives SPN \cite[Lemma 5.4]{zhou}. This proves the theorem at the original capacity, with no minimum-trim hypothesis.
+ 
+The standard-library exact replay is \texttt{python3 -I -B -S replay/check-complete.py}; the companion file checks the rational square-root bounds and complete binary subdivision. This result adds the full order-free q240 support to the 12/24 selected terminal profiles covered in \cite{v126}. It does not certify the entire S63 parent.
+\begin{thebibliography}{9}\small
+\bibitem{v125} \href{https://github.com/isobed18/dots-maths/tree/f44fcea1a61a70b0c7a96237289f19f120bec202/papers/pentagon-sdp/2026-12-22-v125}{Ordinary Gram comparison for fifty-seven twelve-site parent boxes}, Release 125, 2026.
+\bibitem{v126} \href{https://github.com/isobed18/dots-maths/tree/ef80ff78aad47ca9814b27bd2a9514850fc102ad/papers/pentagon-sdp/2026-12-22-v126}{Twelve terminal support comparisons in one twelve-site pentagon parent}, Release 126, 2026.
+\bibitem{zhou} H. Zhou, \href{https://arxiv.org/html/2611.38525v3#S5}{Asymptotic Spectral Geometry and the Complexity of Tensors}, arXiv:2611.38525v3, 2026, Lemma 5.4.
+\end{thebibliography}
+\end{document}
