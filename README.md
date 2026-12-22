@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Ordinary Gram comparison for the full E16 radial link](papers/pentagon-sdp/2026-12-22-v119/README.md) | All physical independent coefficients; closes the four remaining omission profiles; 60 of 61 maximal eleven-site parents covered. |
 | 22 December 2026 | [Five order-free adjacent-omission comparisons for E16](papers/pentagon-sdp/2026-12-22-v118/README.md) | Full q3, q6, q11 and reflected q12, q13, all physical coefficients, via seven strict deletion walls. |
 | 22 December 2026 | [Full comparison for two double-A omissions of E15](papers/pentagon-sdp/2026-12-22-v117/README.md) | Full order-free q1025 and q1029 at all physical D–F weights; 14/21 E15 terminal profiles covered. |
 | 22 December 2026 | [Support restrictions for three eleven-site E16 omissions](papers/pentagon-sdp/2026-12-22-v116/README.md) | Order-free q261 with at most one positive residual; full-DF companion and marked-witness restrictions for q5, q260 and q261. |

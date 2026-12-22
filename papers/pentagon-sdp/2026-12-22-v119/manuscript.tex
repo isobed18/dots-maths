@@ -1,0 +1,80 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\rel}[3]{\href{https://github.com/isobed18/dots-maths/tree/#1/papers/pentagon-sdp/2026-12-22-v#2}{Release #2: #3}}
+\title{Ordinary Gram comparison for the full E16 radial link}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for all independent physical link weights on the eleven-site pentagon link E16. The last four omission types reduce to uniqueness of a minimizing law omitting a B site, two opposite marked-order tests, and two strict deleted tangents for an auxiliary law. The tangent tests use exact rational clipping of one conductance bank.
+\end{abstract}
+\section{Model and earlier exclusions}
+Use cyclic classes $A=\{0\},B=\{1,5,6,7\},C=\{2,8,9,10\},D=\{3\},F=\{4\}$. Set $M=2I+U$, with independent neighboring coefficients in $[0,2-\sqrt2]$ and all other off-diagonal coefficients zero. Put $\lambda=\min_{p\in\Delta}p^\top Mp$ and $K=M-\lambda\one\one^\top$. A minimizing law is normalized to mass $Q=1/\lambda$; it has $Kq=Mq-\one\ge0$, exact on live coordinates, and $q_i\le1/2$. A coordinate is charged if its residual is positive. A right-full law fills B,D,F. Omission labels denote binary masks, up to within-class permutations.
+\begin{theorem}Every physical E16 table has $K$ equal to a sum of a positive semidefinite matrix and an entrywise nonnegative matrix. Thus it has ordinary Gram comparison at its original capacity.\end{theorem}
+Pass to a minimum-total-weight downward trim preserving $\lambda$ and suppose its $K$ is not SPN. Any original law remains minimizing, and a decomposition restores to the original by adding the removed nonnegative entries. Every omitted site needs at least four live neighbors since $3(2-\sqrt2)/2<1$; F is always live. Every law omits at least two sites and both omissions of a two-omission law are charged \cite[Lemmas 3.1--3.2]{sm}. The trial on B and the D,F pair gives $Q\ge2+2/(2+a)>5/2$, where $a=293/500$, so at most five sites are omitted. A retained edge has a witness law exact at both endpoints, with at least one endpoint live \cite[Corollary 25]{dh}.
+
+The degree-legal 85 labeled omissions give these 20 within-class representatives:
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Masks & Comparison used \\\midrule
+42,98,106,226,234 & B-maximal screen \cite{v91}\\
+34 & B-maximal screen \cite{v93}\\
+9,10 & B-maximal marked exclusions \cite{v100}\\
+3,6,11,12,13 & order free \cite{v118}\\
+772,1796,1797 & order free \cite{v109,v110}\\
+5,260,261,773 & order free below\\\bottomrule
+\end{tabular}
+\end{center}
+Reflection exchanges A with D and B with C, fixing F. The degree rule and \cite{v118} forbid a simultaneous B and A omission or a simultaneous B and C omission, and by reflection forbid a simultaneous C and D omission. Thus B-omitting laws fill A,C,F. A full-B, D-off law must be q9: at most one C could be omitted by the four-contact rule, and q12/q13 are already excluded. Both its A and D are charged.
+\section{Pairwise tools and uniqueness of a B-omitter}
+Distinct laws are strictly ordered by B-mass, and their C-masses have the opposite order \cite{v91}. A retained D--C mark of q9 has an exact witness strictly \emph{later} in B-mass: the pairwise q9 screen of \cite{v100} forbids an earlier exact witness. At a retained A--B mark the reflected screen puts the exact witness strictly \emph{earlier}. These statements compare just the two marked laws and do not assume a global extremum. The q42 and q106 zero-predecessor rows of \cite{v91} are also pairwise.
+
+The raw form is strictly positive on the B-mass-zero hyperplane, without a total-mass restriction \cite{v116}. For two laws sharing a positive definite common live core, the secant is a minimizing lift over that core by exactness. Write $u-v$ for its exterior difference with disjoint $u,v\ge0$ and $S$ for the raw Schur matrix after discarding common omissions. Exactness and residual signs give $u^\top Su,v^\top Sv\le u^\top Sv$. When the cross pairings between opposite exterior supports are nonpositive, the two independent lifts of nonzero $u,v$ would span a nonpositive plane meeting the strict B-zero hyperplane. Thus the supports nest. The inverse-pair tests are those of \cite{v116}: common B,D,F with A absent and at most two common C, or common B,D,F with A live and at most one common C (only exterior C/C pairs). The first common cores below are principal submatrices of the positive q5, q261 or q773 core; the second sit in the uniformly positive q772 core \cite{v107,v110}, padding absent C by an isolated diagonal-two site if necessary. Reflection preserves this test. Nested laws have zero cross energy by reciprocity and exactness, so their normalized line continues to consist of laws while nonnegative.
+
+Reflect all B-omitting laws. They are now right-full and only q5,q260,q261,q773 can occur, by the degree rule and \cite{v109,v110,v118}. If q5 occurs, its existing right-full companion exclusion \cite{v116} gives uniqueness. The reflected q261 and q773 correspond to original q42 and q106; neither can coexist with the other or with another of its own type, since the later law would have a predecessor. A reflected q260 and either of q261,q773 nest by the no-A core test, with q260 strictly containing the other. Extend q260 away from the contained law to a first boundary. A grows. At least two common C omissions remain, so B,D,F cannot vanish, and a new C omission with A live gives q772 or q1796, already excluded. Two reflected q260 laws with different C sets are incomparable, forbidden by the common-A test. With equal support extrapolate to a boundary; losing A gives the just excluded q261 or q773 coexistence, or q1797, and losing C is also excluded. This proves uniqueness without using any of the new comparisons.
+
+If the sole B-omitting law $x$ exists, it charges a B site $b$. With D live it has only two omitted B sites, both charged. With D omitted the possible original types are q10 (two omissions, exact B would give SPN), q42 (its reflection q261 has at most one charge if B is exact, \cite{v116}), and q106 (its reflection q773 has at most one charge, \cite{v107}). A charged B site has at least four retained contacts among A and the four C sites.
+
+\section{An order-free double-zero auxiliary case}
+For a q9 law $y$ suppose one A--B coefficient and one D--C coefficient are zero. Relabel these as A0--B1 and D3--C2. Then $B'=B\setminus\{1\}$ and $C'=C\setminus\{2\}$ each have mass at least $1/a-1/2$ by the omitted pressures and $y_F=1/2$. Writing $w_j=\sum_{i\in B'}U_{ij}\le3a$ on $C'$, exact B' gives $\sum_{C'} w_j y_j\le3-2y(B')$. Thus
+\[
+ \sum_{C'}w_j\le2(3-2y(B'))+6a(3/2-y(C'))\le80797/36625.
+\]
+The omitted rows have four available neighbors each, all with floor $2-3a$. For each of A and D deleted, bound the raw form on each orthant using cap on crossing edges and necessary floor (zero otherwise) on same-sign edges, as in \cite{v118}. There are 512 sign masks per deletion, with 468 strict direct tests. For every remaining mask clip the crossing $B'\times C'$ bank to the budget above. Filling unused crossing cap only lowers signed energy; slice vertices have three full entries and one fractional entry. All 8,856 such tests per deletion pass, giving two strict actual deleted tangents.
+Apply the order-free repair of \cite{v118}. With at most one charge, delete that site (either omission if none), center along $y$, and apply \cite[Lemma 3.1]{sm}. Otherwise an exact retained-edge witness $x$ is distinct and fills both omissions: a shared omission would put its nonpositive secant on a strict deletion. Put $r=Ky,h=Kx,\gamma=x^\top r=y^\top h>0$ and $N=(rh^\top+hr^\top)/\gamma\ge0$. Then $K-N$ kills $y,x$. Center a test vector along $y$ and slide along $x-y$ without changing repaired energy. The root of $r^\top z$ lies between the two omitted-coordinate roots; its slope is opposite that of $h^\top z$. Choose an omitted-coordinate root on the side away from the $h$ root. There $z^\top Nz\le0$ and the raw tangent energy is nonnegative. This proves SPN, so the auxiliary q9 cannot occur in the hypothetical trim.
+
+\section{The four remaining omissions}
+First assume that a right-full law $q$ is unique among right-full laws and has at least two charges. All its charges lie in A,C. If A is charged, mark any retained A--B edge of $q$ (F alone cannot supply pressure). Only the B-omitter $x$ can witness it, since every full-B D-off law is q9 and charges A. For a charged B site $b$ of $x$, A--$b$ must be zero: none of the available laws could witness it. Hence all four C contacts of $b$ are retained. Mark its edge to a charged C site $c$ of $q$; an exact witness $y$ must be q9. The reflected screen for an A--B mark of $y$ forces $x$ earlier than $y$. A retained D--$c$ would require a later exact witness by the native screen. Neither $q$ nor a q9 is exact at both ends, and $x$ is earlier. Thus D--$c$ vanishes too, giving the auxiliary double-zero q9 contradiction.
+
+If A is not charged the cases below have exactly two omitted C sites, both charged. Any q9 law $y$ precedes $q$: its D row retains at least four of five links, hence some link to a $q$-live C, where $q$ is exact at both ends. Apply the native screen. A reflected A--B mark of $y$ now forces the B-omitter $x$ earlier than $y$. The D row of $y$ also retains a link to one of the two charged C sites of $q$. Neither $q$ nor any q9 can witness it, and $x$ is earlier contrary to the native screen. So q9 cannot occur. A retained mark of $q$ now forces $x$, but a charged B site of $x$ has a retained link to one of the two charged C sites. No law can witness it, a contradiction.
+
+Apply these arguments in the following order, always to actual laws.
+\begin{enumerate}
+\item q5: both omissions are charged; the existing restriction \cite{v116} rules out every distinct right-full law.
+\item q261: with at most one charge use \cite{v116}. Otherwise its only possible right-full companion enters the unique exact omission. Entering C yields q5. Entering A yields a law retaining two common C omissions. By \cite{v116} its extrapolation away from q261 loses B or D, impossible since either lost row would have at most three live neighbors. Thus there is no right-full companion.
+\item q260: both C omissions are charged. After earlier exclusions, a right-full companion omitting A would have to be q773. The no-A common-core test nests it with q260 and makes it contained. Extend q260 away from it: A grows and B,D,F cannot vanish with two common C omissions; a C loss gives q772 or q1796. If a distinct companion fills A, it is another q260. Different C sets fail nesting by the common-A test; equal supports extrapolate to a boundary where loss of A gives q261, q773 or q1797, and loss of C gives q772 or q1796.
+\item q773: exact A is covered by \cite{v110} and at most one charge by \cite{v107}. Every other right-full type is now closed. Distinct q773 C sets fail the no-A nesting test, and the same support has a uniformly positive raw core \cite{v107}, whose exact rows give uniqueness.
+\end{enumerate}
+The resulting exclusions cover every B-maximal law in the 20-orbit ledger, so the non-SPN trim is impossible.
+
+\paragraph{Replay and scope.} Run \texttt{check-e16-simple-cap-with-q9.py} with standard-library Python: it reconstructs both auxiliary q9 walls and the seven earlier adjacent-omission walls. The cited releases supply the order, marked-row, nesting and residual checks. The full physical E16 box adds one maximal parent to the catalogue (60 of 61); this is ordinary comparison, not the path-strengthened constraint.
+\begin{thebibliography}{10}\small
+\bibitem{v91} \rel{8c87ee580f0bc309c24b362c5fa26d7cd895c321}{91}{Terminal support exclusions for E15 and E16}.
+\bibitem{v93} \rel{0a1b81a7171910e775a287b82089ab68257245f9}{93}{The terminal two-B omission of E16 at original capacity}.
+\bibitem{v100} \rel{886a286670eccfa476c60eb23d7b8e6c6d9c15b2}{100}{Three terminal omissions involving D in the E16 radial link}.
+\bibitem{v107} \rel{98b6275af159bacf5671cf12dc8ff4424ed9da78}{107}{Residual regimes for three C-rich omissions of E16}.
+\bibitem{v109} \rel{4118a01fd0aed56e265f4ba75c222abd28aedc1e}{109}{Donor bounds for the two full-C omissions of E16}.
+\bibitem{v110} \rel{9f66bbe007ce2af6043f558292722dce053a2e92}{110}{Three C omissions in E16: a full comparison and an exact-A extension}.
+\bibitem{v116} \rel{d1f595d1a549ed4db7f750c973c6df1c2b29c00c}{116}{Support restrictions for three eleven-site E16 omissions}.
+\bibitem{v118} \rel{07434011395f43ae6e7fee227af45bc0750586d4}{118}{Five order-free adjacent-omission comparisons for E16}.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}
