@@ -1,0 +1,95 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Family-specific retained-edge bounds for three twelve-site Gram comparisons}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at the original capacity throughout the independent physical coefficient boxes of the twelve-site maximal triangle-free parents $S_{17}$, $S_{41}$ and $S_{103}$. The key step is to bound the retained graph using the entire family of possible minimizing-law profiles, not one witness at a time. Four-contact pressure floors, exact signed-row separation, and a final clipped pressure-bank argument exclude every surviving family. This raises the certified cover to 63 of the 147 maximal twelve-site links.
+\end{abstract}
+\section{Comparison and the finite profile screen}
+Let $a=2-\sqrt2$ and $M=2I+U$ on twelve unit radial sites, with independent coefficients $U_{ij}\in[0,a]$ on genuine link edges and zero nonedge coefficients. Set $\lambda=\min_{p\in\Delta}p^\top Mp$ on the probability simplex and $K=M-\lambda\one\one^\top$. Ordinary Gram comparison at capacity $4-2\lambda$ means that $K$ is SPN, i.e. a sum of a positive semidefinite and an entrywise nonnegative matrix \cite{v125}.
+\begin{theorem}
+For each of the canonical twelve-site graphs $S_{17}$, $S_{41}$ and $S_{103}$ of \cite{v125}, the matrix $K$ is SPN throughout the independent physical coefficient box.
+\end{theorem}
+Choose, from the downward trims preserving $\lambda$, one with minimum total retained coefficient. Compactness gives a minimizer, and removed coefficients can be restored in the nonnegative summand. For a minimizing law $q$, use inverse-one normalization $q^\top Mq=\one^\top q=1/\lambda$; more explicitly, $q$ is the probability minimizer divided by $\lambda$. Write $Mq-\one\ge0$, with equality on the live support, and put
+\[
+ O(q)=\{i:q_i=0\},\qquad R(q)=\{i:(Mq)_i>1\}.
+\]
+Here $R(q)$ is the positive residual set; $R(q)\subseteq O(q)$ and each live mass is at most $1/2$. Every omitted site needs at least four retained edges to live neighbors, since $3a/2<1$. Every genuine retained edge has some minimizing law for which both endpoints have exact pressure and at least one is live \cite[Corollary 25]{dh}. In a non-SPN trim every minimizing law has at least two omissions, and a law with just two omissions pays both \cite[Lemmas 3.1--3.2]{sm}.
+
+We use the sign-cut and supported-residual criteria of \cite{v125,v127}. For a total-zero direction, putting $a$ on crossing edges and zero on same-sign edges gives a lower quadratic form on its orthant. Strict positive definiteness on a coordinate-deleted tangent for all cut forms makes that coordinate a universal stable anchor. The supported-residual lemma of \cite{v125}, which uses the one-negative-eigenvalue SPN criterion \cite[Lemma 5.4]{zhou}, implies that every $R$ in a non-SPN trim meets the possible unstable omission-eligible coordinates for the realized stable sign signature. Each of our three parents has one such signature. The initial screen counts are given in Section 4.
+
+For two distinct profiles $(O,R)$ and $(P,Q)$, cross-energy symmetry requires $R\not\subseteq P$ exactly when $Q\not\subseteq O$. If the cross energy is zero, their midpoint gives $(O\cap P,R\cup Q)$. The secant of laws of distinct profiles is nonzero and has nonpositive raw energy; it vanishes on $O\cap P$, with strict opposite signs on the two sides of the set difference. Thus at least one compatible cut must fail strict positivity on the common deleted tangent, even with the compulsory degree-four floors from \cite{v127}. We also apply the singleton-residual bipartite principal-deletion criterion of \cite{v127}. Propagate the four-contact requirement using possible witnesses and these pair tests, and retain every nonempty compatible family with all required midpoint profiles and enough live neighbors among its possible witnesses for each omission. When testing a particular pair, it is also valid to impose the four-contact floors whenever an omitted vertex has exactly four live neighbors in the original link. Every actual full set of profiles in a non-SPN trim survives these necessary tests; the search includes families of all sizes, not only pairwise or minimal witnesses.
+
+\section{A family-specific certificate}
+Let $S$ be the parent under consideration and $\mathcal F$ a candidate family. Define its allowed edge graph by
+\[
+ E(H)=\bigcup_{(O,R)\in\mathcal F}\{\{i,j\}\in E(S):\{i,j\}\cap R=\varnothing,\ \{i,j\}\not\subseteq O\}.
+\]
+If $\mathcal F$ is the full actual profile family, all retained edges are in $H$, by the retained-edge witness requirement. For any $(O,R)\in\mathcal F$ and $i\in O$, fewer than four live neighbors in $H$ is impossible. Exactly four forces each of those four edges to be retained and to have coefficient at least $\delta=2-3a$. Indeed, their contributions to the omitted pressure sum to at least $1$; any three contribute at most $3a/2$, and the remaining mass is at most $1/2$. Take the union of all such forced floors over the family. This argument permits forcing a floor even at a vertex of higher degree in the original parent.
+
+For a chosen pair of distinct profiles $(O,R),(P,Q)$ in the family, let $z=x-q$ be the secant between their inverse-one laws. Thus $\one^\top z=0$, $z_{O\cap P}=0$, $z_i>0$ on $O\setminus P$, and $z_i<0$ on $P\setminus O$. Its raw energy is nonpositive. For each sign mask $m$ compatible with these strict signs, use the lower cut form on $H$: put $a$ on crossing edges, $\delta$ on forced same-sign edges, zero otherwise. If this is strictly positive definite on the common deleted tangent, the mask is impossible. For every remaining mask, build interval row bounds for $Mz$. With outward rational cap $b=293/500>a$ and inner floor $d=2-3b=121/500<\delta$, the diagonal is two, entries outside $H$ are zero, and allowed genuine entries have interval $[d,b]$ if forced and $[0,b]$ otherwise. In each row $i$, multiply by the known signs of $z_j$ to choose lower and upper coefficients, obtaining
+\[
+ L_i z\le (Mz)_i\le U_i z .
+\]
+Exact pressure at $x$ implies $(Mz)_i\le0$ for $i\notin Q$, hence $-L_i z\ge0$; exact pressure at $q$ implies $(Mz)_i\ge0$ for $i\notin R$, hence $U_i z\ge0$. Append the sign rows and the equations of total zero and common omissions, each equation written as two inequalities. All these rows are nonnegative on an actual secant. Write their integer-scaled forms as $B_j z\ge0$. Since a universally stable anchor $h$ has strictly positive deleted tangent and $z\ne0$ is nonpositive, $z_h$ is strictly nonzero. Writing its mask sign as $\sigma_h\in\{-1,1\}$, an exact identity
+\[
+ \sum_j c_j B_j=-D\sigma_he_h^{\top},
+ \qquad c_j\in\mathbb Z_{\ge0},\quad D\in\mathbb Z_{>0},
+\]
+is therefore a contradiction: the left side has nonnegative evaluation at $z$, while the right side has strictly negative evaluation. Reversing the secant and interchanging the two profiles is immaterial. The identities may equivalently be checked in a basis of the common-deleted zero-sum tangent, eliminating its linear equations; this is how the $S_{103}$ replay represents its rows.
+
+\section{A final pressure bank for S103}
+The preceding family-specific test excludes 40 of the 44 complete candidate families for $S_{103}$. Four remain, related by swapping twins. The representative is
+\[
+ \mathcal F=\{(13,1),(2056,2056)\},
+\]
+where the two numbers in each profile are bit masks in the canonical zero-based labels. In particular, the law $x$ of profile $(13,1)$ omits $0,2,3$, with strictly positive residual only at site 0. The allowed graph $H(\mathcal F)$ has just one missing genuine edge, $2\!-!3$. The four live contacts at omitted site 3 are $10,4,8,9$; all four are forced. Its exact pressure gives, in inverse-one normalization,
+\[
+ T=x_{10}+x_4+x_8+x_9\ge1/a.
+\]
+Put $B=\{1,5,6,7\}$. In the four exact live rows at $10,4,8,9$, all coefficients are nonnegative. The only contributions from $B$ come through the row at 10, so summing those rows yields
+\[
+ 2T+\sum_{i\in B}U_{i,10}x_i\le4.
+\]
+Since $4-2/a=a$, the weighted bank pressure is at most $a$. Each $i\in B$ has exactly one possible live neighbor, site 10, because sites 0 and 2 are omitted. Its exact pressure and $x_{10}\le1/2$ imply $x_i\ge(1-a/2)/2$. Thus
+\[
+ \sum_{i\in B}U_{i,10}\le\frac{2a}{1-a/2}
+ =4(\sqrt2-1)<1.658.
+\]
+
+Delete site 0. All unoriented cut lower forms on the remaining zero-sum tangent are strictly positive definite except the two representations with masks 1812 and 1813 (they yield the same cut on the retained labels). In these remaining masks every allowed edge of the deleted graph is crossing. For nonbank edges use the outward cap $0.586$; for the four bank entries use the cap $0.586$ and total budget $1.658$. Since every bank product in this sign orthant is nonpositive, a feasible bank is dominated coordinatewise by one saturating the budget. The saturated box slice is the convex hull of the twelve permutations of $(.586,.586,.486,0)$. The exact integer tangent tests are strictly positive definite at all twelve vertices. Hence every actual zero-sum direction on the deleted labels has nonnegative raw energy (strictly positive if nonzero). The omitted site 0 is the only paid one in $x$, so the corresponding principal matrix $K'$ annihilates the restricted law. Any vector can be centered on that law without changing $K'$ energy, giving a zero-sum vector for which $K'$ energy equals the raw energy. Thus $K'$ is positive semidefinite; Shaked--Monderer Lemma 3.1 \cite{sm} gives SPN for $K$. The other three families follow by independently swapping twins $2,10$ and $3,11$. This excludes all remaining possibilities under the non-SPN assumption.
+
+\section{Exact replay and coverage}
+The bundled replay regenerates the canonical twelve-site census and checks all three parent identities. There are 46, 21 and 100 non-strict full cut forms for $S_{17}$, $S_{41}$ and $S_{103}$ respectively. The universal stable coordinates, possible unstable eligible coordinates, and counts are:
+\begin{center}\small
+\begin{tabular}{@{}lccrrrr@{}}\toprule
+Parent & Stable & Unstable & Signature & Profiles & Families & Excluded by rows\\\midrule
+$S_{17}$ & $11$ & $0,1,3,10$ & 0 & $88\to21$ & 23 &23\\
+$S_{41}$ & $2,3,8,9,11$ & $0,1,10$ & 2312 & $78\to57$ & 26 &26\\
+$S_{103}$ & $2,10$ & $0,3,11$ & 0 & $84\to82\to19$ & 44 &40\\\bottomrule
+\end{tabular}
+\end{center}
+Signatures are bit masks relative to the first stable coordinate. For every family excluded by signed rows, one chosen pair of profiles is contradicted on every surviving oriented sign mask. The replay verifies 35 signed-row integer identities with 420 positive multipliers for $S_{17}$, 68 identities with 780 positive multipliers for $S_{41}$, and 176 identities with 1,220 positive multipliers for $S_{103}$. The latter additionally checks the four-family orbit, the two adverse representations of the deleted cut, and all twelve rational clipped positive definite tangents. All required matrices and row coordinates are regenerated rather than taken on trust.
+
+From the release directory run
+\[
+\texttt{python3 -I -B -S replay/check.py}.
+\]
+The exact ordered-field arithmetic and integer certificate data suffice; no optimization solver is used in replay. These are three additional maximal parents, disjoint from the 60 certified by \cite{v125,v127}. Thus 63 of 147 twelve-site maximal parent boxes are certified; the other 84 are not certified by these releases.
+\begin{thebibliography}{9}\small
+\bibitem{v125} \href{https://github.com/isobed18/dots-maths/tree/f44fcea1a61a70b0c7a96237289f19f120bec202/papers/pentagon-sdp/2026-12-22-v125}{Ordinary Gram comparison for fifty-seven twelve-site parent boxes}, Release 125, 2026.
+\bibitem{v127} \href{https://github.com/isobed18/dots-maths/tree/c5aaed018d3aa662f639acba57ea68d556359084/papers/pentagon-sdp/2026-12-22-v127}{Three further twelve-site parent boxes for ordinary Gram comparison}, Release 127, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\bibitem{zhou} H. Zhou, \href{https://arxiv.org/html/2611.38525v3#S5}{Asymptotic Spectral Geometry and the Complexity of Tensors}, arXiv:2611.38525v3, 2026, Lemma 5.4.
+\end{thebibliography}
+\end{document}
