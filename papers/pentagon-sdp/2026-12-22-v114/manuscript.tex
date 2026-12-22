@@ -1,0 +1,62 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Ordinary Gram comparison for the eleven-site link E10}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every independently weighted E10 input has ordinary Gram comparison at its original capacity. We close the two remaining selected support types by exact signed tangent tests and a two-stage marked-witness argument. A coexistence test for the two supports permits the mixed A--C orbit to be removed before treating the final triple omission.
+\end{abstract}
+\section{Setup and selection}
+Take cyclic classes \(A=\{0,9\},B=\{1,5,6\},C=\{2,8\},D=\{3,10\},F=\{4,7\}\). Put \(M=2I+U\), with independent neighboring coefficients in \([0,a]\), \(a=2-\sqrt2\), and other coefficients zero. On the probability simplex set \(\lambda=\min_{p\in\Delta}p^\top Mp\) and \(K=M-\lambda\one\one^\top\). A minimizing law \(q\) is normalized to mass \(1/\lambda\); then \(Kq=Mq-\one\ge0\), exact on live sites, and \(q_i\le1/2\). Write \(B(q)\) for its B-mass.
+\begin{theorem}
+For every such E10 input, \(K\) is SPN: a sum of a positive semidefinite matrix and an entrywise nonnegative matrix. Equivalently, E10 has ordinary Gram comparison at its original capacity.
+\end{theorem}
+Choose a downward trim minimizing total retained weight at the same \(\lambda\), possible by compactness. This keeps all original minimizing laws; restoring removed nonnegative coefficients preserves SPN. Suppose the trim is not SPN. The full-B laws form a nonempty compact set by \cite{v92}; call a B-mass maximizer in that set selected. The seven selected support representatives of \cite{v92} are \(5,9,144,148,260,261,276\) (integer bit masks of omitted sites). The completed comparisons for \(9,144,148,260,276\) are \cite{v111,v95,v112,v105,v103}. The exact-A branch of q261 is settled in \cite{v106}; selected q5 and charged-A q261 remain.
+\section{Marked tangents and a common argument}
+For either selected law \(q\), label its A omission A0. It has a positive A0 residual and at least one positive C residual: q5 by \cite[Lemma 3.2]{sm}, q261 by \cite{v106,v65}. If any law omits B, the common charged B-hole lemma of \cite{v98} gives a B site charged in every B-omitting law, with all four contacts retained. Mark A0 to that B site. If no law omits B, choose any retained A0--B link: its two F neighbors give pressure at most \(a<1\). Call the marked B site B1. The edge criterion \cite[Corollary 25]{dh} gives a distinct law \(x\) exact at A0,B1, which fills B and has \(B(x)\le B(q)\).
+
+For any marked candidate \(x\) filling B, put \(d=q-x\). It has total zero and \(d^\top Md=-2x^\top Kq\le0\). The sign screen uses the 63 regular positive-B orientations of \cite{v90} and both orientations of its six exceptional pairs, thus including weak mass ties. Common omissions vanish and asymmetric omissions fix their signs. The outward form has cap \(293/500\) on crossing links and, on same-sign links, zero or the forced four-contact floor \(2-3(293/500)\). An omitted row needs at least four live neighbors, and the legal masks with two to five omissions excluding previously closed full orbits are enumerated as in \cite{v90,v92}. A law with precisely two omissions cannot have either omitted endpoint marked exact in a non-SPN table \cite[Lemma 3.2]{sm}. Nonnegative row weights \(w_i\) give additional sound tests with entries \((w_i+w_j)M_{ij}\): indeed \(d_i(Md)_i\le0\) by exactness at a live site of one law, so \(2\sum_i w_i d_i(Md)_i\le0\). Signs and nonnegative pair weights preserve the outward comparison.
+\newpage
+\paragraph{The common endgame.}
+Suppose the atlas for the first mark and for each charged A/C--B1 mark leaves only pure double F and double D. Then the first companion \(x\) omits exactly one of these two classes. Both its omissions are charged by \cite[Lemma 3.2]{sm}. If it omits F, use the charged A0 of \(q\); if it omits D, use a charged C site of \(q\). Its pressure needs a retained link to the omitted class of \(x\), since three B contacts alone contribute at most \(3a/2<1\). The marked exact law \(y\) differs from both: \(q\) is charged at the A/C endpoint and \(x\) at the D/F endpoint.
+
+Apply the pairwise double-D/F proof of \cite{v94} to \(x,y\) at this mark: it excludes \(B(y)\le B(x)\) (the use of this pairwise version, including ties, is explicit in \cite{v95}). If the later \(y\) omits B, the q42 type is impossible by its strict earliest position; the remaining q10 type is excluded by the higher-mass pairwise screen and physical pressure of \cite{v95}. This use does not require \(x\) to be selected: the pairwise argument for a higher-mass B-omitting witness already knows that it omits B. In the double-D orientation the residual screen leaves one B and one F omission of \(y\); setting \(t=Y_D\) gives \(t\ge1/a-1\), \(Y_A>1/a-1+(1-a)t\ge1\), contrary to its two half-mass caps. The other orientation is its reflection.
+
+Thus \(y\) fills B, \(B(y)\le B(q)\), and is exact at the charged A/C endpoint and B1. The atlas needs only endpoint exactness, not a retained link between those endpoints. It leaves only pure double D/F. It cannot omit the same class as \(x\), since it is exact at the marked endpoint there. If it omits the opposite class, choose one mandatory omitted D--C or F--A contact in \(y\); \(x\) is exact there and earlier than \(y\). The pairwise double-D/F test of \cite{v94} again contradicts this. This is the common endgame for the two atlases below.
+\section{The two remaining supports}
+\paragraph{Selected q5.}
+For omissions A0,C2, the A0--B1 atlas has 232 compatible charts. Plain strict tangents remove 149 and weighted tangents remove 39. The full q260 and q9 comparisons remove 18; the full triple omission of \cite{v112} removes ten. The sixteen remaining charts are eight pure double F and eight pure double D. A C2--B1 mark is the reflected atlas, so the common endgame excludes selected q5.
+
+\paragraph{No q5 companion to selected q261.}
+If any q5 law remains, a selected law must now be q261 by the earlier ledger. Fix its omitted labels as A0,C2,C8. The q5 law has mask \(5,257,516\) or \(768\); it fills B, so cannot have larger B-mass. Without imposing any marked-endpoint conditions, the same weak-order secant test gives \(43,43,6,6\) compatible charts respectively. All 98 outward tangents are strictly positive, contradicting the nonpositive secant. Thus q5 may be removed from the final witness atlas, not merely from the selected list.
+
+\paragraph{Selected charged-A q261.}
+For omissions A0,C2,C8, use the A0--B1 and C2--B1 marked atlases; the C8--B1 case is the C-twin interchange. Each has 159 compatible charts, with 135 plain and 12 weighted strict forms. Their remaining 12 cases agree: four pure double F and eight pure double D. These counts follow the q5 coexistence exclusion and the earlier full-orbit exclusions. The common endgame applies because A0 and at least one C residual are positive. This eliminates the last selected support, contradicting the existence of a non-SPN trim. Restoring the trim yields the theorem at the original capacity.
+
+\paragraph{Replay and scope.}
+Run both checkers, \texttt{check-selected-q5.py} and \texttt{check-selected-q261.py}, using Python's isolated mode \texttt{-I -B -S}. They pin the included \texttt{check-order.py} and the two exact weight files. This is a full E10 ordinary comparison result, not a path-strengthened comparison.
+\newpage
+\begin{thebibliography}{99}\small
+\bibitem{v65} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/2d620ef5b038c6830d58b60a38d79307a8928e8f/papers/pentagon-sdp/2026-12-21-v65}{All singleton-residual deletions for the eleven-site E10 radial link}, 2026.
+\bibitem{v90} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/2d620ef5b038c6830d58b60a38d79307a8928e8f/papers/pentagon-sdp/2026-12-22-v90}{A strict two-coordinate law order and terminal q42 in E10}, 2026.
+\bibitem{v92} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/1b50e8361bfcbf018e5e6c01796277856023b632/papers/pentagon-sdp/2026-12-22-v92}{Selecting a full-B minimizing support in E10}, 2026.
+\bibitem{v94} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/c2230b6079c4e452d96c9ab8affbbf1d34d17077/papers/pentagon-sdp/2026-12-22-v94}{The B-terminal double-D omission of E10}, 2026.
+\bibitem{v95} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/5fbb0defc260c3ad68edf97586474580137d7545/papers/pentagon-sdp/2026-12-22-v95}{The selected full-B double-D omission of E10}, 2026.
+\bibitem{v98} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/248f4603426ef8a6313d7caee1e9fbc8b7e1d80e/papers/pentagon-sdp/2026-12-22-v98}{The selected full-B C--F omission of E10}, 2026.
+\bibitem{v103} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/6c1d1c1404f8a0bd052f6b0b50d5c984010bb78a/papers/pentagon-sdp/2026-12-22-v103}{The selected double-C and single-F omission of E10}, 2026.
+\bibitem{v105} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/430f857a147b423fdbd01cdccb48a3990f6c30c9/papers/pentagon-sdp/2026-12-22-v105}{The order-free double-C omission of E10}, 2026.
+\bibitem{v106} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/d0effc363a4739fa4878e958fc1040431e086ab6/papers/pentagon-sdp/2026-12-22-v106}{The exact-A branch of the E10 q261 omission}, 2026.
+\bibitem{v111} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/d0effc363a4739fa4878e958fc1040431e086ab6/papers/pentagon-sdp/2026-12-22-v111}{Two strict deletion walls for the E10 A--D omission}, 2026.
+\bibitem{v112} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/b72410be5124d98217dc0798b0e5b527d8c5ea79/papers/pentagon-sdp/2026-12-22-v112}{Three strict deletion walls for an E10 triple omission}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}

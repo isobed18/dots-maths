@@ -1,28 +1,29 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 114](2026-12-22-v114/README.md): full original-capacity ordinary Gram comparison for E10, all independent physical link angles; 59/61 maximal parents covered.
 - [22 December 2026, release 113](2026-12-22-v113/README.md): order-free q1025 and q1029 comparison in the physical weak-D–F strip, all residuals.
 - [22 December 2026, release 112](2026-12-22-v112/README.md): full order-free E10 q1033/reflected q148 from three strict deleted tangents, extending release 98.
-- [22 December 2026, release 111](2026-12-22-v111/README.md): full order-free E10 q9 comparison via two strict deletion walls; selected q5 and q261 remain.
+- [22 December 2026, release 111](2026-12-22-v111/README.md): full order-free E10 q9 comparison via two strict deletion walls; selected q5 and q261 completed in release 114.
 - [22 December 2026, release 110](2026-12-22-v110/README.md): full order-free q772 and exact-A q773 at original capacity; 16/20 terminal E16 profiles.
 - [22 December 2026, release 109](2026-12-22-v109/README.md): full order-free q1796 and q1797 at original capacity; 15/20 terminal E16 profiles.
-- [22 December 2026, release 108](2026-12-22-v108/README.md): order-free q5 mixed contact criteria, either full-family or live-twin quota per deletion; not full q5.
+- [22 December 2026, release 108](2026-12-22-v108/README.md): order-free q5 mixed contact criteria, either full-family or live-twin quota per deletion; full q5 follows in release 114.
 - [22 December 2026, release 107](2026-12-22-v107/README.md): order-free residual regimes for E16 q772/q773/q1797; exact vertex and five-site calibrated Schur certificates; releases 109 and 110 close q1797 and q772; 110 also closes exact-A q773.
 - [22 December 2026, release 106](2026-12-22-v106/README.md): E10 q261 comparison at original capacity when the omitted A site is exact, without any B-order requirement.
-- [22 December 2026, release 105](2026-12-22-v105/README.md): E10 full order-free double-C q260 at original capacity via exact deletion tangents and rank-two repair; three selected E10 support orbits remain.
+- [22 December 2026, release 105](2026-12-22-v105/README.md): E10 full order-free double-C q260 at original capacity via exact deletion tangents and rank-two repair; remaining selected E10 orbits completed in release 114.
 - [22 December 2026, release 104](2026-12-22-v104/README.md): E16 terminal q6 at original capacity via 118 exact signed-row certificates; 13 of 20 terminal profiles covered.
-- [22 December 2026, release 103](2026-12-22-v103/README.md): full selected-full-B q276 ordinary comparison at original capacity using exact signed deletion and rank-two repair; four selected support orbits remained; release 105 closes q260.
+- [22 December 2026, release 103](2026-12-22-v103/README.md): full selected-full-B q276 ordinary comparison at original capacity using exact signed deletion and rank-two repair; four selected support orbits remained; release 114 completes E10.
 - [22 December 2026, release 102](2026-12-22-v102/README.md): E15 terminal q1033; exact D-positive rows and D-exact paired repair.
 - [22 December 2026, release 101](2026-12-22-v101/README.md): E16 B-terminal q12 and q13; order-free exact-D q13 via common-debit transfer.
 - [22 December 2026, release 100](2026-12-22-v100/README.md): E16 B-terminal q9, q10 and q11 comparison with exact signed-row certificates.
 - [22 December 2026, release 99](2026-12-22-v99/README.md): strict conditional negative type and original-capacity comparison for all adjacent-class omissions of E15 (q3/q6/q11).
-- [22 December 2026, release 98](2026-12-22-v98/README.md): full selected-full-B q148 comparison and common charged B-hole; five selected support orbits remained; release 103 closes q276.
+- [22 December 2026, release 98](2026-12-22-v98/README.md): full selected-full-B q148 comparison and common charged B-hole; five selected support orbits remained; release 114 completes E10.
 - [22 December 2026, release 97](2026-12-22-v97/README.md): E15 B-terminal q9 and q10 at original capacity by exact marked pressure certificates.
 - [22 December 2026, release 96](2026-12-22-v96/README.md): E16 B-terminal A–B q3 comparison at original capacity.
-- [22 December 2026, release 95](2026-12-22-v95/README.md): selected full-B double-D/F comparison for E10; six selected support orbits remain.
+- [22 December 2026, release 95](2026-12-22-v95/README.md): selected full-B double-D/F comparison for E10; remaining selected E10 orbits completed in release 114.
 - [22 December 2026, release 94](2026-12-22-v94/README.md): full B-maximal terminal double-D/F q144 comparison for E10.
 - [22 December 2026, release 93](2026-12-22-v93/README.md): E16 full terminal q34 comparison by exact simultaneous pressure screening.
 - [22 December 2026, release 92](2026-12-22-v92/README.md): nonempty compact full-B law selection in E10, reducing remaining support selection to seven full-B orbits.
 - [22 December 2026, release 91](2026-12-22-v91/README.md): strict B-mass orders and exact terminal support closures, six E15 and five E16 cases, including the five-omission q234; neither parent is yet closed.
-- [22 December 2026, release 90](2026-12-22-v90/README.md): strict two-coordinate order for E10 laws and full B-max-terminal q42 comparison; whole E10 remains open.
+- [22 December 2026, release 90](2026-12-22-v90/README.md): strict two-coordinate order for E10 laws and full B-max-terminal q42 comparison; whole E10 completed in release 114.
 - [22 December 2026, release 89](2026-12-22-v89/README.md): full original-capacity ordinary comparison for E32; terminal q10 closes the last gap in the 18-orbit ledger.
 - [22 December 2026, release 88](2026-12-22-v88/README.md): full terminal q34 at original capacity; terminal q10 is completed in release 89.
 - [22 December 2026, release 87](2026-12-22-v87/README.md): full terminal q18 ordinary comparison at original capacity. Release 88 additionally closes terminal q34.
@@ -48,7 +49,7 @@
 - [21 December 2026, release 67](2026-12-21-v67/README.md): full original-capacity ordinary comparison in the E10 A∪C omission sector, extending the partial companion result of release 66.
 - [21 December 2026, release 66](2026-12-21-v66/README.md): full original-capacity ordinary comparison in the E10 B-omission sector for all residuals, plus a criterion for the separate A∪C omission.
 - [21 December 2026, release 65](2026-12-21-v65/README.md): all singleton-residual deletions on E10; original-capacity ordinary comparison when exactly one omitted site charges, independent of support and ordering.
-- [21 December 2026, release 64](2026-12-21-v64/README.md): ordinary original-capacity comparison for the E10 reflected five-omission orbit B∪D / B∪F, all residual patterns; E10 full box still open.
+- [21 December 2026, release 64](2026-12-21-v64/README.md): ordinary original-capacity comparison for the E10 reflected five-omission orbit B∪D / B∪F, all residual patterns; E10 full box completed in release 114.
 - [21 December 2026, release 63](2026-12-21-v63/README.md): three sharp uniform negative-type thresholds for the distinct E10 radial link, with original-capacity comparison on those regions only; 57/61 full parent boxes.
 - [21 December 2026, release 62](2026-12-21-v62/README.md): ordinary Gram comparison throughout the E13 physical box at original capacity. Closes q1545 and assembles the exhaustive 21-case terminal cover; full eleven-site parent coverage is 57/61.
 - [21 December 2026, release 61](2026-12-21-v61/README.md): full triple-A, double-C q1797 terminal comparison at original capacity. E13 stands at 20/21 terminal orbits, only q1545 remains; full parents stay 56/61.
