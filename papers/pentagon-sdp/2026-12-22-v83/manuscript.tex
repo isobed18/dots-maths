@@ -1,0 +1,95 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\title{Ordered residuals and an all-ratio region for E32}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the q50 omission in E32, ordering the actual exterior pressures constrains the deficits of genuine columns. This produces auxiliary hyperplanes whose admissibility depends on the input. Combining only eligible hyperplanes yields a uniform cone larger than the previous one. A separate weak-core estimate handles all residual ratios up to a stated weight bound.
+\end{abstract}
+\section{Setup and result}
+Use the independently weighted E32 cyclic link \(A,B,C,D,F\) with sizes \(3,3,1,1,3\), matrix \(M=2I+U\), and consecutive-class weights in \([0,2-\sqrt2]\) \cite{v82}. The q50 orientation omits \(B_1,B_2,F_1\) from a minimizing law \(q\), normalized to exact pressure one on its support \(S\); its mass is \(1/\lambda\) for simplex minimum \(\lambda\). Write \(P=M[S]\), \(V=M[S,S^c]\), and \(r=V^\top q_S-\mathbf1=(b_1,b_2,f)\ge0\). Original-capacity ordinary Gram comparison is \(M-\lambda\mathbf1\mathbf1^\top\) being the sum of a positive semidefinite matrix and an entrywise nonnegative one. We use the mixed-zero fixed-input criterion of \cite{v81}: it suffices that \(2I-V^\top P^{-1}V\) be nonnegative on \(r^\perp\). The strict wall normals for this same fixed \(P,V\), restricted to the nonnegative orthant, form a convex cone with the origin excluded \cite{v82}.
+
+\begin{theorem}
+For q50 or its reflection, ordinary Gram comparison holds at original capacity if either:
+\begin{enumerate}
+\item \(2\max(b_1,b_2)\le7\min(b_1,b_2)+8f\) and \(28f\le61\min(b_1,b_2)+44\max(b_1,b_2)\);
+\item the total undirected live weight \(W=\sum_{\{i,j\}\subset S}U_{ij}\) is at most \(49/25\), regardless of the residuals.
+\end{enumerate}
+Neither condition is required for the zero- or one-charge cases of \cite{v81}. These are sufficient regions, not an unrestricted q50 comparison.
+\end{theorem}
+
+\section{Two stationary deficit constraints}
+Set \(a=293/500\), \(d=4a-2\), and \(\delta=2-3a=a-d\).
+A genuine exterior column is the cap \(a\) on four contacts minus a nonnegative deficit vector of total at most \(d\), since its pressure is at least one and each \(q_i\le1/2\). The contacts are \(A\cup C\) for \(B\) and \(A\cup D\) for \(F\).
+
+Suppose the actual \(B\) columns \(u,v\) have \(q_S^\top u\le q_S^\top v\), and call their deficit totals \(x,y\). At a contact with local deficit \(\Delta_i=a-v_i\), the other three entries of \(v\) sum to \(3a-y+\Delta_i\). Pressure at least one gives
+\[
+ q_i\ge\frac{\delta+y-\Delta_i}{2(a-\Delta_i)}
+ \ge\frac{\delta}{2(a-y)}.
+\]
+The last inequality follows by minimizing over \(0\le\Delta_i\le y\). Comparing the pressures against the common cap column gives \(x\ge\delta y/(a-y)\). Taking both endpoint tangents on \([0,d]\) and the box \(0\le x,y\le d\) gives four total vertices:
+\[(0,0),\quad (d,0),\quad (d,d),\quad (5203/51750,12599/51750).\]
+
+Now suppose the actual \(B\) column \(u\) has pressure no higher than the actual \(F\) column \(v\), with deficits \(x,y\), respectively. Write \(s_i=1/2-q_i\), and \(h(y)=(d-y)/(2(a-y))\). Since each genuine contact of \(v\) has weight at least \(a-y\), its pressure gives \(\sum_{A\cup D}s_i\le h(y)\). Let \(c_0=U_{B_{\rm live},C}\), \(e=U_{CD}\), \(p=1/a-3/2\), \(\ell=1/(2+a)\), and \(c=1/[p(2-a^2/2)]>1\). From the exact \(C\) and live \(B\) rows,
+\[
+ q_C\ge \frac{1}{2+c_0}-\frac{e}{2(2-c_0^2/2)}
+ \ge\ell-\frac{e}{2(2-a^2/2)}.
+\]
+The exact \(D\) row gives \(e q_C\le2s_D\), and contact pressure gives \(q_C\ge p\). Therefore \(q_C\ge\ell-cs_D\), and \(Q_{A\cup C}\ge3/2+\ell-ch(y)\). Comparison of the two pressures gives \(aQ_{A\cup C}-x/2\le (4a-y)/2\), hence
+\[
+ x\ge y+2a(\ell-1/2)-2ac h(y).
+\]
+This is convex in \(y\). Its tangent at \(d\) gives the five-vertex outer polygon with vertices
+\[(0,0),\ (d,0),\ (d,d),\ (136547/646500,d),\ (0,15654667052763/49616542395500).\]
+
+\section{From guarded tests to a uniform cone}
+For the q50 directional inverse bound \(W_e\) with floor \(531/1000\) in \cite{v82}, use endpoints \(e=0,a\). At fixed deficit totals, write the normalized deficits of the ordered pair as probability vectors and use their product decomposition. Then interpolate the two totals over their polygon while keeping the contact choices fixed. Thus it suffices to concentrate each deficit at one contact at the total vertices, and use the five ordinary deficit vertices for the free column. These reductions use convexity of the inverse quadratic at each fixed wall vector, not convexity of a determinant. In the wall basis of the free coordinate and the opposing paid pair, the leading entry and determinant suffice for strict positivity. For the following auxiliary normals the exact checks are:
+\begin{center}
+\begin{tabular}{@{}llrl@{}}\toprule
+Normal & Guard on actual residuals & Checks & Minimum determinant\\\midrule
+\((2,7,0)\)  & \(b_1\le b_2\) & 370 & \(59468363010402004/7124172272830769121\)\\
+\((0,7,11)\) & \(b_2\le f\) & 410 & \(>1/40\)\\
+\((0,4,1)\)  & \(b_1\le b_2\) & 370 & \(44493215521/13572430710084\)\\\bottomrule
+\end{tabular}
+\end{center}
+For the first and third rows use the same-type polygon, taking \(F\) free in the first row and the smaller \(B\) column free in the third. For the middle row order \(B_2,F\) and take \(B_1\) free. The checks cover the full opposing-ratio intervals from \(2/7\), \(7/11\), and \(1/4\), respectively, to one. The companion replay gives the exact middle-row minimum. Swapping the \(B\) labels swaps the hypotheses as well as the normal.
+
+To prove the first region, sort the actual \(B\) residuals \(X\le Y\) and write \(Z=f\). If \(Y=0\), the proposed inequalities force zero residual, already covered. Otherwise divide by \(Y\). For \(Z\le Y\), the desired section lies in the polygon
+\[
+ 0\le X/Y\le1,\qquad \max(0,(2-7X/Y)/8)\le Z/Y\le1 .
+\]
+Its vertices come from \((0,4,1),(2,7,0),(1,1,0),(1,1,1),(0,1,1)\). The first two are eligible by the actual \(B\) order and the remaining three belong to the v82 cone. For \(Z\ge Y\), the desired section lies in the trapezoid
+\[
+ 0\le X/Y\le1,\qquad 1\le Z/Y\le(61X/Y+44)/28 .
+\]
+Its rays are \((0,1,1),(1,1,1),(4,4,15),(0,7,11)\). The last is eligible because actual \(Y\le Z\); the others belong to v82. Thus every proposed normal is a nonnegative combination of eligible normals for that same fixed table. Applying the transfer criterion to \(r\) proves the region. No change of either input or minimizing law is involved.
+
+\newpage
+\section{All ratios under a live-weight bound}
+Suppose \(W\le49/25\). On every sign cut the crossing rectangle has squared Frobenius norm at most \(3a^2+(W_0-3a)^2\), where \(W_0=49/25\). This gives \(P\succ\epsilon I\) with \(\epsilon=193/200\). For a genuine column \(v\), put its four contacts first in \(P=(2I,T;T^\top,L)\). They are independent. The other live block satisfies \(L\succeq(2-\sqrt2 a)I\), since its only possible edges form at most a two-leaf star. By the Schur complement of \(P-\epsilon I\),
+\[
+ L-\frac{T^\top T}{2}\succ \frac{\epsilon}{2}\big(L+(2-\epsilon)I\big).
+\]
+Block inversion, \(\|v\|^2\le4a^2\), and \(\|T^\top v\|\le aW\) yield
+\[
+ v^\top P^{-1}v
+ \le 2a^2+\frac{(aW_0)^2}{2\epsilon(4-\epsilon-(283/200)a)}
+ =1-\frac{17753987083}{5321516625000}<1.
+\]
+Distinct exterior columns have strictly positive inverse pairing by \cite{v81}. If a vector perpendicular to the nonzero actual \(r\) has both signs, orient and scale it to have lone negative entry \(-1\). If the other entries have sum \(s\ge0\), its inverse energy is bounded by \(1+s^2\): discard adverse-signed cross terms and use Cauchy--Schwarz on the positive terms. Meanwhile \(2\|z\|^2\ge2+s^2\). If the vector has constant sign, it is supported on at most two exact coordinates, so the inverse energy is strictly below \((\sum |z_i|)^2\le2\|z\|^2\). This proves the claimed wall inequality for every positive-residual pattern.
+
+\paragraph{Physical separation.}
+For the expanded cone, use a live table \(P=2I\) and constant genuine exterior coefficients \((1+r_i)/2\). The vectors \((2,7,0),(0,7,11),(0,4,1),(20,70,1)\), divided by \(1000\) in the last case and by \(100\) in the other cases, are physical and outside the old cone. Lowering all exterior coefficients to \(1/2\) gives pressure one and strictly positive definite raw matrix (Schur debit trace \(3/2\)). The same \(q\) remains uniquely minimizing for the original input. The weak-core region also contains \(r=(1,1,25)/1000\) at \(P=2I\), outside the expanded cone, by the same verification. The overlap of the two sufficient regions is not needed.
+
+\begin{thebibliography}{9}
+\bibitem{v81} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/f99f4514dea3ee645d4c2917b14ddd9b0534cf16/papers/pentagon-sdp/2026-12-22-v81}{Mixed residuals in fixed-input Schur transfer}, 2026.
+\bibitem{v82} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/e426c8f258813a651462f5663bfaed467b04fdfa/papers/pentagon-sdp/2026-12-22-v82}{Sign-cut refinements and a residual cone for E32}, 2026.
+\end{thebibliography}
+\end{document}
