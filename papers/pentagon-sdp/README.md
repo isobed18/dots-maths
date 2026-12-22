@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 131](2026-12-22-v131/README.md): full S71, S88 and S102 boxes via singleton-deleted sign and family-floor certificates; cumulative 67/147.
 - [22 December 2026, release 130](2026-12-22-v130/README.md): order-free q240 four-B omission comparison at original capacity, 13 of 24 S63 terminal profiles, no whole-parent closure.
 - [22 December 2026, release 129](2026-12-22-v129/README.md): full independently weighted K5,7 original-capacity ordinary comparison; cumulative 64 of 147 maximal twelve-site parents.
 - [22 December 2026, release 128](2026-12-22-v128/README.md): full independent physical ordinary comparison for S17, S41 and S103; family-specific retained-edge and pressure-bank proofs; cumulative 63 of 147.
