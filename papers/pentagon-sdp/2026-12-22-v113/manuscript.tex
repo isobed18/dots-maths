@@ -1,0 +1,68 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Weak D--F coupling for two E15 omission patterns}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an independently weighted E15 input, a minimizing law omitting both A sites and at most one C site gives ordinary Gram comparison at original capacity when the D--F coefficient is below \(3\sqrt2-4\). Strict positivity on a B-mass hyperplane and positive inverse pairings force the necessary support restrictions without any terminal order.
+\end{abstract}
+\section{The weak-coupling problem}
+Use cyclic classes \(A=\{0,10\},B=\{1,5,6,7\},C=\{2,8,9\},D=\{3\},F=\{4\}\). Let \(\alpha=2-\sqrt2\), \(M=2I+U\), with independent neighboring coefficients in \([0,\alpha]\) and zero elsewhere, and \(g=U_{DF}\). Let \(\lambda=\min_{p\in\Delta}p^\top Mp\) and \(K=M-\lambda\one\one^\top\). Normalize each minimizing law to mass \(Q=1/\lambda\); then \(Mq-\one=Kq\ge0\), zero on its support, and \(q_i\le1/2\). Ordinary Gram comparison at original capacity means \(K\) is SPN, a sum of PSD and entrywise nonnegative matrices.
+\begin{theorem}
+Suppose \(0\le g<3\sqrt2-4\) and a minimizing law omits exactly both A sites (q1025), or both A sites and exactly one C site (q1029). Then \(K\) is SPN. This statement has no terminal-order or residual-ratio hypothesis.
+\end{theorem}
+Choose a downward trim with minimum total retained weight at the same \(\lambda\), possible by compactness. The given law remains minimizing, and the D--F bound persists. We work with this trim and assume it is not SPN. Every law fills D,F: the pressure there if omitted is at most \((3\alpha+g)/2<1\) or \((2\alpha+g)/2<1\), respectively. No law can omit a B together with an A or C by the adjacent-omission result of \cite{v99}; every law omits at least two sites by \cite[Lemma 3.2]{sm}. Thus a B-omitting law fills A,C,D,F and lives on at most two B sites; a full-B law has all omissions in A,C.
+
+Write \(a=293/500\) for the outward physical edge cap and \(\Gamma=243/1000>3\sqrt2-4\). The raw form is strictly positive on \(\sum_{b\in B}z_b=0\): on the 1,024 sign orthants up to reversal use \(a\) on crossing links and zero elsewhere in the off-diagonal, and test exact positive definiteness on the basis of B-coordinate differences and the non-B unit vectors. The attached verifier proves all tests strict, even with the full physical D--F cap in this screen.
+
+\paragraph{Nesting by a common core.} Let two laws have a common live core with raw block \(P\succ0\), and let \(S\) be the raw Schur block on its complement. For their difference, the rows on the core are exact, so the difference is the Schur minimizing lift of its exterior vector. Write the latter as \(u-v\) with disjoint \(u,v\ge0\). At positive and negative entries, differences of the two omitted residuals give \(u^\top Su,v^\top Sv\le u^\top Sv\). If \(S\) is a Z-matrix, the last expression is nonpositive. Were both parts nonzero, their two lifts would span a nonpositive plane (the two diagonal energies are no larger than the common nonpositive cross entry). That plane meets \(\sum_B z=0\) nontrivially, contradicting strictness. So the live supports are nested whenever a core with this property is available.
+\newpage
+\section{Two common-core estimates}
+In each case an exterior column omitted in at least one law has five possible contacts and total at least two, by the half-mass bound. Put \(d=5a-2\) and \(\beta=(4a-5a^2)/2\). Two such columns on the same five slots have direct half-overlap at least \(\beta\), by \(xy\ge a(x+y-a)\). On four common slots their half-overlap is at least \((4a-6a^2)/2\).
+
+\paragraph{B omissions.} For two laws omitting B, eliminate A,C,D,F and their at most one common live B. With no appended B, eliminate A,C first. The remaining D,F block has diagonals at least \(d_0=2-3a^2/2\), \(e_0=2-a^2\), cross coefficient at most \(a\), and determinant at least \(\Delta_0=d_0e_0-a^2>0\). An exterior B column has reduced D,F load with two nonpositive entries of magnitudes at most \(3a^2/2,a^2\). Thus an arbitrary two-column inverse pairing is in \([-V,U]\), where
+\[
+ V=3a^5/\Delta_0,\qquad U=5a^2/2+a^4[(9/4)e_0+d_0]/\Delta_0<2.
+\]
+These follow by bounding the negative off-diagonal term and the positive diagonal terms of the two-by-two inverse. Qualified omitted pairs have pairing at least \(\beta-V\) using the direct overlap. Appending the one common live B is permitted by its pivot \(\ge2-U>0\), and costs at most \(VU/(2-U)\) in a negative pairing correction. The resulting pair lower bound is
+\[
+ \beta-V-VU/(2-U)=1876752928966273/22517216842300000>0.
+\]
+Thus the raw exterior B Schur block is a Z-matrix. Two B-omitting laws sharing two live B sites already have equal support, so need no such reduction.
+
+\paragraph{Full B and common C sites.} Let \(C'\) be the C sites of the given law \(q\). Its live core is bipartite, with shores \(C'\cup F\) and \(B\cup D\). Write \(T\) for its crossing block. On the latter shore \(T^\top\one<2\one\) since \(3\alpha+g<2\); exact pressure yields \(T^\top Tq_{B,D}<4q_{B,D}\). The weighted maximum norm gives \(\|T\|^2<4\), so this core and all its principal cores are positive definite.
+
+For two full-B laws whose common live A,C sites form a subset of \(C'\), take that subset and B,D,F as core. Eliminate B and the D,F block first. Let \(S=2I-W\) be the resulting positive definite Z-matrix on the common C sites. Put \(\rho=2/(4-\Gamma^2)\), \(e=\Gamma a^2/(4-\Gamma^2)\), and let \(t_j\) be the B-contact sum at common C site \(j\). The remaining reduced A-column load \(u\) and C-column load \(v\) satisfy
+\[
+ a(t_j-d)_+/2-e\le u_j\le at_j/2,\qquad 0\le v_j\le at_j/2+\rho a^2,
+ \quad 0\le W_{ij}\le a\min(t_i,t_j)/2+\rho a^2.
+\tag{1}
+\]
+Indeed the direct B update is half the product of the B contact vectors; the isolated D,F inverse has diagonal at most \(\rho\) and off-diagonal magnitude at most \(\Gamma/(4-\Gamma^2)\). An exterior A column loses at most \(d\) of its five-slot cap, giving the lower B overlap in (1). An exterior C column has no F contact, so its reduced loads are nonnegative in this convention (the common sign of all reduced loads is immaterial to inverse pairings).
+
+Put \(\theta=7/5\) and let \(J=\{j:t_j\le\theta\}\), \(m=|J|\le3\). Set \(p=c_m\one_J\), where \(c_1=.014,c_2=.020,c_3=.033\), and take \(p=0\) if \(m=0\). Then \(u+Sp\ge0\). Inside \(J\), the lower bound in (1) plus \(2c_m-c_m m(at_j/2+\rho a^2)\) is minimized at \(t_j=d\); outside, use \(a(\theta-d)/2-e-c_m m(a\theta/2+\rho a^2)\). These scalar bounds are positive. Since \(S^{-1}\ge0\), the AC inverse update is at least \(-p^\top v\ge-c_m m(a\theta/2+\rho a^2)\). The AA update is at least \(-p^\top(u+u')-p^\top Sp\ge-c_m m a\theta-2mc_m^2\), by expanding the nonnegative pairing of \(u+Sp,u'+Sp\). The direct A/C pairing is at least \((4a-6a^2)/2-e\), and the direct AA pairing at least \(\beta\). The exact weakest AC, AA margins are \(176710910923/2814965000000\) and \(564391/2500000\). C/C pairs are positive by direct five-slot overlap and nonnegative updates. Hence the raw exterior Schur block is again a Z-matrix.
+\newpage
+\section{Uniqueness in each support class}
+The first estimate and the nesting argument make the live B sets of B-omitting laws nested. In any nested pair the cross energy is zero: the smaller law is supported where the larger has exact residual. Every nonnegative point on their affine line remains a minimizing law, as their masses agree and all three quadratic coefficients of \(K\) vanish. For strict nesting, extend the larger law away from the smaller to the first loss of a coordinate. A,C loss is forbidden by the adjacent-omission result because common B omissions remain; D,F loss is impossible. A B loss must be on a shared live site, since every newly filled site increases. The endpoint and smaller law then have incomparable live B sets, a contradiction. For distinct laws with equal support, extend in both directions: two different live B sites must be lost, again giving incomparable endpoint supports, unless a forbidden non-B loss occurs. Thus there is at most one B-omitting law.
+
+Any full-B law has nested support with \(q\) by the second estimate. Equal supports give equal laws since the common raw core is positive definite. For strict nesting extend the larger law away from the smaller. At least two common A,C omissions remain, so a B loss would contradict the adjacent-omission result; D,F cannot be lost. A shared A or C loss makes the new endpoint and smaller law incomparable. If the smaller law is \(q\), the common live A,C set is a subset of \(C'\); if \(q\) is the larger, both the smaller and the new endpoint live on subsets of the old \(C'\) on that side. In either case the second estimate forbids incomparability. Thus \(q\) is the unique full-B law.
+
+If \(q\) has at most one positive residual, delete its charged site (if any). On the remainder, \(q\) is exact. Its positive core and the second pair estimate give a Schur Z-matrix. This Schur block is copositive: the raw minimizing lift of nonnegative exterior coordinates can be translated by a large multiple of \(q\) into the nonnegative orthant, preserving its centered energy, and it already has total zero by the exact pressures. Hence the Schur block is PSD by absolute values. The raw principal block is PSD and centers using its exact law \(q\); apply \cite[Lemma 3.1]{sm} if a site was deleted. This contradicts non-SPN.
+
+If \(q\) has at least two positive residuals, a retained link at a charged site guarantees a distinct law by \cite[Corollary 25]{dh}. The sole possible companion \(x\) omits B and fills A,C; reciprocity forces a positive B residual at some site \(b\) of \(x\), since \(x^\top Kq>0\). Its omitted pressure cannot be supplied by at most three of the five left contacts to A,C. Thus a genuine retained link joins \(b\) to a site charged in \(q\). Neither law is exact at both endpoints, contrary to the same edge irreducibility criterion. This contradiction proves comparison for the trim, and restoring removed entries proves the original statement.
+\paragraph{Replay and scope.}
+Run \texttt{python3 -I -B -S check-weak-DF.py}. The routine verifies the 1,024 B-zero forms and all rational pairing bounds. Neither full omission orbit outside the stated D--F threshold, nor full E15, is asserted.
+\begin{thebibliography}{9}\small
+\bibitem{v99} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/9360c81f51e33f3397108cc2f4cafbe11602af4a/papers/pentagon-sdp/2026-12-22-v99}{A conductance bound for adjacent-class omissions of E15}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}

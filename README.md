@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Weak D–F coupling for two E15 omission patterns](papers/pentagon-sdp/2026-12-22-v113/README.md) | Order-free q1025 and q1029 comparison for all residuals under physical D–F coefficient below 3√2−4. |
 | 22 December 2026 | [Three strict deletion walls for an E10 triple omission](papers/pentagon-sdp/2026-12-22-v112/README.md) | Full order-free q1033 and reflected q148; removes v98 full-B selection restriction. |
 | 22 December 2026 | [Two strict deletion walls for the E10 A–D omission](papers/pentagon-sdp/2026-12-22-v111/README.md) | Full order-free q9 at original capacity by exact rational pressure contraction and two-root repair; two selected E10 support orbits remain. |
 | 22 December 2026 | [Three C omissions in E16: a full comparison and an exact-A extension](papers/pentagon-sdp/2026-12-22-v110/README.md) | Full q772 and exact-A branch of q773, order-free at original capacity; sixteen of 20 terminal profiles covered. |

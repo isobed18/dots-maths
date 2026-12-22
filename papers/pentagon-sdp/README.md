@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 113](2026-12-22-v113/README.md): order-free q1025 and q1029 comparison in the physical weak-D–F strip, all residuals.
 - [22 December 2026, release 112](2026-12-22-v112/README.md): full order-free E10 q1033/reflected q148 from three strict deleted tangents, extending release 98.
 - [22 December 2026, release 111](2026-12-22-v111/README.md): full order-free E10 q9 comparison via two strict deletion walls; selected q5 and q261 remain.
 - [22 December 2026, release 110](2026-12-22-v110/README.md): full order-free q772 and exact-A q773 at original capacity; 16/20 terminal E16 profiles.
