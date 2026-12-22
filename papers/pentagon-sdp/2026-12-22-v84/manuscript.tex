@@ -1,0 +1,135 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\title{Full ordinary Gram comparison for the q42 omission of E32}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the independently weighted eleven-site link E32, we prove ordinary Gram comparison at original capacity whenever a minimizing law omits two sites of one outer class and the nonincident singleton. Stationarity bounds the live rectangle; positive definite deletions locate a second minimizing law. An ordered analysis of where its pressure can be positive yields a nonnegative repair. No restriction on the exterior residuals is needed.
+\end{abstract}
+\section{Setup and positive definite deletions}
+The cyclic classes of E32 are \(A=\{0,9,10\}\), \(B=\{1,5,6\}\), \(C=\{2\}\), \(D=\{3\}\), \(F=\{4,7,8\}\). Let \(M=2I+U\), where the link weights on consecutive classes are symmetric and independently in \([0,2-\sqrt2]\), and all other entries of \(U\) vanish. Let \(\lambda\) be the minimum energy on the probability simplex. A minimizing law \(q\) below is a simplex minimizer divided by \(\lambda\); it has mass \(Q=1/\lambda\), exact pressure one on its support \(S\), and \(Mq-\mathbf1\ge0\). Ordinary Gram comparison at original capacity means \(K=M-\lambda\mathbf1\mathbf1^\top\) is SPN, the sum of a positive semidefinite matrix and an entrywise nonnegative symmetric matrix \cite{v81}.
+\begin{theorem}
+If a minimizing law of E32 omits two \(B\) sites and singleton \(D\) (q42), or the reflected pattern, then \(K\) is SPN.
+\end{theorem}
+Orient the pattern as stated and write \(B_0\) for the live \(B\) site and \(B_1,B_2\) for the two omitted sites. Set \(a=293/500\), \(p=1/a-3/2\), \(d=4a-2\), \(\delta=2-3a\). We have \(q_i\le1/2\) and \(q_i\ge p\) on \(A,C,F\) by the omitted \(B,D\) pressure on their four contacts. Write \(W\) for the total live \(A,F\) weight and \(Z=(U_{ij})_{A,F}\). The deficits \(\Delta_A=3/2-\sum_A q_i\), \(\Delta_F=3/2-\sum_F q_i\) are each at most \(2-1/a\). Adding the exact live \(A,F\) equations and dropping the nonnegative \(B_0\) terms gives
+\[
+ 2(\Delta_A+\Delta_F)\ge\sum_{i\in A,j\in F}U_{ij}(q_i+q_j)
+ \ge W-3a(\Delta_A+\Delta_F).
+\]
+Hence \(W\le W_0=(2+3a)(4-2/a)=80797/36625\), and \(\|Z\|_F^2\le J=3a^2+(W_0-3a)^2\).
+
+For any principal obtained by deleting one \(B\) site, positive definiteness follows from an exact crossing-rectangle check. For each sign cut, discard nonnegative same-side terms and bound the adverse crossing rectangle \(X\) by its operator norm. This norm is convex and monotone on nonnegative entries. Cap every crossing non-\(AF\) entry at \(a\). If at most three crossing \(AF\) entries are available, cap them all; otherwise use the maximal vertices with three caps and one fragment \(W_0-3a\). Smaller all-cap vertices are dominated by these. With one orientation of every cut there are 512 cuts and 17,392 vertices. Integer fraction-free leading pivots verify \((2-1/25)^2I-XX^\top\succ0\) on all of them. Thus each single-\(B\) deletion has raw floor \(1/25\), since \(2\|z_+\|\|z_-\|\le\|z\|^2\). The same computation on \(S\cup\{D\}\) has 256 cuts, 8,696 vertices and raw floor \(1/4\). In particular \(P=M[S]\succ I/4\).
+
+\newpage
+\section{Finding a companion with all B sites live}
+First choose a componentwise downward trim of the link weights with fixed capacity \(\lambda\) and minimum total weight. Such a trim exists by compactness and continuity. The original \(q\) remains minimizing, and any nonnegative coefficients removed by trimming can be restored to an SPN decomposition. For the rest of the proof all matrices and residuals refer to this trim.
+
+If neither omitted \(B\) is charged, all exact exterior columns can be eliminated through \(P\). For a nonnegative exterior vector, the raw minimizing lift has total zero by exact pressure; adding a large multiple of \(q\) makes it nonnegative without changing centered energy. Thus the raw exterior Schur block of the retained exact sites is copositive. If \(D\) is charged, delete it and keep the two \(B\) columns. Their midpoint has inverse energy at least \(1/Q\ge1/4\) by Cauchy--Schwarz, and their difference has norm squared at most \(2d^2\) by the two cap-deficit totals. Hence their inverse pairing is at least \(1/4-2d^2=833/62500>0\) by \(P\succ I/4\). The retained copositive Schur block has nonpositive off-diagonal and is PSD by taking absolute values. Centering the PSD raw deletion along the exact law \(q\) gives a PSD principal of \(K\); \cite[Lemma~3.1]{sm} yields SPN. If all residuals vanish, use the order-three copositive-to-SPN decomposition \cite[Theorem~5.1]{sm} on the raw Schur block. Its nonnegative part can be removed before centering and restored afterward.
+
+Suppose instead an omitted \(B\) is charged. At any retained positive link from it to its core neighbors, the trim is irreducible with respect to the nonnegative symmetric edge matrix, by minimality. By \cite[Corollary~25]{dh} there is a normalized minimizing law \(x\) having exact pressure at the charged site; \(x\ne q\). If either \(B_1,B_2\) were omitted in \(x\), it and \(q\) would be distinct minimizers on a common face with strictly positive definite raw principal, which is impossible. Hence both are live in \(x\).
+
+We show that \(x\) does not omit \(B_0\). Suppose it does. Its four contacts \(A,C\) must all be live: three capped neighbors with masses at most \(1/2\) cannot give pressure one. Let \(S_0=A\cup F\cup C\), \(R_0=M[S_0]^{-1}\), and \(v_0,v_1,v_2,v_D\) be the four columns on \(S_0\) of the \(B\)'s and of \(D\). Put \(G_{ij}=v_i^\top R_0v_j\). In this block \(C\) is isolated and the bipartite \(AF\) inverse has nonnegative diagonal blocks and nonpositive opposite block (by the inverse Schur formula and geometric series).
+If \(x_D=0\), all \(F\) must be live since omission of an \(F\) would require \(D\) live. Then \(x[S_0]-q[S_0]=R_0(v_0q_0-v_1x_1-v_2x_2)\). The omitted \(B_0\) row at \(x\) gives
+\(h_0=-(2-G_{00})q_0-G_{01}x_1-G_{02}x_2<0\), where \(h=Kx\) and \(q_0=q_{B_0}>0\). Here \(2-G_{00}>0\) by the raw deletion, and same-bank pairings are nonnegative. This contradicts \(h_0\ge0\).
+
+If \(x_D>0\), shared-core stationarity gives
+\[
+ x[S_0]-q[S_0]=R_0(v_0q_0-v_1x_1-v_2x_2-v_D x_D+h_F),
+\]
+where \(h_F\ge0\) is extended by zero on \(A,C\). The inverse signs give \(v_0^\top R_0 h_F\le0\) and \(v_D^\top R_0 h_F\ge0\). The \(B_0,D\) rows therefore imply, with \(s_0=2-G_{00}\), \(s_D=2-G_{DD}\), and \(c_0=-G_{0D}\),
+\[
+ s_0q_0+G_{01}x_1+G_{02}x_2\le c_0x_D,\qquad
+ s_Dx_D\le c_0q_0+\tfrac{a^2}{2}(x_1+x_2).
+\]
+The second uses \(G_{Di}\le a^2/2\) for \(i=1,2\) (only the isolated \(C\) can contribute positively). The first forces \(c_0>0\). The \(F\) component of \(R_0v_0\) is \(-Z^\top(R_0v_0)_A/2\), so
+\(c_0\le (3a^2/2)\sum_A(R_0v_0)_i\).
+Each genuine \(B_i\) contact coefficient is at least \(\delta\), by original trim pressure at \(q\). Thus \(G_{0i}\ge 2\delta c_0/(3a^2)\).
+The \(F,F\) inverse norm bound gives
+\[
+ s_D\ge 2-a^2/2-3a^2/(2-J/2)>3a^4/(4\delta).
+\]
+Multiply the first row inequality by \(s_D\) and the second by \(c_0\). The coefficients on \(x_1+x_2\) cancel in the strict adverse direction, leaving \((s_0 s_D-c_0^2)q_0\le0\). The factor is positive by the raw principal on \(S_0\cup\{B_0,D\}\), contained in a positive definite \(B\)-deletion. This is again a contradiction. Hence \(x\) fills the entire \(B\) class.
+
+\newpage
+\section{A two-law nonnegative repair}
+Use \(E=\{B_1,B_2,D\}\), \(r=Kq\), \(h=Kx\), \(\gamma=x^\top r=q^\top h>0\), \(t=h_S/\gamma\), and \(e_B=(1,1,0)\) on \(E\). Set \(\sigma=e_B^\top x_E>0\) and
+\[
+ N_{SS}=0,\qquad N_{SE}=t r_E^\top,\qquad
+ N_{EE}=(h_Ee_B^\top+e_Bh_E^\top)/\sigma .
+\]
+As in \cite{v75}, complementarity gives \(Nq=r\) and \(Nx=h\). The entrywise nonnegative matrix \(N\) thus allows a vector of \(K-N\) to be shifted along \(x\) to make its two exterior \(B\) coordinates sum to zero, and then along \(q\) to make its total zero, without changing the quadratic form. On this section the capacity shift and the exterior correction both vanish. For corrected columns \(\widetilde V=M[S,E]-tr_E^\top\), it suffices to show
+\[
+ (\widetilde V z)^\top P^{-1}(\widetilde V z)\le2\|z\|^2
+ \quad\text{when }e_B^\top z=0.
+\]
+Each corrected column has \(q_S\)-pressure one, and its four genuine entries are in \([\delta,a]\), because all other entries are nonpositive. There is no synthetic entry on \(B_0\), where \(h_0=0\), and \(C\) is genuine for every column. If \(h_F\ne0\), an omitted \(F\) forces all \(A\) live in \(x\), so \(h_A=0\). Hence the only synthetic entries are either on \(F\) for the \(B\) columns, or on \(A\) for the \(D\) column.
+
+For the inverse estimate eliminate the live \(B_0\) first (the test columns are zero there). Write \(b=M[A\cup C,B_0]\), \(X\) for \(Z\) with a zero \(C\) row, and
+\[
+ g=2-2a^2,\qquad c=a^2/(4g),\qquad
+ L=(2I-bb^\top/2)^{-1},\qquad S_F=2I-X^\top L X .
+\]
+Then \(L=I/2+bb^\top/[4(2-\|b\|^2/2)]\), so \(\|L\|\le1/g\), the entries of \(L-I/2\) lie in \([0,c]\), and \(S_F\succeq s_F I\) with \(s_F=2-(1/2+3c)J>0\). For sources \(u\) on \(A\cup C\) and \(v\) on \(F\), the inverse quadratic is
+\[
+ u^\top Lu+(v-X^\top Lu)^\top S_F^{-1}(v-X^\top Lu).
+\]
+It suffices to bound the sum of the two inverse self-energies in the orthonormal exterior basis \((1,-1,0)/\sqrt2,(0,0,1)\), since their inverse Gram matrix is PSD.
+
+\paragraph{Synthetic entries on F, or none.}
+Write \(p_F=\sum_Fq_i-1\in[p,1/2]\). Exact \(A,F\) rows give \(\Delta_A\ge p_F W/2\) and \(\Delta_F\le W/4\); hence
+\[
+ r_i/p_F\le(2a-1)/p_F-a+2ap_F<.490\quad(i=1,2).
+\]
+The maximum of the convex bound over the interval is at an endpoint. Each \(F\) mass is at least \(p_F\), so the absolute synthetic \(F\) sum per \(B\) column is at most \(.490\). These two columns' synthetic parts are proportional to the same vector. Their normalized contrast has synthetic norm at most \(.490/\sqrt2\) and genuine core norm at most \(\sqrt2d\). Because \(\sqrt J<1.11\), its inverse energy is at most
+\[
+ 2d^2/g+(.490+2d\cdot1.11/g)^2/(2s_F).
+\]
+For \(D\), the \(A,C\) source consists of its genuine \(C\) entry \(v_C\) and zero \(A\) entries. The term \(v_C X^\top L e_C\) is nonnegative and is at most \(a\) componentwise, by \(3a^3/(4g)<1\). Each of the three reduced \(F\) entries has absolute value at most \(a\). Its inverse energy is at most \(a^2(1/2+c)+3a^2/s_F\). The sum of the two bounds is strictly less than two by the companion rational check.
+
+\newpage
+\paragraph{Synthetic entries on A.}
+The \(B\) contrast has no synthetic part. Its inverse energy is at most \(2d^2/g+2d^2J/(g^2s_F)\). The synthetic \(A\) source in the \(D\) column is the negative of a nonnegative vector with \(q\)-pressure at most \(r_D\). By convexity of the inverse quadratic in this source, it suffices to consider zero or a single debit \(-\tau e_i\) at \(i\in A\), with \(\tau=r_D/q_i\). The zero case was covered above.
+
+Put \(u=q_i\), \(T=\sum_{j\in F}Z_{ij}\), and \(V=W-T\). The exact \(A\) rows and the contact mass bounds give
+\[
+ p\le u\le\tfrac12,\qquad
+ 2-a-(4-a^2)u\le T\le(1-2u)/p,\qquad
+ 0\le V\le 2(u-p)/p .
+\]
+For the lower bound, the contribution from \(B_0\) to the \(i\) row is at most \(a(1-a u)/2\) by the exact \(B_0\) row and its cap \(a\). For the upper bound on \(V\), the two other \(A\) deficits sum to at most \(u-p\). Each of those two masses is at least \(1/2+p-u\). Thus the exact \(F\) rows imply \(\Delta_F\ge[uT+(1/2+p-u)V]/2\). Applying the \(D\) row cap yields the bound
+\[
+ 0\le \tau\le (2a-1)/u-aT/2-a(1/2+p-u)V/(2u).
+\]
+
+For this candidate let \(J'\) be the squared Frobenius cap-fill bound at \(W=T+V\), and \(s'=2-(1/2+3c)J'\). Replace \(J,s_F\) in the \(B\) contrast by \(J',s'\). The \(D\) source on \(A,C\) has an opposite-sign \(A,C\) pair, so its energy in \(L\) is at most \((a^2+\tau^2)(1/2+c)\). The remaining three sources on \(F\) have baseline absolute values at most \(a\), and the correction there is \(\tau X^\top Le_i\ge0\). This added vector before multiplication by \(\tau\) has sum at most \(T/2+cW\) and maximum entry at most \(m=a/2+3a^3/(4g)\). Thus the total of the two inverse self-bounds is at most
+\[
+ \frac{2d^2}{g}+\frac{2d^2J'}{g^2s'}
+ +(a^2+\tau^2)(1/2+c)
+ +\frac{3a^2+(2a\tau+\tau^2 m)(T/2+cW)}{s'}.
+\]
+The rational interval certificate starts with \([p,1/2]\times[0,3a]\times[0,W_0]\) in \(u,T,V\), intersects the listed bounds outward, and bisects the largest normalized width until every box has upper bound below \(1.97\). It covers the entire feasible region by fourteen boxes at depth at most eight. Its largest certified upper bound is less than \(1.917<2\). This completes the contrast estimate in all cases, and therefore \(K-N\succeq0\) for the trim. Restoring the nonnegative repair and any removed link weights proves the theorem.
+
+\paragraph{Physical control.}
+For example, set \(P=2I\) and take the coefficients on each omitted
+site's four contacts to be \((1+r_i)/2\), with
+\(r=(1/20,3/50,2/25)\). These are within the physical range.
+Lowering the contacts to \(1/2\) calibrates \(q_S=\mathbf1/2\) and
+gives a positive definite raw matrix (exterior Schur debit trace
+\(3/2<2\)). Restoring the nonnegative increments preserves the unique
+original minimizing law. Thus the full result covers genuine inputs
+with three positive residuals and a dominant \(D\) residual.
+
+\begin{thebibliography}{9}
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN. \emph{Linear Algebra Appl.} (2016). \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\bibitem{dh} P. Dickinson and R. Hildebrand, Considering copositivity locally. \emph{J. Math. Anal. Appl.} (2016). \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{v75} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/e426c8f258813a651462f5663bfaed467b04fdfa/papers/pentagon-sdp/2026-12-21-v75}{A three-plus-one omission in the eleven-site E32 radial link}, 2026.
+\bibitem{v81} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/f99f4514dea3ee645d4c2917b14ddd9b0534cf16/papers/pentagon-sdp/2026-12-22-v81}{Mixed residuals in fixed-input Schur transfer}, 2026.
+\end{thebibliography}
+\end{document}
