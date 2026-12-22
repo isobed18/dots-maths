@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Support restrictions for three eleven-site E16 omissions}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the independently weighted link E16, we prove ordinary comparison for a q261 law with at most one positive omitted residual. We also restrict possible companion laws for q5, q260 and q261. Strict positivity on the B-mass hyperplane, combined with inverse pair signs, excludes incomparable supports. The support restrictions yield a marked B-omitting witness when a charged C--D link is retained.
+\end{abstract}
+\section{Model and statements}
+Use cyclic classes \(A=\{0\},B=\{1,5,6,7\},C=\{2,8,9,10\},D=\{3\},F=\{4\}\). Let \(M=2I+U\) with independent neighboring coefficients in \([0,2-\sqrt2]\) and zero elsewhere. Set \(\lambda=\min_{p\in\Delta}p^\top Mp\), \(K=M-\lambda\one\one^\top\). Normalize a minimizing law \(q\) to mass \(Q=1/\lambda\); its residual is \(r=Kq=Mq-\one\ge0\), zero on live sites, with \(q_i\le1/2\). A site is charged when its residual is positive. Ordinary comparison means \(K\) is SPN, a sum of a PSD matrix and an entrywise nonnegative matrix. Call a law \emph{right-full} if it fills B,D,F, and \emph{selected} if it maximizes B-mass among laws filling B.
+\begin{theorem}
+For every physical E16 input the following hold, with the named omissions exact and labels interchangeable within a class.
+\begin{enumerate}
+\item An actual q261 law (omitting A and two C sites) with at most one charged site gives ordinary comparison at original capacity.
+\item In a non-SPN input, an actual q5 law (omitting A and one C) has no distinct right-full companion; neither does an actual q261 law with all three omitted sites charged. With exactly two charged sites, a distinct right-full companion of q261 must add precisely its single exact omitted site, and extrapolating the companion away from q gives a minimizing law losing B or D.
+\item In a non-SPN input, a selected q260 law (omitting two C sites) has no distinct right-full companion. In a minimal downward trim, a retained charged C--D contact of an actual q5 or selected q260 law has an exact witness omitting B.
+\end{enumerate}
+No right-full companion is asserted to exist, and the last assertion requires a retained contact.
+\end{theorem}
+\section{Positive cores and a nesting test}
+Put \(a=293/500\). The raw form is strictly larger than \((195/1000)\|z\|^2\) on nonzero vectors with \(\sum_{i\in B}z_i=0\), without a total-mass constraint. On each of 1,024 sign orthants up to reversal, cap crossing coefficients at \(a\) and erase same-sign coefficients. The exact checker verifies positivity on the B-difference and non-B unit-vector basis after subtracting this floor.
+
+For actual q5 or q261, its live core \(P\) has bipartition B,D versus live C,F; write \(T\) for the crossing block and \(m\le3\) for the number of live C sites. Local positive and negative perturbations on the live support give \(K[S]\succeq0\), hence \(P\succeq0\). For nonnegative top singular vectors \(u,v\) of \(T\) with singular value \(s\le2\), let their sums be \(U_0,V_0\). Exact pressure \(Pq_S=\one\) gives \(U_0=2u^\top q_L+s v^\top q_R\), \(V_0=s u^\top q_L+2v^\top q_R\), hence \(V_0\ge sU_0/2\). Each left row has at most \(m\) C contacts and only D has an F contact, so \(sV_0\le maU_0+a u_D\le maU_0+a^2 V_0/s\) when \(s>0\). If \(s>a\), this gives \(s^2\le2ma+a^2<4\); smaller \(s\) is immediate. Thus \(P\succ0\). A selected q260 core is also positive definite: a raw kernel vector on its positive support would give small minimizing perturbations in both directions, with total zero by the exact rows. Its B mass cannot vanish by the strict B-zero bound, so one direction violates selection.
+\newpage
+For two laws sharing a positive definite live core, the secant is a raw minimizing lift over that core, since both laws are exact there. Let \(S_0\) be the Schur block on its complement, and \(u-v\) the exterior secant with disjoint \(u,v\ge0\). The exact rows of the two laws imply \(u^\top S_0u,v^\top S_0v\le u^\top S_0v\). If \(S_0\) is a Z-matrix, the right side is nonpositive. If both sign parts were nonzero, their two independent lifts would span a nonpositive plane and meet the strict B-zero hyperplane nontrivially. Hence the supports nest. Common omitted coordinates may be discarded before this test.
+\section{The inverse-pair bounds}
+First take a common live core B4,D,F and at most two C sites, with A absent. A column omitted by either law has at most five contacts, total at least two and cap deficit at most \(d=5a-2\). The direct half-overlap of two columns on five common contacts is at least \((4a-5a^2)/2\); on the four shared contacts of A/C it is at least \((4a-6a^2)/2\). Eliminate B,D,F first. The remaining common-C block is \(S_C=2I-W\), positive definite as a Schur complement, with \(W\ge0\). Write \(t_j\) for the B-contact sum at common C site \(j\), \(\rho=2/(4-a^2)\), \(\epsilon=a^3/(4-a^2)\). The negative of each reduced A or C cross column, denoted \(b_A,b_C\), satisfies
+\[
+ \begin{gathered}
+ a(t_j-d)_+/2-\epsilon\le (b_A)_j\le at_j/2,\qquad
+ 0\le(b_C)_j\le at_j/2+\rho a^2,\\
+ 0\le W_{ij}\le a\min(t_i,t_j)/2+\rho a^2 .
+ \end{gathered}
+\tag{1}
+\]
+These follow from the half-dot product on B and the inverse of the D,F pair. A has only F and C only D outside B, so the inverse off-diagonal magnitude contributes at most \(\epsilon\). The lower B overlap uses the cap deficit \(d\).
+
+Let \(J=\{j:t_j\le3/2\}\), \(m_0=|J|\), and \(p=c_{m_0}\one_J\), with \(c_0=0,c_1=.037,c_2=.052\). From (1), \(b_A+S_Cp\ge0\). On \(J\) the lower bound is minimized at \(t_j=d\), and outside \(J\) use \(t_j\ge3/2\); the checker verifies both margins. Since \(S_C^{-1}\ge0\), the inverse correction to the A/C pairing is at least \(-p^\top b_C\), and the A/A correction at least \(-p^\top(b_A+b_A')-p^\top S_Cp\) by completing both shifted loads. The resulting lower margins for A/A and A/C are \(105639/500000\) and \(2461182713/114268875000\). C/C overlap and corrections are nonnegative, with strict direct overlap. Thus the exterior raw Schur block is a Z-matrix.
+
+For a common core with live A but at most one common C, only C/C exterior pairs are needed. Pad an absent common C by an isolated diagonal-two site. The geometry-only part of the v110 C/C proof \cite{v110} gives a strict lower inverse pairing: before coupling A, the five-slot overlap is at least \((4a-5a^2)/2\); the negative A-pivot correction is at most \(a^2\ell d J_0/(2p_0)\), where
+\[
+ g_0=2-a^2/2,\quad h_0=2-2a^2-a^2/g_0,\quad L_0=2a^2+a^2/g_0,\quad J_0=1+L_0/h_0,
+\]
+\[
+ \ell=a^2J_0/(2g_0),\quad x_0=d+2\ell,\quad p_0=2-ax_0/2-a^4/(4g_0)-a^2/2-(ax_0/2)^2/h_0 .
+\]
+This bound only uses the five-slot cap deficit \(d\), not any common minimizing law for the two columns. The attached checker verifies the constants and the positive difference. Thus the nesting test applies here as well.
+\newpage
+\section{Consequences for the three omissions}
+For q261 with at most one charged site, delete the charged site if present. The retained exact columns satisfy \(q_S^\top v_i=1\); their raw Schur block is Z by (1). It is copositive by lifting a nonnegative exterior vector to its raw minimizing core vector and translating along \(q\). The lift has total zero by exact pressure, and translation changes no centered energy. A copositive Z-matrix is PSD; the raw principal block is PSD by the Schur complement and has exact pressure at \(q\). Center it at \(\lambda\), then use \cite[Lemma 3.1]{sm} if a site was deleted. This proves the first assertion.
+
+In a non-SPN input every law omits at least two sites by \cite[Lemma 3.2]{sm}. Any distinct right-full companion to q5 shares at most two C sites and no A: if it shares all three live C, any support extension leaves at most one omission, and equal support is unique by the positive core. For q261 the common C count is automatically at most two. Apply (1) and nesting. A companion contained in the original q5 or q261 support is equal to \(q\): cross energy zero forces all original live coordinates exact in the companion, so the original positive core gives uniqueness. For a strict superset, reciprocity of cross energy forces \(q\) exact in every newly entered site; thus it can enter only an exact omission of the given law. For q5 both omissions are charged by \cite[Lemma 3.2]{sm}, and for all-paid q261 there is likewise no entry. For q261 with exactly two charges, the companion must enter precisely the other site. The two laws have zero cross energy. Extend the larger away from \(q\) along their line until the first coordinate vanishes; normalized laws persist on this segment. The newly entered coordinate grows. If the endpoint were still right-full, losing a shared site makes its support incomparable with that of \(q\), contrary to (1) and nesting. F cannot be omitted since it has at most two live neighbors. Hence the endpoint loses B or D.
+
+For selected q260, a right-full companion omitting A nests by (1) and cannot contain \(q\), which fills A. If it fills A, it must omit exactly two C sites: laws with three or four C omissions and live A are already covered by \cite{v110,v109}. If it is distinct, their common live C set has at most one site, since equal support is unique by the positive core. The geometric C/C pairing bound again gives nesting. In either case a proper contained companion has zero cross energy; extending \(q\) away from it keeps full B and increases B-mass strictly (the strict B-zero bound excludes a tie), contradicting selection.
+
+Finally in a minimal downward trim, at a retained charged C--D link, \cite[Corollary 25]{dh} gives a distinct exact witness. If it fills B and D it is right-full because F is always live, impossible by the preceding exclusions. If it fills B but omits D, at most one C site can be omitted, since D needs at least four live neighbors. At most two omissions with exact D give SPN by \cite[Lemma 3.2]{sm}; the only three-omission case is q13 with D exact, already covered order-free in \cite{v101}. Thus the witness omits B. No claim is made that a charged C site must retain a D contact.
+\paragraph{Replay and scope.}
+Run \texttt{check-q261-nested.py} and \texttt{check-q260-companions.py} with \texttt{python3 -I -B -S}. These are partial support and residual results, not complete q5, q260 or q261 comparisons, and not a full E16 theorem.
+\newpage
+\begin{thebibliography}{9}\small
+\bibitem{v109} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/4118a01fd0aed56e265f4ba75c222abd28aedc1e/papers/pentagon-sdp/2026-12-22-v109}{Donor bounds for the two full-C omissions of E16}, 2026.
+\bibitem{v110} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/9f66bbe007ce2af6043f558292722dce053a2e92/papers/pentagon-sdp/2026-12-22-v110}{Three C omissions in E16}, 2026.
+\bibitem{v101} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/342cb12874c091156e928f149305c7553c09f47a/papers/pentagon-sdp/2026-12-22-v101}{The C--D terminal omissions of the E16 radial link}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}
