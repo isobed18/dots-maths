@@ -1,0 +1,38 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=19mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The terminal B--C omission of the E16 radial link}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for the independently weighted E16 link when a B-maximal minimizing law in a minimal downward trim omits one B and one C site. A forced retained contact at the B omission supplies an exact earlier witness. The contradiction is certified by 118 signed-row identities over a finite sign atlas.
+\end{abstract}
+\section{The forced mark}
+Use cyclic classes \(A=\{0\},B=\{1,5,6,7\},C=\{2,8,9,10\},D=\{3\},F=\{4\}\). Let \(M=2I+U\) with independent consecutive-class weights in \([0,2-\sqrt2]\), and zero elsewhere. Put \(\lambda=\min_{p\in\Delta} p^\top Mp\) and \(K=M-\lambda\one\one^\top\). A normalized minimizing law has total \(1/\lambda\), each mass at most \(1/2\), and residual \(Kq=Mq-\one\ge0\), which vanishes on live sites. A B-terminal law maximizes total B-mass. A minimal downward trim preserves \(\lambda\) and admits no retained positive edge decrease singly at that minimum.
+\begin{theorem}
+If a minimal E16 trim admits a B-terminal law omitting exactly one B and one C site (q6), then \(K\) is SPN, a sum of a PSD and an entrywise nonnegative matrix. The original table has ordinary Gram comparison at the original capacity.
+\end{theorem}
+\begin{proof}
+Suppose the trim is not SPN and relabel the omissions as B1 and C2. Both omitted residuals are positive by \cite[Lemma 3.2]{sm}. B1 has precisely four live neighbors A0,C8,C9,C10. They all have positive link weights: the other three contacts contribute at most \(3(2-\sqrt2)/2<1\). Mark B1--A0. By minimality and \cite[Corollary 25]{dh}, there is a law \(x\) exact at both ends, with at least one end live. It differs from \(q\) because B1 is charged in \(q\). Strict B-order \cite{v91} gives \(d_B>0\) for \(d=q-x\). We also have \(\one^\top d=0\) and \(d^\top Md=-2x^\top Kq\le0\). At B1 its positive residual in \(q\) and exactness in \(x\), together with \(d_1\le0\), require a strictly positive difference at some neighbor.
+\newpage
+\section{Signed rows and the exact cover}
+Take the degree-legal omissions and orientations of \cite{v91}. Exclude at most one omission by \cite[Lemma 3.1]{sm} and two omissions containing any exact marked endpoint by Lemma 3.2. Match asymmetric omissions to their strict signs, fix common omissions at zero, and require a positive neighbor difference at B1. For each cut, the outward cap is \(a=293/500\); on a genuine contact from an omitted row with four live neighbors to one of those neighbors, the floor is \(2-3a\) because the other three terms in that pressure are at most \(3a/2\). The lower form uses the cap on crossings and the floor or zero on same-sign links. Discard strictly positive total-zero forms. The 552 remaining charts have 118 orbits under separate permutations of the three other B sites and the three other C sites. The checker includes any degree-legal higher-omission exact-mark charts even if they do not correspond to a witness.
+
+For each chart, use the coordinate and aggregate sign rows. At a site exact in \(x\), \((Md)_i\ge0\), since the residual in \(q\) is nonnegative. Its outward upper row chooses the cap on positive differences and the floor on nonpositive ones. At a site exact in \(q\), \((Md)_i\le0\); negate the outward lower row, which makes the opposite coefficient choices. All these row bounds are nonnegative on an actual difference. In each marked orbit the exact integer identity expresses \(-d_B\) as a positive rational combination of these rows on the total-zero basis with common zeros fixed. No donor subdivision is required. The 118 identities use 859 positive integer numerators with minimum positive denominator 60500000. They imply \(-d_B\ge0\), a contradiction. Restoring removed nonnegative coefficients preserves SPN at the same capacity.
+\end{proof}
+\subsection*{Replay and scope}
+Run \texttt{python3 -I -B -S check-q6.py} alongside the pinned \texttt{base.py}. The checker regenerates and verifies the symmetry cover and signed-row identities. This adds q6 to the E16 terminal ledger, reaching thirteen of twenty \cite{v101}. It is not an order-free comparison or a full-parent theorem.
+\begin{thebibliography}{9}\small
+\bibitem{v91} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/8c87ee580f0bc309c24b362c5fa26d7cd895c321/papers/pentagon-sdp/2026-12-22-v91}{Terminal support exclusions for E15 and E16}, 2026.
+\bibitem{v101} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/502ab58029d38f95160ede0aa55d932ba3ff0ad8/papers/pentagon-sdp/2026-12-22-v101}{The C--D terminal omissions of the E16 radial link}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}

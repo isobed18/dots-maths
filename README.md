@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [The terminal B–C omission of E16](papers/pentagon-sdp/2026-12-22-v104/README.md) | B-terminal q6 at original capacity: 118 exact signed-row certificates; thirteen of 20 terminal profiles covered. |
 | 22 December 2026 | [The selected double-C and single-F omission of E10](papers/pentagon-sdp/2026-12-22-v103/README.md) | Full selected q276 at original capacity via exact signed deletion and rank-two repair; four selected support orbits remain. |
 | 22 December 2026 | [The B-terminal A–D omission of E15](papers/pentagon-sdp/2026-12-22-v102/README.md) | Full terminal q1033 via exact D-positive marking and D-exact rank-two repair; twelve of 21 terminal profiles covered. |
 | 22 December 2026 | [The C–D terminal omissions of E16](papers/pentagon-sdp/2026-12-22-v101/README.md) | B-terminal q12 and q13; actual order-free exact-D branch of q13; twelve of 20 terminal profiles covered. |
