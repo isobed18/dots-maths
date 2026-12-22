@@ -1,0 +1,81 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\title{Donor bounds for the two full-C omissions of E16}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A measured donor inequality for an actual minimizing law gives ordinary Gram comparison at original capacity for both full-C omission patterns q1796 and q1797 of the independently weighted E16 radial link. In the five-omission case a calibrated Schur Z-matrix gives the conclusion without a dimension-four restriction.
+\end{abstract}
+\section{A donor criterion}
+The E16 cyclic classes are \(A=\{0\}\), \(B=\{1,5,6,7\}\), \(C=\{2,8,9,10\}\), \(D=\{3\}\), \(F=\{4\}\). Let \(M=2I+U\), with independent neighboring weights in \([0,2-\sqrt2]\) and zero elsewhere. Write \(\lambda=\min_{p\in\Delta}p^\top Mp\) and \(K=M-\lambda\one\one^\top\). Ordinary comparison at original capacity means \(K\) is SPN, a sum of PSD and entrywise nonnegative matrices. Normalize a minimizing law \(q\) to mass \(Q=1/\lambda\); then \(Mq-\one\ge0\) vanishes on its support \(S\), and \(q_i\le1/2\). The omitted set \(E\) is independent in each case below. Write \(P=M[S]\), \(V=M[S,E]\), \(R=P^{-1}\) when defined, \(r=V^\top q_S-\one\), and \(H=2I-V^\top RV\).
+\begin{theorem}
+At original capacity, with no order or terminal-law assumption, E16 has ordinary comparison whenever a minimizing law omits exactly \(C\) (q1796), or exactly \(A\cup C\) (q1797). The result holds for every residual vector of such an actual minimizing law.
+\end{theorem}
+\begin{lemma}
+Assume \(P\succ0\) and independent exterior sites. For each exterior column \(v_i\) put \(t_i=\max_{j\in S}(Rv_i)_j/q_j\). If for every distinct pair
+\[
+ v_i^\top Rv_j-r_i t_j-r_j t_i+r_i r_j/Q\ge0,
+\tag{1}
+\]
+then \(K\) is SPN.
+\end{lemma}
+\begin{proof}
+For \(z\ge0\) set \(\tau=t^\top z\) and \(\rho=r^\top z\). The vector \((\tau q_S-RVz,z)\) is nonnegative, has mass \(\tau Q-\rho\), and has centered energy \(z^\top Hz+2\tau\rho-\rho^2/Q\). Thus \(H+rt^\top+tr^\top-rr^\top/Q\) is copositive. By (1) it is a Z-matrix, hence PSD by replacing a vector by its coordinatewise absolute values. Therefore \(H\) is nonnegative on \(r^\perp\).
+
+Apply the dimension-independent common debit from \cite{v81}: some \(d\ge0\) with \(q_S^\top d=1\) makes the Schur block of \(V'=V-dr^\top\) copositive. For any such \(d\), \(d^\top Rv_i\le t_i\) by its defining maximum and \(d^\top Rd\ge1/Q\) by inverse Cauchy--Schwarz. Thus (1) makes every off-diagonal entry of the calibrated Schur block nonpositive as well. The block and hence the calibrated raw matrix are PSD. The latter sends \(q\) to \(\one\), so subtracting \(\lambda\one\one^\top\) preserves PSD by Cauchy--Schwarz. Restore the entrywise nonnegative debit.
+\end{proof}
+\newpage
+\section{Full q1797}
+Take \(a=293/500\) throughout. For q1797 the live core is isolated B4 and the D--F edge of weight \(e\). In particular \(P\succ0\), the B masses are \(1/2\), the two other masses are \(s=1/(2+e)\), and \(Q=2+2s\). Each omitted column has four B contacts and one D/F contact. Thus \(r_i\le U_*=2a+as-1\) and \(t_i\le T_*=2a/(2-e)\) (the B ratios are at most \(a\), and the D/F inverse has diagonal \(2/(4-e^2)\) and nonpositive off-diagonal). Its B contact sum is at least \(2+2r_i-2as\). Using \(xy\ge a(x+y-a)\) for the B overlap, and bounding the inverse D/F term below by \(-ea^2/(4-e^2)\), gives
+\[
+ v_i^\top Rv_j\ge\beta+a(r_i+r_j),\qquad
+ \beta=2a-2a^2-2a^2s-ea^2/(4-e^2).
+\]
+The lower expression in (1) is affine separately in each residual on \([0,U_*]^2\); it suffices to check \(\beta\), \(\beta-(T_*-a)U_*\), and \(\beta-2(T_*-a)U_*+U_*^2/Q\). After multiplication by positive denominators their numerators are the following three concave quadratics in \(e\):
+\[
+ \begin{aligned}
+ &141812+85849e-121302e^2,\\
+ &35453-12599e-36625e^2,\\
+ &641661-767074e-350792e^2.
+ \end{aligned}
+\]
+All are positive at \(0,a\), completing the full q1797 case.
+
+\section{Full q1796}
+Only the four C sites are omitted. Let \(w=U_{B,A}\), \(f=U_{AF}\), \(e=U_{DF}\), \(x=\sum_Bw_i\). Eliminate B and D (each has diagonal 2); the remaining Schur core on A,F has diagonals \(p=2-\|w\|^2/2\), \(k=2-e^2/2\), cross entry \(f\), and determinant \(\Delta=pk-f^2\). With \(k_0=2-a^2/2\) we have \(\Delta\ge D_1=(2-2a^2)k_0-a^2>0\); thus \(P\succ0\).
+
+For an exterior column \(v\) supported on B,D, set \(b_v=w^\top v_B/2\), \(c_v=e v_D/2\). Its reduced inverse load is \((-b_v,-c_v)\), and \((Rv)_A=(-k b_v+f c_v)/\Delta\). Because its five contact sum is at least \(2+2r_v\), the B deficit from cap is at most \(d_0=5a-2\), hence \(b_v\ge a(x-d_0)_+/2\). If \((Rv)_A>0\), then \(x<x_*=d_0+a^2/k_0\), so \(\Delta\ge D_0=(2-a x_*/2)k_0-a^2\). The exact live A row gives \(q_A\ge(2-x-a)/4\). Therefore
+\[
+ \frac{(Rv)_A}{q_A}\le
+ \frac{2a[a^2-k_0(x-d_0)_+]}{D_0(2-x-a)}
+ \le\frac{2a^3}{D_0(2-d_0-a)}<T,\qquad T=\frac{a}{1-a/2}.
+\]
+The two fractional-linear pieces peak at \(d_0\), since \(a^2/k_0<2-d_0-a\). If the donor is at \(j\in B\cup D\), then \(y=q_S-Rv/t_v\ge0\) satisfies \(y_j=0\), \(Py=\one-v/t_v\), \(y_i\le1/2\). Its donor row has just one live neighbor, so \(1-v_j/t_v\le a/2\) and \(t_v\le T\). F has no contact with \(v\) and cannot donate: its two live neighbors provide at most \(a<1\). Thus all donors obey \(t_v\le T\).
+
+For columns \(u,v\), the inverse pairing equals the direct B,D dot divided by two plus the inverse pairing of their two reduced loads. The two diagonal corrections are nonnegative. The adverse cross contribution is at most \(f(b_u c_v+b_v c_u)/\Delta\le2a^5/D_1\) since \(b_v\le2a^2\) and \(c_v\le a^2/2\). The cap overlap inequality on the five common contacts yields
+\[
+ u^\top Rv\ge\beta+a(r_u+r_v),\qquad
+ \beta=(4a-5a^2)/2-2a^5/D_1.
+\]
+Using \(r_i\le5a/2-1\), the margin in (1) is bounded below by
+\[
+ \beta-2(T-a)(5a/2-1)=186258716884461243/9091776141630700000>0.
+\]
+The donor criterion completes q1796.
+
+\subsection*{Replay and scope}
+Run \texttt{check-q1796.py} and \texttt{check-q1797.py} with \texttt{python3 -I -B -S}. Both tests use exact rational arithmetic. These two full support patterns add to the E16 terminal cover; the remaining E16 cases require further analysis.
+\begin{thebibliography}{9}\small
+\bibitem{v81} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/f99f4514dea3ee645d4c2917b14ddd9b0534cf16/papers/pentagon-sdp/2026-12-22-v81}{Mixed residuals in fixed-input Schur transfer}, 2026.
+\bibitem{v107} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/98b6275af159bacf5671cf12dc8ff4424ed9da78/papers/pentagon-sdp/2026-12-22-v107}{Residual regimes for three C-rich omissions of E16}, 2026.
+\end{thebibliography}
+\end{document}
