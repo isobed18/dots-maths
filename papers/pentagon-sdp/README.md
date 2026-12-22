@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 102](2026-12-22-v102/README.md): E15 terminal q1033; exact D-positive rows and D-exact paired repair.
 - [22 December 2026, release 101](2026-12-22-v101/README.md): E16 B-terminal q12 and q13; order-free exact-D q13 via common-debit transfer.
 - [22 December 2026, release 100](2026-12-22-v100/README.md): E16 B-terminal q9, q10 and q11 comparison with exact signed-row certificates.
 - [22 December 2026, release 99](2026-12-22-v99/README.md): strict conditional negative type and original-capacity comparison for all adjacent-class omissions of E15 (q3/q6/q11).

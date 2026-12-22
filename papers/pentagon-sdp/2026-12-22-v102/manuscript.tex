@@ -1,0 +1,56 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The B-terminal A--D omission of the E15 radial link}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for a minimal E15 trim with a B-maximal minimizing law omitting both A sites and D. For positive D residual, exact marked-row certificates rule out a non-SPN trim. If D is exact, a live coefficient budget gives strict positivity on two tangent families, and a rank-two centered repair completes the comparison.
+\end{abstract}
+\section{The marked D-positive branch}
+Use cyclic classes \(A=\{0,10\},B=\{1,5,6,7\},C=\{2,8,9\},D=\{3\},F=\{4\}\) and \(M=2I+U\), with independent consecutive-class weights in \([0,2-\sqrt2]\) and zero elsewhere. Write \(\lambda=\min_{p\in\Delta}p^\top Mp\), \(K=M-\lambda\one\one^\top\). A law has total mass \(Q=1/\lambda\), residual \(Kq=Mq-\one\ge0\) zero at all live sites, and all masses at most \(1/2\). A minimal downward trim preserves \(\lambda\) and permits no retained positive edge to decrease singly with that minimum fixed. A B-terminal law maximizes its B-mass.
+\begin{theorem}
+A minimal E15 downward trim with a B-terminal law omitting exactly both A sites and D (q1033) is SPN, a sum of a PSD and an entrywise nonnegative matrix. Hence ordinary Gram comparison holds for the original input at its original capacity.
+\end{theorem}
+Assume a non-SPN trim and write \(r=Kq\). If \(r_D>0\), all four D contacts to C and F are retained: three terms of size at most \((2-\sqrt2)/2\) cannot supply pressure one. Mark D3--F4. By \cite[Corollary 25]{dh}, a distinct law \(x\) is exact at both endpoints, at least one of which is live. The strict B-order \cite{v91} gives \(d_B>0\) for \(d=q-x\), while \(\one^\top d=0\) and \(d^\top Md=-2x^\top Kq\le0\). A positive difference at some D neighbor is necessary by its marked exact row. Discard witnesses omitting at most one site, or exactly two including an exact marked site, by \cite[Lemmas 3.1--3.2]{sm}.
+
+Use cap \(a=293/500\), with floor \(\delta=2-3a\) on a link from an omitted row with exactly four live contacts to one of those live neighbors. The floor follows from pressure one after the other three contributions are bounded by \(3a/2\). Enumerate the asymmetric omission signs and common zeros within the B-oriented atlas \cite{v91,v97}; exclude the strictly positive outward tangent forms (cap on crossings, floor or zero otherwise). On each remaining chart, the upper bound of \((Md)_i\ge0\) at an exact \(x\)-row uses the cap on positive differences and the floor on nonpositive differences. At an exact \(q\)-row negate the corresponding lower bound. Use these with coordinate and aggregate signs. The charged D row at \(q\) additionally gives total deficit at most \(4a-2\) on the four contacts \(J\). At least one form \(2d_D+a\sum_J d_j-(4a-2)d_v\), with \(d_v\le0\), is nonnegative, or omit the final term when there is no negative difference. This follows by allocating the full deficit to the most negative contact.
+
+The exact replay gives 834 charts in 62 orbits under within-class permutations preserving the mark and q1033. Forty-two orbits use only the base rows, and each donor alternative is verified in each remaining orbit. All 112 integer certificate systems (648 positive multipliers, minimum denominator 60500) express \(-d_B\) as a nonnegative combination of valid rows in the total-zero basis. This contradicts \(d_B>0\).
+\newpage
+\section{An exact D row and two tangent families}
+Suppose \(r_D=0\). The live support is B,C,F; F has no live neighbor, and so \(q_F=1/2\). Omitted A and D pressures give \(Q_B,Q_C\ge1/a-1/2\), respectively. Set \(d_i=1/2-q_i\) on this support, \(W=\sum_{i\in B,j\in C}U_{ij}\), and \(S_i=\sum_{j\in C}U_{ij}\). The four B deficits sum to at most \(5/2-1/a\), and the three C deficits to at most \(2-1/a\). Exact C rows imply
+\[
+ W=4(3/2-Q_C)+2\sum_{i\in B}S_i d_i
+ \le4(2-1/a)+6a(5/2-1/a)=\frac{116147}{29300}<3.965.
+\]
+
+On each sign cut use the same outward cap, with a same-sign floor only on the four D contacts. For the crossing links in the B--C bank use the total cap 3.965. When an unrestricted outward form is not strictly positive, increase crossing weights to the cap slice (if enough crossings exist), which only decreases signed energy. Its vertices have six full coefficients \(a\), one coefficient \(0.449\), and all others zero. Cuts that already have strictly positive unrestricted forms need no clipped test. Exact integer elimination on the total-zero basis gives:
+\[
+\begin{array}{l|rr}
+\text{tangent family}&\text{unrestricted strict forms}&\text{strict clipped vertices}\\\hline
+A0\text{ deleted}&468&51072\\
+A0,A10\text{ of opposite signs}&448&53760
+\end{array}
+\]
+The A-twin interchange gives the A10 deletion, and reversal covers both opposite sign orientations. Zero coordinates can take either cut bit because their products vanish. Thus \(K\), whose quadratic equals that of \(M\) on total zero, is strictly positive on nonzero directions of either family.
+
+If at most one A residual is positive, delete a charged A, or either A when both are exact. The resulting principal block kills the restriction of \(q\). Centering arbitrary test vectors along it reduces to the corresponding deleted tangent, proving PSD on the principal block. Lemma 3.1 of \cite{sm} proves SPN of \(K\).
+
+If both A residuals are positive, irreducibility of any retained edge at a charged A yields by \cite[Corollary 25]{dh} a distinct minimizing law \(x\) exact at that A. The deleted tangent tests force \(x\) live at both A sites: otherwise \(q-x\) would be a nonzero deleted tangent with nonpositive energy. Put \(h=Kx\) and \(s=x^\top r=q^\top h>0\). The entrywise nonnegative matrix \(N=(rh^\top+hr^\top)/s\) has rank at most two. Since \(r^\top q=h^\top x=0\), \(K-N\) kills both \(q\) and \(x\). For an arbitrary test vector, subtract a multiple of \(q\) to make its total zero, then a multiple of \(x-q\) to put it in \(r^\perp\); the second step is possible since \(r^\top(x-q)=s\). The repaired energy is unchanged. On that wall the A coordinates have opposite signs or vanish, and the form of \(N\) vanishes. The opposite-sign tangent test gives nonnegative energy, proving \(K-N\succeq0\). In both branches, restoring the removed nonnegative coefficients preserves SPN at the original capacity.
+\paragraph{Replay and scope.}
+Run \texttt{python3 -I -B -S check-positive-D.py} beside the pinned \texttt{base.py}, and \texttt{node check-D-exact.js}. The D-exact argument uses no B ordering inside the minimal trim. The complete result is for the B-terminal q1033 orbit, raising the E15 terminal ledger to twelve of 21.
+\begin{thebibliography}{9}\small
+\bibitem{v91} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/8c87ee580f0bc309c24b362c5fa26d7cd895c321/papers/pentagon-sdp/2026-12-22-v91}{Terminal support exclusions for E15 and E16}, 2026.
+\bibitem{v97} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/5054ed16bdfe705ca135a8054635ea92d9caa44a/papers/pentagon-sdp/2026-12-22-v97}{Two terminal omission comparisons for the eleven-site E15 link}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}
