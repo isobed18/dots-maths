@@ -1,0 +1,96 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{A sharp four-contact bank bound and seven twelve-site support comparisons}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the sharp bound $3(2-\sqrt2)$ for the cross bank between disjoint four-contact shores of two omitted sites, in the abstract bank relaxation. A second-moment inequality and a two-heavy row combination yield the bound analytically. Clipped signed tangent tests apply the estimates to seven additional marked adjacent degree-five omissions in the twelve-site canonical census, proving ordinary Gram comparison at the original capacity whenever the corresponding omission pair occurs in a minimizing law.
+\end{abstract}
+\section{Four-contact banks}
+Let $M=2I+U$ have independent coefficients in $[0,2-\sqrt2]$ on genuine edges of a triangle-free link and zero elsewhere. Set $\lambda=\min_{p\in\Delta}p^\top Mp$, $K=M-\lambda\one\one^\top$. Ordinary comparison at capacity $4-2\lambda$ is equivalent to $K$ being SPN, i.e. a sum of a positive semidefinite and an entrywise nonnegative matrix \cite{v125}. Normalize a minimizing law $q$ by $\one^\top q=1/\lambda$, $Mq-\one\ge0$ with equality on its live labels. Then $0\le q_i\le1/2$.
+
+Suppose two adjacent degree-five vertices are omitted. All their four other neighbors must be live, because three contacts cannot supply unit pressure; these give disjoint independent shores $A,B$ of size four, by triangle-freeness. The argument below applies more generally to any two omitted vertices with disjoint shores of exactly four live contacts. Let $a=293/500>2-\sqrt2$ and $s=2-1/a$. Each shore has mass at least $1/a$. Its deficits $d_i=1/2-q_i$ on $A$, $e_j=1/2-q_j$ on $B$ satisfy $\sum d_i,\sum e_j\le s$. Each contact from an omitted vertex has coefficient at least $2-3a=121/500$, since the other three contacts contribute at most $3a/2$.
+
+\begin{theorem}
+With these assumptions the bank coefficient sum $T=\sum_{i\in A,j\in B}U_{ij}$ satisfies $T\le3(2-\sqrt2)$. The bound is attained in the abstract bank relaxation.
+\end{theorem}
+Write $X=\sum U_{ij}d_ie_j$, $D_2=\sum d_i^2$, $E_2=\sum e_j^2$. Exact live rows imply the bank pressure $\sum_j U_{ij}(1/2-e_j)\le2d_i$ and its column analogue. Multiplying row inequalities by $d_i$ and column inequalities by $e_j$ gives
+\[
+ \sum_i d_i\sum_jU_{ij}\le4D_2+2X,\qquad
+ \sum_j e_j\sum_iU_{ij}\le4E_2+2X .
+\]
+Multiplying instead by live masses bounds the weighted total $\sum U_{ij}(1/2-d_i)(1/2-e_j)\le s-2\max(D_2,E_2)$. Expanding that weighted sum and applying both preceding inequalities yields
+\[
+ T/4\le s+2\min(D_2,E_2)+X\le s+2\min(D_2,E_2)+as^2.
+\]
+If one shore has maximum deficit at most $t\ge s/2$, convex concentration on the deficit simplex gives its second moment at most $t^2+(s-t)^2$ (here $t\le s$). Thus
+\[
+ T\le4s+8[t^2+(s-t)^2]+4as^2.
+\]
+
+If both shores have a heavy deficit $>t$, their heavy masses $x,y$ lie in $[k,L]$, where $k=1/2-s$, $L=1/2-t$. The other rows and columns cover every edge except the mutual heavy edge of weight at most $a$. Their total deficit on the first shore is at most $x-k$ and on the second at most $y-k$. Every $B$ mass is at least $y$ and every $A$ mass at least $x$, so
+\[
+ T\le a+2[(x-k)/y+(y-k)/x].
+\]
+This function is separately convex for $x,y\in[k,L]$, hence maximized at a corner. For $t=103/500$, both the small-deficit bound and the corner bound are strictly below $1.777$ by exact rational arithmetic. This already improves the bank estimate of the earlier adjacent-omission method.
+
+\paragraph{Sharp physical bound.}
+Use the physical cap $a_0=2-\sqrt2$ in the preceding inequalities, and in this paragraph let $b_0=1/\sqrt2$, $s_0=1-b_0=a_0/2$, $k_0=b_0-1/2$ and $t_0=195/1000$. The small-deficit bound satisfies
+\[
+ 4s_0+8[t_0^2+(s_0-t_0)^2]+4a_0s_0^2<3a_0.
+\]
+In the two-heavy case $x,y\in[k_0,1/2-t_0]$. If both are at most $s_0$, the corner test for the nonheavy bound on $[k_0,s_0]^2$ gives $T\le3a_0$.
+
+Otherwise exchange the shores if necessary so $x\ge y$, $x\ge s_0$. Write $c$ for the mutual heavy edge, $b$ for the heavy-$A$ to nonheavy-$B$ sum, $d$ for the nonheavy-$A$ to heavy-$B$ sum and $e$ for the nonheavy-to-nonheavy sum. Let $p=b_0-x$ be the lower bound on nonheavy $A$ masses. Here $p>x>0$, as $x\le1/2-t_0$. The heavy-$B$ and nonheavy-$B$ inequalities give
+\[
+ xc+pd\le1-2y,\qquad xb+pe\le2(y-k_0).
+\]
+Add these with multipliers $1/p$, $1/x$ respectively, together with $c\le a_0$ multiplied by $1-x/p\ge0$. The combined coefficients dominate $(1,1,1,1)$ since the coefficient of $e$ is $p/x>1$. Consequently
+\begin{align*}
+ T&\le J=(1-2y)/p+2(y-k_0)/x+a_0(1-x/p)\\
+   &=2a_0+a_0s_0/x+2(y-s_0)(1/x-1/p).
+\end{align*}
+Since $x\ge y$ and $p>x$,
+\[
+ J-3a_0\le\frac{x-s_0}{x}\left[-a_0+\frac{2(p-x)}p\right]\le0.
+\]
+The bracket is zero at $x=s_0$ and decreasing for $x\ge s_0$, because $p=b_0-x$. This completes the physical bound.
+
+Sharpness in the abstract bank constraints is witnessed by three coefficients $a_0$ on the heavy-heavy edge and the two heavy-light edges. On each shore let the heavy deficit be $k_0$ and the light deficit $3/2-\sqrt2$, with the remaining two deficits zero. They sum to $s_0$; the heavy and light row pressures saturate the bank inequalities, since the heavy mass is $s_0$ and the light mass is $\sqrt2-1$. This realizes $T=3a_0$ in the abstract relaxation. The example does not assert equality for a specific full parent comparison.
+
+\section{Clipped signed tangents}
+For any total-zero direction $z$, choose its sign cut. Lower the raw quadratic form by placing $a$ on genuine crossing edges, the forced floor $121/500$ on compulsory same-sign contacts, and zero on other same-sign edges. Use the rational outward bank cap $3a=1.758$ on the subset of crossing bank edges: their sum is bounded by the full bank. Increasing these coefficients coordinatewise to saturate the cap decreases the form in the sign orthant. If fewer than four crossing bank edges occur, putting $a$ on each suffices. Otherwise the saturated box vertices have exactly three entries $a$ and all other entries zero. The lower matrix is affine in these entries; strict PD on the total-zero tangent at every vertex proves strict positivity for that entire cut.
+
+When this holds on all cuts, the SPN repair is explicit. Put $g=Kq\ge0$, $\mu=\one^\top q$. The entrywise nonnegative symmetric matrix $N=(g\one^\top+\one g^\top)/\mu$ satisfies $Nq=g$ since $g^\top q=0$. Hence $K-N$ annihilates $q$; center any vector on $q$ without changing its energy to obtain a total-zero direction, on which $K-N$ agrees with $M$. It follows that $K-N$ is PSD.
+
+\begin{theorem}
+Ordinary comparison at the original capacity holds throughout the physical coefficient box of each marked support case in the table below, conditional on the two indicated sites being omitted by a minimizing law. Additional omissions are allowed.
+\end{theorem}
+The checker tests all cuts with reversal symmetry fixing label 11 to sign zero, then reduces only by true-twin permutations fixing the two marked sites and label 11. It checks the full total-zero tangent with integer entries. Outward cap tests that are already strictly PD need no clipping; all other cuts are tested at every saturated vertex. The canonical graph numbering is from \cite{v125}.
+\begin{center}
+\begin{tabular}{lrrr}\toprule Parent & Marked omitted sites & Cap & Clipped tangent vertices\\\midrule
+$S_{23}$ & $(1,9)$ & 1.758 & 7,346\\
+$S_{43}$ & $(1,2)$ & 1.758 & 16,050\\
+$S_{62}$ & $(1,2)$ & 1.758 & 19,478\\
+$S_{83}$ & $(0,7)$ & 1.758 & 5,222\\
+$S_{86}$ & $(0,8)$ & 1.758 & 264\\
+$S_{87}$ & $(0,7)$ & 1.758 & 1,400\\
+$S_{16}$ & $(5,8)$ & 1.758 & 16,782\\\bottomrule
+\end{tabular}
+\end{center}
+True-twin relabeling extends each marked certificate within its corresponding classes. These are support comparisons, not additional full-parent closures.
+\section{Exact replay}
+Run \texttt{python3 -I -B -S replay/check.py}. The standard-library checker verifies the canonical parent identities, the sharp scalar identities and the seven marked tangent certificates. No numerical optimizer is needed.
+\begin{thebibliography}{9}\small
+\bibitem{v125} \href{https://github.com/isobed18/dots-maths/tree/f44fcea1a61a70b0c7a96237289f19f120bec202/papers/pentagon-sdp/2026-12-22-v125}{Ordinary Gram comparison for fifty-seven twelve-site parent boxes}, Release 125, 2026.
+\bibitem{v127} \href{https://github.com/isobed18/dots-maths/tree/c5aaed018d3aa662f639acba57ea68d556359084/papers/pentagon-sdp/2026-12-22-v127}{Three further twelve-site parent boxes for ordinary Gram comparison}, Release 127, 2026.
+\end{thebibliography}
+\end{document}

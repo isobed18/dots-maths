@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 134](2026-12-22-v134/README.md): sharp abstract four-contact bank cap 3(2−√2) and seven additional twelve-site order-free marked support comparisons; whole-parent count unchanged.
 - [22 December 2026, release 133](2026-12-22-v133/README.md): full independent S80 box at original capacity via paid-exterior Schur transport and exact negative-total correlation bounds; cumulative 69/147.
 - [22 December 2026, release 132](2026-12-22-v132/README.md): full S36 box; joint-law product certificates for the final five compatible families; cumulative 68/147.
 - [22 December 2026, release 131](2026-12-22-v131/README.md): full S71, S88 and S102 boxes via singleton-deleted sign and family-floor certificates; cumulative 67/147.
