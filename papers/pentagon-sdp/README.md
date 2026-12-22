@@ -1,7 +1,8 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 110](2026-12-22-v110/README.md): full order-free q772 and exact-A q773 at original capacity; 16/20 terminal E16 profiles.
 - [22 December 2026, release 109](2026-12-22-v109/README.md): full order-free q1796 and q1797 at original capacity; 15/20 terminal E16 profiles.
 - [22 December 2026, release 108](2026-12-22-v108/README.md): order-free q5 mixed contact criteria, either full-family or live-twin quota per deletion; not full q5.
-- [22 December 2026, release 107](2026-12-22-v107/README.md): order-free residual regimes for E16 q772/q773/q1797; exact vertex and five-site calibrated Schur certificates; release 109 closes q1797.
+- [22 December 2026, release 107](2026-12-22-v107/README.md): order-free residual regimes for E16 q772/q773/q1797; exact vertex and five-site calibrated Schur certificates; releases 109 and 110 close q1797 and q772; 110 also closes exact-A q773.
 - [22 December 2026, release 106](2026-12-22-v106/README.md): E10 q261 comparison at original capacity when the omitted A site is exact, without any B-order requirement.
 - [22 December 2026, release 105](2026-12-22-v105/README.md): E10 full order-free double-C q260 at original capacity via exact deletion tangents and rank-two repair; three selected E10 support orbits remain.
 - [22 December 2026, release 104](2026-12-22-v104/README.md): E16 terminal q6 at original capacity via 118 exact signed-row certificates; 13 of 20 terminal profiles covered.

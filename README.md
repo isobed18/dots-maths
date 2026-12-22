@@ -18,9 +18,10 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Three C omissions in E16: a full comparison and an exact-A extension](papers/pentagon-sdp/2026-12-22-v110/README.md) | Full q772 and exact-A branch of q773, order-free at original capacity; sixteen of 20 terminal profiles covered. |
 | 22 December 2026 | [Donor bounds for the two full-C omissions of E16](papers/pentagon-sdp/2026-12-22-v109/README.md) | Full order-free q1796 and q1797 at original capacity; fifteen of 20 terminal profiles covered. |
 | 22 December 2026 | [Two contact criteria for an E10 mixed omission](papers/pentagon-sdp/2026-12-22-v108/README.md) | Order-free sufficient q5 conditions using either contact quota independently per deletion; twin masses at least 7/40 suffice. |
-| 22 December 2026 | [Residual regimes for three C-rich omissions of E16](papers/pentagon-sdp/2026-12-22-v107/README.md) | Order-free q772/q773/q1797 residual thresholds, including five-site calibrated Z-Schur transfer; release 109 closes q1797. |
+| 22 December 2026 | [Residual regimes for three C-rich omissions of E16](papers/pentagon-sdp/2026-12-22-v107/README.md) | Order-free q772/q773/q1797 residual thresholds, including five-site calibrated Z-Schur transfer; releases 109 and 110 close q1797 and q772; 110 also closes exact-A q773. |
 | 22 December 2026 | [The exact-A branch of the E10 double-C omission](papers/pentagon-sdp/2026-12-22-v106/README.md) | Order-free q261 when the omitted A site has zero residual; strict C-deletion checks and paired repair. |
 | 22 December 2026 | [The order-free double-C omission of E10](papers/pentagon-sdp/2026-12-22-v105/README.md) | Full order-free q260 at original capacity; strict coordinate-deletion tangents and rank-two repair. Three selected E10 support orbits remain. |
 | 22 December 2026 | [The terminal B–C omission of E16](papers/pentagon-sdp/2026-12-22-v104/README.md) | B-terminal q6 at original capacity: 118 exact signed-row certificates; thirteen of 20 terminal profiles covered. |

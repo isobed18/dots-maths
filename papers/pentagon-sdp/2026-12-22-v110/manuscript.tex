@@ -1,0 +1,96 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Three C omissions in E16: a full comparison and an exact-A extension}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity whenever an E16 minimizing law omits exactly three C sites. The nearby case with an additional omitted A site follows when that site is exact. The proof bounds an augmented Schur form on the residual hyperplane without requiring it to be a Z-matrix.
+\end{abstract}
+\section{Setup and donors}
+Use cyclic classes \(A=\{0\}\), \(B=\{1,5,6,7\}\), \(C=\{2,8,9,10\}\), \(D=\{3\}\), \(F=\{4\}\) and \(M=2I+U\), with independent neighboring weights in \([0,2-\sqrt2]\) and zero elsewhere. Ordinary comparison at original capacity means \(K=M-\lambda\one\one^\top\) is SPN, where \(\lambda=\min_{p\in\Delta}p^\top Mp\) on the probability simplex. Normalize a minimizing law \(q\) to mass \(Q=1/\lambda\); then \(Kq=Mq-\one\ge0\), zero on the support, and \(q_i\le1/2\). Say a site is exact if its residual is zero.
+\begin{theorem}
+E16 has ordinary comparison at original capacity in each of the following cases, without any order or selection assumption: a minimizing law omits exactly three C sites (q772); or it omits exactly A and three C sites with zero residual at A (the exact-A branch of q773). Neither condition restricts the three C residuals.
+\end{theorem}
+Label the live C site C10. Start with q772, let \(P\) be the raw live block, \(R=P^{-1}\), \(V\) the three exterior columns, \(r=V^\top q_S-\one\), and \(H=2I-V^\top RV\). The q772 core is positive definite by \cite{v107}. For a column \(v\) set \(t_v=\max_{j\in S}(Rv)_j/q_j\), positive since \(\one^\top Rv=1+r_v>0\). A maximizing coordinate is a donor. The vector \(y=q_S-Rv/t_v\) is nonnegative, zero at the donor, and satisfies \(Py=\one-v/t_v\). Hence \(y_i\le(1-v_i/t_v)/2\). For \(z\ge0\), set \(\tau=t^\top z\), \(\rho=r^\top z\). The vector \((\tau q_S-RVz,z)\) is nonnegative of mass \(\tau Q-\rho\). Its centered energy is \(z^\top Hz+2\tau\rho-\rho^2/Q\), proving copositivity of
+\[
+ J=H+rt^\top+tr^\top-rr^\top/Q.
+\tag{1}
+\]
+On \(r^\perp\), \(J\) and \(H\) agree; this is the donor construction of \cite{v109}.
+
+Use outward cap \(a=293/500\). C10 cannot donate: its off-diagonal live column \(w_C\), supported on \(B,D\), would satisfy \(w_C^\top y=1\) and \(w_C^\top q_S=1-2q_{10}\). Enlarge this column within the caps to pressure one, which is possible since a genuine omitted C column reaches pressure at least one on that bank. The enlarged column has nonpositive inverse pairing with \(v\) by \(Rv=t_v(q_S-y)\), contrary to the strict paired-column bound of \cite{v107}. F cannot donate, since it has no contact with \(v\) and its two live neighbors yield at most \(a<1\) at \(y\). A donor in \(B,D\) gives \(1-v_j/t_v\le a\), so \(t_v\le T=a/(1-a)\). Only A requires a separate estimate.
+\newpage
+\section{The A-donor estimate}
+Delete A from the core and let \(R_0\) be the inverse on B4,C10,D,F. Let \(w\) be the A column there, on B and F, set \(x=\sum_B w_i\), and write \(\phi_v=w^\top R_0v\). Define
+\[
+ g=2-a^2/2,\quad h=2-2a^2-a^2/g,\quad L=2a^2+a^2/g,\quad
+ J_0=1+L/h,\quad \ell=a^2J_0/(2g),\quad d_0=5a-2.
+\]
+For clarity, if \(e=U_{DF}\), \(g_e=2-e^2/2\), and \(b=(b_B,b_D)\) is the C10 contact column, elimination of F then C10 gives, for two columns \(u,v\) supported on B,D,F,
+\[
+ u^\top R_0 v=\tfrac12u_B^\top v_B+\frac{u_D'v_D'}{g_e}
+ +\tfrac12u_Fv_F+\frac{\Lambda_u\Lambda_v}{h_e},\quad
+ \begin{gathered}
+ u_D'=u_D-eu_F/2,\quad \Lambda_u=b_B^\top u_B/2+b_Du_D'/g_e,\\
+ h_e=2-\|b_B\|^2/2-b_D^2/g_e.
+ \end{gathered}
+\]
+Here \(g_e\ge g\), \(h_e\ge h\), and \(0\le\Lambda_v\le L\) for a C-type column \(v\). Its B deficit from cap is at most \(d_0-2r_v\) by its five-slot pressure. The direct B overlap and the adverse D/C10 terms thus give
+\[
+ \tfrac a2\max(0,x-d_0+2r_v)-\ell w_F\le\phi_v\le a x J_0/2.
+\tag{2}
+\]
+Indeed \(w_D'=-ew_F/2\) and \(\Lambda_w\ge-a^2w_F/(2g)\) give the lower adverse terms; \(\Lambda_w\le a x/2\) gives the upper one.
+
+A positive A inverse coordinate requires \(\phi_v<0\), and hence \(x<x_*=d_0+2\ell\). The A pivot is then bounded by
+\[
+ p=2-w^\top R_0w\ge p_0=2-a x_*/2-a^4/(4g)-a^2/2-(a x_*/2)^2/h>1,
+\]
+using \(|\Lambda_w|\le\max(a x/2,a^3/(2g))\le a x_*/2\). The exact A row gives \(q_A\ge (2-x-a)/4\). Consequently the possible A donor has ratio at most
+\[
+ A_* = \frac{4a\ell}{p_0(2-d_0-a)}<T,
+\]
+by maximizing the two fractional-linear pieces of \(4a[\ell-(x-d_0)_+/2]/[p_0(2-x-a)]\), which peak at \(d_0\). Thus every donor satisfies \(t_v\le T\).
+
+A C/C inverse pair on the core without A is at least \((4a-5a^2)/2+a(r_u+r_v)\) by the five-slot overlap inequality \(xy\ge a(x+y-a)\) and the nonnegative other corrections. Reinstating A changes the pair by \(\phi_u\phi_v/p\). If negative, its absolute value is at most \(a^2\ell d_0 J_0/(2p_0)\) by (2): \(x[\ell-(x-d_0)_+/2]\) is maximal at \(d_0\) on \([0,x_*]\). Thus the actual inverse pair is at least \(\beta+a(r_u+r_v)\), where \(\beta=(4a-5a^2)/2-a^2\ell d_0 J_0/(2p_0)\).
+\section{The full q772 residual hyperplane}
+Set \(R_*=5a/2-1\), \(c_1=T-a\), and \(c_0=a(2-a)/2-(2a-1)T>0\). For a pair choose the target \(v\) with the smaller residual, \(m=r_v\). If its donor is in the shared B,D contact bank, then the other four coordinates satisfy
+\[
+ u^\top y\le a\left[2-\frac{2+2r_v-a}{2t_v}\right],\qquad
+ u^\top Rv=t_v(1+r_u-u^\top y).
+\]
+The sum in the numerator drops at most the donor coefficient \(a\). Hence the pair margin \(u^\top Rv-r_u t_v-r_v t_u+r_ur_v/Q\) is at least \(c_0-c_1m\). If the target has A donor, the margin is at least \(\beta-(A_*-a)R_*-c_1m\), and the exact bounds give \(\beta-(A_*-a)R_*>c_0\). Consequently
+\[
+ J_{ij}\le c_1\min(r_i,r_j)-c_0\quad(i\ne j),\qquad J_{ii}\ge D_*=2-T-R_*^2/2>0.
+\tag{3}
+\]
+For the diagonal use \(v_i^\top Rv_i\le t_i(1+r_i)\), which follows from its donor lift with \(y\ge0\), and \(Q\ge2\) from the independent B4 trial.
+\newpage
+With at most one positive residual (3) makes \(J\) a Z-matrix, so copositivity gives PSD by absolute values. With exactly two positive residuals, the two charged coordinates on the wall either vanish or have opposite signs. Choose the lone charged coordinate sign after assigning the exact site to the other sign group (a zero exact coordinate may go either way). Write \(y_0\) for the lone magnitude and \(x_0\) for the other charged magnitude. The opposite block has nonnegative internal energy by copositivity; the cross term with its exact site is favorable by (3). Thus the total is at least \(D_* y_0^2-2(c_1m-c_0)x_0 y_0\), where \(m\) is the smaller positive residual. The wall gives \(y_0/x_0\ge m/R_*\). The affine lower bound \(D_*m/R_*-2c_1m+2c_0\) is positive at both endpoints \(0,R_*\), with upper-end value \(6447067/138000000\). If both charged coordinates vanish, copositivity on the exact coordinate suffices.
+
+With three positive residuals use coordinates \(x_i=r_i z_i\), so the wall is \(\sum_i x_i=0\). Each new diagonal is at least \(D_*/R_*^2\). The new off-diagonal entry is at most \(c_1^2/(4c_0)\) by (3): for a positive upper numerator \(c_1m-c_0\), use \(r_i r_j\ge m^2\) and \((c_1m-2c_0)^2\ge0\). Orient the lone sign as \(-L_0\); the others sum to \(L_0\) and have nonnegative internal energy by copositivity, which is preserved by positive diagonal scaling. The energy is at least
+\[
+ [D_*/R_*^2-c_1^2/(2c_0)]L_0^2,\qquad
+ D_*/R_*^2-c_1^2/(2c_0)=41023221707/216090819414>0.
+\]
+All cases give \(H\ge0\) on \(r^\perp\). Common-debit transfer \cite{v81} makes the calibrated three-site Schur block copositive, hence SPN; the transfer therefore proves ordinary comparison at the same capacity. No Z assertion about that calibrated block is needed.
+\section{The exact-A branch of q773}
+Let \(P_0\) be the original live core on B4,C10,D,F. Temporarily adjoin the omitted A site to that core, retaining its mass zero. Its exactness gives \(P'q'=\one\) on the enlarged core. The enlarged shape is the q772 core, so \(P'\succ0\) by \cite{v107}. For each C column \(v\), the added A inverse coordinate is \(-w_A^\top P_0^{-1}v/p_A<0\), where \(p_A>0\) is its Schur pivot. Strict positivity of the numerator follows from the A/C inverse-pair bound of \cite{v107}: the A column is genuine and has pressure one. In defining donors take the maximum only over sites with positive mass. The donor lift is still nonnegative at the added site, since its inverse coordinate is negative. Also \(\one^\top (P')^{-1}v=1+r_v\), so the maximum over the positive-mass sites is positive.
+
+The same C10 and F exclusions apply: the enlarged pressure-one C column has positive C/C inverse pairing in the old core, with an additional positive rank-one correction from the two strict A/C pairings. Hence all donors are in B,D and satisfy \(t_v\le T\); (3) now follows just from the shared-bank argument and the same diagonal bound. Apply the three-residual argument to the Schur block after eliminating A along with the original live core. In the actual q773 four-exterior Schur block, A has pivot \(p_A>0\) and is free in the residual wall because \(r_A=0\). Completing its square shows that the original raw Schur block is nonnegative on that wall. Transfer on the original positive-mass core now gives SPN since its exterior has order four.
+\paragraph{Exact replay.}
+Use the accompanying standard-library Python scalar checker with \texttt{python3 -I -B -S}. The independent core and inverse-pair replays are pinned in \cite{v107}. These results close q772, not all of q773 or all of E16.
+\begin{thebibliography}{9}\small
+\bibitem{v81} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/f99f4514dea3ee645d4c2917b14ddd9b0534cf16/papers/pentagon-sdp/2026-12-22-v81}{Mixed residuals in fixed-input Schur transfer}, 2026.
+\bibitem{v107} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/98b6275af159bacf5671cf12dc8ff4424ed9da78/papers/pentagon-sdp/2026-12-22-v107}{Residual regimes for three C-rich omissions of E16}, 2026.
+\bibitem{v109} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/4118a01fd0aed56e265f4ba75c222abd28aedc1e/papers/pentagon-sdp/2026-12-22-v109}{Donor bounds for the two full-C omissions of E16}, 2026.
+\end{thebibliography}
+\end{document}
