@@ -1,0 +1,74 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{One-site deletions of a thirteen-site Gram obstruction}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A previously certified thirteen-site pentagon-cone table fails ordinary Gram comparison at its original capacity. We prove that every one-site deletion admits comparison at the capacity of the deleted table. Five deletion types inherit exact single-bound comparisons at unchanged capacity; the sixth changes capacity and has a new rational positive semidefinite minorant.
+\end{abstract}
+\section{The input and the six deletion types}
+The long cyclic groups are $J,A,P,Q,B$ of sizes $(3,4,1,1,4)$, with $A=I\cup\{E\}$ and $|I|=3$. Long pairs are within or between consecutive groups. Put $M=2I_{13}+U$, with $U=0$ on long pairs and with the following constant short entries:
+\[
+ PJ=QJ=x,\qquad IQ=EQ=EB=PB=w,\qquad IB=z,\qquad
+ (x,w,z)=\left(\frac{14}{25},\frac{29289}{50000},\frac{448711}{956000}\right).
+\]
+All short entries lie below $2-\sqrt2$. For a table with raw matrix $T$, write $\lambda(T)=\min_{p\in\Delta}p^\top Tp$, where $\Delta$ is the probability simplex. The ordinary comparison condition is a PSD matrix $G\le T-\lambda(T)\one\one^\top$ entrywise with the same diagonal. The radial distance table is $2\one\one^\top-T$ and its capacity is $4-2\lambda(T)$. Release 12 \cite{v12} computes $\lambda(M)=\lambda_0=478/1681$ and proves that the full table has no comparison.
+\begin{theorem}
+Each one-site deletion of this fixed thirteen-site table has ordinary Gram comparison at its own capacity. For deletions in $I,E,P,Q,B$ the shift is $\lambda_0$; for a deletion in $J$ it is $1054/3283$.
+\end{theorem}
+Permuting sites within $J,I,E,P,Q,B$ preserves all entries, so it suffices to treat the six listed types. Use group-mass coordinates ordered $(J,I,E,P,Q,B)$. Write $j=675/478$, $\beta=25/239$, and set
+\[
+ u=(j,3/2,1/2,\beta,0,0),\qquad r=(j,0,0,0,\beta,2).
+\]
+Uniformly lifted inside each group and multiplied by $\lambda_0$, these are minimizing probability laws of $M$ \cite{v12}. For each deletion outside $J$, one law survives as indicated below. Restricting the probability simplex cannot decrease the energy minimum, so a surviving law proves that the new minimum remains $\lambda_0$.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Deleted group & $I$ & $E$ & $P$ & $Q$ & $B$\\\midrule
+Surviving law & $r$ & $r$ & $r$ & $u$ & $u$\\
+Freed incident pair & $JI$ & $JE$ & $EP$ & $JQ$ & $QB$\\\bottomrule
+\end{tabular}
+\end{center}
+Here each pair denotes a single fine pair, with its endpoint in the deleted group chosen to be the site being removed. Each is among the sixty indispensable bounds in \cite{v12}; freeing it alone makes all other pair bounds simultaneously feasible at the old shift. Restrict that repaired Gram matrix to the surviving sites. The sole freed constraint has disappeared, the diagonals retain their required values, and the shift is the actual one just proved. This gives all five comparisons without assuming that arbitrary site deletion preserves capacity.
+
+\section{Deleting a site of J}
+Now $|J|=2$. Construct a raw minorant $R$ of the twelve-site table. Retain $PJ=QJ=x$, make all $A$--$B$ entries $1943/4216$, and make all $A$--$Q$ and $P$--$B$ entries $3/10$. Set the long $P$--$Q$ entry to $-412/1375$. Keep all other long entries zero and keep the original fine diagonal. These changes only decrease coefficients; in particular $1943/4216<z<w$. The signed long entry is permitted in ordinary comparison.
+
+For $R$ the four A sites can be treated as one group. On group masses in order $(A,P,J,B,Q)$ the raw form is
+\[
+ \widehat R=\begin{pmatrix}
+ 1/2&0&0&1943/4216&3/10\\
+ 0&2&x&3/10&-412/1375\\
+ 0&x&1&0&x\\
+ 1943/4216&3/10&0&1/2&0\\
+ 3/10&-412/1375&x&0&2
+ \end{pmatrix}.
+\]
+The $J,B,Q$ core is positive definite ($J,Q$ have diagonal $1,2$ and cross coefficient $x$, and B is isolated there). Its Schur matrix on $A,P$ is
+\[
+ \begin{pmatrix}
+ 194115/8887328&-38823/231880\\
+ -38823/231880&38823/30250
+ \end{pmatrix}\succeq0,
+\]
+with positive diagonal and zero determinant. Thus $\widehat R\succeq0$, and $R\succeq0$ because within-group contrasts contribute the positive diagonal cost $2$.
+
+The nonnegative inverse-one law
+\[
+ q=(0,0,900/1054,2,275/1054),\qquad \widehat Rq=\one,
+\]
+has total mass $3283/1054$. Its uniform fine lift $q_f$ satisfies $Rq_f=\one$. Put $\lambda_J=1054/3283$; Cauchy--Schwarz for the PSD form of $R$ gives $R-\lambda_J\one\one^\top\succeq0$. The original J-deleted table agrees with $R$ on the support $J\cup B\cup Q$ of $q_f$. Hence its simplex minimum is at least $\lambda_J$ by the minorant and at most $\lambda_J$ by the normalized law $\lambda_Jq_f$. This proves the original J-deleted minimum exactly, and $R-\lambda_J\one\one^\top$ is its comparison at capacity $11024/3283$.
+
+\paragraph{Exact replay and scope.} The accompanying rational check verifies the new minorant and its pressure, and replays the five inherited single-bound comparisons with the pinned release 12 verifier. Together with ordinary comparison through eleven sites \cite{v121}, the theorem establishes that every proper induced subtable of this fixed thirteen-site table admits comparison. It leaves the general twelve-site case open.
+\begin{thebibliography}{9}\small
+\bibitem{v12} \href{https://github.com/isobed18/dots-maths/tree/e85226a0c4be7f527a4a4838a941b8c582e490f8/papers/pentagon-sdp/2026-12-19-v12}{The unique comparison obstruction core of a thirteen-site pentagon}, Release 12, 19 December 2026.
+\bibitem{v121} \href{https://github.com/isobed18/dots-maths/tree/a35ceb551509177953ddb6c65206d1c14e6da529/papers/pentagon-sdp/2026-12-22-v121}{Ordinary Gram comparison through eleven sites in radial graph cones}, Release 121, 22 December 2026.
+\end{thebibliography}
+\end{document}

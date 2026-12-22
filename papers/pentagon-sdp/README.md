@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 122](2026-12-22-v122/README.md): all six site-deletion types of the fixed thirteen-site obstruction compare at their own capacities.
 - [22 December 2026, release 121](2026-12-22-v121/README.md): all 61 maximal eleven-site radial graph-cone parents, ordinary comparison at original capacity through eleven sites, least failure in {12,13}; complete proof supplements and exact replays.
 - [22 December 2026, release 120](2026-12-22-v120/README.md): full E15 ordinary Gram comparison at original capacity, all 21 terminal profiles; completes the 61-parent eleven-site ledger.
 - [22 December 2026, release 119](2026-12-22-v119/README.md): full E16 ordinary Gram comparison at original capacity, all physical independent coefficients; 60/61 maximal eleven-site parents covered.

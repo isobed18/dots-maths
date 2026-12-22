@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [One-site deletions of a thirteen-site Gram obstruction](papers/pentagon-sdp/2026-12-22-v122/README.md) | Every proper induced subtable of the fixed obstruction compares at its own capacity; new rational comparison after deleting a J site. |
 | 22 December 2026 | [Ordinary Gram comparison through eleven sites in radial graph cones](papers/pentagon-sdp/2026-12-22-v121/README.md) | All 61 maximal triangle-free eleven-site parents; exact descent to smaller orders at original capacity; first failure size 12 or 13. |
 | 22 December 2026 | [Complete original-capacity Gram comparison for the E15 radial link](papers/pentagon-sdp/2026-12-22-v120/README.md) | Full physical independent box; all 21 terminal profiles, completing the 61-parent eleven-site ledger. |
 | 22 December 2026 | [Ordinary Gram comparison for the full E16 radial link](papers/pentagon-sdp/2026-12-22-v119/README.md) | All physical independent coefficients; closes the four remaining omission profiles; 60 of 61 maximal eleven-site parents covered. |
