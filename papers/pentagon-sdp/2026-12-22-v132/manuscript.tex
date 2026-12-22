@@ -1,0 +1,103 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Joint-law product certificates for a twelve-site Gram comparison}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at the original capacity for the entire independent physical coefficient box of the maximal twelve-site link $S_{36}$. A singleton-residual screen and family-specific retained-edge bounds leave five two-profile families. Joint-law product relaxations with shared edge coefficients exclude every surviving sign chart by exact integer Farkas certificates. The result raises the certified cover to 68 of the 147 maximal twelve-site links.
+\end{abstract}
+\section{Comparison and the finite profile screen}
+Let $a=2-\sqrt2$ and $M=2I+U$ on twelve unit radial sites, with independent coefficients $U_{ij}\in[0,a]$ on genuine link edges and zero nonedge coefficients. Set $\lambda=\min_{p\in\Delta}p^\top Mp$ on the probability simplex and $K=M-\lambda\one\one^\top$. Ordinary Gram comparison at capacity $4-2\lambda$ means that $K$ is SPN, i.e. a sum of a positive semidefinite and an entrywise nonnegative matrix \cite{v125}.
+\begin{theorem}
+For the canonical twelve-site graph $S_{36}$ of \cite{v125}, the matrix $K$ is SPN throughout the independent physical coefficient box.
+\end{theorem}
+Choose, from the downward trims preserving $\lambda$, one with minimum total retained coefficient. Compactness gives a minimizer, and removed coefficients can be restored in the nonnegative summand. For a minimizing law $q$, use inverse-one normalization $q^\top Mq=\one^\top q=1/\lambda$; more explicitly, $q$ is the probability minimizer divided by $\lambda$. Write $Mq-\one\ge0$, with equality on the live support, and put
+\[
+ O(q)=\{i:q_i=0\},\qquad R(q)=\{i:(Mq)_i>1\}.
+\]
+Here $R(q)$ is the positive residual set; $R(q)\subseteq O(q)$ and each live mass is at most $1/2$. Every omitted site needs at least four retained edges to live neighbors, since $3a/2<1$. Every genuine retained edge has some minimizing law for which both endpoints have exact pressure and at least one is live \cite[Corollary 25]{dh}. In a non-SPN trim every minimizing law has at least two omissions, and a law with just two omissions pays both \cite[Lemmas 3.1--3.2]{sm}.
+
+We use the sign-cut and supported-residual criteria of \cite{v125,v127}. For a total-zero direction, putting $a$ on crossing edges and zero on same-sign edges gives a lower quadratic form on its orthant. Strict positive definiteness on a coordinate-deleted tangent for all cut forms makes that coordinate a universal stable anchor. The supported-residual lemma of \cite{v125}, which uses the one-negative-eigenvalue SPN criterion \cite[Lemma 5.4]{zhou}, implies that every $R$ in a non-SPN trim meets the possible unstable omission-eligible coordinates for the realized stable sign signature. The universal stable anchors are $2,3,8,9,11$. There is one relevant signature (bit mask 2312 relative to anchor 2), with unstable eligible labels $0,1,10$.
+
+For two distinct profiles $(O,R)$ and $(P,Q)$, cross-energy symmetry requires $R\not\subseteq P$ exactly when $Q\not\subseteq O$. If the cross energy is zero, their midpoint gives $(O\cap P,R\cup Q)$. The secant of laws of distinct profiles is nonzero and has nonpositive raw energy; it vanishes on $O\cap P$, with strict opposite signs on the two sides of the set difference. Thus at least one compatible cut must fail strict positivity on the common deleted tangent, even with the compulsory degree-four floors from \cite{v127}. We also apply the singleton-residual principal-deletion criteria below and in \cite{v127}. Propagate the four-contact requirement using possible witnesses and these pair tests, and retain every nonempty compatible family with all required midpoint profiles and enough live neighbors among its possible witnesses for each omission. When testing a particular pair, it is also valid to impose the four-contact floors whenever an omitted vertex has exactly four live neighbors in the original link. Every actual full set of profiles in a non-SPN trim survives these necessary tests; the search includes families of all sizes, not only pairwise or minimal witnesses.
+
+\section{A family-specific certificate}
+Let $S$ be the parent under consideration and $\mathcal F$ a candidate family. Define its allowed edge graph by
+\[
+ E(H)=\bigcup_{(O,R)\in\mathcal F}\{\{i,j\}\in E(S):\{i,j\}\cap R=\varnothing,\ \{i,j\}\not\subseteq O\}.
+\]
+If $\mathcal F$ is the full actual profile family, all retained edges are in $H$, by the retained-edge witness requirement. For any $(O,R)\in\mathcal F$ and $i\in O$, fewer than four live neighbors in $H$ is impossible. Exactly four forces each of those four edges to be retained and to have coefficient at least $\delta=2-3a$. Indeed, their contributions to the omitted pressure sum to at least $1$; any three contribute at most $3a/2$, and the remaining mass is at most $1/2$. Take the union of all such forced floors over the family. This argument permits forcing a floor even at a vertex of higher degree in the original parent.
+
+For a chosen pair of distinct profiles $(O,R),(P,Q)$ in the family, let $z=x-q$ be the secant between their inverse-one laws. Thus $\one^\top z=0$, $z_{O\cap P}=0$, $z_i>0$ on $O\setminus P$, and $z_i<0$ on $P\setminus O$. Its raw energy is nonpositive. For each sign mask $m$ compatible with these strict signs, use the lower cut form on $H$: put $a$ on crossing edges, $\delta$ on forced same-sign edges, zero otherwise. If this is strictly positive definite on the common deleted tangent, the mask is impossible. For every remaining mask, build interval row bounds for $Mz$. With outward rational cap $b=293/500>a$ and inner floor $d=2-3b=121/500<\delta$, the diagonal is two, entries outside $H$ are zero, and allowed genuine entries have interval $[d,b]$ if forced and $[0,b]$ otherwise. In each row $i$, multiply by the known signs of $z_j$ to choose lower and upper coefficients, obtaining
+\[
+ L_i z\le (Mz)_i\le U_i z .
+\]
+Exact pressure at $x$ implies $(Mz)_i\le0$ for $i\notin Q$, hence $-L_i z\ge0$; exact pressure at $q$ implies $(Mz)_i\ge0$ for $i\notin R$, hence $U_i z\ge0$. Append the sign rows and the equations of total zero and common omissions, each equation written as two inequalities. All these rows are nonnegative on an actual secant. Write their integer-scaled forms as $B_j z\ge0$. Since a universally stable anchor $h$ has strictly positive deleted tangent and $z\ne0$ is nonpositive, $z_h$ is strictly nonzero. Writing its mask sign as $\sigma_h\in\{-1,1\}$, an exact identity
+\[
+ \sum_j c_j B_j=-D\sigma_he_h^{\top},
+ \qquad c_j\in\mathbb Z_{\ge0},\quad D\in\mathbb Z_{>0},
+\]
+is therefore a contradiction: the left side has nonnegative evaluation at $z$, while the right side has strictly negative evaluation. Reversing the secant and interchanging the two profiles is immaterial. The identities may equivalently be checked in a basis of the common-deleted zero-sum tangent, eliminating its linear equations; we use the original twelve coordinates here.
+
+\section{Singleton-residual deletion}
+Suppose an actual minimizing law $x$ has $R(x)=\{i\}$. On the coordinate set $J=\{0,\dots,11\}\setminus\{i\}$, the principal matrix $K_J$ annihilates $x_J$, since all pressures there are exact. Let $T=O(x)\setminus\{i\}$. Any vector of total sum zero on $J$ whose coordinates on $T$ have one weak sign can be oriented so those coordinates are nonnegative. Adding a sufficiently large multiple of $x_J$ makes the oriented vector entrywise nonnegative, without changing its $K_J$ energy. Copositivity of $K_J$ then gives nonnegative energy. Thus a negative tangent direction must have both a strictly positive and a strictly negative coordinate on $T$.
+
+Consequently a candidate singleton-residual profile is impossible in a non-SPN trim if every full non-strict lower cut mask consistent with the realized signature and with both signs on $T$ becomes strictly positive definite after deletion of $i$. Indeed a negative tangent on $J$ extends to a full negative tangent with zero coordinate at $i$ and has a sign mask among those tested. This contradicts the strict positive definiteness assumption. All tangents on $J$ are therefore nonnegative. Centering an arbitrary vector on $x_J$ without changing energy makes it a zero-sum vector, so $K_J$ is positive semidefinite. Shaked--Monderer Lemma 3.1 \cite{sm} implies that $K$ is SPN. The criterion is applied in the initial screen along with the bipartite deletion test of \cite{v127}.
+
+\section{Joint-law product bounds}
+The singleton screen leaves 70 of the original 78 profiles for $S_{36}$. The family search visits 1,405 candidate states and finds 42 complete families. The family-specific edge and signed-row tests eliminate 37 of them by 182 exact identities using 1,986 positive integer multipliers. Each remaining family is a pair with one common profile $(3073,1024)$, in bit-mask notation. The other profiles are $(5,5)$, $(513,513)$, $(517,5)$, $(517,513)$ and $(517,517)$. To exclude them, retain the actual two laws $q,x$, not just their secant.
+
+For every edge $e=\{i,j\}$ of the permitted graph $H$, introduce its coefficient $u_e$ and four product variables $v_{e,i}^q,v_{e,j}^q,v_{e,i}^x,v_{e,j}^x$ representing $u_e q_i,u_e q_j,u_e x_i,u_e x_j$. Bounds are $u_e\in[l_e,b]$, with $b=293/500$ and $l_e=d=121/500$ on compulsory floor edges, zero elsewhere. The normalized masses live in $[0,1/2]$, fixed to zero at the omissions. For either law $y$ and endpoint $k$, write $L\le y_k\le H_0$ for its mass interval. Every true product $v=u_e y_k$ satisfies
+\begin{align*}
+ v&\ge l_e y_k+L u_e-Ll_e,&
+ v&\ge b y_k+H_0u_e-H_0b,\\
+ v&\le l_e y_k+H_0u_e-H_0l_e,&
+ v&\le b y_k+L u_e-Lb.
+\end{align*}
+These are the four bounding inequalities obtained by multiplying two nonnegative endpoint deviations. In each surviving sign mask, $\sigma_k(x_k-q_k)\ge0$. Since both product variables share the coefficient $u_e$, they also obey
+\[
+ l_e\sigma_k(x_k-q_k)\le
+ \sigma_k(v^x_{e,k}-v^q_{e,k})\le b\sigma_k(x_k-q_k).
+\]
+Append the normalized pressure constraints for each law, represented by $2y_i+\sum_{\{i,j\}\in E(H)}v^y_{\{i,j\},j}\ge1$, with equality unless $i\in R(y)$.
+
+There are two additional bounds from the physical coefficients. For an omitted site $i$, let $J_i$ be its allowed live neighbors. Then
+\[
+ \sum_{j\in J_i}y_j\ge 1/a>1707/1000,
+ \qquad \sum_{j\in J_i}u_{\{i,j\}}\ge2.
+\]
+The first follows by bounding each coefficient by the physical cap $a=2-\sqrt2$; the second by bounding every live mass by $1/2$. The canonical graph has an independent set $\{2,4,5,6,7,9\}$. The uniform probability law on these six sites has energy $1/3$, giving $\lambda\le1/3$. Thus append
+\[
+ \sum_i q_i=\sum_i x_i,\qquad \sum_i q_i\ge3 .
+\]
+All constraints describe an outer relaxation: a genuine pair necessarily supplies feasible variables. No claim about converse realizability is required.
+
+\section{Exact joint infeasibility}
+For each compatible sign mask surviving the family's strict lower-cut tests, collect the preceding linear inequalities, including all mass, coefficient and product box bounds, as $A_j w\le b_j$. Rational rows are scaled by positive integers. Integer coefficients $c_j>0$ with
+\[
+ \sum_j c_j(A_j,b_j)=(0,-D),\qquad D>0,
+\]
+certify infeasibility by summing inequalities to obtain $0\le-D$. This criterion does not depend on strict coordinate signs or on an optimization solver. The five surviving profile pairs admit such certificates on all 30 oriented charts, with 2,534 positive integer multipliers in total. Their infeasibility excludes every candidate family.
+
+\section{Exact replay}
+The bundled replay regenerates the canonical link and its finite profile family census, verifies the signed-row exclusions for 37 families, and constructs every joint-law inequality anew for the other five. The four product bounds and shared-coefficient differences are rational; selection of compatible cuts uses exact arithmetic in $\mathbb Q(\sqrt2)$. Every integer identity is checked coefficient by coefficient. Run
+\[
+\texttt{python3 -I -B -S replay/check-s36.py}.
+\]
+No numerical optimizer is needed. The result is a full independent physical box comparison at the original capacity, bringing the twelve-site certified cover to 68 of 147.
+\begin{thebibliography}{9}\small
+\bibitem{v125} \href{https://github.com/isobed18/dots-maths/tree/f44fcea1a61a70b0c7a96237289f19f120bec202/papers/pentagon-sdp/2026-12-22-v125}{Ordinary Gram comparison for fifty-seven twelve-site parent boxes}, Release 125, 2026.
+\bibitem{v127} \href{https://github.com/isobed18/dots-maths/tree/c5aaed018d3aa662f639acba57ea68d556359084/papers/pentagon-sdp/2026-12-22-v127}{Three further twelve-site parent boxes for ordinary Gram comparison}, Release 127, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\bibitem{zhou} H. Zhou, \href{https://arxiv.org/html/2611.38525v3#S5}{Asymptotic Spectral Geometry and the Complexity of Tensors}, arXiv:2611.38525v3, 2026, Lemma 5.4.
+\end{thebibliography}
+\end{document}
