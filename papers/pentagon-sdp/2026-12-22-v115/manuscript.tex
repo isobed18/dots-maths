@@ -1,0 +1,76 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Donor criteria and a common-debit obstruction for E16 q773}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two order-free sufficient conditions for ordinary Gram comparison for the E16 q773 omission, without residual-ratio restrictions. A rational physical example has ordinary comparison at original capacity but admits no common calibrated debit with a copositive Schur block. The example distinguishes the common-debit method from ordinary comparison itself.
+\end{abstract}
+\section{Two sufficient donor conditions}
+Use cyclic classes \(A=\{0\},B=\{1,5,6,7\},C=\{2,8,9,10\},D=\{3\},F=\{4\}\), and \(M=2I+U\), with independent neighboring coefficients in \([0,2-\sqrt2]\), all others zero. Let \(\lambda=\min_{p\in\Delta}p^\top Mp\), \(K=M-\lambda\one\one^\top\), and call comparison ordinary at this capacity when \(K\) is SPN. Normalize a q773 minimizing law \(q\) to mass \(Q=1/\lambda\), omitting A0 and exactly three C sites. Label its live C site C10. On its live support \(S\) let \(P=M[S]\), \(R=P^{-1}\), and write the exterior columns as \(v_i\). By \cite{v107}, \(P\succ0\); \(Pq_S=\one\), the residuals are \(r_i=q_S^\top v_i-1\ge0\), and \(q_j\le1/2\). Define \(t_i=\max_{j\in S}(Rv_i)_j/q_j\); a maximizing coordinate is a donor.
+\begin{theorem}
+For an actual q773 law, ordinary comparison holds at original capacity if each of its three C columns has a B donor, or if the live D--F coefficient \(e\) is at most \(1/30\). No condition is imposed on the residual ratios or on terminal order.
+\end{theorem}
+Use outward cap \(a=293/500\), residual bound \(R_*=5a/2-1\), and \(Q\le7/2\). For a target column \(v\), the donor vector \(y=q_S-Rv/t_v\) is nonnegative, zero at a donor, and \(Py=\one-v/t_v\). In particular \(y_j\le(1-v_j/t_v)/2\). C10 cannot donate: its off-diagonal column can be enlarged to pressure one on B,D, since a genuine C column reaches pressure at least one there. At a putative C10 donor the enlarged column has dot product at least one with \(y\), hence inverse pairing with \(v\) nonpositive. This contradicts the positive C/C and A/C pair bounds in \cite{v107}. An unsupported D or F row has degree at most two and cannot donate. Thus A targets donate at B or F, and C targets at B or D. Applying \(Py=\one-v/t_v\) at a donor gives respectively the bounds
+\[
+ B_*=\frac a{1-a/2},\qquad f_*=\frac a{1-e/2},\qquad T=\frac a{1-(a+e)/2}
+\]
+for B, F, D donors. Here B and F have one live neighbor; D has C10 and F.
+
+For a partner column \(u\), let \(k_0\) count its contacts other than the donor, and \(\ell\) the target contacts outside those \(k_0\) sites. Because \(\sum v_j\ge2+2r_v\), we have \(u^\top y\le a[k_0/2-(2+2r_v-\ell a)/(2t_v)]\). Consequently the measured pair margin of \cite{v109} has lower bound
+\[
+ u^\top Rv-r_u t_v-r_vt_u+r_ur_v/Q\ \ge\ 
+ \frac{a(2-\ell a)}2-(k_0a/2-1)t_v-(t_u-a)r_v+r_ur_v/Q.
+\tag{1}
+\]
+The counts \((k_0,\ell)\) are \((4,1)\) for C/C, \((4,2)\) for a shared B donor of an A/C pair, and \((5,1)\) for an unshared donor of an A/C pair.
+\newpage
+For the first condition, all \(t\le B_*\). For C/C use (1) directly. For A/C put \(x=r_A,y=r_C\). If \(x\le1/9\), take the A target, allowing the weaker unshared F bound; if \(x\ge1/9\), take the C target at a B donor and use \(xy/Q\ge 2y/63\). The respective rational lower margins (C/C and the two mixed cases) are
+\[
+ 2004999/12625000,\quad6047813/3181500000,\quad1989187/1060500000.
+\]
+For the second condition, take \(T,f_*\) at \(e=1/30\). C/C uses \(T\); A/C with a C donor at B is covered as above. If C donates at D and A at F, take the A target with \(t_A\le f_*\), \(t_C\le T\); its lower margin is \(a(2-a)/2-R_*(f_*+T-a)>0\). The C/C margin is also positive.
+
+It remains that C donates at D and A at B. Let \(c=B_*-a\), \(k=T-a\), \(x_0=2a-1\), \(F_0=a(2-a)/2-R_*T\), \(B_0=a(2-2a)/2-x_0 B_*\). Taking each target in (1) gives lower bounds
+\[
+ F_0-cy+2xy/7,\qquad B_0-kx+2xy/7.
+\]
+The first decreases with \(y\) and the second increases. Since \(F_0-B_0=c x_0-kR_*\), their maximum is minimized over \(0\le y\le R_*\) at \(y_*=(x_0-k(R_*-x)/c)_+\le x_0\). The resulting value \(B_0-kx+2xy_*/7\) decreases with \(x\), since \(k>(2/7)(x_0+kR_*/c)\). Its minimum is \(B_0-(k-2x_0/7)R_*=483280339/732098500000>0\). Thus all measured margins are positive in both conditions. The measured donor lemma of \cite{v109} proves ordinary comparison.
+\section{Separate calibrated debits}
+For any actual law with \(P\succ0\) and at most four exterior sites, ordinary comparison is equivalent to the existence of nonnegative columns \(D_i\) with \(q_S^\top D_i=r_i\) such that the raw exterior Schur block after replacing \(v_i\) by \(v_i-D_i\) is copositive. For necessity, an SPN split \(K=L+N\), \(L\succeq0,N\ge0\), satisfies \(Lq=0,Nq=Kq\) and \(N[S]=0\) by \(q^\top Kq=0\) and positivity on the live support. Take the columns \(N[S,i]\); the new Schur block is a PSD matrix plus the nonnegative remaining exterior block of \(N\), hence copositive. Conversely split that copositive block into PSD and nonnegative parts in order at most four \cite[Theorem 5.1]{sm}. Subtract the nonnegative part from the exterior. The full raw matrix is now PSD by the Schur complement and sends \(q\) to \(\one\). Centering by \(\lambda\one\one^\top\) preserves PSD. Restoring the separately subtracted nonnegative coefficients proves comparison. The common-debit method is the restriction \(D_i=r_i d_*\) with \(d_*\ge0\), \(q_S^\top d_*=1\).
+\newpage
+\section{A physical example with no common debit}
+Use live order \((1,5,6,7,3,4,10)\) and exterior order \((0,2,8,9)\). Put \(\kappa=117/200\) and take only DF and DC10 at \(\kappa\) in the live off-diagonal. Write \(g_0=2-\kappa^2\), \(d=(1-\kappa)/g_0\), \(f=(1-\kappa d)/2\). The live masses are \(q_S=(1/2,1/2,1/2,1/2,d,f,f)\), so \(Pq_S=\one\). Denote the exterior columns by \(A,E,E,C_+\). The A column has its four B and one F coefficients \(\kappa\); the two identical exact columns \(E\) have B entries \((2(1-\kappa d)-2\kappa,\kappa,\kappa,0)\) and D entry \(\kappa\). The final column \(C_+\) has D entry \(\kappa\), first three B coefficients \(.501157,.533986,.545312\), and its fourth chosen to have pressure \(1+r_C\) with \(r_C=r_A/100\), \(r_A=q_S^\top A-1>0\). Unlisted entries are zero. Every raw contact is in \([0,\kappa]\subset[0,2-\sqrt2]\).
+
+An explicit independent calibration replaces A's B entries by \((.507984,.508863,.460932,.574525)\), its F and C10 coefficients by \(.569978,-.017278\), and its D coefficient by the unique value giving pressure one. Denote the resulting column by \(A'\). Replace \(C_+\) by \(C'=C_+-r_C e_D/d\). Both replacements are pointwise decreases. For any columns \(u,v\), write \(G(u,v)=u^\top Rv\); explicitly this is half the dot product on B,F,C10 plus
+\[
+ \frac{[u_D-\kappa(u_F+u_{10})/2][v_D-\kappa(v_F+v_{10})/2]}{g_0}.
+\]
+The two exact \(E\) coordinates have Schur block \(2I-G(E,E)\one\one^\top\), with symmetric pivot \(2p\), \(p=1-G(E,E)>0\), and contrast eigenvalue two. Eliminating them gives inverse form \(G_E(u,v)=G(u,v)+G(E,u)G(E,v)/p\) on the two other columns. The exact residual diagonals \(2-G_E(A',A'),2-G_E(C',C')\) are positive and their Schur determinant exceeds \(3/100000\). Hence the calibrated raw matrix is PSD, sends \(q\) to \(\one\), and lies entrywise below \(M\). It proves ordinary comparison at \(1/Q\); since the original \(q/Q\) attains this bound, \(1/Q\) is the original capacity parameter. In contrast, the uncalibrated raw Schur form is negative on its residual hyperplane: take the A and paid C coordinates \(-1/100,1\) and optimize the two exact coordinates. Its value is less than \(-9/1000\).
+
+Now suppose a common debit \(d_*\ge0\), \(q_S^\top d_*=1\), made the calibrated Schur block copositive. Write \(b_j=e_j/q_j\), \(\theta=q_D(d_*)_D\), so \(d_*\) is a convex combination of the \(b_j\). The exact bound \(G(E,C_+)-r_C\max_jG(E,b_j)>1/2\) means that, on the paid C ray, optimization over the two exact coordinates gives nonnegative coefficients. Copositivity thus requires
+\[
+ G_E(C_+-r_Cd_*,C_+-r_Cd_*)\le2.
+\]
+Put \(\nu_j=G_E(C',b_j)\) and \(\eta=\nu_D-\max_{j\ne D}\nu_j>2\). Expanding around \(C'\) in the positive inverse form shows the left side is at least \(G_E(C',C')+2r_C\eta(1-\theta)\). The exact slack \(2-G_E(C',C')<2r_C\eta/100\) therefore forces \(\theta>.99\). But then the absolute compensated D coefficient of \(A-r_A d_*\) exceeds
+\[
+ .99 r_A/d+\kappa^2/2-\kappa r_A/(200f).
+\]
+Its squared contribution divided by \(g_0\) exceeds \(2.01\). The calibrated A diagonal in the raw Schur block is consequently negative. This contradicts copositivity; subtracting further entrywise nonnegative exterior entries cannot remove the obstruction. Thus the failure is of the common-debit method, not ordinary comparison.
+\paragraph{Exact replay and scope.}
+Run the three accompanying Python scripts with \texttt{python3 -I -B -S}. They check the B-donor and weak D--F margins and the physical counterexample using rational arithmetic only. The two sufficient regions and the method obstruction do not settle all charged-A q773 inputs.
+\newpage
+\begin{thebibliography}{9}\small
+\bibitem{v107} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/98b6275af159bacf5671cf12dc8ff4424ed9da78/papers/pentagon-sdp/2026-12-22-v107}{Residual regimes for three C-rich omissions of E16}, 2026.
+\bibitem{v109} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/4118a01fd0aed56e265f4ba75c222abd28aedc1e/papers/pentagon-sdp/2026-12-22-v109}{Donor bounds for the two full-C omissions of E16}, 2026.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}

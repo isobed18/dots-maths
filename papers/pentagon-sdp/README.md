@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 115](2026-12-22-v115/README.md): two q773 donor regions and an exact obstruction to common-debit calibration, not ordinary comparison.
 - [22 December 2026, release 114](2026-12-22-v114/README.md): full original-capacity ordinary Gram comparison for E10, all independent physical link angles; 59/61 maximal parents covered.
 - [22 December 2026, release 113](2026-12-22-v113/README.md): order-free q1025 and q1029 comparison in the physical weak-D–F strip, all residuals.
 - [22 December 2026, release 112](2026-12-22-v112/README.md): full order-free E10 q1033/reflected q148 from three strict deleted tangents, extending release 98.
