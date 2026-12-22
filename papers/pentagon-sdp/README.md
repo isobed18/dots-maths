@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 90](2026-12-22-v90/README.md): strict two-coordinate order for E10 laws and full B-max-terminal q42 comparison; whole E10 remains open.
 - [22 December 2026, release 89](2026-12-22-v89/README.md): full original-capacity ordinary comparison for E32; terminal q10 closes the last gap in the 18-orbit ledger.
 - [22 December 2026, release 88](2026-12-22-v88/README.md): full terminal q34 at original capacity; terminal q10 is completed in release 89.
 - [22 December 2026, release 87](2026-12-22-v87/README.md): full terminal q18 ordinary comparison at original capacity. Release 88 additionally closes terminal q34.

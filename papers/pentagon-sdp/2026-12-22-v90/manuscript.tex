@@ -1,0 +1,55 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{A strict two-coordinate law order and terminal q42 in E10}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In E10, unlike the previously settled E32 link, equality of the mass on the three-site class need not identify a minimizing law. We establish a strictly separating pair of mass coordinates and classify the six exceptional sign forms. An additional degree-support screen excludes every distinct predecessor of the B-maximal two-B-plus-singleton omission q42 in a hypothetical non-SPN trim. This yields its original-capacity terminal comparison.
+\end{abstract}
+\section{An exact order on minimizing laws}
+E10 has consecutive classes \(A=\{0,9\}, B=\{1,5,6\}, C=\{2,8\}, D=\{3,10\}, F=\{4,7\}\). Put \(M=2I+U\), where \(U\) has independent weights in \([0,2-\sqrt2]\) on consecutive-class links, zero elsewhere. Let \(\lambda\) denote the minimum raw quadratic energy on the probability simplex and \(K=M-\lambda\one\one^\top\). For each minimizing law use the normalization of total mass \(Q=1/\lambda\); its residual \(Kq=Mq-\one\) is nonnegative and zero at its positive coordinates. Write \(q_X\) for the total mass on a class or union of classes \(X\).
+\begin{theorem}
+The pair \((q_B,q_{A\cup D})\) distinguishes any two distinct minimizing laws of E10. When two distinct laws have equal B-mass, their difference has strictly one sign on A and D and the strictly opposite sign on C and F.
+\end{theorem}
+\begin{proof}
+For distinct laws \(q,x\), let \(d=q-x\). Then \(\one^\top d=0\) and \(d^\top Md=-2x^\top Kq\le0\). Use the rational outward cap \(a=293/500>2-\sqrt2\): on opposite-sign links assign \(a\), on same-sign links assign zero, with diagonal two. The resulting outward matrix has energy at most the original on \(d\). Throughout the sign screen, assign a zero coordinate the nonpositive bit; the complement gives the same outward form. Multiply the matrix by 500 to obtain integers. In each of 1024 complementary sign pairs (one mask representative fixing bit 10), test strict positivity on the total-zero subspace by exact fraction-free elimination. Only 69 fail. The additional B-zero wall (total mass zero and B-mass zero) is strictly positive for 63 of the 69. The six remaining representatives are
+\[
+               406,436,438,468,470,500.
+\]
+Here the mask is the sum of \(2^i\) at positive sites. In every representative in this list the A,D bits are zero and the C,F bits one; the complement reverses them. For each of the six forms, the eight additional walls obtained by setting a single coordinate in \(A\cup C\cup D\cup F\) to zero and imposing total-zero and B-zero are all strictly positive (48 exact tests). Hence at a B-tie the eight outside-B coordinates must have the strict signs claimed. In particular \(d_{A\cup D}\ne0\), proving the order assertion. This is compatible with the actual equal-B-mass examples in \cite{v63}.
+
+For later use, on each of the other 63 adverse forms normalize \(d_B=1\). The quadratic is strictly convex on its affine slice, because its B-zero tangent is positive definite. For any coordinate whose zero wall on the total-zero subspace is positive definite, its sign on the nonpositive affine sublevel is constant and determined by the affine minimizer, found with rational linear equations. Exactly one oriented mask of each complementary pair is consistent with those forced signs and a positive B-mass. The positive B bits are all three in 30 masks and one of the three two-subsets in 11 masks each. In particular, every one of these B-positive oriented masks has at least two positive B coordinates. The accompanying exact checker regenerates all sign counts and tests.
+\end{proof}
+\section{Terminal comparison for two B omissions and one singleton}
+A minimal downward trim decreases only links preserving the simplex minimum and admits no retained positive link decrease singly at that capacity. A B-terminal law maximizes its mass on the B class. This choice includes the first coordinate of the order in Theorem 1, regardless of how ties are resolved.
+\begin{theorem}
+If a minimal downward trim of E10 admits a B-terminal law omitting exactly two B sites and one D site (q42), or the reflected two-B-plus-F pattern, then its centered matrix K is SPN (a sum of positive semidefinite and entrywise nonnegative matrices). Consequently ordinary Gram comparison for the original table holds at its original capacity.
+\end{theorem}
+\begin{proof}
+Suppose the trim is not SPN. Every law has each mass at most \(1/2\). An omitted site needs at least four live neighbors, since \(3a/2<1\). The normalized mass equals the maximum of \(2\one^\top y-y^\top My\) over \(y\ge0\), by the simplex minimum. It is greater than \(5/2\): a trial on the independent five sites \(B\cup D\) with all masses \(1/2\) gives that value of the orthant objective \(2\one^\top y-y^\top My\); adding a sufficiently small positive mass on an A site increases it, since the pressure there is at most \(3a/2<1\). Thus each law omits at most five sites. By \cite[Lemma 3.1]{sm} and support positivity each must omit at least two. Enumerate the degree-legal omission sets of size two through five: 77 labeled sets in 17 orbits under within-class permutations and reflection (A,C exchange and D,F exchange). The eight previously closed order-free patterns \cite{closed} have representatives
+\[
+                    34,98,106,146,178,242,404,773.
+\]
+They cannot occur in our non-SPN trim. The remaining nine patterns have 52 labeled sets, all considered below.
+
+By within-class relabeling and reflection take \(q\) with omissions mask 42 (sites 1,3,5). For any distinct law \(x\), set \(d=q-x\). Maximality gives \(d_B\ge0\). Since q omits two B sites, there can be at most one strictly positive coordinate on B in \(d\). If its sign-form pair is one of the 63 B-neutral-positive pairs, \(d_B\) cannot be zero; its positive B orientation requires at least two strictly positive B entries by the preceding proof, impossible. Thus only the six exceptional pairs remain.
+
+For each exceptional pair take every orientation with at most one positive B bit. For every one of the 52 allowable earlier omission sets, match its asymmetric omission signs in \(d=q-x\): a site omitted by x only has strictly positive difference and one omitted by q only strictly negative. Common omissions are zero. If a same-sign link has an omitted endpoint in either law with exactly four live neighbors, its weight is at least \(2-3a\), since the omitted pressure requires four contributions and the other three cost at most \(3a/2\). Use that floor on such links and zero on other same-sign links; retain the cap on opposing signs. This stronger outward form remains a lower bound on actual difference energy. The exact checker retains just 28 compatible exceptional sign/support charts and verifies that each corresponding outward form is strictly positive on the total-zero tangent with common omissions fixed zero. Hence none can have nonpositive energy. This exhausts both B-positive and B-neutral possibilities for a second law, so the terminal q is unique.
+
+At a charged omitted site, pressure at least one ensures a retained positive incident edge; its decrement direction is irreducible by minimality. The copositive edge criterion \cite[Corollary 25]{dh} gives a zero exact at that site, contradicting uniqueness. Thus \(Kq=0\) globally. Split the matrix into the live support and its three omitted sites. The live block is PSD and the cross columns are in its range: translating by the positive support of q makes arbitrary live coordinates with nonnegative exterior coordinates nonnegative, preserving energy; a nonzero coupling of a kernel direction to an exterior basis vector would violate copositivity. Completing the square gives a copositive generalized exterior Schur matrix of order three, hence SPN by \cite[Theorem 5.1]{sm}. Subtracting its nonnegative summand yields a PSD remainder, proving SPN of the trim. Restoring the removed link weights preserves this decomposition. The result needs only B-maximality, not a choice of tie resolution; it does not close nonterminal q42 or the whole E10 parent.
+\end{proof}
+\begin{thebibliography}{9}\small
+\bibitem{v63} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/8f744593fcf56314e59c519d432a40719e6217d1/papers/pentagon-sdp/2026-12-21-v63}{Three sharp negative-type bounds for the eleven-site E10 radial link}, 2026.
+\bibitem{closed} Dots Maths, E10 full omission comparisons in \href{https://github.com/isobed18/dots-maths/tree/8f744593fcf56314e59c519d432a40719e6217d1/papers/pentagon-sdp}{releases 64, 66--70, 72--73}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, Considering copositivity locally, \emph{J. Math. Anal. Appl.} 437 (2016), 1184--1195. \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{DOI}.
+\bibitem{sm} N. Shaked-Monderer, SPN graphs: when copositive = SPN, \emph{Linear Algebra Appl.} 509 (2016), 82--113. \href{https://arxiv.org/abs/1604.02172v3}{Author version}.
+\end{thebibliography}
+\end{document}
