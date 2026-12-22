@@ -1,0 +1,106 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Residual regimes for three C-rich omissions of E16}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give order-free ordinary Gram comparisons at original capacity for three omission patterns of the independently weighted eleven-site E16 link. The conclusions include zero or singleton residuals and explicit positive residual ratios. In the five-omission case a calibrated inverse-pair estimate makes the Schur block a Z-matrix, removing the dimension-four restriction of the common-debit argument.
+\end{abstract}
+\section{Setup and contrast method}
+Use cyclic classes \(A=\{0\}, B=\{1,5,6,7\}, C=\{2,8,9,10\}, D=\{3\}, F=\{4\}\). Let \(M=2I+U\), with independent neighboring weights in \([0,2-\sqrt2]\), and zero otherwise. Let \(\lambda=\min_{p\in\Delta}p^\top Mp\), \(K=M-\lambda\one\one^\top\); comparison means \(K\) is SPN (positive semidefinite plus entrywise nonnegative). For a normalized minimizing law \(q\) with support \(S\) and exterior \(E\), write \(P=M[S]\), \(V=M[S,E]\), \(Q=\one^\top q=1/\lambda\), \(r=V^\top q_S-\one\ge0\). We have \(Pq_S=\one\) and \(q_i\le1/2\). Set \(a=293/500\), \(d=5a-2\), \(b=481/500\).
+\begin{theorem}
+For omissions \(q772=C2,C8,C9\), \(q773=A0,C2,C8,C9\), or \(q1797=A0\cup C\), respectively, comparison holds for at most one positive residual. It also holds in the following regimes, without a terminal-order assumption:
+\begin{center}
+\begin{tabular}{@{}ll@{}}\toprule
+Omissions&Additional residual regime\\\midrule
+q772&all three positive, largest/smallest \(\le19/10\)\\
+q773&all four positive, largest/smallest \(\le2\)\\
+q773&A exact, all three C positive, largest/smallest \(\le19/10\)\\
+q773&one C exact, other three positive, largest/smallest \(\le41/40\)\\
+q1797&all five positive, largest/smallest \(\le8/5\)\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+All exterior blocks here are \(2I\). For each core below \(P\succ0\); write \(R=P^{-1}\). A strict positive inverse pairing \(u^\top Rv\) between distinct exterior columns gives a Z Schur block. With zero or one charged exterior, delete the charged site if present. On the remaining exact sites, \((-RV_0 z,z)\) has total zero; adding a large multiple of \(q\) when \(z\ge0\) proves raw Schur copositivity. A copositive Z-matrix is PSD by the absolute-value inequality; center the raw PSD matrix using \(M'q=\one\), and use \cite[Lemma 3.1]{sm} for the singleton deletion.
+
+The common-debit theorem \cite{v81} gives \(d_*\ge0\), \(q_S^\top d_*=1\), with \(2I-(V-d_*r^\top)^\top R(V-d_*r^\top)\) copositive if the raw Schur block is nonnegative on \(r^\perp\). For at most four exterior sites this proves SPN by \cite[Theorem 5.1]{sm}. For five sites we instead prove Z-signs after calibration.
+
+For all positive residuals, split any nonzero \(z\in r^\perp\) into two opposite sign sides. Their mass totals are \(L,sL\), \(1\le s\le r_{\max}/r_{\min}\). If \(p\) indices lie on the larger side and \(k=|E|\), then \(2\|z\|^2/L^2\ge 2(s^2/p+1/(k-p))\). The column contrasts are differences of convex combinations. For two averages on a fixed set of capped contacts with deficit sum at most \(d\), each positive and negative difference mass is at most \(d\), and each difference coordinate is at most \(a\) in absolute value. Hence the squared diameter is at most \(2(a^2+(d-a)^2)<b^2\). For q772 this is the common B,D support (five slots, sum at least 2); for q773 and q1797 it is only the common B projection (four slots, sum at least \(2-a\)). The remaining D/F contacts are treated separately.
+\newpage
+\section{Three and four omitted sites}
+\paragraph{q772.}
+The live eight-site core contains A, B, C10, D, F. The exterior C columns are supported on the independent set \(B\cup D\). On each of the 128 sign cuts, the lower raw form with diagonal \(2-6/25\), cap \(a\) on crossing links and zero on same-sign links is positive definite. This proves \(P\succ\epsilon I\), \(\epsilon=6/25\).
+Use the resolvent identity \(R=I/2-U_S/4+U_S R U_S/4\), with \(U_S=U[S]\). Distinct columns have inner product at least \(4a-5a^2\) (expand their deficits from cap); the middle term vanishes on their independent support. The vector \(U_S(u-v)\) has only the A, C10 and F entries, with magnitudes bounded by \(ad,ad,a^2\). Polarization yields
+\[
+ u^\top Rv\ \ge (4a-5a^2)/2-(2(ad)^2+a^4)/(16\epsilon)>0.
+\]
+\paragraph{q773.}
+The live core is B4, C10, D, F. Write \(w=(w_B,w_D)\) for contacts to C10 and \(e=U_{DF}\). By eliminating F then C10, put \(g_e=2-e^2/2\), \(h_e=2-\|w_B\|^2/2-w_D^2/g_e\), \(u_D'=u_D-eu_F/2\), and \(\Lambda_u=w_B^\top u_B/2+w_Du_D'/g_e\). The inverse pairing equals
+\[
+ u^\top Rv=u_B^\top v_B/2+u_D'v_D'/g_e+u_Fv_F/2+\Lambda_u\Lambda_v/h_e .
+\]
+Both denominators have positive bounds \(g=2-a^2/2\), \(h=2-2a^2-a^2/g\), proving \(P\succ0\). Each exterior B projection has sum at least \(2-a\). C/C pairings are positive by B overlap; A/C pairings are at least
+\[
+ (4a-6a^2)/2-\frac{a^3}{2g}\bigl[1+(2a^2+a^2/g)/h\bigr]>0 .
+\]
+Indeed the negative direct D term is bounded by \(a^3/(2g)\), while \(\Lambda_A\ge-a^3/(2g)\) and \(0\le\Lambda_C\le2a^2+a^2/g\).
+
+\paragraph{Exact cap vertices for paid residuals.}
+Each exterior column lies in a five-slot cap box with total deficit at most \(d\). Its vertex deficits are zero, \(a e_i\), or \(a e_i+(d-a)e_j\) for distinct \(i,j\), giving 26 vertices per type. For a fixed signed coefficient vector, inverse energy is jointly convex in the positive definite core \(P\) and column load, by \(y^\top P^{-1}y=\max_w(2y^\top w-w^\top Pw)\). Thus it suffices to use core cap vertices and column-deficit vertices; positive or negative sign-bucket averages also lie in the corresponding convex hulls. Only one A column is available, so two opposite buckets cannot both have an A representative. The B twins reduce q772 cores to \(35\cdot2^3=280\) (four B signatures across A and C10; three singleton-edge bits), and q773 cores to \(5\cdot2^2=20\). Write \(G_{uv}=u^\top Rv\) at a vertex.
+
+For three paid sites, orient a lone sign coefficient as \(-1\), with opposite mass \(s\). The raw energy is at least \(2+s^2\), so the wall polynomial is
+\[
+ 2-G_{uu}+2sG_{uv}+(1-G_{vv})s^2 .
+\]
+For q773 with all four paid, the split is either one versus three (raw bound \(2+2s^2/3\)) or two versus two (raw bound \(1+s^2\)). The corresponding coefficients change only the constant and squared terms. In all cases \(s\) lies between inverse ratio and ratio. Every vertex has strictly positive cross pairing. Thus a convex polynomial is increasing for positive \(s\), while a concave one has its minimum at an endpoint.
+
+For exactly one free (exact-residual) coordinate \(w\), perform the convex reduction for each fixed coefficient of \(w\), then eliminate that coefficient at each vertex. The paid polynomial is reduced by \((G_{wu}-sG_{wv})^2/(2-G_{ww})\), where the denominator is strictly positive in the checks. The linear coefficient is again positive, since all three inverse pairings are positive. This also covers a vector supported solely on the free coordinate. For exact A use C/C paid column representatives; for exact C use C/C, A/C or C/A. The rational endpoint replays give:
+\[
+\begin{array}{lrr}
+\text{regime}&\text{endpoint forms}&\text{strict minimum}\\\hline
+q772,\ 19/10&378560&>0.066\\
+q773,\ 2&162240&>0.165\\
+q773,\ A\text{ exact},\ 19/10&703040&>0.066\\
+q773,\ C\text{ exact},\ 41/40&2109120&>0.006
+\end{array}
+\]
+These conservative decimal lower bounds are backed by exact rational minima in the attached scripts. The common-debit argument completes both cases.
+\newpage
+\section{Five omitted sites: a calibrated Z-Schur block}
+For q1797 all four B sites are isolated in the live core, with mass \(1/2\) each. The remaining live D,F core is \(2I+eJ_2\) where \(J_2\) exchanges the two coordinates. Its two masses are \(1/(2+e)\), so \(P\succ0\) and \(Q\le3\). A/C raw inverse pairs satisfy
+\[
+ u^\top Rv\ge (4a-6a^2)/2-a^3/(4-a^2)>0
+\]
+using the four B overlaps and opposite D/F contacts. Same-type pairings are positive too. This proves the zero/singleton regime as before.
+
+For the five-charge case, define
+\[
+ H_5(s)=\tfrac12[b+2a(s-1)]^2+
+ \frac{a^2[2(s^2+1)+2as]}{4-a^2}.
+\]
+For any two original exterior columns \(u,v\), \(\|su-v\|_R^2\le H_5(s)\), where \(\|y\|_R^2=y^\top Ry\). The B contrast is bounded by matching masses as before. Each column has just one D/F contact, so the opposite-slot contrast maximizes the upper envelope for the two-by-two inverse; same-slot contrasts obey the same bound. Convexity extends this inequality to differences of averages for sign masses \(L,sL\). All four wall margins \(2(s^2/p+1/(5-p))-H_5(s)\) are positive on \([1,8/5]\).
+
+Obtain a common debit \(d_*\) with copositive calibrated Schur block by the dimension-independent first part of \cite{v81}. Write \(u'=u-d_* r_u\) and \(v'=v-d_* r_v\); both have \(q_S\)-pressure one. Order the pair so that \(s=r_v/r_u\ge1\). Then \(su'-v'=su-v\), irrespective of the debit. By Cauchy--Schwarz in the inverse form,
+\[
+ 4s\,u'^\top Rv'=\|su'+v'\|_R^2-\|su'-v'\|_R^2
+ \ \ge (s+1)^2/Q-H_5(s)
+ \ \ge (s+1)^2/3-H_5(s)>0 .
+\]
+The last quadratic is positive on \([1,8/5]\). Therefore the calibrated block is a copositive Z-matrix, hence PSD in this order too. It is not necessary to assume the COP and SPN cones coincide in order five. The calibrated raw matrix is PSD by the Schur complement, and \(M'q=\one\) gives centered PSD. Restoring the entrywise nonnegative debit finishes the proof.
+
+\paragraph{Exact replay.}
+All calculations use rational outward bounds. The attached Python scripts verify the 128 strict core cuts, the inverse-pair lower bounds, and the quadratic minima on the stated intervals. Each quadratic minimum tests both endpoints and, if convex, any interior stationary point. For q1797 the smallest wall margin is \(5433156958081/11426887500000\), and the calibrated pair margin is \(252967958081/11426887500000\). The theorem covers the listed regimes only; no whole omission orbit is closed by this result.
+
+\begin{thebibliography}{9}\small
+\bibitem{v81} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/f99f4514dea3ee645d4c2917b14ddd9b0534cf16/papers/pentagon-sdp/2026-12-22-v81}{Mixed residuals in fixed-input Schur transfer}, 2026.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}
