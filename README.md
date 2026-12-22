@@ -18,10 +18,11 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Full comparison for two double-A omissions of E15](papers/pentagon-sdp/2026-12-22-v117/README.md) | Full order-free q1025 and q1029 at all physical D–F weights; 14/21 E15 terminal profiles covered. |
 | 22 December 2026 | [Support restrictions for three eleven-site E16 omissions](papers/pentagon-sdp/2026-12-22-v116/README.md) | Order-free q261 with at most one positive residual; full-DF companion and marked-witness restrictions for q5, q260 and q261. |
 | 22 December 2026 | [Donor criteria and a common-debit obstruction for E16 q773](papers/pentagon-sdp/2026-12-22-v115/README.md) | All residuals under C-column B-donor condition or D–F coefficient ≤1/30; exact physical counterexample to a common calibrated debit, with separate-debit ordinary comparison. |
 | 22 December 2026 | [Full original-capacity Gram comparison for E10](papers/pentagon-sdp/2026-12-22-v114/README.md) | All independent physical link angles; two final selected-support closures by exact marked-witness atlases; 59 of 61 maximal parents covered. |
-| 22 December 2026 | [Weak D–F coupling for two E15 omission patterns](papers/pentagon-sdp/2026-12-22-v113/README.md) | Order-free q1025 and q1029 comparison for all residuals under physical D–F coefficient below 3√2−4. |
+| 22 December 2026 | [Weak D–F coupling for two E15 omission patterns](papers/pentagon-sdp/2026-12-22-v113/README.md) | Order-free q1025 and q1029 comparison for all residuals under physical D–F coefficient below 3√2−4; extended to the whole box in release 117. |
 | 22 December 2026 | [Three strict deletion walls for an E10 triple omission](papers/pentagon-sdp/2026-12-22-v112/README.md) | Full order-free q1033 and reflected q148; removes v98 full-B selection restriction. |
 | 22 December 2026 | [Two strict deletion walls for the E10 A–D omission](papers/pentagon-sdp/2026-12-22-v111/README.md) | Full order-free q9 at original capacity by exact rational pressure contraction and two-root repair; the two remaining selected orbits are completed in release 114. |
 | 22 December 2026 | [Three C omissions in E16: a full comparison and an exact-A extension](papers/pentagon-sdp/2026-12-22-v110/README.md) | Full q772 and exact-A branch of q773, order-free at original capacity; sixteen of 20 terminal profiles covered. |
