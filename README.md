@@ -18,8 +18,9 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
-| 22 December 2026 | [The terminal q34 omission of E32 at original capacity](papers/pentagon-sdp/2026-12-22-v88/README.md) | Three marked A contacts close terminal q34; only terminal q10 remains. |
-| 22 December 2026 | [The terminal q18 omission of E32 at original capacity](papers/pentagon-sdp/2026-12-22-v87/README.md) | Full terminal q18 comparison via the two marked witnesses and exact bridge-omission screen; only q10 and q34 remain terminal. |
+| 22 December 2026 | [Full original-capacity ordinary Gram comparison for E32](papers/pentagon-sdp/2026-12-22-v89/README.md) | Completes terminal q10 and the full E32 independent physical box; every one of the 18 terminal orbits is covered. |
+| 22 December 2026 | [The terminal q34 omission of E32 at original capacity](papers/pentagon-sdp/2026-12-22-v88/README.md) | Three marked A contacts close terminal q34; terminal q10 was closed in release 89. |
+| 22 December 2026 | [The terminal q18 omission of E32 at original capacity](papers/pentagon-sdp/2026-12-22-v87/README.md) | Full terminal q18 comparison via the two marked witnesses and exact bridge-omission screen; the two remaining terminal cases were closed in releases 88–89. |
 | 22 December 2026 | [A terminal support reduction for E32](papers/pentagon-sdp/2026-12-22-v86/README.md) | Earliest-law constraint closes four A-rich terminal orbits; only q10, q18 and q34 remain in the 18-orbit terminal ledger. |
 | 22 December 2026 | [Original-capacity comparison for the three-site q50 omission](papers/pentagon-sdp/2026-12-22-v85/README.md) | Full q50 ordinary comparison, via the normalized donor inequality and exact opposite-singleton bounds; no residual or live-weight restriction. |
 | 22 December 2026 | [Full ordinary Gram comparison for the q42 omission of E32](papers/pentagon-sdp/2026-12-22-v84/README.md) | Full original-capacity comparison for q42, for the two B omissions plus D or their reflection; no residual restriction. |

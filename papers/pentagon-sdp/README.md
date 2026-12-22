@@ -1,9 +1,10 @@
 # Pentagon cone SDP preprints
-- [22 December 2026, release 88](2026-12-22-v88/README.md): full terminal q34 at original capacity; only terminal q10 remains.
+- [22 December 2026, release 89](2026-12-22-v89/README.md): full original-capacity ordinary comparison for E32; terminal q10 closes the last gap in the 18-orbit ledger.
+- [22 December 2026, release 88](2026-12-22-v88/README.md): full terminal q34 at original capacity; terminal q10 is completed in release 89.
 - [22 December 2026, release 87](2026-12-22-v87/README.md): full terminal q18 ordinary comparison at original capacity. Release 88 additionally closes terminal q34.
-- [22 December 2026, release 86](2026-12-22-v86/README.md): earliest-law constraint closes four A-rich terminal orbits; the complete 18-orbit ledger left q10, q18 and q34; release 87 closes terminal q18. Full E32 remains open.
-- [22 December 2026, release 85](2026-12-22-v85/README.md): full q50 ordinary comparison at original capacity for all permitted weights and residuals, by the normalized donor criterion. E32 remains open.
-- [22 December 2026, release 84](2026-12-22-v84/README.md): full q42 ordinary comparison at original capacity, using a witnessed trim and exact contrast bounds. Full E32 remains open.
+- [22 December 2026, release 86](2026-12-22-v86/README.md): earliest-law constraint closes four A-rich terminal orbits; the complete 18-orbit ledger left q10, q18 and q34; releases 87–89 close the remaining cases.
+- [22 December 2026, release 85](2026-12-22-v85/README.md): full q50 ordinary comparison at original capacity for all permitted weights and residuals, by the normalized donor criterion. E32 is completed in release 89.
+- [22 December 2026, release 84](2026-12-22-v84/README.md): full q42 ordinary comparison at original capacity, using a witnessed trim and exact contrast bounds. Full E32 is completed in release 89.
 - [22 December 2026, release 83](2026-12-22-v83/README.md): pressure order enlarges the uniform q50 residual cone; all ratios hold up to total live weight 49/25.
 - [22 December 2026, release 82](2026-12-22-v82/README.md): second-singular-mass cut bounds, q18 no-weight ratio 8/11, and a seven-ray original-capacity q50 residual cone. The q18 omission remains partial; the q50 result is extended in release 85.
 - [22 December 2026, release 81](2026-12-22-v81/README.md): mixed-residual fixed-input transfer, unconditional zero/one charge and explicit two/three-charge regions for E32 q50. The full q50 case is now covered by release 85.
@@ -13,7 +14,7 @@
 - [21 December 2026, release 77](2026-12-21-v77/README.md): full original-capacity ordinary comparison for the reflected whole-bank-plus-one E32 support q114, using two calibrated hyperplane sections.
 - [21 December 2026, release 76](2026-12-21-v76/README.md): ordinary comparison on the E32 q10 region with live A–F weight sum at most 127/250, and an exact physical table separating ordinary comparison from the raw opposing Schur test. Full q10 remains open.
 - [21 December 2026, release 75](2026-12-21-v75/README.md): full original-capacity ordinary comparison for the reflected E32 four-site omission orbit q106, via a contrast estimate and two calibrated witnesses. No terminality assumption.
-- [21 December 2026, release 74](2026-12-21-v74/README.md): original-capacity ordinary comparison in the E32 terminal two-site omission orbit q5 of minimal trims, by a protected-row argument and exact support screening. Full E32 remains open.
+- [21 December 2026, release 74](2026-12-21-v74/README.md): original-capacity ordinary comparison in the E32 terminal two-site omission orbit q5 of minimal trims, by a protected-row argument and exact support screening. Full E32 is completed in release 89.
 - [21 December 2026, release 73](2026-12-21-v73/README.md): full original-capacity ordinary comparison for the reflected E10 one-B-plus-pair omission orbit, via calibrated signed repair and two four-dimensional rational bounds.
 - [21 December 2026, release 72](2026-12-21-v72/README.md): full original-capacity ordinary comparison for E10 when exactly two B sites are omitted, using three physical contact cuts, a sharp path equality, and a strict contrast bound.
 - [21 December 2026, release 71](2026-12-21-v71/README.md): protected-row ordinary comparison at original capacity independent of minimizing support, with a strictly physical q34 example outside conditional negative type.
