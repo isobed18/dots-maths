@@ -1,0 +1,140 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Rset}{\mathcal R}
+\title{Complete original-capacity Gram comparison for the E15 radial link}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for the full independently weighted eleven-site E15 radial link. A common-core inverse-pair estimate makes supports containing B, D and F comparable. A continuation argument makes such a law unique, while five exact clipped sign banks exclude companions omitting D and retaining B for the final seven support profiles. This is an ordinary Gram comparison, not a path-strengthened assertion.
+\end{abstract}
+\section{Capacity and the remaining support profiles}
+Use the cyclic classes
+\[
+ A=\{0,10\},\quad B=\{1,5,6,7\},\quad C=\{2,8,9\},\quad
+ D=\{3\},\quad F=\{4\}.
+\]
+Let \(M=2I+U\), with independent neighboring-class coefficients in \([0,2-\sqrt2]\) and zero elsewhere, and put
+\(\lambda=\min_{p\in\Delta}p^\top Mp\), \(K=M-\lambda\one\one^\top\).
+Here \(\Delta\) is the probability simplex. Normalize an attaining vector \(q\) to mass \(Q=1/\lambda\). Then \(r=Kq=Mq-\one\ge0\), vanishing on the support, and each mass is at most \(1/2\). An omitted site is \emph{paid} if its residual is positive, and \emph{exact} if it is zero. A law is \emph{right-full} if it fills \(\Rset=B\cup D\cup F\).
+\begin{theorem}
+For every independently weighted E15 table in the physical box, \(K\) is the sum of a positive semidefinite and an entrywise nonnegative matrix. Thus there is a positive semidefinite Gram comparator with diagonal \(2-\lambda\) and off-diagonal entries no greater than those of \(K\).
+\end{theorem}
+Choose a componentwise downward trim minimal at the original capacity. An original attaining law persists, since its energy cannot increase under trimming and cannot be below the unchanged minimum. It suffices to prove SPN in the trim, since the removed entries are nonnegative. Suppose the trim is not SPN. By \cite[Lemmas 3.1--3.2]{sm}, each law omits at least two sites, and a law with exactly two omissions has both paid. In an omitted row, at least four contacts must be live, hence every law fills F. The trial on independent B and the D--F edge gives \(Q\ge 2+2/(2+a)>5/2\), where from now on \(a=293/500\); hence at most five omissions. The degree-legal list is 83 labeled masks in 21 within-class orbits. Previously covered terminal orbits are
+\[
+ 3,6,9,10,11,34,42,98,106,226,234,1025,1029,1033
+ \quad\text{\cite{v91,v97,v99,v102,v117}}.
+\]
+A mask records omitted labels by their bits. Thus a B-maximal law has one of the seven remaining masks
+\[
+        5,260,261,772,773,1285,1797.                 \tag{1}
+\]
+All seven are right-full. In fact we rule out each of them without selection. We also use three previous ingredients: no law omits B together with A or C \cite{v99}; distinct laws have strict opposite B- and C-mass differences \cite{v91}; and \(M\) is strictly positive on the unrestricted hyperplane \(\sum_{j\in B}z_j=0\), by the 1,024 all-cap tests of \cite{v113}. No total-mass constraint is needed in the last fact.
+
+\section{Positive inverse pairs on small common cores}
+We use a common core containing \(\Rset\) and at most two left sites in \(A\cup C\). An exterior A- or C-column is \emph{qualified} if its five genuine coefficients sum to at least two. A site omitted in a true law is qualified by its pressure and the half-mass cap. Those five coefficients are four B coefficients and one F or D coefficient, respectively. The exterior off-diagonal entries among left sites are zero.
+
+Write \(e=U_{DF}\), \(k_e=2-e^2/2\), \(k=2-a^2/2\), \(\rho=1/k\), and \(E=a^3/(2k)\). The right block is isolated \(2I_B\) and the D--F pair. For a common left site let \(t_i\) be its B coefficient sum. Eliminating the right block leaves a Schur block \(S=2I-W\). If both common sites are of the same type, \(W\ge0\) entrywise and
+\[
+ W_{ij}\le a\min(t_i,t_j)/2+\rho a^2,\qquad
+ S\succeq(2-4a^2-2\rho a^2)I\succ0.
+\]
+For one common A and one common C, the diagonals are at least \(2-2a^2-\rho a^2\), and absolute off-diagonal at most \(2a^2\), because the bridge term subtracts at most \(E<2a^2\) from the nonnegative B overlap. Thus the common core is always positive definite.
+
+\paragraph{Common sites of a single type.}
+Put \(d=5a-2\), \(\theta=3/2\). A qualified column's B deficits from cap sum to at most \(d\). Its reduced load \(\alpha_i\) on a common site obeys
+\[
+ a(t_i-d)_+/2-E\le \alpha_i\le at_i/2+\rho a^2 .
+\]
+For opposite-type exterior columns the upper bound is \(at_i/2\); for same-type exterior columns \(\alpha\ge0\). These follow from \(uv\ge a(u+v-a)\) on B and the exact D--F inverse. Put \(J=\{i:t_i\le\theta\}\), \(m=|J|\), \(p=c_m\one_J\), with \((c_0,c_1,c_2)=(0,.037,.052)\). For an opposite-type load,
+\[
+ (\alpha+Sp)_i\ge
+ \begin{cases}
+ a(t_i-d)_+/2-E+c_m[2-m(at_i/2+\rho a^2)],& i\in J,\\
+ a(\theta-d)/2-E-c_m m(a\theta/2+\rho a^2),&i\notin J .
+ \end{cases}
+\]
+The first minimum is at \(t_i=d\) since \(mc_m<1\), and both checked bounds are positive. As \(S^{-1}\ge0\), the inverse correction for an opposite-type/same-type pair loses at most \(c_m m(a\theta/2+\rho a^2)\). Two opposite-type loads lose at most \(c_m m a\theta+2m c_m^2\), by expanding their nonnegative pairing after adding \(Sp\) to both and using \(S\preceq2I\). A same-type/base inverse overlap is at least \((4a-5a^2)/2\); a mixed/base overlap is at least \((4a-6a^2)/2-E\). The checked differences are positive. These base bounds also cover no common left site.
+
+\paragraph{One common A and one common C.}
+Eliminate the common C before A. Set \(h=2-2a^2-a^2/k\), \(L=2a^2+a^2/k\), \(J_0=1+L/h\), \(\ell=a^2J_0/(2k)\), and let \(x\) be the common A's B coefficient sum. The common-C pivot is at least \(h\). On the right-plus-C inverse, the common A's coupling to a qualified C-column satisfies
+\[
+ a(x-d)_+/2-a\ell\le \phi_C\le axJ_0/2.
+\]
+The direct B overlap gives the first term; the adverse bridge and reduced-C contributions are at most \(EJ_0=a\ell\). The common A pivot and the coupling to a qualified A-column obey
+\[
+ \begin{split}
+ p_A&\ge P(x)=2-ax/2-\rho a^2-\max(ax/2,E)^2/h,\\
+ \phi_A&\le N(x)=ax/2+\rho a^2+\max((ax/2)2a^2,E^2)/h.
+ \end{split}
+\]
+The common A's B and F self terms are at most \(ax/2\) and \(\rho a^2\), and its reduced C load is between \(-E\) and \(ax/2\). The qualified A's reduced C load is between \(-E\) and \(2a^2\). Also \(\phi_A\ge a(x-d)_+/2-m_0\), where \(m_0=2a^2E/h\), since only opposite reduced-C signs can cause loss.
+
+Inserting the common A adds \(\phi_u\phi_v/p_A\). For two C columns the right-plus-C pairing starts at \((4a-5a^2)/2\). A negative correction requires \(x<d+2\ell\) and loses at most \(a^2\ell dJ_0/[2P(d+2\ell)]\), since \(x[\ell-(x-d)_+/2]\) peaks at \(d\) when \(2\ell<d\). For a mixed A/C pair the base lower bound is \(\beta=(4a-6a^2)/2-EJ_0\). If \(\phi_A<0\), the loss is at most \(m_0a(d+2m_0/a)J_0/[2P(d+2m_0/a)]\). If \(\phi_C<0\), it is at most \(a\ell N(d)/P(d)\): the bound \(a[\ell-(x-d)_+/2]N(x)/P(x)\) increases up to \(d\), while on \([d,d+2\ell)\) its logarithmic derivative is at most
+\[
+ -\frac1{2\ell}+\frac{a/2+a^3/h}{N(d)}
+ +\frac{a/2+a^2(d+2\ell)/(2h)}{P(d+2\ell)}<0 .
+\]
+The checked mixed margin is greater than $.0024$. There is at most one exterior A when a common A is present. This finishes the strict qualified inverse-pair signs.
+
+\section{At most one right-full law}
+If two right-full laws had incomparable supports, their common left set would have at most two sites: each law has at most three live left sites. Eliminate their common positive definite raw core \(P\). Exactness on its live coordinates gives the raw minimizing lift of the exterior secant. Write that secant as \(u-v\), where \(u,v\ge0\) are disjoint and both nonzero; let \(T\) be the exterior Schur matrix. By residual signs,
+\[
+       u^\top Tu\le u^\top Tv,qquad v^\top Tv\le u^\top Tv.
+\]
+In fact \(u^\top Tv\le0\): all opposing columns are qualified, their inverse pairs are positive, and their raw exterior off-diagonals are zero. The resulting two-dimensional energy matrix is negative semidefinite, since both diagonal entries are no greater than its nonpositive cross entry. The two raw minimizing lifts are linearly independent through their disjoint exterior projections. Their span meets the unrestricted B-zero hyperplane, contradicting its strict positivity. This proves nesting.
+
+Nested supports have zero cross energy for \(K\), by exactness of the larger law on the smaller support. The affine line through them therefore consists of normalized laws wherever nonnegative. For strict nesting, continue the larger away from the smaller until the first loss; newly entered sites grow and at least two common omitted left sites stay absent. B cannot be lost by \cite{v99}, nor F by degree. If D is lost and a C remains absent, its row has too few live neighbors. Otherwise both common left omissions are A and D is exact at the endpoint, since both original laws are exact at D. The order-free D-exact branch of q1033 in \cite{v102} rules this out. Thus a shared left site is lost, making the endpoint incomparable with the smaller law. For equal supports of distinct laws, continue in both directions to the two first losses. The same restrictions apply, and the lost sites at the two endpoints are nonempty and disjoint. This again contradicts nesting. Hence there is at most one right-full law.
+
+\section{The D-off wall for the seven profiles}
+Let \(q\) have a profile in (1), and suppose a full-B law \(y\) omits D. Then \(y\) fills C and F by D pressure, and omits at least one A. The omitted A and D rows give \(y_B,y_C\ge 1/a-1/2\), where subscripts on a class denote its total mass. With \(W_{BC}=\sum_{b\in B,c\in C}U_{bc}\) and \(s_b=\sum_cU_{bc}\), the exact C rows give
+\[
+ W_{BC}=4(3/2-y_C)+2\sum_{b\in B}s_b(1/2-y_b)
+ \le 2+15a-4/a .
+\]
+Take \(z=y-q\), so \(z_D<0\). The five banks are:
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Section and prescribed signs & cuts & adverse & clipped vertices\\
+\midrule
+\(z_{C2}>0,\ z_{A0}>0,\ z_{A10}\le0\) &128&16&13,440\\
+\(z_{C2}>0,\ z_{A0}=0,\ z_{A10}\ge0\) &128&14&13,328\\
+\(z_{C2}>0,\ z_{A0}=0,\ z_{A10}\le0\) &128&12&13,216\\
+\(z_{C2},z_{C8}>0,\ z_{A0}<0,\ z_{A10}\le0\) &64&12&13,104\\
+\(z_{C2},z_{C8}>0,\ z_{A0}<0,\ z_{A10}\ge0\) &64&12&13,216\\
+\bottomrule
+\end{tabular}
+\end{center}
+For masks \(5,261,773,1285,1797\) name a \(q\)-omitted A and C as A0 and C2. If \(y\) fills A0 it omits A10; otherwise delete the common zero at A0. This gives the first three banks; in particular zero at A10 may take the nonpositive sign. For masks 260 and 772 name a \(y\)-omitted A as A0 and two \(q\)-omitted C as C2 and C8. Those give the last two banks.
+
+On a sign cut take cap \(a\) across signs and zero on same signs, except for the mandatory floor \(2-3a\) on same-sign D contacts from \(y\)'s four-neighbor omitted row. This is a lower quadratic at the stated signs. On a failed raw cut, replace the all-cap crossing B--C assignments by a clipped bank. Increasing the actual crossing entries to the allowed sum only decreases energy on the sign cone, so it suffices to test the equality slice. Every tested capped cut can saturate its crossing sum, and the slice vertices have six cap entries, one fractional entry, and all others zero. At each vertex the entire total-zero form (with the shared A0 zero in the two deleted banks) is strictly positive. In the fourth bank, two adverse cuts, masks 486 and 502, are excluded instead: all B coordinates have nonnegative signs, impossible because \(y_C\ge1/a-1/2>1/2\ge q_C\), and strict B/C order gives \(z_B<0\) in aggregate. In total, 446 of the 512 orientations are strict without clipping, two are disallowed by the aggregate order, and 64 are verified with 66,304 exact vertices. Thus the actual secant has strictly positive raw energy. This contradicts \(z^\top Mz=-2y^\top Kq\le0\). The given \(q\) is the unique full-B law.
+
+\section{Paid-contact conclusion}
+First \(q\) has at least two paid omissions. For the two-omission cases this is \cite[Lemma 3.2]{sm}. For the other masks in (1) its left support has size at most two, so the above pair estimate applies on its actual live core. If there is at most one paid site, delete that site if present. All remaining exterior columns are exact at \(q\). If \(z\ge0\) is exterior, lift by \(-P^{-1}Vz\), where \(V\) is the exterior cross block. Exact pressure implies the lift has total zero, and adding a suitable multiple of \(q\) puts it into the nonnegative orthant without changing its centered energy. Thus the raw exterior Schur block is copositive. It is also a Z-matrix by the qualified inverse signs and independent left sites. It is therefore PSD, by comparing a vector with its absolute value. The raw principal matrix is PSD and sends the restricted \(q\) to \(\one\); Cauchy--Schwarz gives its centered principal block PSD at \(\lambda\). With a deleted site, \cite[Lemma 3.1]{sm} completes SPN; without deletion PSD already suffices.
+
+There is at most one B-omitting law \(x\). This is the global pairwise nesting and continuation consequence of the first (B-core) inverse-pair test in \cite{v117}, which does not require its special double-A law. In brief, B-omitting laws fill A,C,F by \cite{v99} and the F degree. Their common-core test makes the supports nest. Extrapolation of equal or properly nested supports holds the common B omissions fixed, and then forbids A/C losses by \cite{v99}, F loss by degree, and produces incomparable B/D losses. This gives uniqueness. Such a law must exist: any retained link at a paid site of the unique full-B law \(q\) requires a different exact witness by \cite[Corollary 25]{dh}.
+
+Some B site of \(x\) is paid. If D is live and all B are exact, \(Kx=0\), contradicting reciprocity because \(x\) fills all paid left sites of \(q\). If D is omitted and only one B is omitted, exactness of that B contradicts \cite[Lemma 3.2]{sm}. If D and at least two B sites are omitted and all B sites are exact, delete D: the exact B/B pair signs in the D-deleted core of \cite{v117} make the raw exterior Schur block copositive and Z by the same exact lift, and the PSD principal deletion gives SPN. Thus \(x\) has a paid B site \(b\). Its row has at least four retained links among A and C, which have only five sites together. Since at least two of those sites are paid in \(q\), at least one is linked to \(b\). Neither of the only two laws is exact at both ends, contradicting \cite[Corollary 25]{dh}. This finishes the proof. Finally add the diagonal of the entrywise nonnegative summand to the PSD summand to obtain the stated Gram comparator.
+
+\paragraph{Exact reproduction.}
+Run each Python checker with \texttt{python3 -I -B -S}. The census verifies 83 masks and all 21 representatives. The exact common-core scalar replay checks the stated analytic endpoints and losses. The unrestricted B-zero checker is the pinned 1,024-cut release 113 source. The D-off checker regenerates the five banks, rejects precisely the two listed inadmissible cuts, and tests all remaining rational box vertices by integer elimination. These results concern this finite radial link and the original capacity only; they do not assert a path-strengthened comparison.
+
+\begin{thebibliography}{9}\small
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/pdf/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\bibitem{v91} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/8c87ee580f0bc309c24b362c5fa26d7cd895c321/papers/pentagon-sdp/2026-12-22-v91}{Terminal support exclusions for E15 and E16}, 2026.
+\bibitem{v97} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/5054ed16bdfe705ca135a8054635ea92d9caa44a/papers/pentagon-sdp/2026-12-22-v97}{Two terminal omission comparisons for the eleven-site E15 link}, 2026.
+\bibitem{v99} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/9360c81f51e33f3397108cc2f4cafbe11602af4a/papers/pentagon-sdp/2026-12-22-v99}{A conductance bound for adjacent-class omissions of E15}, 2026.
+\bibitem{v102} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/502ab58029d38f95160ede0aa55d932ba3ff0ad8/papers/pentagon-sdp/2026-12-22-v102}{The B-terminal A--D omission of the E15 radial link}, 2026 (exact D section).
+\bibitem{v113} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/8b425164eb5a5938f64663def8ebec9bc758e940/papers/pentagon-sdp/2026-12-22-v113}{Weak D--F coupling for two E15 omission patterns}, 2026.
+\bibitem{v117} Dots Maths, \href{https://github.com/isobed18/dots-maths/tree/4e031dd3c15ccf1d1258e35e5a9c33adc97aa896/papers/pentagon-sdp/2026-12-22-v117}{Full comparison for two double-A omissions of E15}, 2026.
+\end{thebibliography}
+\end{document}

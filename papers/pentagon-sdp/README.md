@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 120](2026-12-22-v120/README.md): full E15 ordinary Gram comparison at original capacity, all 21 terminal profiles; completes the 61-parent eleven-site ledger.
 - [22 December 2026, release 119](2026-12-22-v119/README.md): full E16 ordinary Gram comparison at original capacity, all physical independent coefficients; 60/61 maximal eleven-site parents covered.
 - [22 December 2026, release 118](2026-12-22-v118/README.md): full order-free q3/q6/q11 and reflection q12/q13, seven strict deletion walls, all residuals.
 - [22 December 2026, release 117](2026-12-22-v117/README.md): full order-free original-capacity q1025 and q1029 comparison in E15, all physical weights; 14/21 terminal profiles.
