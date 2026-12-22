@@ -1,0 +1,98 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\one}{\mathbf1}
+\title{Ordinary Gram comparison for the independent five-by-seven radial box}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at the original capacity for the complete bipartite twelve-site link $K_{5,7}$, uniformly over all independent physical cross-edge coefficients. A strict shore-sum tangent wall orders minimizing laws into a chain; one-sided Schur estimates dispose of smaller mixed supports, and the remaining mixed support is handled by its unique-law witness restrictions. This completes one more maximal twelve-site parent.
+\end{abstract}
+\section{Model and ordered minimizing laws}
+Let $a=2-\sqrt2$ and write
+\[
+ M=\begin{pmatrix}2I_5&C\\ C^\top&2I_7\end{pmatrix},\qquad
+ 0\le C_{ij}\le a,\qquad \lambda=\min_{p\in\Delta}p^\top Mp,\qquad K=M-\lambda\one\one^\top.
+\]
+Here $\Delta$ is the probability simplex. Ordinary Gram comparison at the original capacity $4-2\lambda$ is equivalent to $K$ being SPN, the sum of positive semidefinite and entrywise nonnegative matrices \cite{v121,v125}. The smaller-shore-at-most-four and five-by-six cases were established in the baseline appendix of \cite{v121}; the five-by-seven case is not included in that statement.
+\begin{theorem}
+For every independent physical coefficient matrix $C\in[0,a]^{5\times7}$, the matrix $K$ is SPN.
+\end{theorem}
+
+Choose a downward trim of the genuine coefficients of minimum sum preserving $\lambda$. The set of such trims is compact; after proving SPN on the trim, restore the removed coefficients in the nonnegative summand. Every retained positive edge admits a minimizing law exact at both endpoints, with at least one endpoint live \cite[Corollary 25]{dh}.
+
+Normalize each law to inverse-one mass: $q=(x,y)=p/\lambda$ for a probability minimizer $p$, $\one^\top q=\mu=1/\lambda$, and
+\[
+ Mq=\one+g,\qquad g=Kq\ge0,\qquad q_i g_i=0 .
+\]
+All masses are at most $1/2$, by the exact live rows. Every omitted site has at least four retained live contacts on the opposite shore, because $3a/2<1$. For laws $q,r$, the secant $z=q-r$ has total zero and raw energy $z^\top Mz=-2q^\top Kr\le0$.
+
+Use the partial order in which $x$ increases and $y$ decreases. The normalized laws are a lattice: for two laws take coordinatewise minimum of the small shore paired with maximum of the large shore, and the complementary choices for their join. The diagonal energies are preserved in sum and the cross energies do not increase, by the nonnegative cross coefficients. The two masses total $2\mu$; capacity therefore bounds their combined raw energy below by $\lambda(m_1^2+m_2^2)\ge2\lambda\mu^2$. Equality proves that both are laws with the same mass.
+
+On the tangent satisfying $\one^\top u=\one^\top v=0$ separately on the two shores,
+\[
+ \begin{pmatrix}u\\v\end{pmatrix}^{\!\top}
+ M\begin{pmatrix}u\\v\end{pmatrix}
+ =2\|u\|^2+2\|v\|^2+2u^\top(C-a\one\one^\top/2)v>0
+\]
+for a nonzero direction, since $\|C-a\one\one^\top/2\|_{\rm op}\le a\sqrt{35}/2<2$. If two laws were incomparable, let $m$ be their meet and write the two as $m+d,m+e$; their join is $m+d+e$. Both increments are nonzero, disjoint in support, of zero total sum, and have strictly positive small-shore sums. The four laws' vanishing $K$ energies give $d^\top Ke=0$, hence $d^\top Me=0$. Both increments have nonpositive raw energy. A nonzero linear combination canceling the small-shore sum also cancels the large-shore sum and is nonpositive, a contradiction. Thus the laws form a chain, with least and greatest laws by compactness.
+
+At the greatest law, an omitted small label is universally omitted and its residual is minimal there. If strictly positive it would be paid by every law, contrary to the witness condition on a retained incident edge. There is an analogous statement at the least law for a large label.
+\section{Pure-law and deletion arguments}
+We recall two useful consequences of the bipartite minimum-trim method in \cite{v121}. A centered copositive matrix with a null law covering an entire shore has positive semidefinite raw matrix: otherwise change the coordinate signs of a negative raw direction to opposite signs across shores, choosing the negative shore to be fully covered. This cannot increase raw energy. The centered energy is also negative, and adding a large multiple of the null law makes the vector nonnegative without changing centered energy, a contradiction. Centering an arbitrary vector along the null law then shows the centered matrix is positive semidefinite. This argument also holds on a principal restriction at the same capacity.
+
+In a bipartite trim with the witness condition and a smaller shore of size at most four, the centered matrix is itself positive semidefinite. Mixed laws, which omit on both shores, are impossible by the four-contact requirement. A full law gives positive semidefiniteness by translation. If every law covers the same shore, take the extremum maximizing coordinates on the opposite shore. Its omitted labels are universal with minimal residual, which must vanish by witnesses. (In the inherited chain used below this extremum exists directly; lattice extrema suffice in the general result of \cite{v121}.) It is a null law covering a shore. Otherwise both pure families occur. Take $p$ full on the large shore, maximizing its small-shore coordinates, and $r$ full on the small shore, maximizing its large-shore coordinates. In the absence of full laws their respective families are compact, since each is characterized by an omission on the other shore. Write $b$ for the small residual of $p$ and $c$ for the large residual of $r$. A positive $b_i$ and positive $c_j$ force $C_{ij}=0$: all laws in the corresponding pure families pay that endpoint. For a smaller shore of size at most four this missing edge contradicts the omitted pressure at $j$. Reciprocity and positivity on the other residual's shore ensure that both residuals vanish if either vanishes. Thus $p+r$ is a strictly positive null law. These observations prove the stated smaller-shore consequence.
+
+Return to $K_{5,7}$. If no mixed law exists, the full-law and common-full-shore arguments still apply. When both pure families occur, take the same extrema $p,r,b,c$. If the residuals vanish we are done. Otherwise the rectangle $\operatorname{supp}b\times\operatorname{supp}c$ is zero in $C$. An omitted paid large label needs four contacts among five, hence $\operatorname{supp}b=\{i\}$. Define a symmetric nonnegative matrix $N$ with the sole cross row $N_{ij}=c_j/r_i$ and its transpose, zero elsewhere. Here $r_i>0$ is the small-shore mass at $i$. Since $p_i=0$ and reciprocity gives $b_i r_i=c^\top p_y$, the matrix $K'=K-N$ kills both $p$ and $r$. Its principal submatrix deleting $i$ is unchanged from $K$, and kills the restricted law $p$, which is full on the large shore. Hence that principal is positive semidefinite. Subtracting a multiple of the other kernel $r$ from any test vector sets coordinate $i$ to zero without changing $K'$ energy, proving $K'\succeq0$. Thus $K$ is SPN.
+\section{Mixed supports with four or five live large labels}
+A mixed law has exactly four live small labels and $N\in\{4,5,6\}$ live large labels. For $N=4,5$, let $q$ be such a law, $i$ its omitted small label, and $M_A$ its active raw principal block with cross matrix $W$. Denote its active shore masses by $x,y$. Both sums are at least $1/a$. Each live small row gives
+\[
+ \sum_j(a-W_{ij})y_j=a\one^\top y-1+2x_i\ge2x_i,
+\]
+so $\sum_j W_{ij}\le Na-4x_i$, using $y_j\le1/2$. Let $A_0=293/500>a$, $z_0=1707/1000<1/a$, and $k_0=z_0-3/2=207/1000$. Set
+\[
+ S=A_0(4NA_0-4z_0),\qquad
+ Q_R=\sum_{t\in(k_0,1/2,1/2,1/2)}(NA_0-4t)^2.
+\]
+Then $\|W\|_{\rm op}^2\le\|W\|_F^2\le S<4$, so $M_A$ is positive definite. For the large-shore inverse block $R_0$,
+\[
+ R_0=I/2+W^\top(4I-WW^\top)^{-1}W/2,
+ \qquad \one^\top R_0\one\le N/2+\frac{Q_R}{2(4-S)}.
+\]
+The inverse block is entrywise nonnegative by its geometric series; the squared row-sum bound $Q_R$ follows by maximizing a decreasing convex sum over $0\le x_i\le1/2$, $\sum x_i\ge z_0$, at the extremal list with three halves and one $k_0$.
+
+For the omitted-small column $u$ to the active large shore, the raw Schur scalar after eliminating the core has lower bound
+\[
+ 2-u^\top R_0u\ge 2-A_0^2\left(\frac N2+\frac{Q_R}{2(4-S)}\right).
+\]
+For $N=4,5$ the rational replay gives strictly positive values
+\[
+ \begin{array}{c|c}
+ N&\text{lower bound}\\\hline
+ 4&88640132597/78339750000\\
+ 5&5595228393/70830500000
+ \end{array}
+\]
+These are the one-sided margins also used in the five-by-six baseline \cite{v121}. They suffice here without a two-sided exterior estimate. A distinct larger law in the chain can enter only the one omitted small coordinate among exterior labels, since the large coordinates decrease. Its secant is supported in the active core plus $i$, where the raw block is positive definite by the scalar Schur bound. This contradicts nonpositive secant energy. Thus $q$ is greatest and every law omits $i$. The principal $K[-i]$ has the same capacity, and every retained edge in it still has its original restricted witness. The smaller shore now has size four, so the preceding consequence gives $K[-i]\succeq0$. Shaked--Monderer Lemma 3.1 \cite{sm} gives SPN for the full matrix.
+\section{The last mixed support}
+Assume a non-SPN trim remains. Every mixed law must have exactly four small and six large live labels by the preceding proof; it omits one small $i$ and one large $j$. Both omitted sites are paid, by Lemma 3.2 of \cite{sm}. All mixed laws have the same support, by the chain order and the fixed support cardinalities. Their common raw active principal block is positive semidefinite (the centered active principal is positive semidefinite by two-sided perturbation about a positive active zero). If the raw active block has a nonzero kernel vector, its sum is zero because $M_Aq_A=\one$. Extrapolating a law along this vector to the first boundary preserves mass and energy, and produces a smaller mixed support. Losing a live small site is impossible by four-contact pressure; losing a live large site reduces to the already excluded cases. Thus the active block is positive definite and the inverse-one equation has a unique solution. There is a unique mixed law $q$.
+
+All other laws are pure-large below $q$ or pure-small above $q$. Both families occur: if none is below, the paid large site $j$ is omitted and paid by every law; if none above, the analogous contradiction occurs at $i$. Each pure family is compact. Its closure cannot cross to the other side of $q$, and cannot contain $q$, because the omitted site paid by $q$ on that family's full shore has zero residual throughout that family. Choose the maximal pure-large law $p$ and minimal pure-small law $r$, and write their respective small and large residuals $b,c$. The chain gives $b_i\ge g_i(q)>0$ and $c_j\ge g_j(q)>0$.
+
+For any $b$-positive site $k$, every pure-large law pays $k$. Every pure-small law pays $j$, because $j$ is omitted and its residual is minimized at $r$; the unique mixed law $q$ also pays $j$. Therefore the edge $k-j$ has no exact witness and is not retained. But the omitted large label $j$ of $q$ requires four contacts among its four live small labels. No $b$-positive site is among them, so $\operatorname{supp}b=\{i\}$. The principal $K[-i]$ now annihilates the restricted law $p$, full on the large shore. The null-law principal argument gives $K[-i]\succeq0$ and hence $K$ SPN by Lemma 3.1 of \cite{sm}, a contradiction.
+
+All cases are covered on the minimum trim, and restoring removed coefficients completes the proof. The rational bounds are reproduced by \texttt{python3 -I -B -S replay/check-k57.py} with the standard library alone. This is a full additional twelve-site parent box, rather than a restriction to common angles or selected support types.
+\begin{thebibliography}{9}\small
+\bibitem{v121} \href{https://github.com/isobed18/dots-maths/tree/a35ceb551509177953ddb6c65206d1c14e6da529/papers/pentagon-sdp/2026-12-22-v121}{Ordinary Gram comparison through eleven sites in radial graph cones}, Release 121, 2026, baseline appendix.
+\bibitem{v125} \href{https://github.com/isobed18/dots-maths/tree/f44fcea1a61a70b0c7a96237289f19f120bec202/papers/pentagon-sdp/2026-12-22-v125}{Ordinary Gram comparison for fifty-seven twelve-site parent boxes}, Release 125, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}

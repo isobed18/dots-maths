@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Ordinary Gram comparison for the full twelve-site bipartite K5,7 box](papers/pentagon-sdp/2026-12-22-v129/README.md) | Entire independent angle box at original capacity; strict law-chain and extremal witness argument, cumulative 64/147. |
 | 22 December 2026 | [Family-specific retained-edge bounds for three twelve-site Gram comparisons](papers/pentagon-sdp/2026-12-22-v128/README.md) | S17, S41 and S103 throughout independent physical boxes at original capacity; cumulative 63/147. |
 | 22 December 2026 | [Three further twelve-site parent boxes by exact witness extensions](papers/pentagon-sdp/2026-12-22-v127/README.md) | S90, S100 and S105 fully compare at original capacity; cumulative cover 60/147. |
 | 22 December 2026 | [Twelve terminal support comparisons in one twelve-site pentagon parent](papers/pentagon-sdp/2026-12-22-v126/README.md) | 12/24 A-terminal profiles at original capacity for the fixed S63 parent; not a full parent closure. |

@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 129](2026-12-22-v129/README.md): full independently weighted K5,7 original-capacity ordinary comparison; cumulative 64 of 147 maximal twelve-site parents.
 - [22 December 2026, release 128](2026-12-22-v128/README.md): full independent physical ordinary comparison for S17, S41 and S103; family-specific retained-edge and pressure-bank proofs; cumulative 63 of 147.
 - [22 December 2026, release 127](2026-12-22-v127/README.md): full independent physical ordinary comparison for S90, S100 and S105; 60 of 147 maximal twelve-site parent boxes certified cumulatively.
 - [22 December 2026, release 126](2026-12-22-v126/README.md): 12 of 24 A-terminal support profiles in the fixed S63 twelve-site pentagon parent at original capacity.
