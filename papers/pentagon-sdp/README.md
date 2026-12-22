@@ -1,4 +1,5 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 111](2026-12-22-v111/README.md): full order-free E10 q9 comparison via two strict deletion walls; selected q5 and q261 remain.
 - [22 December 2026, release 110](2026-12-22-v110/README.md): full order-free q772 and exact-A q773 at original capacity; 16/20 terminal E16 profiles.
 - [22 December 2026, release 109](2026-12-22-v109/README.md): full order-free q1796 and q1797 at original capacity; 15/20 terminal E16 profiles.
 - [22 December 2026, release 108](2026-12-22-v108/README.md): order-free q5 mixed contact criteria, either full-family or live-twin quota per deletion; not full q5.

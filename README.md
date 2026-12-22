@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Two strict deletion walls for the E10 A–D omission](papers/pentagon-sdp/2026-12-22-v111/README.md) | Full order-free q9 at original capacity by exact rational pressure contraction and two-root repair; two selected E10 support orbits remain. |
 | 22 December 2026 | [Three C omissions in E16: a full comparison and an exact-A extension](papers/pentagon-sdp/2026-12-22-v110/README.md) | Full q772 and exact-A branch of q773, order-free at original capacity; sixteen of 20 terminal profiles covered. |
 | 22 December 2026 | [Donor bounds for the two full-C omissions of E16](papers/pentagon-sdp/2026-12-22-v109/README.md) | Full order-free q1796 and q1797 at original capacity; fifteen of 20 terminal profiles covered. |
 | 22 December 2026 | [Two contact criteria for an E10 mixed omission](papers/pentagon-sdp/2026-12-22-v108/README.md) | Order-free sufficient q5 conditions using either contact quota independently per deletion; twin masses at least 7/40 suffice. |

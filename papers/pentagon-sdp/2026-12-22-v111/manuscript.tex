@@ -1,0 +1,86 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Two strict deletion walls for the E10 A--D omission}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An independently weighted E10 input has ordinary Gram comparison at original capacity if a minimizing law omits exactly one A and one D site. Exact contact bounds certify both deleted tangents, and a two-law repair completes the comparison without a terminal order.
+\end{abstract}
+\section{Pressure bounds from an actual law}
+Take cyclic classes \(A=\{0,9\},B=\{1,5,6\},C=\{2,8\},D=\{3,10\},F=\{4,7\}\), and \(M=2I+U\) with independent neighboring weights in \([0,2-\sqrt2]\) and zero elsewhere. Set \(\lambda=\min_{p\in\Delta}p^\top Mp\), on the probability simplex, and \(K=M-\lambda\one\one^\top\). A minimizing law \(q\) normalized to mass \(Q=1/\lambda\) satisfies \(Mq-\one\ge0\), zero on its support, and \(q_i\le1/2\).
+\begin{theorem}
+If a minimizing law omits exactly \(\{0,3\}\) (q9), or a corresponding relabeling, then \(K\) is SPN, a sum of a positive semidefinite and an entrywise nonnegative matrix. Thus ordinary Gram comparison holds at the original capacity. No order or selection assumption is used.
+\end{theorem}
+Put \(a=293/500\), \(u=q_9\), \(v=q_{10}\), and let \(b,c,f\) be the masses on B,C,F. Let \(X,Y,Z,L,G\) be the total coefficients in the banks A9--B, B--C, D10--(C,F), A9--F, D10--F, respectively. All these banks except the last are disjoint; in the refined boxes use D10--C of total \(Z-G\) and D10--F of total \(G\) separately. The two omitted pressures imply \(b+f,c+f\ge1/a\). The exact F rows give \(f=1-(uL+vG)/2\) and each F mass is at least \(f_*=\max(f-1/2,(1-a(u+v))/2)\). Every B mass is at least \((1-a(u+c))/2\).
+
+The exact A9,D10 rows, first with all coefficients at most \(a\), then using all masses at most \(1/2\), give
+\[
+ 2-4u\le X+L\le5a-4u,\qquad 2-4v\le Z\le4a-4v,
+\]
+\[
+ b+f\le\frac{1-2u+(5a-X-L)/2}{a},\qquad
+ c+f\le\frac{1-2v+(4a-Z)/2}{a}.
+\tag{1}
+\]
+Writing \(d=3a-X\), \(e=6a-Y\), each B mass is at most
+\[
+ J=\min\{1/2,(1-a(u+c)+ud+e/2)/2\}.
+\]
+Indeed the exact B row differs from the fully capped row by the local A9 and C deficits, bounded by \(ud+e/2\). Consequently the exact A9 row also gives \(ab\le1-2u+dJ-Lf_*\). The replay uses this upper bound on \(b\), a version dropping \(Lf_*\) to upper-bound \(X\), and the same row with the B lower masses to bound \(X\) directly. Summing exact B,C rows gives
+\[
+ \begin{aligned}
+ b&\le 3/2-\tfrac12[uX+\max(0,Y/2-3a(1-c))],\\
+ c&\le 1-\tfrac12[(1-a(u+c))Y/2+v(Z-G)],\\
+ Y&\le4(1-c)+4a(3/2-b).
+ \end{aligned}
+\tag{2}
+\]
+For the last inequality bound the deficit of each B mass from a half against at most \(2a\) C contacts. Analogously the exact A9 row implies \(X\le2-4u+2a(3/2-b)\).
+\newpage
+\section{Two further bounds and exhaustive boxes}
+For a B site whose two C coefficients sum to \(t\), their pressure is at most \(\min(t,a)/2+(c-1/2)(t-a)_+\). Put
+\[
+ g(t)=t[1-au-\min(t,a)/2-(c-1/2)(t-a)_+].
+\]
+Exact B and C give, for the three B loads \(t_i\),
+\[
+ \sum_i g(t_i)+u(3a-X)(Y-4a)_++2v(Z-G)\le4(1-c).
+\tag{3}
+\]
+Indeed each \(t_i\ge(Y-4a)_+\), so the A9 deficits in the three exact B rows contribute the displayed credit. In bounding \(Y\), replace \(u\) in \(g\) by its box upper endpoint and both credits by lower bounds. Replacing \(c\) by its lower endpoint is valid because the derivative of \(4(1-c)-\sum_i g(t_i)\) is at most \(-4+6a^2<0\). For a proposed lower total \(T\), minimize \(\sum_i g(t_i)\) with \(\sum t_i\ge T\) in the piecewise quadratic cells cut at \(0,a,2a\). On each cell the function is concave (using the relevant box for \(c\)); any minimum is at a cube corner or at the sum wall with two coordinates at endpoints. In fact \(c\ge1/a-f\ge1/a-1>1/2\). Bisection uses an outward thousandth for the resulting upper bound. The A9 bound with \(Lf_*\) dropped uses the increasing envelope in the deficit \(d\), again bisected outward.
+
+The variational identity \(Q=\max_{z\ge0}(2\one^\top z-z^\top Mz)\) gives the independent trial bound \(Q\ge\mu=3/2+2/(1+a)\): use half masses on B and \(1/[2(1+a)]\) on D,F. Add mass at A9 to the trial. Its cross pressure is \(\beta=X/2+L/[2(1+a)]\); optimizing the added mass strengthens the bound to \(Q\ge\mu+(1-\beta)_+^2/2\). Thus an upper bound \(Q_{\max}\) forces
+\[
+ L\ge2(1+a)[1-\sqrt{2(Q_{\max}-\mu)}-X/2].
+\tag{4}
+\]
+A negative radicand is infeasible. The square root is rounded upward. The upper bound on \(Q\) uses sums of the individual mass upper bounds or (1), optionally using the A9 deficit bound on \(b+f\). Lower bounds on B and C come from the omitted pressures and \(Q\ge\mu\) after subtracting upper bounds on the other masses.
+
+The verifier starts with \([0,1/2]\) for each site mass \(u,v\) and the full cap intervals for the bank totals. At each node it intersects the box three times using the preceding inequalities, evaluated outward at endpoints. In the easier boxes eliminate \(G\) using \(\max(0,Z-2a)\le G\le\min(Z,2a)\); otherwise retain it and use \(Z-G\) for the C bank. The exact A9 and F rows also give the upper bound \(L\le(1-2u)/f_*\). Empty boxes are discarded; a box not yet certified positive is bisected at a rational midpoint. Both closed children are retained. Thus no physical configuration is lost by contraction or splitting.
+
+For either deletion, each sign mask is oriented by making the surviving omitted site's bit positive. In the raw quadratic form, increasing crossing coefficients and decreasing same-sign coefficients only lowers the value on that orthant. Start with \(a\) on crossings and zero on the same side, except for the floor \(2-3a\) on each surviving same-sign D3 contact: D3 has four live neighbors and omitted pressure at least one. The coarse test is strict in 1,010 of 1,024 masks. For every unresolved mask, separate a bank of total in \([l,h]\) into a crossing upper quota \(h\) and a same-sign lower quota \((l-a\,\#\mathrm{cross})_+\). The surviving omitted row has total at least two, giving its own same-sign lower quota (and the D3 individual floors). Fill each upper quota, or lower each lower quota to its least permitted sum. Each bounded slice has vertices with all but at most one coefficient at an endpoint. Positive definiteness at the product vertices, tested by exact elimination on a total-zero basis, implies it throughout the lower comparison by convexity.
+\newpage
+\section{Coverage and comparison}
+The remaining masks are
+\[\begin{array}{l|l}\text{A0-deleted}&1130,1146,1258,1642\\\text{D3-deleted}&773,789,901,917,1541,1793,1797,1813,1925,1941\end{array}\]
+ The F interchange identifies \(1146\) with \(1258\), \(789\) with \(901\), and \(1813\) with \(1925\). The C interchange identifies \(1541\) with \(1793\). The remaining ten box trees have 7,144 visited nodes, 2,493 strict leaves, 1,084 inconsistent leaves, and 538,712 vertex attempts, including early tests in boxes later split. Both deleted raw tangents are therefore strictly positive on their nonzero total-zero directions. This conclusion uses the actual q9 support, not a choice of a terminal zero.
+
+Take a downward trim minimizing total retained weight at the same \(\lambda\); compactness ensures existence and \(q\) remains a minimizing law. All pressure and tangent bounds apply to this trim. Put \(r=Kq\). If at most one omitted site has positive residual, delete that site, or either one when both are exact. The principal block kills \(q\), and centering along \(q\) onto the strict deleted tangent proves PSD on it. Apply \cite[Lemma 3.1]{sm}.
+
+With two positive residuals, choose a retained link incident to a charged site. Minimality and \cite[Corollary 25]{dh} give a distinct exact witness \(x\). Every distinct minimizing law fills both omitted sites: otherwise \(x-q\) would lie on a strict deleted tangent with raw energy \(-2x^\top r\le0\). Put \(h=Kx\), \(\gamma=x^\top r=q^\top h>0\), and \(N=(rh^\top+hr^\top)/\gamma\ge0\). Then \(K-N\) kills both laws. Center a test vector along \(q\) and move along \(x-q\), which preserves its repaired energy. The two residual linear forms have slopes \(\gamma\) and \(-\gamma\). The root of the r-form is the weighted mean of the two omitted-coordinate roots, with weights \(r_i x_i/\gamma\). Choose an omitted-coordinate root on its side away from the h-root, as in \cite{v105}. At that point the raw tangent is nonnegative and the energy of \(N\) is nonpositive. This proves \(K-N\) is PSD. Restoring the removed nonnegative entries gives the asserted comparison at the original capacity.
+\paragraph{Exact replay and scope.}
+Run \texttt{python3 -I -B -S check-q9-both-walls.py}; only Python's standard library is used. The result covers q9, not the full E10 parent or a path-strengthened comparison.
+\begin{thebibliography}{9}\small
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\bibitem{v105} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/430f857a147b423fdbd01cdccb48a3990f6c30c9/papers/pentagon-sdp/2026-12-22-v105}{The order-free double-C omission of E10}, 2026.
+\end{thebibliography}
+\end{document}
