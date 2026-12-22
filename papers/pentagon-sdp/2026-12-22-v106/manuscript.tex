@@ -1,0 +1,70 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The exact-A branch of the E10 q261 omission}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove ordinary Gram comparison at original capacity for an E10 input admitting a minimizing law that omits one A site and both C sites, with zero residual at the omitted A. Contact bounds give strict C-deleted tangent forms. Since only the C omissions can be charged, a rank-two repair completes the comparison without a terminal order.
+\end{abstract}
+\section{Raw pressure bounds}
+Use cyclic classes \(A=\{0,9\},B=\{1,5,6\},C=\{2,8\},D=\{3,10\},F=\{4,7\}\), with independent neighboring-class weights in \([0,2-\sqrt2]\) and zero elsewhere. Put \(M=2I+U\), \(\lambda=\min_{p\in\Delta}p^\top Mp\), and \(K=M-\lambda\one\one^\top\). A law \(q\) has mass \(1/\lambda\), each coordinate at most \(1/2\), and residual \(Kq=Mq-\one\ge0\) vanishing on the live support.
+\begin{theorem}
+Suppose an E10 input admits a minimizing law omitting exactly A0,C2,C8 (q261 up to relabeling) with \((Kq)_{A0}=0\). Then \(K\) is SPN, a sum of a PSD and an entrywise nonnegative matrix, and the input has ordinary Gram comparison at its original capacity. No B-order or selection condition is imposed.
+\end{theorem}
+Use cap \(a=293/500\), write \(u=q_9\), and let \(W=U[F,D]\). In a slab \(\sigma_i=\sum_jW_{ij}\in[\ell_i,h_i]\) for each F row, exact D and F pressures give
+\[
+ Hq_F=\one-W\one/2-uU[F,9],\qquad H=2I-WW^\top/2.
+\]
+Define \(H_+=\left(\begin{smallmatrix}2-\ell_0^2/4&-o\\-o&2-\ell_1^2/4\end{smallmatrix}\right)\), with \(o=a(\ell_0+\ell_1-2a)_+/2\). This bounds \(H\) entrywise above: squared row length is at least half the squared row sum, and paired coordinates obey \(vw\ge a(v+w-a)\). Its inverse is nonnegative and \(H_+\one\ge(2-2a^2)\one\). It follows that
+\[
+ q_F\ge f(u):=H_+^{-1}(\one-(h_0,h_1)^\top/2-au\one),\qquad
+ H_+^{-1}\one\le\one/(2-2a^2).
+\]
+Write \(p_b=U_{9b}\) and \(w_i=U_{9,F_i}\). Exact B gives \(q_b=(1-p_bu)/2\). Substituting these masses and the F bound into the exact A9 row yields
+\[
+ \sum_b p_b+2\sum_i f_i(0)w_i\le2-2\epsilon u,
+ \qquad \epsilon=2-3a^2/2-2a^2/(2-2a^2)>0.
+\]
+Indeed the omitted terms linear in \(u\) are bounded by \(3a^2/2\) from the B contacts and \(2a^2/(2-2a^2)\) from the F contacts. In a box \(u\in[u_0,u_1]\), use \(u_0\) in this upper quota and \(f(u_1)\) for lower masses.
+\newpage
+\section{Exact deleted tangent certificates}
+Delete C2 and enumerate 512 total-zero cuts, fixing the last surviving bit. With cap \(a\) on crossing links and zero on same-sign links, all but \(242,250,498,777\) are already strictly positive. For those four use the actual coefficients in the A9 row and the two F--D rows, with the upper quotas of the previous section. Their full clipped box vertices have at most one nonendpoint coordinate in each single-quota bank. The D--F row sums have common partition \(0,2/5,7/10,9/10,1,11/10,2a\). In mask 242 also split \(u\) at \(0,1/20,1/10,1/5,7/20,1/2\); other masks use only \(u\ge0\) in the A9 quota. Since all three B bits agree, simultaneous B relabeling reduces the A9 vertex list to sorted B coordinates. This quotients full product vertices; it does not replace the ordered chamber by the convex hull of its sorted original vertices.
+
+For mask 242, C8 and both D coordinates have the same sign. For each D site, exact D gives the upper mass
+\[
+ \eta=\frac12-\frac12\sum_i(\ell_i-a)_+ f_i(u_1).
+\]
+The C8 pressure from its three B sites is at most \(3a/2\); hence its two D links have sum at least \((1-3a/2)/\eta\). This lower quota is below \(a\) on every tested box, so its two minimal vertices suffice for the same-sign terms. In four upper slabs also use the exact omitted A0 row: its five crossing coefficients into B and F have weighted sum at most one with weights \((1-au_1)/2\) on B and \(f_i(u_1)\) on F. The four slabs in \((\sigma_0,\sigma_1,u)\) are
+\[
+ \begin{gathered}
+ \relax [1,11/10]\times[11/10,2a]\times[0,1/20]\quad\text{and its F-twin},\\
+ [11/10,2a]^2\times[0,1/20],\qquad [11/10,2a]^2\times[1/20,1/10].
+ \end{gathered}
+\]
+The other coefficients retain their ordinary outward cut values. Because the actual clipped coefficients lie in a product of these quota boxes, affine interpolation of the complete tested forms is valid even when a variable D--F coefficient is on the same-sign side. Exact elimination on the total-zero basis yields
+\[
+\begin{array}{c|rr}
+\text{cut}&\text{without A0 quota}&\text{with A0 quota}\\\hline
+242&124820&101376\\
+250,498,777\ \text{(each)}&13161&0
+\end{array}
+\]
+All 265,679 tests are strict; interchanging C twins proves strictness for the other deletion.
+\section{The two-C repair}
+Take a minimal downward trim preserving \(\lambda\). The same \(q\) remains minimizing, and its A0 residual cannot increase from zero under a downward trim, so remains zero. Thus only the two C residuals can be positive. With zero or one positive residual, delete a charged C or either C if both are exact. The principal block kills \(q\); centering along \(q\) and using its strict deleted tangent proves PSD, then SPN by \cite[Lemma 3.1]{sm}. With both C sites charged, mark a retained incident link. Corollary 25 of \cite{dh} gives a distinct exact witness \(x\). It fills both C sites, since otherwise \(q-x\) would lie in a strict deleted tangent with energy \(-2x^\top Kq\le0\). Put \(r=Kq\), \(h=Kx\), \(\gamma=x^\top r=q^\top h>0\) and \(N=(rh^\top+hr^\top)/\gamma\). The corrected matrix kills both laws. Center any vector along \(q\) and move along \(x-q\); the r-root is a weighted mean of the two C deletion parameters, hence one of them lies on its side away from the h-root. At that deletion the energy of \(N\) is nonpositive and the raw tangent is nonnegative, as in \cite{v105}. Thus \(K-N\) is PSD, and restoring trim entries proves the result.
+\subsection*{Replay and scope}
+Run \texttt{python3 -I -B -S check-q261-exact-A.py} alongside the pinned \texttt{check-order.py}. This covers the actual exact-A branch only; the charged-A branch and full E10 remain open.
+\begin{thebibliography}{9}\small
+\bibitem{v105} OpenAI model (via Dots), \href{https://github.com/isobed18/dots-maths/tree/430f857a147b423fdbd01cdccb48a3990f6c30c9/papers/pentagon-sdp/2026-12-22-v105}{The order-free double-C omission of E10}, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}
