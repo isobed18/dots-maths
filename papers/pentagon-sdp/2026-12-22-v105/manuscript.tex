@@ -1,0 +1,59 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{The order-free double-C omission of E10}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An independently weighted E10 input with a minimizing law omitting both C sites has ordinary Gram comparison at original capacity. Two conductance bounds certify strict positivity on each C-deleted tangent. A rank-two repair then gives the comparison, without an order or selection assumption on the law.
+\end{abstract}
+\section{Actual-law pressure bounds}
+Use cyclic classes \(A=\{0,9\}, B=\{1,5,6\}, C=\{2,8\}, D=\{3,10\}, F=\{4,7\}\), and \(M=2I+U\) with independent neighboring-class weights in \([0,2-\sqrt2]\) and zero elsewhere. Put \(\lambda=\min_{p\in\Delta}p^\top Mp\) and \(K=M-\lambda\one\one^\top\). A law \(q\) is normalized to mass \(Q=1/\lambda\), so \(Kq=Mq-\one\ge0\), zero on its support, and each mass is at most \(1/2\). Write \(Q_G\) for its total on class \(G\).
+\begin{theorem}
+If an E10 input admits a minimizing law omitting exactly both C sites (q260), or exactly both A sites under reflection, then \(K\) is SPN, a sum of a PSD and an entrywise nonnegative matrix. In particular ordinary Gram comparison holds at original capacity.
+\end{theorem}
+Take the C orientation. Use \(a=293/500\) as an outward cap and write \(u=Q_A\), \(t=\sum U_{AB}+\sum U_{AF}\), \(s=\sum U_{DF}\). Let \(L=2/(1+a)\). The trial supported on B,D,F, with B masses \(1/2\) and D,F masses \(1/(2+2a)\), gives \(Q\ge3/2+L\). Indeed \(Q\) is the maximum of \(2\one^\top z-z^\top Mz\) over \(z\ge0\), by optimizing along rays, and capping D--F gives the indicated value at the trial. Since \(Q_B\le3/2\), \(Q_F\ge L-u-Q_D\).
+
+Each F column into D has sum at least \((s-2a)_+\). The exact D rows thus give \(Q_D\le1-kQ_F\), with \(k=(s-2a)_+/2<1\). It follows that
+\[
+ Q_D\le\min\left(1,\frac{1-k(L-u)}{1-k}\right).
+\]
+Exact B and F rows give the lower masses \((1-au)/2\) and \((1-au-aQ_D)/2\), respectively. Summing the two exact A rows and using \(\sum U_{AF}\le4a\) gives
+\[
+ t\le\frac{4(1-u)+4a^2Q_D}{1-au}.
+\]
+With \(Q_D\le1\) this is decreasing in \(u\), so \(t\le T_0=335849/62500\). For \(s\ge s_0=83/50\), put \(k_0=(s_0-2a)/2\). For \(u\le L-1\) the displayed bound on \(Q_D\) decreases with \(k\), so replace \(k\) by \(k_0\). The resulting bound on \(t\) is fractional-linear in \(u\); use both endpoints \(0,L-1\). For \(u\ge L-1\) the original decreasing bound suffices. The endpoint values are \(358849/68250\) and \(214578257/41981125\), giving the sharper cap \(T=358849/68250\).
+\newpage
+\section{The two strict C-deleted tangents}
+Delete C2 and orient C8 nonnegative. Of the 512 sign masks (positive sites encoded as bits), the integer tangent test discards 508 using just the cap on crossings and zero elsewhere. The four remaining masks are \(498,777,1793,1801\). On these cuts cap crossing A--B and A--F jointly by the bound on \(t\), and crossing D--F by the bound on \(s\). The same-sign links at C8 have total at least \([2-a k_C]_+\), where \(k_C\) is its number of crossing links: omitted pressure one and the half-mass bound imply that its five coefficients sum to at least two. On crossing links increasing a weight only lowers the signed form; on same-sign links decreasing a weight only lowers it. Thus the upper caps and lower quota can be imposed as maximal or minimal sum slices in their respective boxes. A slice vertex has all but at most one coordinate at an endpoint. The exact tangent checks give:
+\[
+\begin{array}{l|ccr}
+\text{cut}&t\text{ cap}&s\text{ cap}&\text{strict vertices}\\\hline
+498&T_0&4a&60\\
+777,1793&T_0&4a&10\ \text{each}\\
+1801\ (s\le s_0)&T_0&s_0&240\\
+1801\ (s\ge s_0)&T&4a&180
+\end{array}
+\]
+The D-twin interchange maps 777 to 1793 and preserves all bounds, so the checker tests 490 canonical vertices (500 with both twins). The C-twin interchange gives the other deletion. The lower comparison therefore proves strict positivity of the raw form on each nonzero total-zero vector with one C coordinate zero.
+
+\section{An order-free repair}
+Starting from the actual input, choose a downward trim minimizing total retained link weight with \(\lambda\) fixed. This exists by compactness. The original law \(q\) remains minimizing, since its energy cannot increase and the minimum remains fixed. All pressure and tangent arguments apply to this trim. Put \(r=Kq\). If at most one C residual is positive, delete it, or either C site if both are exact. The corresponding restriction of \(K\) kills \(q\). Centering along \(q\) reduces arbitrary vectors there to the strict deleted tangent, proving PSD of the principal block and SPN by \cite[Lemma 3.1]{sm}.
+
+If both C residuals are positive, mark a retained link at a charged C. Edge irreducibility gives a distinct minimizing law \(x\) exact there by \cite[Corollary 25]{dh}. Any such distinct law fills both C sites: otherwise \(q-x\) would be a nonzero vector on the corresponding deleted tangent, with \((q-x)^\top M(q-x)=-2x^\top r\le0\). Set \(h=Kx\), \(\gamma=x^\top r=q^\top h>0\), and \(N=(rh^\top+hr^\top)/\gamma\ge0\). Since \(r^\top q=h^\top x=0\), \(K-N\) kills both laws.
+
+Center an arbitrary test vector along \(q\) to total zero, then move along \(x-q\). This preserves its repaired energy. Along this line the r-residual increases with slope \(\gamma\) and the h-residual decreases with slope \(-\gamma\), so the N energy is nonpositive outside the interval of their two roots. The r-root is the mean of the two C-coordinate roots with weights \(r_i x_i/\gamma\). Choose a C root on the side of the r-root away from the h-root (either side if the roots coincide). At that point the C-deleted tangent is nonnegative and the N energy nonpositive, proving \(K-N\succeq0\). Restoring any removed nonnegative coefficients preserves SPN at the original capacity.
+\subsection*{Replay and scope}
+Run \texttt{python3 -I -B -S check-q260-double-c.py}. No order or selection assumption is used. The result covers this omission orbit, not the full E10 parent or path-strengthened comparison.
+\begin{thebibliography}{9}\small
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\end{thebibliography}
+\end{document}

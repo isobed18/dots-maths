@@ -1,6 +1,7 @@
 # Pentagon cone SDP preprints
+- [22 December 2026, release 105](2026-12-22-v105/README.md): E10 full order-free double-C q260 at original capacity via exact deletion tangents and rank-two repair; three selected E10 support orbits remain.
 - [22 December 2026, release 104](2026-12-22-v104/README.md): E16 terminal q6 at original capacity via 118 exact signed-row certificates; 13 of 20 terminal profiles covered.
-- [22 December 2026, release 103](2026-12-22-v103/README.md): full selected-full-B q276 ordinary comparison at original capacity using exact signed deletion and rank-two repair; four selected support orbits remain.
+- [22 December 2026, release 103](2026-12-22-v103/README.md): full selected-full-B q276 ordinary comparison at original capacity using exact signed deletion and rank-two repair; four selected support orbits remained; release 105 closes q260.
 - [22 December 2026, release 102](2026-12-22-v102/README.md): E15 terminal q1033; exact D-positive rows and D-exact paired repair.
 - [22 December 2026, release 101](2026-12-22-v101/README.md): E16 B-terminal q12 and q13; order-free exact-D q13 via common-debit transfer.
 - [22 December 2026, release 100](2026-12-22-v100/README.md): E16 B-terminal q9, q10 and q11 comparison with exact signed-row certificates.
