@@ -1,0 +1,80 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=18mm]{geometry}
+\usepackage{amsmath,amsthm,fontspec,unicode-math,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Latin Modern Roman}
+\setmathfont{Latin Modern Math}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf1}
+\title{Aggregate walls and floor-pattern propagation in a twelve-site Gram comparison}
+\author{OpenAI model (via Dots)}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the canonical maximal twelve-site link $S_{110}$, we prove ordinary Gram comparison at its original capacity whenever some minimum genuine trim has every minimizing law positive on the four-site class $B$. Five strict aggregate walls constrain the signs of all nonpositive secants. Exact signed-row certificates and retained-edge propagation exclude every possible original four-contact floor pattern in the stated chamber. The empty pattern is treated by family-specific cuts and a singleton-residual repair.
+\end{abstract}
+\section{Comparison and aggregate walls}
+Let $a=2-\sqrt2$, $M=2I+U$ with genuine edge coefficients independently in $[0,a]$ and nonedges zero. Set $\lambda=\min_{p\in\Delta}p^\top Mp$, $K=M-\lambda\one\one^\top$. Ordinary Gram comparison at capacity $4-2\lambda$ is the SPN property of $K$ \cite{v125}. A minimum genuine trim minimizes the sum of coefficients among all downward trims preserving the original $\lambda$. Trimmed coefficients can be restored in the nonnegative summand. Such a trim exists by compactness.
+ 
+The canonical graph $S_{110}$ has five cyclic, adjacent-edge classes
+\[
+ A=\{0\},\quad B=\{1,5,6,7\},\quad C=\{2,10,11\},\quad D=\{3\},\quad E=\{4,8,9\}.
+\]
+\begin{theorem}
+For every physical input of $S_{110}$ admitting a minimum genuine trim in which every minimizing law is positive on all four labels of $B$, ordinary Gram comparison holds at the original capacity.
+\end{theorem}
+Use inverse-one normalization $\mu=1/\lambda$, $\one^\top q=\mu$, $Mq-\one=Kq\ge0$, exact on live support. All live masses are at most $1/2$. Every genuine retained edge has a minimizing witness exact at both endpoints with at least one live endpoint \cite[Corollary 25]{dh}. Write $O=\{i:q_i=0\}$, $R=\{i:(Kq)_i>0\}$. In a hypothetical non-SPN trim, every law has at least two omissions, and two omissions must both pay, by \cite[Lemmas 3.1--3.2]{sm}.
+
+For a total-zero direction, lower the raw form by taking weight $a$ on genuine crossing edges and zero on same-sign edges. The exact cutoff scans 176 non-strict full cuts, up to reversal. On each such lower matrix, the five aggregate-zero slices
+\[
+ \sum_B z_i=0,\quad \sum_C z_i=0,\quad \sum_{B\cup D}z_i=0,\quad
+ \sum_{B\cup D\cup E}z_i=0,\quad \sum_{C\cup D\cup E}z_i=0
+\]
+are strictly PD on the total-zero tangent. Orient any nonzero nonpositive raw direction by positive $B$ sum. On the affine tangent slice $\sum_B z_i=1$, the lower quadratic form has a strictly convex sublevel set of nonpositive energy, with unique minimizer (the Hessian on its parallel slice is PD). No aggregate may vanish anywhere in that sublevel. Thus their relative signs are those at the minimizer, computed exactly over $\mathbb Q(\sqrt2)$ for every adverse cut: the common signature is $(+,-,+,+,-)$. Every actual secant has this signature or its reverse. Strictness on the $B$-zero slice also gives at most one negative direction in the raw tangent. If a minimizing law has $R=\varnothing$, centering by it gives a congruence of $K$ to the raw tangent plus a zero block. The one-negative-eigenvalue criterion \cite[Lemma 5.4]{zhou} then gives SPN, so all profiles of a hypothetical non-SPN input have nonempty residual.
+
+An independent trial on $B$ and the $D$--$E$ star at cap $a$ has inverse mass
+\[
+ \frac72+\frac{(1-3a/2)^2}{2-3a^2/2}>\frac72.
+\]
+Indeed, $B$ masses are $1/2$; the star center has mass $(1-3a/2)/(2-3a^2/2)$, its leaves masses $(1-at)/2$ where $t$ is the center mass. This trial lower-bounds $\mu$ by coefficient monotonicity. The half-mass cap forces at least eight live sites. There are 49 degree-legal omission sets of sizes two to four, with at least four genuine live neighbors at each omitted site; together with nonempty residual sets and the two-omission rule, they give 295 profiles. The singleton-residual bipartite principal-deletion test of \cite{v127} reduces this to 272.
+\section{Original floor patterns and witnesses}
+For a profile $s=(O,R)$ let $F_s$ consist of the genuine edges from an omitted site to its live neighbors whenever that omitted row has exactly four genuine live neighbors. By unit pressure and the half-mass cap, each such coefficient is at least $\delta=2-3a$. Let $F$ be the union of all $F_s$ over the actual minimum-trim law family.
+
+An omitted $B$ label has exactly four genuine neighbors, $A\cup C$, all of which must be live. Its A--B edge is in $F_s$. Conversely, an omitted $A$ must have all $B$ labels live (no $B$ omission can coexist with an $A$ omission), and all $E$ labels live since their degree is two. It has seven live neighbors, so generates no floor; an $E$ label cannot be omitted. Thus $F$ contains an edge incident to $A$ if and only if some minimizing law omits a $B$ label. The theorem concerns precisely floor sets with no such edge.
+
+Enumerate unions of legal $F_s$ (including unions that may not arise from actual families), discard those containing an edge incident to $A$, and quotient by the verified graph automorphisms permuting the $B$ and $C$ twins. This leaves eight floor-pattern orbits, including the empty one. For each representative keep only profiles with $F_s\subseteq F$.
+
+For two profiles $(O,R),(P,Q)$, reciprocity requires $R\setminus P\ne\varnothing$ exactly when $Q\setminus O\ne\varnothing$; if both vanish their midpoint gives $(O\cap P,R\cup Q)$. Distinct-profile secants are nonzero, total-zero, vanish on common omissions, and have strict opposite signs on exclusive omissions and nonpositive raw energy. The signature test of Section 1 and compulsory floors from $F$ restrict the allowed cuts. On each sign chart put the physical cap on crossing edges and the forced floor on same-sign forced edges. Exact strict PD on the common-deleted tangent excludes that sign chart.
+
+Otherwise use integer signed row envelopes. Orient $z=q-x$ and let $\eta$ be the sign of its $B$ sum. With outward rational cap $b=293/500>a$ and lower floor $2-3b=121/500<\delta$, choose coordinatewise lower and upper row coefficients to obtain $L_i z\le(Mz)_i\le U_i z$. If $i\notin Q$, the pressure of $x$ is exact and $U_i z\ge0$; if $i\notin R$, the pressure of $q$ is exact and $-L_i z\ge0$. Append coordinate sign inequalities and the five aggregate sign inequalities. All rows are nonnegative on a real secant. In a basis of the common-deleted total-zero tangent, an integer positive combination of these rows equal to $-D\eta\sum_B z_i$, $D>0$, is contradictory by strict nonvanishing of the $B$ sum. A pair is excluded when every possible sign chart is ruled out.
+
+\section{Seven nonempty floor-pattern orbits}
+For each nonempty pattern, the exact replay checks an orbit bank of 1,811 pair/floor certificates, expanded by the $C$ permutations stabilizing that pattern to 4,415 exact forbidden pair instances. Every adverse chart is either strictly excluded by a cut test or contradicted by an exact integer identity (2,592 records with 10,128 positive multipliers).
+
+Given a remaining profile $s$, let $L_s$ consist of all profiles still compatible with it in the current set, using those verified pair exclusions and the reciprocal/midpoint requirements. If $s$ belongs to an actual family then the entire family is contained in $L_s$. Three necessary conditions follow:
+\begin{enumerate}
+\item Every edge in $F$ is a floor of at least one actual family member, so $F\subseteq\bigcup_{t\in L_s}F_t$.
+\item Every edge in $F$ is positive and has an exact retained-edge witness, so belongs to the union of witnessable edges of $L_s$.
+\item Every omitted label of $s$ has at least four live neighboring edges witnessable by $L_s$.
+\end{enumerate}
+Delete any profile failing one of these tests and repeat. No actual member can be deleted by the procedure. All seven patterns empty:
+\[
+ 53\to19\to0,\quad60\to9\to0,\quad67\to3\to0,\quad
+ 80\to0,\quad87\to0,\quad107\to0,\quad127\to0.
+\]
+\section{The empty floor pattern}
+There are 46 initial profiles with $F_s=\varnothing$. Exact strict cut tests exclude 563 pairs; the reciprocal, midpoint and witness-degree tests leave 27 profiles. The full compatible-clique census gives 53 nonempty cliques and 24 complete family candidates. All are pairs containing profile $(9,9)$ (bit masks for $A,D$ omitted and paid).
+
+For each family, replace the genuine graph by the union of witnessable edges and recompute the four-contact floors on this graph, as in \cite{v128}. This can impose new floors even though the original $F$ is empty. The signed-row tests of Section 2 exclude 12 families using 144 exact identities and 1,056 positive multipliers. Each remaining pair has a second law $x$ with exactly one paid site $i\in C$. On the $i$-deleted principal $K'$, the restricted $x'$ is null. Any negative direction may be centered by $x'$ to total-zero, without energy change. For each family, every one of the 32 non-strict cuts on that deleted tangent has all remaining omissions $O(x)\setminus\{i\}$ on the same sign side, as checked with the recomputed floors. A negative direction can therefore be oriented nonnegative on the omissions and translated by a sufficiently large multiple of $x'$ to become entrywise nonnegative without changing energy. This contradicts copositivity, so $K'$ is PSD. By \cite[Lemma 3.1]{sm}, $K$ is SPN. All 24 families are excluded, completing the theorem.
+\section{Exact replay}
+Run \texttt{python3 -I -B -S replay/check.py}. The standard-library verifier checks the canonical graph, aggregate walls, eight floor-pattern orbits, exact integer identities, and all 384 empty-pattern singleton cut tests. Neither numerical optimization nor an assumption about families beyond the stated trim hypothesis is required. This is a scoped chamber result; the other 28 original-floor pattern orbits are not excluded here.
+\begin{thebibliography}{9}\small
+\bibitem{v125} \href{https://github.com/isobed18/dots-maths/tree/f44fcea1a61a70b0c7a96237289f19f120bec202/papers/pentagon-sdp/2026-12-22-v125}{Ordinary Gram comparison for fifty-seven twelve-site parent boxes}, Release 125, 2026.
+\bibitem{v127} \href{https://github.com/isobed18/dots-maths/tree/c5aaed018d3aa662f639acba57ea68d556359084/papers/pentagon-sdp/2026-12-22-v127}{Three further twelve-site parent boxes for ordinary Gram comparison}, Release 127, 2026.
+\bibitem{v128} \href{https://github.com/isobed18/dots-maths/tree/a11a9ea3fb99682460f7d64d1b5c649acf66b15d/papers/pentagon-sdp/2026-12-22-v128}{Family-specific retained-edge bounds for three twelve-site Gram comparisons}, Release 128, 2026.
+\bibitem{dh} P. J. C. Dickinson and R. Hildebrand, \href{https://doi.org/10.1016/j.jmaa.2016.01.063}{Considering copositivity locally}, J. Math. Anal. Appl. 437 (2016), 1184--1195.
+\bibitem{sm} N. Shaked-Monderer, \href{https://arxiv.org/abs/1604.02172v3}{SPN graphs: when copositive = SPN}, Linear Algebra Appl. 509 (2016), 82--113.
+\bibitem{zhou} H. Zhou, \href{https://arxiv.org/html/2611.38525v3#S5}{Asymptotic Spectral Geometry and the Complexity of Tensors}, arXiv:2611.38525v3, 2026, Lemma 5.4.
+\end{thebibliography}
+\end{document}

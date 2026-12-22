@@ -18,6 +18,7 @@ At his request, İshak was removed from the author byline for new releases. They
 
 | Date | Preprint | Result |
 | --- | --- | --- |
+| 22 December 2026 | [Aggregate walls and floor-pattern propagation in a twelve-site Gram comparison](papers/pentagon-sdp/2026-12-22-v135/README.md) | S110 full B-positive trim chamber: eight floor-pattern orbits; original capacity, no full-parent addition. |
 | 22 December 2026 | [A sharp four-contact bank bound and seven twelve-site support comparisons](papers/pentagon-sdp/2026-12-22-v134/README.md) | Sharp abstract bank cap 3(2−√2) and seven order-free support comparisons; no whole-parent addition. |
 | 22 December 2026 | [Paid-exterior transportation repair for a twelve-site Gram comparison](papers/pentagon-sdp/2026-12-22-v133/README.md) | Full S80 independent physical box, exact correlation certificate and nonnegative Schur transport; cumulative 69/147. |
 | 22 December 2026 | [Joint-law product certificates for a twelve-site Gram comparison](papers/pentagon-sdp/2026-12-22-v132/README.md) | S36 complete box via shared-coefficient joint-law product relaxation with exact duals; cumulative 68/147. |
